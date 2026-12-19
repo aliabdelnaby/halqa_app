@@ -11,6 +11,9 @@ class SplashLoadingDot extends StatelessWidget {
     required this.color,
   });
 
+  // قطر النقطة في Figma قبل النبض (خاص بشاشة البداية).
+  static const double _size = 10;
+
   final Animation<double> animation;
 
   /// إزاحة بداية النبضة داخل الدورة (من 0 إلى 1).
@@ -29,7 +32,7 @@ class SplashLoadingDot extends StatelessWidget {
       },
       child: DecoratedBox(
         decoration: BoxDecoration(color: color, shape: BoxShape.circle),
-        child: const SizedBox.square(dimension: 10),
+        child: const SizedBox.square(dimension: _size),
       ),
     );
   }

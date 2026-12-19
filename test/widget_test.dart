@@ -1,8 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:halqa_app/app/app.dart';
 import 'package:halqa_app/app/app_providers.dart';
+import 'package:halqa_app/features/auth/data/mock_auth_repository.dart';
 import 'package:halqa_app/features/onboarding/data/local_onboarding_repository.dart';
 import 'package:halqa_app/features/settings/data/local_settings_repository.dart';
 
@@ -18,6 +20,7 @@ Future<SharedPreferences> _startApp(
     AppProviders(
       settingsRepository: LocalSettingsRepository(prefs),
       onboardingRepository: LocalOnboardingRepository(prefs),
+      authRepository: const MockAuthRepository(delay: Duration.zero),
       child: const MyApp(),
     ),
   );
@@ -61,18 +64,39 @@ void main() {
     expect(find.text('مرحبًا بك في حلقة'), findsOneWidget);
   });
 
-  testWidgets('تبديل اللغة يغيّر النص المترجم', (tester) async {
-    final prefs = await _startApp(tester, {'onboarding_seen': true});
+  testWidgets('زر اللغة في الترحيب يبدّل للإنجليزية ويحفظها', (tester) async {
+    final prefs = await _startApp(tester);
 
-    // «تسجيل الدخول» يفتح مؤقتاً صفحة التجربة التي فيها زر اللغة.
+    await tester.tap(find.text('EN'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Skip'), findsOneWidget);
+    expect(prefs.getString('locale'), 'en');
+  });
+
+  testWidgets('البوابة ← الدخول ← الرجوع للبوابة', (tester) async {
+    await _startApp(tester, {'onboarding_seen': true});
+
     await tester.tap(find.text('تسجيل الدخول').last);
     await tester.pumpAndSettle();
-    expect(find.text('مرحباً بك في حلقة'), findsOneWidget);
+    expect(find.text('مرحبًا بعودتك!'), findsOneWidget);
 
-    await tester.tap(find.text('English'));
+    await tester.tap(find.byIcon(Icons.arrow_back));
     await tester.pumpAndSettle();
+    expect(find.text('مرحبًا بك في حلقة'), findsOneWidget);
+  });
 
-    expect(find.text('Welcome to Halqa'), findsOneWidget);
-    expect(prefs.getString('locale'), 'en');
+  testWidgets('«لدي حساب» في الترحيب يفتح الدخول، والرجوع يذهب للبوابة', (
+    tester,
+  ) async {
+    await _startApp(tester);
+
+    await tester.tap(find.text('لدي حساب مسبق • تسجيل الدخول'));
+    await tester.pumpAndSettle();
+    expect(find.text('مرحبًا بعودتك!'), findsOneWidget);
+
+    await tester.tap(find.byIcon(Icons.arrow_back));
+    await tester.pumpAndSettle();
+    expect(find.text('مرحبًا بك في حلقة'), findsOneWidget);
   });
 }

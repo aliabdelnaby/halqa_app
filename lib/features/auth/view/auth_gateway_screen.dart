@@ -10,6 +10,7 @@ import '../../../shared/widgets/app_brand_header.dart';
 import '../../../shared/widgets/app_constrained_content.dart';
 import '../../../shared/widgets/app_primary_button.dart';
 import '../../../shared/widgets/app_secondary_button.dart';
+import '../../../shared/widgets/app_snack_bar.dart';
 import '../widgets/auth_gateway_footer.dart';
 import '../widgets/auth_gateway_hero_card.dart';
 import '../widgets/auth_gateway_option_card.dart';
@@ -65,7 +66,9 @@ class AuthGatewayScreen extends StatelessWidget {
                             label: l10n.registerButton,
                             tone: AppSecondaryTone.teal,
                             trailingIcon: Icons.arrow_forward,
-                            onPressed: () => context.push(AppRoutes.register),
+                            // TODO(auth): شاشة إنشاء الحساب لم تُبنَ بعد.
+                            onPressed: () =>
+                                showAppSnackBar(context, l10n.comingSoon),
                           ),
                         ),
                       ],
@@ -76,7 +79,10 @@ class AuthGatewayScreen extends StatelessWidget {
               Padding(
                 padding: margin.copyWith(bottom: AppSpacing.sm),
                 // TODO(legal): صفحات الشروط والأمان لم تُبنَ بعد.
-                child: AuthGatewayFooter(onTermsPressed: () {}),
+                child: AuthGatewayFooter(
+                  onTermsPressed: () =>
+                      showAppSnackBar(context, l10n.comingSoon),
+                ),
               ),
             ],
           ),

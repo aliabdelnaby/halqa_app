@@ -113,19 +113,7 @@ abstract class AppLocalizations {
   /// **'نتعلم من بعضنا، وننمو معًا'**
   String get splashTagline;
 
-  /// نص تجريبي في الصفحة المؤقتة
-  ///
-  /// In ar, this message translates to:
-  /// **'مرحباً بك في حلقة'**
-  String get previewMessage;
-
-  /// زر تبديل الثيم
-  ///
-  /// In ar, this message translates to:
-  /// **'تبديل الفاتح/الداكن'**
-  String get toggleThemeButton;
-
-  /// زر تبديل اللغة، يعرض اسم اللغة الأخرى
+  /// وصف زر اللغة: اسم اللغة الأخرى كاملاً
   ///
   /// In ar, this message translates to:
   /// **'English'**
@@ -340,6 +328,132 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'الاطلاع على الشروط وسياسات الأمان'**
   String get termsAndSafetyLink;
+
+  /// اختصار اللغة الأخرى على زر اللغة الصغير
+  ///
+  /// In ar, this message translates to:
+  /// **'EN'**
+  String get languageShortName;
+
+  /// عنوان شاشة تسجيل الدخول
+  ///
+  /// In ar, this message translates to:
+  /// **'مرحبًا بعودتك!'**
+  String get loginTitle;
+
+  /// وصف شاشة تسجيل الدخول
+  ///
+  /// In ar, this message translates to:
+  /// **'سجّل دخولك لمتابعة مهاراتك وفرص التعلم المتاحة.'**
+  String get loginSubtitle;
+
+  /// عنوان بطاقة الأمان في شاشة الدخول
+  ///
+  /// In ar, this message translates to:
+  /// **'دخول آمن لجميع المدارس'**
+  String get loginSecureTitle;
+
+  /// نص بطاقة الأمان في شاشة الدخول
+  ///
+  /// In ar, this message translates to:
+  /// **'سجّل دخولك باسم المستخدم وكلمة المرور فقط، دون الحاجة لإدخال الجوال أو البريد.'**
+  String get loginSecureBody;
+
+  /// عنوان حقل اسم المستخدم
+  ///
+  /// In ar, this message translates to:
+  /// **'اسم المستخدم'**
+  String get usernameLabel;
+
+  /// تلميح حقل اسم المستخدم
+  ///
+  /// In ar, this message translates to:
+  /// **'أدخل اسم المستخدم'**
+  String get usernameHint;
+
+  /// خطأ عند ترك اسم المستخدم فارغاً
+  ///
+  /// In ar, this message translates to:
+  /// **'اسم المستخدم مطلوب'**
+  String get usernameRequired;
+
+  /// عنوان حقل كلمة المرور
+  ///
+  /// In ar, this message translates to:
+  /// **'كلمة المرور'**
+  String get passwordLabel;
+
+  /// تلميح حقل كلمة المرور
+  ///
+  /// In ar, this message translates to:
+  /// **'أدخل كلمة المرور'**
+  String get passwordHint;
+
+  /// خطأ عند ترك كلمة المرور فارغة
+  ///
+  /// In ar, this message translates to:
+  /// **'كلمة المرور مطلوبة'**
+  String get passwordRequired;
+
+  /// وصف زر إظهار كلمة المرور
+  ///
+  /// In ar, this message translates to:
+  /// **'إظهار كلمة المرور'**
+  String get showPassword;
+
+  /// وصف زر إخفاء كلمة المرور
+  ///
+  /// In ar, this message translates to:
+  /// **'إخفاء كلمة المرور'**
+  String get hidePassword;
+
+  /// رابط استعادة بيانات الدخول
+  ///
+  /// In ar, this message translates to:
+  /// **'نسيت اسم المستخدم أو كلمة المرور؟'**
+  String get forgotCredentials;
+
+  /// سؤال قبل رابط إنشاء حساب في شاشة الدخول
+  ///
+  /// In ar, this message translates to:
+  /// **'ليس لديك حساب؟'**
+  String get loginNoAccount;
+
+  /// رابط إنشاء حساب في شاشة الدخول
+  ///
+  /// In ar, this message translates to:
+  /// **'إنشاء حساب جديد'**
+  String get loginCreateAccountLink;
+
+  /// السطر التعريفي أسفل شاشة الدخول
+  ///
+  /// In ar, this message translates to:
+  /// **'منصة تعليمية رقمية مستقلة وآمنة لجميع المراحل'**
+  String get loginFooter;
+
+  /// خطأ الدخول ببيانات خاطئة
+  ///
+  /// In ar, this message translates to:
+  /// **'اسم المستخدم أو كلمة المرور غير صحيحة'**
+  String get loginInvalidCredentials;
+
+  /// رسالة مؤقتة بعد الدخول حتى تُبنى الرئيسية
+  ///
+  /// In ar, this message translates to:
+  /// **'تم تسجيل الدخول. الصفحة الرئيسية قيد الإنشاء.'**
+  String get loginSuccessPlaceholder;
+
+  /// خطأ عام غير متوقع
+  ///
+  /// In ar, this message translates to:
+  /// **'حدث خطأ، حاول مرة أخرى'**
+  String get genericError;
+
+  /// رسالة مؤقتة لروابط شاشات لم تُبنَ بعد
+  ///
+  /// In ar, this message translates to:
+  /// **'هذه الصفحة قيد الإنشاء'**
+  String get comingSoon;
 }
 
 class _AppLocalizationsDelegate

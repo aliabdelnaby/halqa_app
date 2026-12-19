@@ -14,6 +14,7 @@ class AppPrimaryButton extends StatelessWidget {
     required this.label,
     required this.onPressed,
     this.trailingIcon,
+    this.isLoading = false,
   });
 
   final String label;
@@ -21,6 +22,9 @@ class AppPrimaryButton extends StatelessWidget {
 
   /// استخدم أيقونة تنعكس مع الاتجاه (مثل arrow_forward) حتى تشير للأمام في اللغتين.
   final IconData? trailingIcon;
+
+  /// أثناء الإرسال: مؤشر تحميل مكان الأيقونة، والزر لا يستقبل ضغطاً.
+  final bool isLoading;
 
   @override
   Widget build(BuildContext context) {
@@ -36,7 +40,7 @@ class AppPrimaryButton extends StatelessWidget {
       child: Material(
         type: MaterialType.transparency,
         child: InkWell(
-          onTap: onPressed,
+          onTap: isLoading ? null : onPressed,
           borderRadius: AppRadius.buttonAll,
           // ارتفاع أدنى لا ثابت: يكبر الزر مع تكبير الخط بدل أن يُقص النص.
           child: ConstrainedBox(
@@ -60,7 +64,15 @@ class AppPrimaryButton extends StatelessWidget {
                       style: textStyle?.copyWith(color: colors.onPrimary),
                     ),
                   ),
-                  if (trailingIcon != null)
+                  if (isLoading)
+                    SizedBox.square(
+                      dimension: AppSizes.iconSm,
+                      child: CircularProgressIndicator(
+                        strokeWidth: 2,
+                        color: colors.onPrimary,
+                      ),
+                    )
+                  else if (trailingIcon != null)
                     Icon(
                       trailingIcon,
                       size: AppSizes.iconSm,

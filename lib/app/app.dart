@@ -34,7 +34,9 @@ class _MyAppState extends State<MyApp> {
         debugShowCheckedModeBanner: false,
         theme: AppTheme.light(),
         darkTheme: AppTheme.dark(),
-        themeMode: settings.themeMode,
+        // TODO(dark): مثبّت على الفاتح حتى تُعتمد ألوان الداكن،
+        // ثم يعود إلى settings.themeMode (آلية الحفظ جاهزة في SettingsCubit).
+        themeMode: ThemeMode.light,
         // الاتجاه (RTL/LTR) يتبع اللغة تلقائياً.
         locale: settings.locale,
         supportedLocales: AppLocalizations.supportedLocales,

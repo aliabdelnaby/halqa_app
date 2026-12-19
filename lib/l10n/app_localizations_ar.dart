@@ -19,12 +19,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get splashTagline => 'نتعلم من بعضنا، وننمو معًا';
 
   @override
-  String get previewMessage => 'مرحباً بك في حلقة';
-
-  @override
-  String get toggleThemeButton => 'تبديل الفاتح/الداكن';
-
-  @override
   String get toggleLanguageButton => 'English';
 
   @override
@@ -138,4 +132,69 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get termsAndSafetyLink => 'الاطلاع على الشروط وسياسات الأمان';
+
+  @override
+  String get languageShortName => 'EN';
+
+  @override
+  String get loginTitle => 'مرحبًا بعودتك!';
+
+  @override
+  String get loginSubtitle => 'سجّل دخولك لمتابعة مهاراتك وفرص التعلم المتاحة.';
+
+  @override
+  String get loginSecureTitle => 'دخول آمن لجميع المدارس';
+
+  @override
+  String get loginSecureBody =>
+      'سجّل دخولك باسم المستخدم وكلمة المرور فقط، دون الحاجة لإدخال الجوال أو البريد.';
+
+  @override
+  String get usernameLabel => 'اسم المستخدم';
+
+  @override
+  String get usernameHint => 'أدخل اسم المستخدم';
+
+  @override
+  String get usernameRequired => 'اسم المستخدم مطلوب';
+
+  @override
+  String get passwordLabel => 'كلمة المرور';
+
+  @override
+  String get passwordHint => 'أدخل كلمة المرور';
+
+  @override
+  String get passwordRequired => 'كلمة المرور مطلوبة';
+
+  @override
+  String get showPassword => 'إظهار كلمة المرور';
+
+  @override
+  String get hidePassword => 'إخفاء كلمة المرور';
+
+  @override
+  String get forgotCredentials => 'نسيت اسم المستخدم أو كلمة المرور؟';
+
+  @override
+  String get loginNoAccount => 'ليس لديك حساب؟';
+
+  @override
+  String get loginCreateAccountLink => 'إنشاء حساب جديد';
+
+  @override
+  String get loginFooter => 'منصة تعليمية رقمية مستقلة وآمنة لجميع المراحل';
+
+  @override
+  String get loginInvalidCredentials => 'اسم المستخدم أو كلمة المرور غير صحيحة';
+
+  @override
+  String get loginSuccessPlaceholder =>
+      'تم تسجيل الدخول. الصفحة الرئيسية قيد الإنشاء.';
+
+  @override
+  String get genericError => 'حدث خطأ، حاول مرة أخرى';
+
+  @override
+  String get comingSoon => 'هذه الصفحة قيد الإنشاء';
 }

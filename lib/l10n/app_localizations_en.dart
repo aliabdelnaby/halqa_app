@@ -19,12 +19,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get splashTagline => 'We learn from each other, and grow together';
 
   @override
-  String get previewMessage => 'Welcome to Halqa';
-
-  @override
-  String get toggleThemeButton => 'Toggle light/dark';
-
-  @override
   String get toggleLanguageButton => 'العربية';
 
   @override
@@ -140,4 +134,71 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get termsAndSafetyLink => 'View terms and safety policies';
+
+  @override
+  String get languageShortName => 'ع';
+
+  @override
+  String get loginTitle => 'Welcome back!';
+
+  @override
+  String get loginSubtitle =>
+      'Sign in to keep up with your skills and learning opportunities.';
+
+  @override
+  String get loginSecureTitle => 'Secure sign-in for all schools';
+
+  @override
+  String get loginSecureBody =>
+      'Sign in with just your username and password, no phone number or email needed.';
+
+  @override
+  String get usernameLabel => 'Username';
+
+  @override
+  String get usernameHint => 'Enter your username';
+
+  @override
+  String get usernameRequired => 'Username is required';
+
+  @override
+  String get passwordLabel => 'Password';
+
+  @override
+  String get passwordHint => 'Enter your password';
+
+  @override
+  String get passwordRequired => 'Password is required';
+
+  @override
+  String get showPassword => 'Show password';
+
+  @override
+  String get hidePassword => 'Hide password';
+
+  @override
+  String get forgotCredentials => 'Forgot your username or password?';
+
+  @override
+  String get loginNoAccount => 'Don\'t have an account?';
+
+  @override
+  String get loginCreateAccountLink => 'Create a new account';
+
+  @override
+  String get loginFooter =>
+      'An independent, safe digital learning platform for all stages';
+
+  @override
+  String get loginInvalidCredentials => 'Incorrect username or password';
+
+  @override
+  String get loginSuccessPlaceholder =>
+      'Signed in. The home page is under construction.';
+
+  @override
+  String get genericError => 'Something went wrong, please try again';
+
+  @override
+  String get comingSoon => 'This page is under construction';
 }
