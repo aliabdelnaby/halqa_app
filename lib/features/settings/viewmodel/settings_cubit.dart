@@ -8,12 +8,12 @@ import 'settings_state.dart';
 class SettingsCubit extends Cubit<SettingsState> {
   // القراءة متزامنة عند الإنشاء حتى لا يومض التطبيق بإعدادات خاطئة.
   SettingsCubit(this._repository)
-      : super(
-          SettingsState(
-            themeMode: _repository.loadThemeMode(),
-            locale: _repository.loadLocale(),
-          ),
-        );
+    : super(
+        SettingsState(
+          themeMode: _repository.loadThemeMode(),
+          locale: _repository.loadLocale(),
+        ),
+      );
 
   final SettingsRepository _repository;
 
@@ -25,15 +25,14 @@ class SettingsCubit extends Cubit<SettingsState> {
   /// يقلب بين الفاتح والداكن. نمرّر السطوع الظاهر حالياً
   /// لأن وضع «النظام» لا يحدد وحده أيهما معروض.
   Future<void> toggleTheme(Brightness current) => setThemeMode(
-        current == Brightness.dark ? ThemeMode.light : ThemeMode.dark,
-      );
+    current == Brightness.dark ? ThemeMode.light : ThemeMode.dark,
+  );
 
   Future<void> setLocale(Locale locale) async {
     emit(state.copyWith(locale: locale));
     await _repository.saveLocale(locale);
   }
 
-  Future<void> toggleLanguage() => setLocale(
-        Locale(state.locale.languageCode == 'ar' ? 'en' : 'ar'),
-      );
+  Future<void> toggleLanguage() =>
+      setLocale(Locale(state.locale.languageCode == 'ar' ? 'en' : 'ar'));
 }

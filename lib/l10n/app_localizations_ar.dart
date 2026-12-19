@@ -25,9 +25,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get toggleThemeButton => 'تبديل الفاتح/الداكن';
 
   @override
-  String get designCheckButton => 'فحص التصميم';
-
-  @override
   String get toggleLanguageButton => 'English';
 
   @override

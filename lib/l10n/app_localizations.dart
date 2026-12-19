@@ -125,12 +125,6 @@ abstract class AppLocalizations {
   /// **'تبديل الفاتح/الداكن'**
   String get toggleThemeButton;
 
-  /// زر مؤقت لصفحة فحص التصميم (للمطوّر)
-  ///
-  /// In ar, this message translates to:
-  /// **'فحص التصميم'**
-  String get designCheckButton;
-
   /// زر تبديل اللغة، يعرض اسم اللغة الأخرى
   ///
   /// In ar, this message translates to:

@@ -1,7 +1,4 @@
-import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
-
-import '../../../app/app_routes.dart';
 
 import '../../../core/utils/l10n_extension.dart';
 import '../widgets/language_toggle_button.dart';
@@ -27,11 +24,6 @@ class SettingsPreviewScreen extends StatelessWidget {
             ),
             const ThemeToggleButton(),
             const LanguageToggleButton(),
-            // مؤقت: يفتح صفحة فحص التصميم.
-            TextButton(
-              onPressed: () => context.push(AppRoutes.designCheck),
-              child: Text(l10n.designCheckButton),
-            ),
           ],
         ),
       ),

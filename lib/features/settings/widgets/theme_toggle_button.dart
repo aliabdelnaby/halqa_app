@@ -12,9 +12,9 @@ class ThemeToggleButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     return FilledButton.icon(
-      onPressed: () => context
-          .read<SettingsCubit>()
-          .toggleTheme(Theme.of(context).brightness),
+      onPressed: () => context.read<SettingsCubit>().toggleTheme(
+        Theme.of(context).brightness,
+      ),
       icon: Icon(isDark ? Icons.light_mode : Icons.dark_mode),
       label: Text(context.l10n.toggleThemeButton),
     );
