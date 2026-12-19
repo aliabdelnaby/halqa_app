@@ -1,0 +1,58 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../../core/theme/app_extra_colors.dart';
+import '../../core/theme/app_radius.dart';
+import '../../core/theme/app_shadows.dart';
+import '../../core/theme/app_sizes.dart';
+import '../../core/theme/app_spacing.dart';
+
+/// الزر الرئيسي في التصميم: بعرض كامل، بتدرّج الهوية ونص أبيض،
+/// وأيقونة اختيارية بعد النص.
+class AppPrimaryButton extends StatelessWidget {
+  const AppPrimaryButton({
+    super.key,
+    required this.label,
+    required this.onPressed,
+    this.trailingIcon,
+  });
+
+  final String label;
+  final VoidCallback? onPressed;
+
+  /// استخدم أيقونة تنعكس مع الاتجاه (مثل arrow_forward) حتى تشير للأمام في اللغتين.
+  final IconData? trailingIcon;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    final textStyle = Theme.of(context).textTheme.labelLarge;
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        gradient: context.extraColors.brandGradient,
+        borderRadius: AppRadius.buttonAll,
+        boxShadow: AppShadows.md(colors.shadow),
+      ),
+      // Material شفاف حتى يظهر أثر اللمس فوق التدرّج.
+      child: Material(
+        type: MaterialType.transparency,
+        child: InkWell(
+          onTap: onPressed,
+          borderRadius: AppRadius.buttonAll,
+          child: SizedBox(
+            height: AppSizes.buttonHeight,
+            width: double.infinity,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              spacing: AppSpacing.sm,
+              children: [
+                Text(label, style: textStyle?.copyWith(color: colors.onPrimary)),
+                if (trailingIcon != null)
+                  Icon(trailingIcon, size: AppSizes.iconSm, color: colors.onPrimary),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

@@ -1,0 +1,13 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+/// يحفظ رقم صفحة الترحيب الظاهرة حالياً (يبدأ من 0).
+class OnboardingCubit extends Cubit<int> {
+  OnboardingCubit({required this.pageCount}) : super(0);
+
+  final int pageCount;
+
+  /// الصفحة الأخيرة يتغيّر فيها نص الزر الرئيسي إلى «ابدأ الآن».
+  bool get isLastPage => state == pageCount - 1;
+
+  void pageChanged(int index) => emit(index);
+}

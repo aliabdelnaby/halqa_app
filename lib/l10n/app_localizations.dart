@@ -136,6 +136,156 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'English'**
   String get toggleLanguageButton;
+
+  /// زر تخطي صفحات الترحيب
+  ///
+  /// In ar, this message translates to:
+  /// **'تخطي'**
+  String get onboardingSkip;
+
+  /// زر الانتقال لصفحة الترحيب التالية
+  ///
+  /// In ar, this message translates to:
+  /// **'التالي'**
+  String get onboardingNext;
+
+  /// زر آخر صفحة ترحيب
+  ///
+  /// In ar, this message translates to:
+  /// **'ابدأ الآن'**
+  String get onboardingStart;
+
+  /// زر تسجيل الدخول أسفل صفحات الترحيب
+  ///
+  /// In ar, this message translates to:
+  /// **'لدي حساب مسبق • تسجيل الدخول'**
+  String get onboardingHaveAccount;
+
+  /// شريط صورة الترحيب الأولى
+  ///
+  /// In ar, this message translates to:
+  /// **'تبادل ثنائي بين طالبين فقط'**
+  String get onboarding1Banner;
+
+  /// السطر الصغير فوق عنوان الترحيب الأول
+  ///
+  /// In ar, this message translates to:
+  /// **'1 • منصة حلقة للتبادل المعرفي'**
+  String get onboarding1Eyebrow;
+
+  /// عنوان الترحيب الأول
+  ///
+  /// In ar, this message translates to:
+  /// **'تعلّم مهارة وعلّم غيرك'**
+  String get onboarding1Title;
+
+  /// وصف الترحيب الأول
+  ///
+  /// In ar, this message translates to:
+  /// **'ابدأ رحلتك بتبادل المعرفة مع زميل واحد، فكل منكما يملك مهارة يمكن أن تفيد الآخر.'**
+  String get onboarding1Body;
+
+  /// ميزة في الترحيب الأول
+  ///
+  /// In ar, this message translates to:
+  /// **'بدون مقابل مالي'**
+  String get onboarding1Feature1;
+
+  /// ميزة في الترحيب الأول
+  ///
+  /// In ar, this message translates to:
+  /// **'المناهج السعودية'**
+  String get onboarding1Feature2;
+
+  /// ميزة في الترحيب الأول
+  ///
+  /// In ar, this message translates to:
+  /// **'إشراف مدرسي'**
+  String get onboarding1Feature3;
+
+  /// شريط صورة الترحيب الثاني
+  ///
+  /// In ar, this message translates to:
+  /// **'تبادل مهارة مقابل مهارة بين طالبين'**
+  String get onboarding2Banner;
+
+  /// السطر الصغير فوق عنوان الترحيب الثاني
+  ///
+  /// In ar, this message translates to:
+  /// **'2 • التبادل الثنائي للمهارات'**
+  String get onboarding2Eyebrow;
+
+  /// عنوان الترحيب الثاني
+  ///
+  /// In ar, this message translates to:
+  /// **'مهارتك مقابل مهارته'**
+  String get onboarding2Title;
+
+  /// وصف الترحيب الثاني
+  ///
+  /// In ar, this message translates to:
+  /// **'علّم زميلك ما تتقنه، وتعلّم منه مهارة جديدة تطوّر قدراتك.'**
+  String get onboarding2Body;
+
+  /// ميزة في الترحيب الثاني
+  ///
+  /// In ar, this message translates to:
+  /// **'مهارات تقنية'**
+  String get onboarding2Feature1;
+
+  /// ميزة في الترحيب الثاني
+  ///
+  /// In ar, this message translates to:
+  /// **'تصميم وإبداع'**
+  String get onboarding2Feature2;
+
+  /// ميزة في الترحيب الثاني
+  ///
+  /// In ar, this message translates to:
+  /// **'مواد علمية'**
+  String get onboarding2Feature3;
+
+  /// شريط صورة الترحيب الثالث
+  ///
+  /// In ar, this message translates to:
+  /// **'جلسات 60 دقيقة عبر الإنترنت داخل حلقة'**
+  String get onboarding3Banner;
+
+  /// السطر الصغير فوق عنوان الترحيب الثالث
+  ///
+  /// In ar, this message translates to:
+  /// **'3 • التعلم الثنائي الآمن'**
+  String get onboarding3Eyebrow;
+
+  /// عنوان الترحيب الثالث
+  ///
+  /// In ar, this message translates to:
+  /// **'تعلّم مع زميلك بأمان'**
+  String get onboarding3Title;
+
+  /// وصف الترحيب الثالث
+  ///
+  /// In ar, this message translates to:
+  /// **'تجربة تعليمية ثنائية داخل منصة حلقة، بخصوصية وأمان.'**
+  String get onboarding3Body;
+
+  /// ميزة في الترحيب الثالث
+  ///
+  /// In ar, this message translates to:
+  /// **'طالبان فقط'**
+  String get onboarding3Feature1;
+
+  /// ميزة في الترحيب الثالث
+  ///
+  /// In ar, this message translates to:
+  /// **'جلسة 60 دقيقة'**
+  String get onboarding3Feature2;
+
+  /// ميزة في الترحيب الثالث
+  ///
+  /// In ar, this message translates to:
+  /// **'إشراف ورقابة'**
+  String get onboarding3Feature3;
 }
 
 class _AppLocalizationsDelegate

@@ -8,4 +8,9 @@ abstract final class AppAssets {
   /// رمز الشعار فقط (الأسهم والنقطة) بلا خلفية، منسوخ من splashLogo كما هو.
   /// نرسم المربع والتدرّج في الكود لنضبط الزاوية على 24 كما في شاشة البداية.
   static const String logoMark = '$_images/halqa_logo_mark.svg';
+
+  /// صور صفحات الترحيب الثلاث: الرسم وحده بدقة 2x (696×384)، وتُعرض 348×192.
+  static const String onboarding1 = '$_images/onboarding1.png';
+  static const String onboarding2 = '$_images/onboarding2.png';
+  static const String onboarding3 = '$_images/onboarding3.png';
 }

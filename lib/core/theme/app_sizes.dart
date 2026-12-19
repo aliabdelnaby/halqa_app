@@ -13,6 +13,9 @@ abstract final class AppSizes {
   static const double iconButton = 36;
   static const double backButton = 40;
 
+  /// شارة الشعار في الـ header.
+  static const double logoBadge = 40;
+
   /// مقاسات الأيقونات المستخدمة.
   static const double iconSm = 16;
   static const double iconNav = 18;

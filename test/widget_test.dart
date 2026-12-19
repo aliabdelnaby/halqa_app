@@ -23,7 +23,16 @@ void main() {
     await tester.pump(const Duration(seconds: 3));
     await tester.pumpAndSettle();
 
-    // العربية افتراضياً.
+    // صفحات الترحيب بالعربية افتراضياً: «التالي» مرتين ثم «ابدأ الآن».
+    expect(find.text('تعلّم مهارة وعلّم غيرك'), findsOneWidget);
+    await tester.tap(find.text('التالي'));
+    await tester.pumpAndSettle();
+    expect(find.text('مهارتك مقابل مهارته'), findsOneWidget);
+    await tester.tap(find.text('التالي'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('ابدأ الآن'));
+    await tester.pumpAndSettle();
+
     expect(find.text('مرحباً بك في حلقة'), findsOneWidget);
 
     await tester.tap(find.text('English'));

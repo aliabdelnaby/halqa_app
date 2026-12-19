@@ -1,6 +1,7 @@
 import 'package:go_router/go_router.dart';
 
 import '../features/design_check/view/design_check_screen.dart';
+import '../features/onboarding/view/onboarding_screen.dart';
 import '../features/onboarding/view/splash_screen.dart';
 import '../features/settings/view/settings_preview_screen.dart';
 import 'app_routes.dart';
@@ -14,10 +15,9 @@ abstract final class AppRouter {
         path: AppRoutes.splash,
         builder: (context, state) => const SplashScreen(),
       ),
-      // TODO(onboarding): صفحة الترحيب لم تُبنَ بعد، مؤقتاً تعرض صفحة التجربة.
       GoRoute(
         path: AppRoutes.onboarding,
-        builder: (context, state) => const SettingsPreviewScreen(),
+        builder: (context, state) => const OnboardingScreen(),
       ),
       // صفحة التجربة المؤقتة للثيم واللغة.
       GoRoute(
