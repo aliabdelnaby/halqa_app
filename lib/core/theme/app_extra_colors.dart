@@ -103,13 +103,16 @@ class AppExtraColors extends ThemeExtension<AppExtraColors> {
       turquoiseBright: c(turquoiseBright, other.turquoiseBright),
       turquoiseSoft: c(turquoiseSoft, other.turquoiseSoft),
       purpleSoft: c(purpleSoft, other.purpleSoft),
-      brandGradient: LinearGradient.lerp(brandGradient, other.brandGradient, t)!,
+      brandGradient: LinearGradient.lerp(
+        brandGradient,
+        other.brandGradient,
+        t,
+      )!,
     );
   }
 }
 
 /// اختصار: context.extraColors.success
 extension AppExtraColorsX on BuildContext {
-  AppExtraColors get extraColors =>
-      Theme.of(this).extension<AppExtraColors>()!;
+  AppExtraColors get extraColors => Theme.of(this).extension<AppExtraColors>()!;
 }

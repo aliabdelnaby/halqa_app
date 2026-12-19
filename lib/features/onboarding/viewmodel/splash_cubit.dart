@@ -1,8 +1,13 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-/// يدير مدة شاشة البداية. الحالة true تعني «انتهى الوقت، انتقل للترحيب».
-class SplashCubit extends Cubit<bool> {
-  SplashCubit() : super(false);
+import '../data/onboarding_repository.dart';
+import 'splash_state.dart';
+
+/// يدير مدة شاشة البداية ويقرر وجهتها بعدها.
+class SplashCubit extends Cubit<SplashDestination?> {
+  SplashCubit(this._onboardingRepository) : super(null);
+
+  final OnboardingRepository _onboardingRepository;
 
   /// مدة ظهور شاشة البداية (قرار المنتج: ثانيتان ونصف).
   static const Duration duration = Duration(milliseconds: 2500);
@@ -10,6 +15,11 @@ class SplashCubit extends Cubit<bool> {
   Future<void> start() async {
     await Future<void>.delayed(duration);
     // قد تُغلق الشاشة قبل انتهاء الوقت.
-    if (!isClosed) emit(true);
+    if (isClosed) return;
+    emit(
+      _onboardingRepository.hasSeenOnboarding()
+          ? SplashDestination.authGateway
+          : SplashDestination.onboarding,
+    );
   }
 }

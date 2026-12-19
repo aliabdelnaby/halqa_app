@@ -106,4 +106,38 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get onboarding3Feature3 => 'Supervision & oversight';
+
+  @override
+  String get authGatewayTitle => 'Welcome to Halqa';
+
+  @override
+  String get authGatewaySubtitle =>
+      'Start your journey of exchanging skills and knowledge with students from different schools.';
+
+  @override
+  String get authGatewayLoginTitle => 'Log in';
+
+  @override
+  String get authGatewayLoginSubtitle =>
+      'Already have an account? Continue your learning journey.';
+
+  @override
+  String get loginButton => 'Log in';
+
+  @override
+  String get authGatewayRegisterTitle => 'Create a new account';
+
+  @override
+  String get authGatewayRegisterSubtitle =>
+      'Join Halqa and discover new skills.';
+
+  @override
+  String get registerButton => 'Create account';
+
+  @override
+  String get authGatewayFooter =>
+      'An independent digital learning platform for all school stages';
+
+  @override
+  String get termsAndSafetyLink => 'View terms and safety policies';
 }

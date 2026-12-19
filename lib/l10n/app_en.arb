@@ -30,5 +30,15 @@
   "onboarding3Body": "A one-to-one learning experience inside Halqa, private and safe.",
   "onboarding3Feature1": "Two students only",
   "onboarding3Feature2": "60-minute session",
-  "onboarding3Feature3": "Supervision & oversight"
+  "onboarding3Feature3": "Supervision & oversight",
+  "authGatewayTitle": "Welcome to Halqa",
+  "authGatewaySubtitle": "Start your journey of exchanging skills and knowledge with students from different schools.",
+  "authGatewayLoginTitle": "Log in",
+  "authGatewayLoginSubtitle": "Already have an account? Continue your learning journey.",
+  "loginButton": "Log in",
+  "authGatewayRegisterTitle": "Create a new account",
+  "authGatewayRegisterSubtitle": "Join Halqa and discover new skills.",
+  "registerButton": "Create account",
+  "authGatewayFooter": "An independent digital learning platform for all school stages",
+  "termsAndSafetyLink": "View terms and safety policies"
 }

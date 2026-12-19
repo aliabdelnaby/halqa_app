@@ -280,6 +280,66 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'إشراف ورقابة'**
   String get onboarding3Feature3;
+
+  /// عنوان بطاقة الترحيب في بوابة الدخول
+  ///
+  /// In ar, this message translates to:
+  /// **'مرحبًا بك في حلقة'**
+  String get authGatewayTitle;
+
+  /// وصف بطاقة الترحيب في بوابة الدخول
+  ///
+  /// In ar, this message translates to:
+  /// **'ابدأ رحلتك في تبادل المهارات والمعرفة مع طلاب من مختلف المدارس.'**
+  String get authGatewaySubtitle;
+
+  /// عنوان بطاقة تسجيل الدخول في البوابة
+  ///
+  /// In ar, this message translates to:
+  /// **'تسجيل الدخول'**
+  String get authGatewayLoginTitle;
+
+  /// وصف بطاقة تسجيل الدخول في البوابة
+  ///
+  /// In ar, this message translates to:
+  /// **'لديك حساب بالفعل؟ تابع رحلتك التعليمية.'**
+  String get authGatewayLoginSubtitle;
+
+  /// زر الانتقال لتسجيل الدخول
+  ///
+  /// In ar, this message translates to:
+  /// **'تسجيل الدخول'**
+  String get loginButton;
+
+  /// عنوان بطاقة إنشاء الحساب في البوابة
+  ///
+  /// In ar, this message translates to:
+  /// **'إنشاء حساب جديد'**
+  String get authGatewayRegisterTitle;
+
+  /// وصف بطاقة إنشاء الحساب في البوابة
+  ///
+  /// In ar, this message translates to:
+  /// **'انضم إلى حلقة واكتشف مهارات جديدة.'**
+  String get authGatewayRegisterSubtitle;
+
+  /// زر الانتقال لإنشاء حساب
+  ///
+  /// In ar, this message translates to:
+  /// **'إنشاء حساب'**
+  String get registerButton;
+
+  /// السطر التعريفي أسفل بوابة الدخول
+  ///
+  /// In ar, this message translates to:
+  /// **'منصة تعليمية رقمية مستقلة لجميع المراحل الدراسية'**
+  String get authGatewayFooter;
+
+  /// رابط صفحات الشروط والأمان
+  ///
+  /// In ar, this message translates to:
+  /// **'الاطلاع على الشروط وسياسات الأمان'**
+  String get termsAndSafetyLink;
 }
 
 class _AppLocalizationsDelegate

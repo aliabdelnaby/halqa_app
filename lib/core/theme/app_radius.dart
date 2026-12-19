@@ -18,7 +18,9 @@ abstract final class AppRadius {
   static const double pill = 999;
 
   static const BorderRadius inputAll = BorderRadius.all(Radius.circular(input));
-  static const BorderRadius buttonAll = BorderRadius.all(Radius.circular(button));
+  static const BorderRadius buttonAll = BorderRadius.all(
+    Radius.circular(button),
+  );
   static const BorderRadius cardAll = BorderRadius.all(Radius.circular(card));
   static const BorderRadius pillAll = BorderRadius.all(Radius.circular(pill));
 }

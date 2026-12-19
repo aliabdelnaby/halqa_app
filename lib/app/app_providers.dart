@@ -1,6 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../features/onboarding/data/onboarding_repository.dart';
 import '../features/settings/data/settings_repository.dart';
 import '../features/settings/viewmodel/settings_cubit.dart';
 
@@ -9,16 +10,23 @@ class AppProviders extends StatelessWidget {
   const AppProviders({
     super.key,
     required this.settingsRepository,
+    required this.onboardingRepository,
     required this.child,
   });
 
   final SettingsRepository settingsRepository;
+  final OnboardingRepository onboardingRepository;
   final Widget child;
 
   @override
   Widget build(BuildContext context) {
-    return RepositoryProvider<SettingsRepository>.value(
-      value: settingsRepository,
+    return MultiRepositoryProvider(
+      providers: [
+        RepositoryProvider<SettingsRepository>.value(value: settingsRepository),
+        RepositoryProvider<OnboardingRepository>.value(
+          value: onboardingRepository,
+        ),
+      ],
       child: BlocProvider(
         create: (context) => SettingsCubit(context.read<SettingsRepository>()),
         child: child,

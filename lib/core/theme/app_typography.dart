@@ -45,12 +45,11 @@ abstract final class AppTypography {
     double size,
     double line,
     FontWeight weight,
-  ) =>
-      s?.copyWith(
-        fontFamily: family,
-        fontSize: size,
-        height: line / size,
-        fontWeight: weight,
-        letterSpacing: 0,
-      );
+  ) => s?.copyWith(
+    fontFamily: family,
+    fontSize: size,
+    height: line / size,
+    fontWeight: weight,
+    letterSpacing: 0,
+  );
 }

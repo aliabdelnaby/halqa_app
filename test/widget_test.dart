@@ -3,25 +3,32 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:halqa_app/app/app.dart';
 import 'package:halqa_app/app/app_providers.dart';
+import 'package:halqa_app/features/onboarding/data/local_onboarding_repository.dart';
 import 'package:halqa_app/features/settings/data/local_settings_repository.dart';
 
+/// يشغّل التطبيق كاملاً فوق تخزين وهمي، وينتظر انتهاء شاشة البداية.
+/// (حركتها مستمرة، فلا نستخدم pumpAndSettle قبل أن تنتقل.)
+Future<SharedPreferences> _startApp(
+  WidgetTester tester, [
+  Map<String, Object> saved = const {},
+]) async {
+  SharedPreferences.setMockInitialValues(saved);
+  final prefs = await SharedPreferences.getInstance();
+  await tester.pumpWidget(
+    AppProviders(
+      settingsRepository: LocalSettingsRepository(prefs),
+      onboardingRepository: LocalOnboardingRepository(prefs),
+      child: const MyApp(),
+    ),
+  );
+  await tester.pump(const Duration(seconds: 3));
+  await tester.pumpAndSettle();
+  return prefs;
+}
+
 void main() {
-  testWidgets('تبديل اللغة يغيّر النص المترجم', (tester) async {
-    SharedPreferences.setMockInitialValues({});
-    final prefs = await SharedPreferences.getInstance();
-
-    await tester.pumpWidget(
-      AppProviders(
-        settingsRepository: LocalSettingsRepository(prefs),
-        child: const MyApp(),
-      ),
-    );
-    await tester.pump();
-
-    // التطبيق يبدأ بشاشة البداية (حركتها مستمرة، فلا نستخدم pumpAndSettle)،
-    // وبعد ثانيتين ونصف ينتقل وحده لصفحة الترحيب.
-    await tester.pump(const Duration(seconds: 3));
-    await tester.pumpAndSettle();
+  testWidgets('أول فتح: الترحيب ثم البوابة، وتُحفظ المشاهدة', (tester) async {
+    final prefs = await _startApp(tester);
 
     // صفحات الترحيب بالعربية افتراضياً: «التالي» مرتين ثم «ابدأ الآن».
     expect(find.text('تعلّم مهارة وعلّم غيرك'), findsOneWidget);
@@ -33,6 +40,33 @@ void main() {
     await tester.tap(find.text('ابدأ الآن'));
     await tester.pumpAndSettle();
 
+    expect(find.text('مرحبًا بك في حلقة'), findsOneWidget);
+    expect(prefs.getBool('onboarding_seen'), isTrue);
+  });
+
+  testWidgets('«تخطي» يحفظ المشاهدة ويفتح البوابة', (tester) async {
+    final prefs = await _startApp(tester);
+
+    await tester.tap(find.text('تخطي'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('مرحبًا بك في حلقة'), findsOneWidget);
+    expect(prefs.getBool('onboarding_seen'), isTrue);
+  });
+
+  testWidgets('من شاهد الترحيب يذهب للبوابة مباشرة', (tester) async {
+    await _startApp(tester, {'onboarding_seen': true});
+
+    expect(find.text('تعلّم مهارة وعلّم غيرك'), findsNothing);
+    expect(find.text('مرحبًا بك في حلقة'), findsOneWidget);
+  });
+
+  testWidgets('تبديل اللغة يغيّر النص المترجم', (tester) async {
+    final prefs = await _startApp(tester, {'onboarding_seen': true});
+
+    // «تسجيل الدخول» يفتح مؤقتاً صفحة التجربة التي فيها زر اللغة.
+    await tester.tap(find.text('تسجيل الدخول').last);
+    await tester.pumpAndSettle();
     expect(find.text('مرحباً بك في حلقة'), findsOneWidget);
 
     await tester.tap(find.text('English'));

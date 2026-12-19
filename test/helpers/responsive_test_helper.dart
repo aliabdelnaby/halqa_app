@@ -1,9 +1,13 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
+import 'package:halqa_app/app/app_providers.dart';
 import 'package:halqa_app/core/theme/app_breakpoints.dart';
 import 'package:halqa_app/core/theme/app_theme.dart';
+import 'package:halqa_app/features/onboarding/data/local_onboarding_repository.dart';
+import 'package:halqa_app/features/settings/data/local_settings_repository.dart';
 import 'package:halqa_app/l10n/app_localizations.dart';
 
 /// المقاسات التي يجب أن تعمل عليها كل شاشة دون تجاوز.
@@ -46,8 +50,15 @@ void testResponsive(
               tester.platformDispatcher.clearTextScaleFactorTestValue,
             );
 
+            // نفس الـ Repositories الحقيقية فوق تخزين وهمي فارغ.
+            SharedPreferences.setMockInitialValues({});
+            final prefs = await SharedPreferences.getInstance();
             await tester.pumpWidget(
-              _TestApp(locale: locale, screen: buildScreen()),
+              AppProviders(
+                settingsRepository: LocalSettingsRepository(prefs),
+                onboardingRepository: LocalOnboardingRepository(prefs),
+                child: _TestApp(locale: locale, screen: buildScreen()),
+              ),
             );
             await tester.pump(const Duration(milliseconds: 500));
             if (interact != null) await interact(tester);

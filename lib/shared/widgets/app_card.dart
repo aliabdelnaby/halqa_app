@@ -10,6 +10,7 @@ class AppCard extends StatelessWidget {
     required this.child,
     this.padding = EdgeInsets.zero,
     this.elevated = false,
+    this.borderColor,
   });
 
   final Widget child;
@@ -17,6 +18,9 @@ class AppCard extends StatelessWidget {
 
   /// البطاقات البارزة (مثل بطاقة الصورة) تأخذ ظلاً أوضح.
   final bool elevated;
+
+  /// لون حدود مختلف للبطاقة المميزة، وإلا حدود البطاقات الفاتحة المعتادة.
+  final Color? borderColor;
 
   @override
   Widget build(BuildContext context) {
@@ -27,7 +31,7 @@ class AppCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: colors.surfaceContainerLowest,
         borderRadius: AppRadius.cardAll,
-        border: Border.all(color: colors.surfaceContainerHigh),
+        border: Border.all(color: borderColor ?? colors.surfaceContainerHigh),
         boxShadow: elevated
             ? AppShadows.md(colors.shadow)
             : AppShadows.sm(colors.shadow),

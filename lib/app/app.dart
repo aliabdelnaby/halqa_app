@@ -9,8 +9,22 @@ import '../l10n/app_localizations.dart';
 import 'app_router.dart';
 
 /// جذر التطبيق: يربط الثيم واللغة من SettingsCubit بـ MaterialApp.
-class MyApp extends StatelessWidget {
+class MyApp extends StatefulWidget {
   const MyApp({super.key});
+
+  @override
+  State<MyApp> createState() => _MyAppState();
+}
+
+class _MyAppState extends State<MyApp> {
+  // يُنشأ مرة واحدة مع التطبيق، فلا يضيع موضع التنقل عند تغيير الثيم أو اللغة.
+  late final _router = AppRouter.create();
+
+  @override
+  void dispose() {
+    _router.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -25,7 +39,7 @@ class MyApp extends StatelessWidget {
         locale: settings.locale,
         supportedLocales: AppLocalizations.supportedLocales,
         localizationsDelegates: AppLocalizations.localizationsDelegates,
-        routerConfig: AppRouter.router,
+        routerConfig: _router,
         // نحترم تكبير خط النظام حتى حد أقصى، حتى لا ينكسر التخطيط.
         builder: (context, child) => MediaQuery.withClampedTextScaling(
           maxScaleFactor: AppBreakpoints.maxTextScale,

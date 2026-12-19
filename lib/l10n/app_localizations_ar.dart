@@ -104,4 +104,38 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get onboarding3Feature3 => 'إشراف ورقابة';
+
+  @override
+  String get authGatewayTitle => 'مرحبًا بك في حلقة';
+
+  @override
+  String get authGatewaySubtitle =>
+      'ابدأ رحلتك في تبادل المهارات والمعرفة مع طلاب من مختلف المدارس.';
+
+  @override
+  String get authGatewayLoginTitle => 'تسجيل الدخول';
+
+  @override
+  String get authGatewayLoginSubtitle =>
+      'لديك حساب بالفعل؟ تابع رحلتك التعليمية.';
+
+  @override
+  String get loginButton => 'تسجيل الدخول';
+
+  @override
+  String get authGatewayRegisterTitle => 'إنشاء حساب جديد';
+
+  @override
+  String get authGatewayRegisterSubtitle =>
+      'انضم إلى حلقة واكتشف مهارات جديدة.';
+
+  @override
+  String get registerButton => 'إنشاء حساب';
+
+  @override
+  String get authGatewayFooter =>
+      'منصة تعليمية رقمية مستقلة لجميع المراحل الدراسية';
+
+  @override
+  String get termsAndSafetyLink => 'الاطلاع على الشروط وسياسات الأمان';
 }
