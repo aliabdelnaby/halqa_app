@@ -20,8 +20,7 @@ class AppProviders extends StatelessWidget {
     return RepositoryProvider<SettingsRepository>.value(
       value: settingsRepository,
       child: BlocProvider(
-        create: (context) =>
-            SettingsCubit(context.read<SettingsRepository>()),
+        create: (context) => SettingsCubit(context.read<SettingsRepository>()),
         child: child,
       ),
     );

@@ -21,7 +21,7 @@ lib/
   app/                 app.dart، app_router.dart، app_providers.dart
   core/
     theme/             app_colors، app_extra_colors، app_typography، app_text_styles،
-                       app_spacing، app_radius، app_sizes، app_shadows، app_theme
+                       app_spacing، app_radius، app_sizes، app_shadows، app_breakpoints، app_theme
     constants/         app_assets.dart (مسارات الصور والشعارات)
     config/            app_config.dart (مفاتيح Supabase من --dart-define فقط)
     utils/             أدوات صغيرة عامة
@@ -46,6 +46,18 @@ lib/
 - لا منطق أعمال داخل الودجتس. لا استدعاء Supabase خارج ملفات `supabase_*_repository.dart`.
 - الودجتس `const` قدر الإمكان. لا تكرار: ما تكرر في ميزتين ينتقل إلى `shared/widgets`.
 - لا تعقيد زائد: لا طبقات إضافية (domain/usecases) ما لم أطلبها.
+
+## التجاوب والتكيّف (ملزم لكل شاشة وودجت)
+التطبيق يعمل على كل مقاسات الهاتف والتابلت، بالطول والعرض، باللغتين، ومع تكبير خط النظام. التصميم في Figma للهاتف فقط (390)، فالتابلت يعرض نفس التخطيط في المنتصف بعرض أقصى. لا تخترع تخطيطاً مختلفاً للتابلت دون سؤالي.
+- **الأدوات** في `core/theme/app_breakpoints.dart`: `context.windowSize` (compact أقل من 600، medium حتى 840، expanded)، و`context.pageMargin` (هامش الصفحة حسب العرض). لا تستخدم `AppSpacing.pageMargin` مباشرة في الشاشات.
+- **عرض المحتوى:** جسم كل شاشة داخل `AppConstrainedContent` (عرض أقصى `narrowContent` للنماذج والترحيب والتفاصيل، و`wideContent` للقوائم والشبكات).
+- **لا ارتفاع ثابت لعنصر فيه نص:** استخدم `minHeight` مع padding، حتى يكبر العنصر مع الخط بدل أن يُقص النص. الأحجام الثابتة مسموحة فقط لما لا نص فيه (أيقونة، نقطة، شعار).
+- **الصور** بـ `AspectRatio` بنسبة التصميم، لا بارتفاع ثابت.
+- **كل نص داخل Row** يكون في `Expanded` أو `Flexible`، مع `maxLines` و`overflow` عند الحاجة. البطاقات المتجاورة التي قد يلتفّ نصها: `IntrinsicHeight` مع `stretch`.
+- **التمرير:** كل محتوى قد يطول (هاتف بالعرض، خط مكبّر، نص إنجليزي أطول) يكون داخل `SingleChildScrollView` أو قائمة.
+- **حجم الخط:** نحترم تكبير خط النظام حتى `AppBreakpoints.maxTextScale` (1.3)، والحد مطبّق مرة واحدة في `app.dart`. لا تثبّت `textScaler` داخل الودجتس.
+- **الاتجاه:** padding وalignment بالنسخ الاتجاهية (`EdgeInsetsDirectional`، `AlignmentDirectional`).
+- **الاختبار إلزامي:** كل شاشة جديدة يُضاف لها استدعاء `testResponsive` من `test/helpers/responsive_test_helper.dart`. يمرّ على 8 مقاسات (من هاتف 320 إلى تابلت 1366، بالطول والعرض)، باللغتين، بالخط العادي والأقصى، ويفشل عند أي overflow. لا تقل إن الشاشة انتهت قبل أن ينجح.
 
 ## الوضع الفاتح والداكن
 - ثيمان: `AppTheme.light()` و`AppTheme.dark()`، والاختيار (فاتح/داكن/النظام) يُحفظ عبر `SettingsCubit` وshared_preferences.

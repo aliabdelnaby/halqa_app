@@ -22,19 +22,22 @@ class OnboardingFeatureChip extends StatelessWidget {
         horizontal: AppSpacing.xs,
         vertical: AppSpacing.sm,
       ),
+      // في المنتصف لأن البطاقة تتمدد لارتفاع أطول بطاقة مجاورة.
       child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
         spacing: AppSpacing.xs,
         children: [
           Icon(feature.icon, size: AppSizes.iconSm, color: iconColor),
           Text(
             feature.label,
-            maxLines: 1,
+            // سطران للنصوص الطويلة (الإنجليزية أو الخط المكبّر) بدل القص.
+            maxLines: 2,
             overflow: TextOverflow.ellipsis,
             textAlign: TextAlign.center,
             style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                  color: colors.onSurface,
-                  fontWeight: FontWeight.w700,
-                ),
+              color: colors.onSurface,
+              fontWeight: FontWeight.w700,
+            ),
           ),
         ],
       ),

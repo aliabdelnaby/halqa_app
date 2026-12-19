@@ -15,7 +15,9 @@ class OnboardingSkipButton extends StatelessWidget {
     final colors = Theme.of(context).colorScheme;
     return Material(
       color: colors.surfaceContainerLowest,
-      shape: StadiumBorder(side: BorderSide(color: colors.surfaceContainerHigh)),
+      shape: StadiumBorder(
+        side: BorderSide(color: colors.surfaceContainerHigh),
+      ),
       child: InkWell(
         onTap: onPressed,
         borderRadius: AppRadius.pillAll,
@@ -26,9 +28,7 @@ class OnboardingSkipButton extends StatelessWidget {
           ),
           child: Text(
             context.l10n.onboardingSkip,
-            style: Theme.of(context)
-                .textTheme
-                .labelLarge
+            style: Theme.of(context).textTheme.labelLarge
                 ?.copyWith(color: colors.onSurface),
           ),
         ),

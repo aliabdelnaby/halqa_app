@@ -43,6 +43,13 @@ class OnboardingPageModel extends Equatable {
   final List<OnboardingFeature> features;
 
   @override
-  List<Object> get props =>
-      [image, bannerIcon, banner, eyebrow, title, body, features];
+  List<Object> get props => [
+    image,
+    bannerIcon,
+    banner,
+    eyebrow,
+    title,
+    body,
+    features,
+  ];
 }

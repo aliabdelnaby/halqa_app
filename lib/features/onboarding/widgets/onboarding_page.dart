@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/theme/app_breakpoints.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../model/onboarding_page_model.dart';
 import 'onboarding_feature_chip.dart';
@@ -24,7 +25,7 @@ class OnboardingPage extends StatelessWidget {
     // التمرير للشاشات القصيرة فقط، وفي الطبيعية يبقى المحتوى في المنتصف.
     return Center(
       child: SingleChildScrollView(
-        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.pageMargin),
+        padding: EdgeInsets.symmetric(horizontal: context.pageMargin),
         child: Column(
           spacing: AppSpacing.lg,
           children: [
@@ -33,12 +34,17 @@ class OnboardingPage extends StatelessWidget {
               bannerIcon: page.bannerIcon,
               banner: page.banner,
             ),
-            Row(
-              spacing: AppSpacing.sm,
-              children: [
-                for (final feature in page.features)
-                  Expanded(child: OnboardingFeatureChip(feature: feature)),
-              ],
+            // IntrinsicHeight يجعل البطاقات الثلاث بارتفاع واحد
+            // حتى لو التفّ نص إحداها لسطرين.
+            IntrinsicHeight(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                spacing: AppSpacing.sm,
+                children: [
+                  for (final feature in page.features)
+                    Expanded(child: OnboardingFeatureChip(feature: feature)),
+                ],
+              ),
             ),
             OnboardingTextCard(
               eyebrow: page.eyebrow,

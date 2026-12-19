@@ -29,7 +29,9 @@ class OnboardingHeader extends StatelessWidget {
             children: [
               Text(
                 l10n.appTitle,
-                style: AppTextStyles.brandWordmark.copyWith(color: colors.primary),
+                style: AppTextStyles.brandWordmark.copyWith(
+                  color: colors.primary,
+                ),
               ),
               Text(
                 l10n.brandSubtitle,

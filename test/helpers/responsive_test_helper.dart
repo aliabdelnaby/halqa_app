@@ -1,0 +1,82 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+
+import 'package:halqa_app/core/theme/app_breakpoints.dart';
+import 'package:halqa_app/core/theme/app_theme.dart';
+import 'package:halqa_app/l10n/app_localizations.dart';
+
+/// المقاسات التي يجب أن تعمل عليها كل شاشة دون تجاوز.
+const kTestScreenSizes = <String, Size>{
+  'small phone': Size(320, 568),
+  'phone': Size(390, 844),
+  'large phone': Size(430, 932),
+  'phone landscape': Size(844, 390),
+  'small tablet': Size(600, 960),
+  'tablet portrait': Size(768, 1024),
+  'tablet landscape': Size(1024, 768),
+  'large tablet': Size(1366, 1024),
+};
+
+const _locales = [Locale('ar'), Locale('en')];
+const _textScales = [1.0, AppBreakpoints.maxTextScale];
+
+/// يختبر الشاشة على كل المقاسات وباللغتين وبحجم الخط العادي والأقصى.
+/// أي تجاوز (overflow) أو خطأ رسم يُفشل الاختبار تلقائياً.
+///
+/// [interact] اختياري لتجربة حالات الشاشة (مثل التنقل بين الصفحات).
+/// الحركات المستمرة تمنع pumpAndSettle، لذلك نستخدم pump بمدة.
+void testResponsive(
+  String screenName,
+  Widget Function() buildScreen, {
+  Future<void> Function(WidgetTester tester)? interact,
+}) {
+  for (final MapEntry(key: sizeName, value: size) in kTestScreenSizes.entries) {
+    for (final locale in _locales) {
+      for (final scale in _textScales) {
+        testWidgets(
+          '$screenName: $sizeName ${size.width.toInt()}x${size.height.toInt()} '
+          '${locale.languageCode} text×$scale',
+          (tester) async {
+            tester.view.physicalSize = size;
+            tester.view.devicePixelRatio = 1;
+            tester.platformDispatcher.textScaleFactorTestValue = scale;
+            addTearDown(tester.view.reset);
+            addTearDown(
+              tester.platformDispatcher.clearTextScaleFactorTestValue,
+            );
+
+            await tester.pumpWidget(
+              _TestApp(locale: locale, screen: buildScreen()),
+            );
+            await tester.pump(const Duration(milliseconds: 500));
+            if (interact != null) await interact(tester);
+            expect(tester.takeException(), isNull);
+          },
+        );
+      }
+    }
+  }
+}
+
+/// تطبيق اختبار بالثيم والترجمة الحقيقيين، وراوتر يقبل أي انتقال من الشاشة.
+class _TestApp extends StatelessWidget {
+  _TestApp({required this.locale, required Widget screen})
+    : _router = GoRouter(
+        routes: [GoRoute(path: '/', builder: (_, _) => screen)],
+        // أي مسار آخر تذهب إليه الشاشة يعرض صفحة فارغة.
+        errorBuilder: (_, _) => const SizedBox.shrink(),
+      );
+
+  final Locale locale;
+  final GoRouter _router;
+
+  @override
+  Widget build(BuildContext context) => MaterialApp.router(
+    theme: AppTheme.light(),
+    locale: locale,
+    supportedLocales: AppLocalizations.supportedLocales,
+    localizationsDelegates: AppLocalizations.localizationsDelegates,
+    routerConfig: _router,
+  );
+}

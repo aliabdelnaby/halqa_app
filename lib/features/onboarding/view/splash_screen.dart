@@ -29,8 +29,9 @@ class SplashScreen extends StatelessWidget {
           body: SafeArea(
             child: Stack(
               children: [
+                // التمرير يحمي المحتوى في الهاتف بالعرض أو مع الخط المكبّر.
                 Center(
-                  child: Padding(
+                  child: SingleChildScrollView(
                     padding: EdgeInsets.symmetric(horizontal: AppSpacing.xxl),
                     child: Column(
                       mainAxisSize: MainAxisSize.min,

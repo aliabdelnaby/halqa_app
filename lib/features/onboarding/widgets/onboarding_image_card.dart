@@ -14,9 +14,9 @@ class OnboardingImageCard extends StatelessWidget {
     required this.banner,
   });
 
-  // مقاسات خاصة بهذه البطاقة في Figma.
-  static const double _imageHeight = 192;
-  static const double _bannerHeight = 32;
+  // مقاسات خاصة بهذه البطاقة في Figma: الصورة 348×192 والشريط 32.
+  static const double _imageAspectRatio = 348 / 192;
+  static const double _bannerMinHeight = 32;
 
   final String image;
   final IconData bannerIcon;
@@ -29,17 +29,18 @@ class OnboardingImageCard extends StatelessWidget {
       elevated: true,
       child: Column(
         children: [
-          // الصورة أطول من مكانها، فنقصّها cover كما في التصميم.
-          Image.asset(
-            image,
-            height: _imageHeight,
-            width: double.infinity,
-            fit: BoxFit.cover,
+          // نسبة ثابتة لا ارتفاع ثابت: الصورة تكبر مع عرض البطاقة على التابلت.
+          AspectRatio(
+            aspectRatio: _imageAspectRatio,
+            child: Image.asset(image, fit: BoxFit.cover),
           ),
           Container(
-            height: _bannerHeight,
+            constraints: const BoxConstraints(minHeight: _bannerMinHeight),
             color: colors.primary,
-            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
+            padding: const EdgeInsets.symmetric(
+              horizontal: AppSpacing.md,
+              vertical: AppSpacing.xs,
+            ),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
               spacing: AppSpacing.xs,
@@ -52,11 +53,10 @@ class OnboardingImageCard extends StatelessWidget {
                 Flexible(
                   child: Text(
                     banner,
-                    maxLines: 1,
+                    maxLines: 2,
+                    textAlign: TextAlign.center,
                     overflow: TextOverflow.ellipsis,
-                    style: Theme.of(context)
-                        .textTheme
-                        .labelMedium
+                    style: Theme.of(context).textTheme.labelMedium
                         ?.copyWith(color: colors.onPrimary),
                   ),
                 ),

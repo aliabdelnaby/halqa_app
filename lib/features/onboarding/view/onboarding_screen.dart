@@ -3,8 +3,10 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/app_routes.dart';
+import '../../../core/theme/app_breakpoints.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/utils/l10n_extension.dart';
+import '../../../shared/widgets/app_constrained_content.dart';
 import '../model/onboarding_pages.dart';
 import '../viewmodel/onboarding_cubit.dart';
 import '../widgets/onboarding_actions.dart';
@@ -48,37 +50,48 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       value: _cubit,
       child: Scaffold(
         body: SafeArea(
-          child: Column(
-            children: [
-              Padding(
-                padding: const EdgeInsets.fromLTRB(AppSpacing.pageMargin,
-                    AppSpacing.lg, AppSpacing.pageMargin, 0),
-                child: OnboardingHeader(onSkip: _finish),
-              ),
-              Expanded(
-                child: PageView.builder(
-                  controller: _controller,
-                  itemCount: pages.length,
-                  onPageChanged: _cubit.pageChanged,
-                  itemBuilder: (context, i) => OnboardingPage(
-                    page: pages[i],
-                    pageIndex: i,
-                    pageCount: pages.length,
+          // على التابلت تبقى الصفحة بعرض الهاتف تقريباً في المنتصف.
+          child: AppConstrainedContent(
+            child: Column(
+              children: [
+                Padding(
+                  padding: EdgeInsetsDirectional.fromSTEB(
+                    context.pageMargin,
+                    AppSpacing.lg,
+                    context.pageMargin,
+                    0,
+                  ),
+                  child: OnboardingHeader(onSkip: _finish),
+                ),
+                Expanded(
+                  child: PageView.builder(
+                    controller: _controller,
+                    itemCount: pages.length,
+                    onPageChanged: _cubit.pageChanged,
+                    itemBuilder: (context, i) => OnboardingPage(
+                      page: pages[i],
+                      pageIndex: i,
+                      pageCount: pages.length,
+                    ),
                   ),
                 ),
-              ),
-              Padding(
-                padding: const EdgeInsets.fromLTRB(AppSpacing.pageMargin, 0,
-                    AppSpacing.pageMargin, AppSpacing.lg),
-                child: BlocBuilder<OnboardingCubit, int>(
-                  builder: (context, _) => OnboardingActions(
-                    isLastPage: _cubit.isLastPage,
-                    onNext: _next,
-                    onLogin: _login,
+                Padding(
+                  padding: EdgeInsetsDirectional.fromSTEB(
+                    context.pageMargin,
+                    0,
+                    context.pageMargin,
+                    AppSpacing.lg,
+                  ),
+                  child: BlocBuilder<OnboardingCubit, int>(
+                    builder: (context, _) => OnboardingActions(
+                      isLastPage: _cubit.isLastPage,
+                      onNext: _next,
+                      onLogin: _login,
+                    ),
                   ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),

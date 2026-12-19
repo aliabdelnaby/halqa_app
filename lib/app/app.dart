@@ -1,6 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../core/theme/app_breakpoints.dart';
 import '../core/theme/app_theme.dart';
 import '../features/settings/viewmodel/settings_cubit.dart';
 import '../features/settings/viewmodel/settings_state.dart';
@@ -25,6 +26,11 @@ class MyApp extends StatelessWidget {
         supportedLocales: AppLocalizations.supportedLocales,
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         routerConfig: AppRouter.router,
+        // نحترم تكبير خط النظام حتى حد أقصى، حتى لا ينكسر التخطيط.
+        builder: (context, child) => MediaQuery.withClampedTextScaling(
+          maxScaleFactor: AppBreakpoints.maxTextScale,
+          child: child!,
+        ),
       ),
     );
   }

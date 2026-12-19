@@ -31,7 +31,10 @@ class OnboardingActions extends StatelessWidget {
           trailingIcon: Icons.arrow_forward,
           onPressed: onNext,
         ),
-        AppSecondaryButton(label: l10n.onboardingHaveAccount, onPressed: onLogin),
+        AppSecondaryButton(
+          label: l10n.onboardingHaveAccount,
+          onPressed: onLogin,
+        ),
       ],
     );
   }

@@ -38,17 +38,36 @@ class AppPrimaryButton extends StatelessWidget {
         child: InkWell(
           onTap: onPressed,
           borderRadius: AppRadius.buttonAll,
-          child: SizedBox(
-            height: AppSizes.buttonHeight,
-            width: double.infinity,
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              spacing: AppSpacing.sm,
-              children: [
-                Text(label, style: textStyle?.copyWith(color: colors.onPrimary)),
-                if (trailingIcon != null)
-                  Icon(trailingIcon, size: AppSizes.iconSm, color: colors.onPrimary),
-              ],
+          // ارتفاع أدنى لا ثابت: يكبر الزر مع تكبير الخط بدل أن يُقص النص.
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(
+              minHeight: AppSizes.buttonHeight,
+              minWidth: double.infinity,
+            ),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: AppSpacing.lg,
+                vertical: AppSpacing.sm,
+              ),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                spacing: AppSpacing.sm,
+                children: [
+                  Flexible(
+                    child: Text(
+                      label,
+                      textAlign: TextAlign.center,
+                      style: textStyle?.copyWith(color: colors.onPrimary),
+                    ),
+                  ),
+                  if (trailingIcon != null)
+                    Icon(
+                      trailingIcon,
+                      size: AppSizes.iconSm,
+                      color: colors.onPrimary,
+                    ),
+                ],
+              ),
             ),
           ),
         ),
