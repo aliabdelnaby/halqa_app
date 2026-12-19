@@ -10,6 +10,8 @@
   "@previewMessage": { "description": "نص تجريبي في الصفحة المؤقتة" },
   "toggleThemeButton": "تبديل الفاتح/الداكن",
   "@toggleThemeButton": { "description": "زر تبديل الثيم" },
+  "designCheckButton": "فحص التصميم",
+  "@designCheckButton": { "description": "زر مؤقت لصفحة فحص التصميم (للمطوّر)" },
   "toggleLanguageButton": "English",
   "@toggleLanguageButton": { "description": "زر تبديل اللغة، يعرض اسم اللغة الأخرى" }
 }

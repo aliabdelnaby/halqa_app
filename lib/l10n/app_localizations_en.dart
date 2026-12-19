@@ -25,5 +25,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get toggleThemeButton => 'Toggle light/dark';
 
   @override
+  String get designCheckButton => 'Design check';
+
+  @override
   String get toggleLanguageButton => 'العربية';
 }

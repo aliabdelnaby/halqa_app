@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/theme/app_spacing.dart';
+import '../../../core/theme/app_text_styles.dart';
 import '../../../core/utils/l10n_extension.dart';
 
 /// اسم التطبيق والاسم اللاتيني والشعار النصي تحت الشعار.
@@ -18,18 +20,13 @@ class SplashBrandText extends StatelessWidget {
           l10n.appTitle,
           style: text.displayLarge?.copyWith(color: colors.primary),
         ),
-        const SizedBox(height: 4),
-        // في Figma: IBM SemiBold 16/24 مع letterSpacing 0.4 (الوحيد في التصميم).
+        const SizedBox(height: AppSpacing.xs),
         Text(
           l10n.brandSubtitle,
           textDirection: TextDirection.ltr,
-          style: text.bodyLarge?.copyWith(
-            color: colors.secondary,
-            fontWeight: FontWeight.w600,
-            letterSpacing: 0.4,
-          ),
+          style: AppTextStyles.brandSubtitle.copyWith(color: colors.secondary),
         ),
-        const SizedBox(height: 16),
+        const SizedBox(height: AppSpacing.lg),
         Text(
           l10n.splashTagline,
           textAlign: TextAlign.center,

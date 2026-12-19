@@ -2,6 +2,8 @@ import 'package:material_ui/material_ui.dart';
 
 import 'app_colors.dart';
 import 'app_extra_colors.dart';
+import 'app_radius.dart';
+import 'app_sizes.dart';
 import 'app_typography.dart';
 
 /// ثيمات التطبيق (فاتح وداكن).
@@ -70,6 +72,43 @@ abstract final class AppTheme {
       fontFamily: AppTypography.bodyFont,
       extensions: [extra],
     );
-    return base.copyWith(textTheme: AppTypography.apply(base.textTheme));
+    final text = AppTypography.apply(base.textTheme);
+    // مقاسات الأزرار والحقول والبطاقات من Figma، حتى لا تكررها كل شاشة.
+    final buttonStyle = ButtonStyle(
+      minimumSize: const WidgetStatePropertyAll(Size(0, AppSizes.buttonHeight)),
+      shape: const WidgetStatePropertyAll(
+        RoundedRectangleBorder(borderRadius: AppRadius.buttonAll),
+      ),
+      textStyle: WidgetStatePropertyAll(text.labelLarge),
+    );
+    OutlineInputBorder inputBorder(Color color) => OutlineInputBorder(
+          borderRadius: AppRadius.inputAll,
+          borderSide: BorderSide(color: color),
+        );
+    return base.copyWith(
+      textTheme: text,
+      filledButtonTheme: FilledButtonThemeData(style: buttonStyle),
+      outlinedButtonTheme: OutlinedButtonThemeData(style: buttonStyle),
+      elevatedButtonTheme: ElevatedButtonThemeData(style: buttonStyle),
+      inputDecorationTheme: InputDecorationTheme(
+        filled: true,
+        fillColor: scheme.surfaceContainerLowest,
+        hintStyle: text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
+        border: inputBorder(scheme.outlineVariant),
+        enabledBorder: inputBorder(scheme.outlineVariant),
+        focusedBorder: inputBorder(scheme.primary),
+        errorBorder: inputBorder(scheme.error),
+      ),
+      cardTheme: CardThemeData(
+        elevation: 0,
+        margin: EdgeInsets.zero,
+        color: scheme.surfaceContainerLowest,
+        shape: RoundedRectangleBorder(
+          borderRadius: AppRadius.cardAll,
+          // حدود البطاقات في Figma ‎#E7E0EF‎ = surfaceContainerHigh.
+          side: BorderSide(color: scheme.surfaceContainerHigh),
+        ),
+      ),
+    );
   }
 }

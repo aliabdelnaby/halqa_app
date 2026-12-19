@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/constants/app_assets.dart';
 import '../../../core/theme/app_extra_colors.dart';
+import '../../../core/theme/app_radius.dart';
 import '../../../core/theme/app_shadows.dart';
 
 /// شعار شاشة البداية: مربع 128×128 بزاوية 24 وتدرّج الهوية، وفوقه رمز الأسهم.
@@ -10,7 +11,7 @@ class SplashLogo extends StatelessWidget {
   const SplashLogo({super.key});
 
   static const double _size = 128;
-  static const double _radius = 24;
+  static const double _radius = AppRadius.card;
 
   @override
   Widget build(BuildContext context) {

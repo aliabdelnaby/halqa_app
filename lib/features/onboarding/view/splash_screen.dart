@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/app_routes.dart';
+import '../../../core/theme/app_spacing.dart';
 import '../viewmodel/splash_cubit.dart';
 import '../widgets/splash_brand_text.dart';
 import '../widgets/splash_dots.dart';
@@ -11,6 +12,9 @@ import '../widgets/splash_logo.dart';
 /// شاشة البداية (ST-00): الشعار والنصوص في المنتصف، والنقاط في الأسفل.
 /// بعد انتهاء المدة تنتقل لصفحة الترحيب.
 class SplashScreen extends StatelessWidget {
+  // مسافة النقاط من أسفل الشاشة في Figma (خاصة بهذه الشاشة).
+  static const double _dotsBottom = 40;
+
   const SplashScreen({super.key});
 
   @override
@@ -27,12 +31,12 @@ class SplashScreen extends StatelessWidget {
               children: [
                 Center(
                   child: Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 24),
+                    padding: EdgeInsets.symmetric(horizontal: AppSpacing.xxl),
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         SplashLogo(),
-                        SizedBox(height: 16),
+                        SizedBox(height: AppSpacing.lg),
                         SplashBrandText(),
                       ],
                     ),
@@ -41,7 +45,7 @@ class SplashScreen extends StatelessWidget {
                 Align(
                   alignment: Alignment.bottomCenter,
                   child: Padding(
-                    padding: EdgeInsets.only(bottom: 40),
+                    padding: EdgeInsets.only(bottom: _dotsBottom),
                     child: SplashDots(),
                   ),
                 ),

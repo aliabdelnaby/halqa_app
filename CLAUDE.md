@@ -20,7 +20,9 @@ lib/
   main.dart
   app/                 app.dart، app_router.dart، app_providers.dart
   core/
-    theme/             app_colors.dart، app_theme.dart، (فاتح وداكن)
+    theme/             app_colors، app_extra_colors، app_typography، app_text_styles،
+                       app_spacing، app_radius، app_sizes، app_shadows، app_theme
+    constants/         app_assets.dart (مسارات الصور والشعارات)
     config/            app_config.dart (مفاتيح Supabase من --dart-define فقط)
     utils/             أدوات صغيرة عامة
   l10n/                app_ar.arb، app_en.arb
@@ -107,4 +109,11 @@ lib/
 - اشرح ما فعلته بإيجاز في نهاية كل مهمة.
 
 # الحالة الحالية
-المشروع منشأ ويعمل على محاكي أندرويد. الأساس (الثيمان، الخطوط، الترجمة، التنقل، الهيكل) قيد الإعداد. لا توجد شاشات حقيقية بعد.
+- الأساس جاهز: الثيمان، الخطوط، الترجمة، التنقل (go_router)، والهيكل.
+- قيم التصميم في `core/theme`: ممنوع كتابة مسافة أو زاوية أو مقاس أو ظل كرقم داخل الودجت، استخدم `AppSpacing` و`AppRadius` و`AppSizes` و`AppShadows`، والأنماط غير القياسية من `AppTextStyles`.
+- الأيقونات من Material Icons المدمجة. الأرقام بـ IBM Plex مع `tabularFigures` (لا Source Code Pro).
+- قرارات التصميم المعتمدة في القسم 10 من `DESIGN_INVENTORY.md`.
+- معرّف التطبيق `com.halqa.app`، والاسم الظاهر «حلقة»، والأيقونة وشاشة التحميل الأصلية بهوية حلقة (أدوات التوليد في `tool/`).
+- الشاشات المنفذة: شاشة البداية Splash (ST-00)، وتنتقل بعد 2.5 ثانية إلى `/onboarding`.
+- صفحات مؤقتة: `/` (تجربة الثيم واللغة) و`/design-check` (فحص التصميم)، و`/onboarding` يعرض صفحة التجربة حتى تُبنى شاشات الترحيب.
+- التالي: شاشات الترحيب 01–03 بعد وصول صورها.

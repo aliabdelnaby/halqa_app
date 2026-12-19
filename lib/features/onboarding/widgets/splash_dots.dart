@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/theme/app_extra_colors.dart';
+import '../../../core/theme/app_spacing.dart';
 import 'splash_loading_dot.dart';
 
 /// النقاط الثلاث أسفل شاشة البداية، كل نقطة بلونها من التصميم وتنبض بالتتابع.
@@ -35,7 +36,7 @@ class _SplashDotsState extends State<SplashDots>
     ];
     return Row(
       mainAxisSize: MainAxisSize.min,
-      spacing: 8,
+      spacing: AppSpacing.sm,
       children: [
         for (var i = 0; i < dotColors.length; i++)
           SplashLoadingDot(

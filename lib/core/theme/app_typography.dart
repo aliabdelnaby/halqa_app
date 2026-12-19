@@ -7,11 +7,12 @@ abstract final class AppTypography {
   static const String bodyFont = 'IBMPlexSansArabic';
 
   /// يطبّق المقاسات على TextTheme جاهز، فتبقى الألوان القادمة من ColorScheme.
-  /// الأنماط التي لا يحددها التصميم (displaySmall، headlineSmall، titleSmall)
+  /// الأنماط التي لا يحددها التصميم (displaySmall، headlineSmall)
   /// تبقى بمقاسات Material مع تغيير الخط فقط.
   static TextTheme apply(TextTheme t) {
     return t.copyWith(
-      displayLarge: _h(t.displayLarge, 36, 44, FontWeight.w800),
+      // Figma يستخدم 36/45 (الـ md يقول 44)، والشاشات هي المرجع.
+      displayLarge: _h(t.displayLarge, 36, 45, FontWeight.w800),
       // display-lg-mobile
       displayMedium: _h(t.displayMedium, 28, 36, FontWeight.w800),
       displaySmall: t.displaySmall?.copyWith(fontFamily: headingFont),
@@ -20,7 +21,8 @@ abstract final class AppTypography {
       headlineSmall: t.headlineSmall?.copyWith(fontFamily: headingFont),
       titleLarge: _h(t.titleLarge, 18, 26, FontWeight.w700),
       titleMedium: _h(t.titleMedium, 16, 24, FontWeight.w600),
-      titleSmall: t.titleSmall?.copyWith(fontFamily: headingFont),
+      // غير موجود في md لكنه مستخدم في Figma (24 مرة).
+      titleSmall: _h(t.titleSmall, 14, 20, FontWeight.w600),
       bodyLarge: _b(t.bodyLarge, 16, 24, FontWeight.w400),
       bodyMedium: _b(t.bodyMedium, 14, 22, FontWeight.w400),
       bodySmall: _b(t.bodySmall, 12, 18, FontWeight.w400),
