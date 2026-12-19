@@ -16,6 +16,11 @@ void main() {
         child: const MyApp(),
       ),
     );
+    await tester.pump();
+
+    // التطبيق يبدأ بشاشة البداية (حركتها مستمرة، فلا نستخدم pumpAndSettle)،
+    // وبعد ثانيتين ونصف ينتقل وحده لصفحة الترحيب.
+    await tester.pump(const Duration(seconds: 3));
     await tester.pumpAndSettle();
 
     // العربية افتراضياً.

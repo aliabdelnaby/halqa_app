@@ -65,6 +65,10 @@ flutter:
   # توليد ملفات الترجمة من lib/l10n (الاستثناء الوحيد المسموح للتوليد)
   generate: true
 
+  # الصور والشعارات المصدّرة من Figma
+  assets:
+    - assets/images/
+
   # الأوزان المستخدمة في نظام التصميم فقط. رخص OFL في assets/fonts/licenses.
   fonts:
     # Cairo للعناوين

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- أندرويد 12+ يعرض شاشة تحميل خاصة به: نضبط خلفيتها وأيقونتها على هوية حلقة.
+     الوضع الداكن مؤجل، لذلك الليلي والنهاري متطابقان الآن. -->
+<resources>
+    <style name="LaunchTheme" parent="@android:style/Theme.Light.NoTitleBar">
+        <item name="android:windowBackground">@drawable/launch_background</item>
+        <item name="android:windowSplashScreenBackground">@color/halqa_background</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/halqa_splash_icon</item>
+    </style>
+    <style name="NormalTheme" parent="@android:style/Theme.Light.NoTitleBar">
+        <item name="android:windowBackground">?android:colorBackground</item>
+    </style>
+</resources>

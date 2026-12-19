@@ -13,6 +13,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appTitle => 'Halqa';
 
   @override
+  String get brandSubtitle => 'Halqa | SkillSwap';
+
+  @override
+  String get splashTagline => 'We learn from each other, and grow together';
+
+  @override
   String get previewMessage => 'Welcome to Halqa';
 
   @override

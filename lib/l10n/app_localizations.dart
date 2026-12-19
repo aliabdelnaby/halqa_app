@@ -101,6 +101,18 @@ abstract class AppLocalizations {
   /// **'حلقة'**
   String get appTitle;
 
+  /// اسم العلامة اللاتيني تحت الشعار (لا يُترجم)
+  ///
+  /// In ar, this message translates to:
+  /// **'Halqa | SkillSwap'**
+  String get brandSubtitle;
+
+  /// الشعار النصي في شاشة البداية
+  ///
+  /// In ar, this message translates to:
+  /// **'نتعلم من بعضنا، وننمو معًا'**
+  String get splashTagline;
+
   /// نص تجريبي في الصفحة المؤقتة
   ///
   /// In ar, this message translates to:

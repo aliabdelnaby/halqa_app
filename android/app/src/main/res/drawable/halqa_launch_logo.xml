@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- شعار حلقة لشاشة التحميل في أندرويد 11 وما قبله (128dp مثل شاشة البداية). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="128dp" android:height="128dp"
+    android:viewportWidth="80" android:viewportHeight="80">
+        <!-- المربع بزاوية 24 وتدرّج الهوية (#3B1E78 ← #006A68 ← #0FB5B3) -->
+        <path android:pathData="M24,0H56A24,24 0,0 1,80 24V56A24,24 0,0 1,56 80H24A24,24 0,0 1,0 56V24A24,24 0,0 1,24 0Z">
+            <aapt:attr name="android:fillColor">
+                <gradient android:type="linear"
+                    android:startX="80" android:startY="0"
+                    android:endX="0" android:endY="80">
+                    <item android:offset="0" android:color="@color/halqa_purple" />
+                    <item android:offset="0.5" android:color="@color/halqa_teal" />
+                    <item android:offset="1" android:color="@color/halqa_turquoise" />
+                </gradient>
+            </aapt:attr>
+        </path>
+        <!-- رمز الأسهم منسوخ من halqa_splash_logo.svg (مُزاح لأن المربع يبدأ عند 5،1) -->
+        <group android:translateX="-5" android:translateY="-1">
+            <path android:strokeColor="#FFFFFF" android:strokeWidth="3.64" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M45 21.54C53.3175 21.5843 60.6873 26.9101 63.34 34.7933" />
+            <path android:strokeColor="#FFFFFF" android:strokeWidth="3.64" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M59.7933 30.4066L63.9933 35.26L65.86 29.1933" />
+            <path android:strokeColor="#FFFFFF" android:strokeWidth="3.64" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M61.8 50.66C56.8855 59.2557 46.3002 62.7909 37.2067 58.8733" />
+            <path android:strokeColor="#FFFFFF" android:strokeWidth="3.64" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M42.2 61.5333L36.6 59.06L39.54 53.74" />
+            <path android:strokeColor="#FFFFFF" android:strokeWidth="3.64" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M28.2 50.66C23.0479 41.57 25.9938 30.0336 34.8733 24.5267" />
+            <path android:strokeColor="#FFFFFF" android:strokeWidth="3.64" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M29.46 24.6666L35.34 24.2L33.4733 29.94" />
+            <path android:fillColor="#12B5B0" android:pathData="M40.8933 41C40.8933 43.2665 42.7335 45.1066 45 45.1066C47.2665 45.1066 49.1067 43.2665 49.1067 41C49.1067 38.7334 47.2665 36.8933 45 36.8933C42.7335 36.8933 40.8933 38.7334 40.8933 41Z" />
+            <path android:fillColor="#FFFFFF" android:pathData="M42.9 41C42.9 42.159 43.841 43.1 45 43.1C46.159 43.1 47.1 42.159 47.1 41C47.1 39.841 46.159 38.9 45 38.9C43.841 38.9 42.9 39.841 42.9 41Z" />
+        </group>
+</vector>
