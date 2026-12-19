@@ -1,0 +1,11 @@
+{
+  "@@locale": "ar",
+  "appTitle": "حلقة",
+  "@appTitle": { "description": "اسم التطبيق" },
+  "previewMessage": "مرحباً بك في حلقة",
+  "@previewMessage": { "description": "نص تجريبي في الصفحة المؤقتة" },
+  "toggleThemeButton": "تبديل الفاتح/الداكن",
+  "@toggleThemeButton": { "description": "زر تبديل الثيم" },
+  "toggleLanguageButton": "English",
+  "@toggleLanguageButton": { "description": "زر تبديل اللغة، يعرض اسم اللغة الأخرى" }
+}
