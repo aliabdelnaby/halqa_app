@@ -7,7 +7,7 @@ import 'onboarding_feature_chip.dart';
 import 'onboarding_image_card.dart';
 import 'onboarding_text_card.dart';
 
-/// محتوى صفحة ترحيب واحدة، في منتصف المساحة بين الرأس والأزرار.
+/// محتوى صفحة ترحيب واحدة، مثبّت أسفل الرأس حتى تبقى الصورة في مكانها بين الصفحات.
 class OnboardingPage extends StatelessWidget {
   const OnboardingPage({
     super.key,
@@ -22,10 +22,17 @@ class OnboardingPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // التمرير للشاشات القصيرة فقط، وفي الطبيعية يبقى المحتوى في المنتصف.
-    return Center(
+    // المحتوى مثبّت من الأعلى لا في المنتصف: اختلاف طول النصوص بين الصفحات
+    // كان يحرّك الصورة لأعلى ولأسفل أثناء التنقل. التمرير للشاشات القصيرة فقط.
+    return Align(
+      alignment: AlignmentDirectional.topCenter,
       child: SingleChildScrollView(
-        padding: EdgeInsets.symmetric(horizontal: context.pageMargin),
+        padding: EdgeInsetsDirectional.fromSTEB(
+          context.pageMargin,
+          AppSpacing.md,
+          context.pageMargin,
+          AppSpacing.md,
+        ),
         child: Column(
           spacing: AppSpacing.lg,
           children: [
