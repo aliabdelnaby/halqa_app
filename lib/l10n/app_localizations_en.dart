@@ -201,4 +201,647 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get comingSoon => 'This page is under construction';
+
+  @override
+  String get recoverAccountTitle => 'Account recovery';
+
+  @override
+  String get recoverAccountCardTitle => 'Quick and secure recovery';
+
+  @override
+  String get recoverAccountCardBody =>
+      'Recover your username or password through the contact method already verified on your account.';
+
+  @override
+  String get recoveryByPhone => 'Recover by phone';
+
+  @override
+  String get recoveryByEmail => 'Recover by email';
+
+  @override
+  String get recoveryPhoneLabel => 'Phone number verified on the account';
+
+  @override
+  String get recoveryPhoneInvalid => 'Enter a valid phone number';
+
+  @override
+  String get recoveryEmailLabel => 'Email verified on the account';
+
+  @override
+  String get recoveryEmailHint => 'name@example.com';
+
+  @override
+  String get recoveryEmailInvalid => 'Enter a valid email address';
+
+  @override
+  String get recoverySendCode => 'Continue and send code';
+
+  @override
+  String get recoverAccountFooter =>
+      'To protect privacy, we don\'t reveal whether an account exists before the code is verified.';
+
+  @override
+  String get recoveryOtpScreenTitle => 'Verify recovery code';
+
+  @override
+  String get recoveryOtpTitle => 'Enter the recovery code';
+
+  @override
+  String get recoveryOtpSubtitle =>
+      'Enter the code sent to your verified contact method to continue.';
+
+  @override
+  String get recoveryVerify => 'Verify and continue';
+
+  @override
+  String get recoveryChangeMethod => 'Change recovery method';
+
+  @override
+  String get recoveryResendCode => 'Resend code';
+
+  @override
+  String get recoveryCodeResent => 'A new code has been sent';
+
+  @override
+  String get recoveryInvalidCode => 'The code is incorrect or has expired';
+
+  @override
+  String get recoveryOtpFooter =>
+      'Verification attempts and code validity are limited by security settings.';
+
+  @override
+  String get resetPasswordScreenTitle => 'Reset password';
+
+  @override
+  String get resetPasswordTitle => 'Set a new password';
+
+  @override
+  String get newPasswordLabel => 'New password';
+
+  @override
+  String get confirmPasswordLabel => 'Confirm new password';
+
+  @override
+  String get passwordRule =>
+      'At least 8 characters, including letters and numbers.';
+
+  @override
+  String get passwordsDoNotMatch => 'Passwords do not match';
+
+  @override
+  String get resetPasswordSave => 'Save new password';
+
+  @override
+  String get resetPasswordFooter =>
+      'Your verified contact will be notified and other active sessions will be signed out.';
+
+  @override
+  String get recoverySuccessScreenTitle => 'Recovery complete';
+
+  @override
+  String get recoverySuccessTitle => 'Your account has been updated';
+
+  @override
+  String get recoverySuccessBody =>
+      'A confirmation was sent to your verified contact method. You can now sign in with your new password.';
+
+  @override
+  String get backToLogin => 'Back to sign in';
+
+  @override
+  String get recoverySuccessFooter =>
+      'Protecting your account is always a priority at Halqa.';
+
+  @override
+  String get registerTitle => 'Create a new account';
+
+  @override
+  String get registerSubtitle =>
+      'Create your account and start your journey of learning and swapping skills.';
+
+  @override
+  String get registerAccountSection => 'Account details';
+
+  @override
+  String get registerUsernameHint => 'e.g. reem_learn';
+
+  @override
+  String get usernameRule => 'Use English letters and numbers, without spaces.';
+
+  @override
+  String get usernameInvalid =>
+      '3–20 English letters, numbers or _ with no spaces';
+
+  @override
+  String get usernameTaken => 'This username is taken, try another one';
+
+  @override
+  String get confirmPasswordShortLabel => 'Confirm password';
+
+  @override
+  String get registerVerificationSection => 'Account verification method';
+
+  @override
+  String get contactByPhone => 'Mobile number';
+
+  @override
+  String get contactByEmail => 'Email';
+
+  @override
+  String get contactUsageNote =>
+      'Used only for verification and account recovery. Never shown to students.';
+
+  @override
+  String get genderSection => 'Gender';
+
+  @override
+  String get genderPrivacyTag => 'Private • for separate matching';
+
+  @override
+  String get genderMale => 'Male';
+
+  @override
+  String get genderFemale => 'Female';
+
+  @override
+  String get genderNote =>
+      'Used to assign your separate matching group. It is not shown on your public profile and cannot be changed from your profile.';
+
+  @override
+  String get genderRequired => 'Select your gender to continue';
+
+  @override
+  String get registerSubmit => 'Send verification code and continue';
+
+  @override
+  String get registerHaveAccount => 'Already have an account?';
+
+  @override
+  String get registerFooter =>
+      'Next: confirm the OTP code, then complete your learning profile';
+
+  @override
+  String get verifyAccountScreenTitle => 'Account verification';
+
+  @override
+  String get verifyAccountTitle => 'Verify your account';
+
+  @override
+  String get verifyAccountSubtitle =>
+      'We sent a verification code to the contact you chose. Enter it to continue.';
+
+  @override
+  String get verifyAccountConfirm => 'Confirm code';
+
+  @override
+  String get resendAvailableNote =>
+      'Resending is available after the waiting period';
+
+  @override
+  String get changeContactLink => 'Change mobile number or email';
+
+  @override
+  String get verifyAccountFooter =>
+      'Code validity and attempt limits follow configurable security settings.';
+
+  @override
+  String get contactVerifiedScreenTitle => 'Verification successful';
+
+  @override
+  String get contactVerifiedTitle => 'Your contact has been verified';
+
+  @override
+  String get contactVerifiedBody =>
+      'Your contact is now verified and secures your account. Complete your learning profile to set your stage and grade.';
+
+  @override
+  String get completeProfileButton => 'Complete learning profile';
+
+  @override
+  String get contactVerifiedFooter =>
+      'Next: set your stage, grade and date of birth.';
+
+  @override
+  String get profileScreenTitle => 'Complete your learning profile';
+
+  @override
+  String get profileNoteBody =>
+      'We ask for your date of birth, stage and grade to apply age compatibility (up to 24 months) and school-level compatibility in matching.';
+
+  @override
+  String get profileNoteEmphasis =>
+      'Your date of birth and exact age are never shown to others.';
+
+  @override
+  String get profileSectionTitle => 'Basic details and eligibility';
+
+  @override
+  String get displayNameLabel => 'Student name or display name';
+
+  @override
+  String get displayNameHint => 'e.g. Reem Alshehri';
+
+  @override
+  String get displayNameRequired => 'Enter the name other students will see';
+
+  @override
+  String get birthDateLabel => 'Date of birth';
+
+  @override
+  String get birthDateHint => 'dd/mm/yyyy';
+
+  @override
+  String get birthDatePrivacyTag => 'Private • never shown';
+
+  @override
+  String get birthDateRequired => 'Select your date of birth';
+
+  @override
+  String get stageLabel => 'School stage';
+
+  @override
+  String get stageHint => 'Select stage';
+
+  @override
+  String get gradeLabel => 'Grade';
+
+  @override
+  String get gradeHint => 'Select grade';
+
+  @override
+  String get fieldRequired => 'Required';
+
+  @override
+  String get stagePrimary => 'Primary school';
+
+  @override
+  String get stageIntermediate => 'Intermediate school';
+
+  @override
+  String get stageSecondary => 'Secondary school';
+
+  @override
+  String get stageShortPrimary => 'Primary';
+
+  @override
+  String get stageShortIntermediate => 'Intermediate';
+
+  @override
+  String get stageShortSecondary => 'Secondary';
+
+  @override
+  String gradeName(String number, String stage) {
+    return '$stage grade $number';
+  }
+
+  @override
+  String get classSectionLabel => 'Class (if needed)';
+
+  @override
+  String get classSectionHint => 'e.g. A (optional)';
+
+  @override
+  String get schoolLabel => 'School';
+
+  @override
+  String get schoolHint => 'Enter your school name (optional)';
+
+  @override
+  String get optionalTag => 'Optional';
+
+  @override
+  String get profileSave => 'Save and continue';
+
+  @override
+  String get consentsScreenTitle => 'Terms, conditions and consents';
+
+  @override
+  String get consentsHeroBody =>
+      'Welcome to Halqa. Please review the following documents, read the terms and policies, then complete the required consents to continue.';
+
+  @override
+  String get consentsAboutNote =>
+      'Halqa is an independent learning platform where school students from all stages swap skills and knowledge for free, through collaborative learning and smart matching.';
+
+  @override
+  String get legalDocumentsTitle => 'Documents and policies';
+
+  @override
+  String get consentsSectionTitle => 'Declarations and consents';
+
+  @override
+  String get consentRequired => 'Required';
+
+  @override
+  String get guardianConsentBadge => 'Guardian consent';
+
+  @override
+  String get guardianConsentText =>
+      'As the student\'s guardian, I confirm that I have read the terms and conditions, the privacy policy, and the student protection and sessions policies, and I agree to the student\'s participation in Halqa under these terms.';
+
+  @override
+  String get studentConsentBadge => 'Student pledge';
+
+  @override
+  String get studentConsentText =>
+      'As a student, I pledge to use Halqa for learning purposes, respect others, protect privacy, and follow the rules of conduct and skill exchange.';
+
+  @override
+  String get consentsAccept => 'I agree, continue';
+
+  @override
+  String get registrationSuccessTitle => 'Registration complete!';
+
+  @override
+  String get registrationWelcome => 'Welcome to Halqa';
+
+  @override
+  String get registrationSuccessBody =>
+      'You are now part of a community that swaps knowledge and skills. Learn something new and share what you are good at.';
+
+  @override
+  String get registrationAccountCreated => 'Your account has been created';
+
+  @override
+  String get registrationConsentsSaved => 'Your consents have been recorded';
+
+  @override
+  String get startJourney => 'Start your journey';
+
+  @override
+  String get legalDraftBadge => 'Draft for review and approval';
+
+  @override
+  String get legalDraftWord => 'Draft';
+
+  @override
+  String get legalLastUpdated => 'Last updated: set before official launch';
+
+  @override
+  String get legalGuidanceCopy => 'Guidance copy';
+
+  @override
+  String get legalTermsTitle => 'Terms and conditions of use';
+
+  @override
+  String get legalTermsHeroTitle => 'Terms and conditions of use for Halqa';
+
+  @override
+  String get legalTermsSummary =>
+      'This document sets the rules for using Halqa, free skill exchange, age and school-level compatibility, and student conduct on the platform.';
+
+  @override
+  String get legalTermsDescription =>
+      'Learn about registration terms, user rights and duties, and the rules for using the platform.';
+
+  @override
+  String get legalTermsRead => 'Read the terms and conditions';
+
+  @override
+  String get legalTermsS0Title => 'Introduction';
+
+  @override
+  String get legalTermsS0Body =>
+      'Welcome to Halqa, an independent digital learning platform that promotes collaborative learning and the exchange of skills and knowledge between school students of all stages.\nThe platform lets every student teach others a skill they master in return for learning another skill they want, free of charge, through smart matching and organized learning sessions.\nBy using the platform, users agree to read the terms, conditions and related policies, and to follow the rules they set out.';
+
+  @override
+  String get legalTermsS1Title => 'Article 1: Definitions';
+
+  @override
+  String get legalTermsS1Body =>
+      '> The following terms have the meanings shown next to each:\n- **Platform:** the Halqa app and all services and interfaces related to it.\n- **Student:** a registered user who uses the platform to learn and swap skills.\n- **Guardian:** the person authorized to approve the student\'s participation when consent is required.\n- **Platform moderator:** the person authorized to review reports and monitor safe use.\n- **System administrator:** the person responsible for platform settings, accounts and permissions.\n- **Skill exchange:** a student teaching a peer a skill they master in return for learning another skill.\n- **Session:** an organized online learning meeting inside the platform.\n- **Matching:** suggesting a compatible student by age, stage, gender, skills and interests.';
+
+  @override
+  String get legalTermsS2Title =>
+      'Article 2: Platform goals and nature of the service';
+
+  @override
+  String get legalTermsS2Body =>
+      '- Halqa aims to provide a learning environment that encourages students to share knowledge.\n- The platform helps discover and develop skills and talents.\n- It promotes peer learning, cooperation, responsibility and self-confidence.\n- The platform supports learning and does not replace teachers, schools or curricula.\n- The platform does not guarantee a specific learning outcome; it offers opportunities to learn and cooperate.';
+
+  @override
+  String get legalTermsS3Title => 'Article 3: Target users and eligibility';
+
+  @override
+  String get legalTermsS3Body =>
+      '> The platform is for primary, intermediate and secondary school students.\n- Students register with a username and password and verify one contact: a mobile number or an email.\n- Date of birth, stage, grade and gender are requested for internal matching use only.\n- Guardian consent and a student pledge are required before using the platform.\n- The school name is optional, and no school code is required to register.';
+
+  @override
+  String get legalTermsS4Title => 'Article 4: Account and security';
+
+  @override
+  String get legalTermsS4Body =>
+      '- Students are responsible for keeping their password secret and not sharing it.\n- Entered information must be accurate and up to date.\n- A student may not create more than one account or use someone else\'s account.\n- The platform may suspend or close an account that breaks these terms.';
+
+  @override
+  String get legalTermsS5Title => 'Article 5: Rules of conduct';
+
+  @override
+  String get legalTermsS5Body =>
+      '- Mutual respect and appropriate language in all interactions.\n- Do not share personal information or private contact details on the platform.\n- Do not post offensive, misleading or unlawful content.\n- Keep agreed appointments and tell the other party if you cannot attend.\n- Report any inappropriate behavior using the platform\'s reporting tools.';
+
+  @override
+  String get legalTermsS6Title => 'Article 6: Changes to the terms';
+
+  @override
+  String get legalTermsS6Body =>
+      '- These terms may be updated when needed, and users will be notified of material changes.\n- Continuing to use the platform after an update means accepting the updated terms.\n> This document is a guidance draft; its final wording will be approved before the official launch.';
+
+  @override
+  String get legalPrivacyTitle => 'Privacy and data protection policy';
+
+  @override
+  String get legalPrivacyHeroTitle =>
+      'Privacy and data protection policy — Halqa';
+
+  @override
+  String get legalPrivacySummary =>
+      'This policy explains how data is collected, used and protected, who can access it, and the rights of students and guardians.';
+
+  @override
+  String get legalPrivacyDescription =>
+      'Learn what data the platform collects and how it is used and protected.';
+
+  @override
+  String get legalPrivacyRead => 'Read the privacy policy';
+
+  @override
+  String get legalPrivacyS0Title => 'Introduction';
+
+  @override
+  String get legalPrivacyS0Body =>
+      'This policy explains how Halqa handles the data and information users provide or that results from their use of the platform, the purposes it is used for, who may access it, and the related rights.\nIt aims to explain privacy practices in a way students and guardians can understand, keeping in mind that the platform serves different age groups.';
+
+  @override
+  String get legalPrivacyS1Title => 'Article 1: Scope';
+
+  @override
+  String get legalPrivacyS1Body =>
+      '- This policy applies to students, guardians, platform moderators and system administrators.\n- It covers registration, use, matching, requests, sessions, ratings and reports.\n- It applies to data processed through the app and its related services.\n- Any additional processing must be explained before it takes place.';
+
+  @override
+  String get legalPrivacyS2Title =>
+      'Article 2: Types of data the platform may collect';
+
+  @override
+  String get legalPrivacyS2Body =>
+      '> Depending on the features used, data may include:\n## A. Account data\n- Username.\n- Sign-in information.\n- Verification information linked to the account.\n## B. Contact data\n- Mobile number, if the student chooses it.\n- Email, if the student chooses it.\n- Contact verification status.\n> Collecting both a mobile number and an email is not required.\n## C. Learning data\n- School stage.\n- Grade.\n- Class, when needed.\n- School name, if the student chooses to provide it.\n- Interests, subjects and skills.\n## D. Matching data\n- Skills the student can teach.\n- Skills the student wants to learn.\n- Date of birth and gender, for internal matching use only.\n## E. Usage data\n- Exchange requests, sessions, ratings and reports.';
+
+  @override
+  String get legalPrivacyS3Title => 'Article 3: How data is used';
+
+  @override
+  String get legalPrivacyS3Body =>
+      '- Creating and securing the account and verifying the contact.\n- Suggesting matches compatible in age, stage, grade and gender.\n- Organizing exchange requests, sessions and ratings.\n- Reviewing reports and protecting student safety.\n> Data is never used for commercial or advertising purposes.';
+
+  @override
+  String get legalPrivacyS4Title => 'Article 4: Data hidden from others';
+
+  @override
+  String get legalPrivacyS4Body =>
+      '> A student\'s public profile never shows:\n- Date of birth or exact age.\n- Gender.\n- Mobile number or email.';
+
+  @override
+  String get legalPrivacyS5Title => 'Article 5: Access and protection';
+
+  @override
+  String get legalPrivacyS5Body =>
+      '- Access is limited to authorized parties, only as their tasks require.\n- Platform moderators see only the data needed to review reports.\n- Data is never sold or shared with third parties for marketing.\n- Data retention periods will be set before the official launch.';
+
+  @override
+  String get legalPrivacyS6Title =>
+      'Article 6: Rights of students and guardians';
+
+  @override
+  String get legalPrivacyS6Body =>
+      '- View the recorded data and request corrections.\n- Request account deletion under the approved procedures.\n- Contact the platform administration about any privacy question.';
+
+  @override
+  String get legalSafetyTitle =>
+      'Student protection and safe interaction policy';
+
+  @override
+  String get legalSafetyHeroTitle =>
+      'Student protection and safe interaction policy — Halqa';
+
+  @override
+  String get legalSafetySummary =>
+      'This policy sets the safety rules, group separation, age compatibility, acceptable and prohibited behavior, and reporting procedures.';
+
+  @override
+  String get legalSafetyDescription =>
+      'Learn about the rules of conduct, preventing abuse and bullying, and how to report violations.';
+
+  @override
+  String get legalSafetyRead => 'Read the student protection policy';
+
+  @override
+  String get legalSafetyS0Title => 'Introduction';
+
+  @override
+  String get legalSafetyS0Body =>
+      'Halqa puts student safety first and aims to provide a digital learning environment that encourages cooperation, respect and knowledge sharing, and limits opportunities for abuse, exploitation or inappropriate contact.\nThis policy applies to all students, users, moderators and administrators.';
+
+  @override
+  String get legalSafetyS1Title => 'Article 1: Student protection principles';
+
+  @override
+  String get legalSafetyS1Body =>
+      '- Respect the dignity and rights of all students.\n- Protect privacy and personal data.\n- Prevent bullying, abuse, harassment and exploitation.\n- Provide clear ways to report and ask for help.\n- Take risks and reports seriously.\n- Consider differences in age, ability and learning needs.\n- Do not use the platform for personal contact outside learning goals.';
+
+  @override
+  String get legalSafetyS2Title =>
+      'Article 2: Separating male and female students';
+
+  @override
+  String get legalSafetyS2Body =>
+      '- Students select their gender as part of the required registration details.\n- This information is used internally to organize matches.\n- Matches for male students are separate from matches for female students.\n- Mixed matches or exchanges are not allowed.\n- Separation applies to search, match results, participant selection and sessions.\n- Gender is not shown on the public profile.\n- Corrections to sensitive data go through a suitable verification process, not a casual edit of the public profile.';
+
+  @override
+  String get legalSafetyS3Title => 'Article 3: Age compatibility';
+
+  @override
+  String get legalSafetyS3Body =>
+      '- The age difference between exchange partners must not exceed 24 calendar months.\n- Age is calculated from the registered date of birth.\n- The same grade is given priority.\n- Matching may include adjacent grades within the same stage when eligibility conditions are met.\n- There is no automatic matching across different school stages.\n- The age rule is never waived because of high skill similarity.\n- Other students never see dates of birth or exact ages.';
+
+  @override
+  String get legalSafetyS4Title => 'Article 4: Prohibited behavior';
+
+  @override
+  String get legalSafetyS4Body =>
+      '- Bullying, mockery or abuse of any kind.\n- Asking for personal data, photos or contact details outside the platform.\n- Trying to move conversations or sessions outside the platform.\n- Arranging in-person meetings; sessions take place online inside the platform only.\n- Asking for money or gifts in return for teaching.';
+
+  @override
+  String get legalSafetyS5Title => 'Article 5: Reporting and handling';
+
+  @override
+  String get legalSafetyS5Body =>
+      '- Students can report any worrying behavior from a session, a profile or a request.\n- Platform moderators review reports confidentially and seriously.\n- An account under review may be temporarily restricted.\n- Action is taken according to the severity of the violation and may include suspending the account.';
+
+  @override
+  String get legalSessionsTitle => 'Sessions and skill exchange policy';
+
+  @override
+  String get legalSessionsHeroTitle =>
+      'Sessions and skill exchange policy — Halqa';
+
+  @override
+  String get legalSessionsSummary =>
+      'This policy organizes skill exchange requests, the teach-first principle, online sessions, attendance and ratings.';
+
+  @override
+  String get legalSessionsDescription =>
+      'Learn about free exchange rules, session length, attendance and ratings.';
+
+  @override
+  String get legalSessionsRead => 'Read the sessions policy';
+
+  @override
+  String get legalSessionsS0Title => 'Introduction';
+
+  @override
+  String get legalSessionsS0Body =>
+      'Halqa is built on peer learning: each student offers a skill or knowledge they can share in return for learning another skill they want.\nThis policy organizes requests, sessions, ratings and integrity, and makes every participant\'s commitments clear.';
+
+  @override
+  String get legalSessionsS1Title => 'Article 1: Free exchange';
+
+  @override
+  String get legalSessionsS1Body =>
+      '- All skill exchanges on Halqa are completely free.\n- Asking for or offering money in return for teaching is not allowed.\n- Commercial services or paid offers through exchanges are prohibited.\n- Points, badges and stars have no monetary value and give no right to money.\n- Exchanges are based on mutual learning benefit.';
+
+  @override
+  String get legalSessionsS2Title => 'Article 2: Skills and subjects';
+
+  @override
+  String get legalSessionsS2Body =>
+      '- Students can add a skill they master and can teach.\n- Students can choose another skill they want to learn.\n- The skill level and the topics it covers must be specified.\n- The skill must suit the participants\' age and level.\n- New skills may be reviewed before they appear in match results.\n- Misleading information about a skill or mastery level is not allowed.\n- What each party will offer must be clear before a request is sent.';
+
+  @override
+  String get legalSessionsS3Title => 'Article 3: Exchange eligibility';
+
+  @override
+  String get legalSessionsS3Body =>
+      '> A match is created only when these conditions are met:\n- The required eligibility and verification checks are passed.\n- Both parties are compatible in gender.\n- The age difference between them does not exceed 24 calendar months.\n- Stage and grade are compatible under the matching rules.\n- The offered and requested skills are clear.\n- No restriction prevents either party from taking part.\n> Eligibility is checked before matches are shown or requests are confirmed.';
+
+  @override
+  String get legalSessionsS4Title => 'Article 4: Type of exchange';
+
+  @override
+  String get legalSessionsS4Body =>
+      '- Exchanges are one-to-one only: one student with one student, no groups.\n- The student who sends the request teaches their skill first, then the other party teaches theirs.\n- Sessions are online inside the platform only, with no in-person meetings.';
+
+  @override
+  String get legalSessionsS5Title => 'Article 5: Requests and appointments';
+
+  @override
+  String get legalSessionsS5Body =>
+      '- A request states the skill the sender teaches and the skill they want to learn.\n- A request has one appointment with a future date and start time, and every session lasts a fixed 60 minutes.\n- An optional message can be attached to the request.\n- The recipient either accepts the exchange and the appointment together, or declines the whole request with a reason.';
+
+  @override
+  String get legalSessionsS6Title => 'Article 6: Attendance and ratings';
+
+  @override
+  String get legalSessionsS6Body =>
+      '- Both parties commit to attending at the scheduled time.\n- Rating after the session is required for both parties.\n- A rating is shown only after both parties have submitted theirs.\n- Ratings must be honest, respectful and about the session only.';
 }

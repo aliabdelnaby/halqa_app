@@ -1,0 +1,81 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import 'package:halqa_app/app/app.dart';
+import 'package:halqa_app/app/app_providers.dart';
+import 'package:halqa_app/features/auth/data/mock_auth_repository.dart';
+import 'package:halqa_app/features/onboarding/data/local_onboarding_repository.dart';
+import 'package:halqa_app/features/settings/data/local_settings_repository.dart';
+import 'package:halqa_app/shared/widgets/app_primary_button.dart';
+
+Future<void> _tapPrimary(WidgetTester tester) async {
+  await tester.ensureVisible(find.byType(AppPrimaryButton));
+  await tester.tap(find.byType(AppPrimaryButton));
+  await tester.pumpAndSettle();
+}
+
+void main() {
+  testWidgets(
+    'الاستعادة كاملة: الدخول ← الوسيلة ← الرمز ← كلمة جديدة ← النجاح',
+    (tester) async {
+      tester.view.physicalSize = const Size(390, 844);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      SharedPreferences.setMockInitialValues({'onboarding_seen': true});
+      final prefs = await SharedPreferences.getInstance();
+      await tester.pumpWidget(
+        AppProviders(
+          settingsRepository: LocalSettingsRepository(prefs),
+          onboardingRepository: LocalOnboardingRepository(prefs),
+          authRepository: const MockAuthRepository(delay: Duration.zero),
+          child: const MyApp(),
+        ),
+      );
+      await tester.pump(const Duration(seconds: 3));
+      await tester.pumpAndSettle();
+
+      // البوابة ← الدخول ← «نسيت».
+      await tester.tap(find.text('تسجيل الدخول').last);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('نسيت اسم المستخدم أو كلمة المرور؟'));
+      await tester.pumpAndSettle();
+      expect(find.text('استعادة الحساب'), findsOneWidget);
+
+      // رقم بصيغة خاطئة يُرفض، والصحيح يرسل الرمز.
+      await tester.enterText(find.byType(TextFormField), '412345678');
+      await _tapPrimary(tester);
+      expect(find.text('أدخل رقم جوال صحيحًا'), findsOneWidget);
+      await tester.enterText(find.byType(TextFormField), '512345678');
+      await _tapPrimary(tester);
+      expect(find.text('أدخل رمز الاستعادة'), findsOneWidget);
+
+      // اكتمال الخانات الست يتحقق تلقائياً.
+      await tester.enterText(find.byType(TextField), '735294');
+      await tester.pumpAndSettle();
+      expect(find.text('تعيين كلمة مرور جديدة'), findsOneWidget);
+
+      // كلمة ضعيفة ثم عدم تطابق ثم صحيحة.
+      final fields = find.byType(TextFormField);
+      await tester.enterText(fields.first, 'abcdefgh');
+      await tester.enterText(fields.last, 'abcdefgh');
+      await _tapPrimary(tester);
+      expect(
+        find.text('8 أحرف على الأقل وتتضمن حروفًا وأرقامًا.'),
+        findsNWidgets(2),
+      );
+      await tester.enterText(fields.first, 'abcd1234');
+      await tester.enterText(fields.last, 'abcd12345');
+      await _tapPrimary(tester);
+      expect(find.text('كلمتا المرور غير متطابقتين'), findsOneWidget);
+      await tester.enterText(fields.last, 'abcd1234');
+      await _tapPrimary(tester);
+
+      expect(find.text('تم تحديث بيانات حسابك بنجاح'), findsOneWidget);
+      expect(find.byIcon(Icons.arrow_back), findsNothing);
+
+      await _tapPrimary(tester);
+      expect(find.text('مرحبًا بعودتك!'), findsOneWidget);
+    },
+  );
+}

@@ -1,17 +1,22 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/theme/app_spacing.dart';
-import '../../../core/utils/l10n_extension.dart';
 
-/// «ليس لديك حساب؟ إنشاء حساب جديد» أسفل نموذج الدخول.
-class LoginRegisterPrompt extends StatelessWidget {
-  const LoginRegisterPrompt({super.key, required this.onRegister});
+/// سؤال ورابط بجانبه أسفل النماذج: «ليس لديك حساب؟ إنشاء حساب جديد».
+class AuthPromptLink extends StatelessWidget {
+  const AuthPromptLink({
+    super.key,
+    required this.question,
+    required this.actionLabel,
+    required this.onPressed,
+  });
 
-  final VoidCallback onRegister;
+  final String question;
+  final String actionLabel;
+  final VoidCallback onPressed;
 
   @override
   Widget build(BuildContext context) {
-    final l10n = context.l10n;
     final colors = Theme.of(context).colorScheme;
     final text = Theme.of(context).textTheme;
     // Wrap حتى ينزل الرابط لسطر جديد إن ضاق العرض بدل التجاوز.
@@ -21,17 +26,17 @@ class LoginRegisterPrompt extends StatelessWidget {
       spacing: AppSpacing.xs,
       children: [
         Text(
-          l10n.loginNoAccount,
+          question,
           style: text.bodyMedium?.copyWith(color: colors.onSurfaceVariant),
         ),
         TextButton(
-          onPressed: onRegister,
+          onPressed: onPressed,
           style: TextButton.styleFrom(
             foregroundColor: colors.secondary,
             visualDensity: VisualDensity.compact,
             padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xs),
           ),
-          child: Text(l10n.loginCreateAccountLink, style: text.labelLarge),
+          child: Text(actionLabel, style: text.labelLarge),
         ),
       ],
     );

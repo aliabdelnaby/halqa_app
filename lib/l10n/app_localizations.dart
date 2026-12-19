@@ -454,6 +454,1152 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'هذه الصفحة قيد الإنشاء'**
   String get comingSoon;
+
+  /// عنوان الشريط في صفحة استعادة الحساب
+  ///
+  /// In ar, this message translates to:
+  /// **'استعادة الحساب'**
+  String get recoverAccountTitle;
+
+  /// عنوان البطاقة الملونة في صفحة الاستعادة
+  ///
+  /// In ar, this message translates to:
+  /// **'استعادة مباشرة وآمنة'**
+  String get recoverAccountCardTitle;
+
+  /// نص البطاقة الملونة في صفحة الاستعادة
+  ///
+  /// In ar, this message translates to:
+  /// **'استعد اسم المستخدم أو كلمة المرور عبر وسيلة التواصل الموثقة مسبقًا بحسابك.'**
+  String get recoverAccountCardBody;
+
+  /// تبويب الاستعادة بالجوال
+  ///
+  /// In ar, this message translates to:
+  /// **'الاستعادة برقم الجوال'**
+  String get recoveryByPhone;
+
+  /// تبويب الاستعادة بالبريد
+  ///
+  /// In ar, this message translates to:
+  /// **'الاستعادة بالبريد الإلكتروني'**
+  String get recoveryByEmail;
+
+  /// عنوان حقل الجوال في الاستعادة
+  ///
+  /// In ar, this message translates to:
+  /// **'رقم الجوال الموثق بالحساب'**
+  String get recoveryPhoneLabel;
+
+  /// خطأ رقم الجوال
+  ///
+  /// In ar, this message translates to:
+  /// **'أدخل رقم جوال صحيحًا'**
+  String get recoveryPhoneInvalid;
+
+  /// عنوان حقل البريد في الاستعادة
+  ///
+  /// In ar, this message translates to:
+  /// **'البريد الإلكتروني الموثق بالحساب'**
+  String get recoveryEmailLabel;
+
+  /// تلميح حقل البريد (لا يُترجم)
+  ///
+  /// In ar, this message translates to:
+  /// **'name@example.com'**
+  String get recoveryEmailHint;
+
+  /// خطأ صيغة البريد
+  ///
+  /// In ar, this message translates to:
+  /// **'أدخل بريدًا إلكترونيًا صحيحًا'**
+  String get recoveryEmailInvalid;
+
+  /// زر إرسال رمز الاستعادة
+  ///
+  /// In ar, this message translates to:
+  /// **'متابعة وإرسال رمز التحقق'**
+  String get recoverySendCode;
+
+  /// ملاحظة أسفل صفحة الاستعادة
+  ///
+  /// In ar, this message translates to:
+  /// **'حفاظًا على الخصوصية، لا نكشف وجود الحساب قبل التحقق من الرمز.'**
+  String get recoverAccountFooter;
+
+  /// عنوان الشريط في صفحة الرمز
+  ///
+  /// In ar, this message translates to:
+  /// **'التحقق من رمز الاستعادة'**
+  String get recoveryOtpScreenTitle;
+
+  /// عنوان بطاقة الرمز
+  ///
+  /// In ar, this message translates to:
+  /// **'أدخل رمز الاستعادة'**
+  String get recoveryOtpTitle;
+
+  /// وصف بطاقة الرمز
+  ///
+  /// In ar, this message translates to:
+  /// **'أدخل الرمز المرسل إلى وسيلتك الموثقة للمتابعة.'**
+  String get recoveryOtpSubtitle;
+
+  /// زر التحقق من الرمز
+  ///
+  /// In ar, this message translates to:
+  /// **'تحقق ومتابعة'**
+  String get recoveryVerify;
+
+  /// رابط الرجوع لاختيار الوسيلة
+  ///
+  /// In ar, this message translates to:
+  /// **'تغيير وسيلة الاستعادة'**
+  String get recoveryChangeMethod;
+
+  /// رابط إعادة إرسال الرمز
+  ///
+  /// In ar, this message translates to:
+  /// **'إعادة إرسال الرمز'**
+  String get recoveryResendCode;
+
+  /// رسالة بعد إعادة إرسال الرمز
+  ///
+  /// In ar, this message translates to:
+  /// **'تم إرسال رمز جديد'**
+  String get recoveryCodeResent;
+
+  /// خطأ رمز التحقق
+  ///
+  /// In ar, this message translates to:
+  /// **'الرمز غير صحيح أو انتهت صلاحيته'**
+  String get recoveryInvalidCode;
+
+  /// ملاحظة أسفل صفحة الرمز
+  ///
+  /// In ar, this message translates to:
+  /// **'محاولات التحقق ومدة الصلاحية محدودة وفق إعدادات الأمان.'**
+  String get recoveryOtpFooter;
+
+  /// عنوان الشريط في صفحة كلمة المرور الجديدة
+  ///
+  /// In ar, this message translates to:
+  /// **'إعادة تعيين كلمة المرور'**
+  String get resetPasswordScreenTitle;
+
+  /// عنوان بطاقة كلمة المرور الجديدة
+  ///
+  /// In ar, this message translates to:
+  /// **'تعيين كلمة مرور جديدة'**
+  String get resetPasswordTitle;
+
+  /// حقل كلمة المرور الجديدة
+  ///
+  /// In ar, this message translates to:
+  /// **'كلمة المرور الجديدة'**
+  String get newPasswordLabel;
+
+  /// حقل تأكيد كلمة المرور
+  ///
+  /// In ar, this message translates to:
+  /// **'تأكيد كلمة المرور الجديدة'**
+  String get confirmPasswordLabel;
+
+  /// شرط كلمة المرور، ويظهر خطأً إن لم يتحقق
+  ///
+  /// In ar, this message translates to:
+  /// **'8 أحرف على الأقل وتتضمن حروفًا وأرقامًا.'**
+  String get passwordRule;
+
+  /// خطأ عدم تطابق التأكيد
+  ///
+  /// In ar, this message translates to:
+  /// **'كلمتا المرور غير متطابقتين'**
+  String get passwordsDoNotMatch;
+
+  /// زر حفظ كلمة المرور الجديدة
+  ///
+  /// In ar, this message translates to:
+  /// **'حفظ كلمة المرور الجديدة'**
+  String get resetPasswordSave;
+
+  /// ملاحظة أسفل صفحة كلمة المرور الجديدة
+  ///
+  /// In ar, this message translates to:
+  /// **'سيتم إشعار وسيلتك الموثقة وإنهاء الجلسات النشطة الأخرى عند التحديث.'**
+  String get resetPasswordFooter;
+
+  /// عنوان الشريط في صفحة النجاح
+  ///
+  /// In ar, this message translates to:
+  /// **'تمت الاستعادة بنجاح'**
+  String get recoverySuccessScreenTitle;
+
+  /// عنوان صفحة النجاح
+  ///
+  /// In ar, this message translates to:
+  /// **'تم تحديث بيانات حسابك بنجاح'**
+  String get recoverySuccessTitle;
+
+  /// وصف صفحة النجاح
+  ///
+  /// In ar, this message translates to:
+  /// **'تم إرسال إشعار تأكيد إلى وسيلة التواصل الموثقة. يمكنك الآن تسجيل الدخول باستخدام كلمة المرور الجديدة.'**
+  String get recoverySuccessBody;
+
+  /// زر العودة لشاشة الدخول
+  ///
+  /// In ar, this message translates to:
+  /// **'العودة إلى تسجيل الدخول'**
+  String get backToLogin;
+
+  /// ملاحظة أسفل صفحة النجاح
+  ///
+  /// In ar, this message translates to:
+  /// **'حماية حسابك أولوية دائمة في منصة حلقة.'**
+  String get recoverySuccessFooter;
+
+  /// عنوان شاشة إنشاء الحساب
+  ///
+  /// In ar, this message translates to:
+  /// **'إنشاء حساب جديد'**
+  String get registerTitle;
+
+  /// وصف شاشة إنشاء الحساب
+  ///
+  /// In ar, this message translates to:
+  /// **'أنشئ حسابك وابدأ رحلتك في التعلم وتبادل المهارات.'**
+  String get registerSubtitle;
+
+  /// عنوان قسم اسم المستخدم وكلمة المرور
+  ///
+  /// In ar, this message translates to:
+  /// **'بيانات الحساب'**
+  String get registerAccountSection;
+
+  /// تلميح اسم المستخدم في التسجيل
+  ///
+  /// In ar, this message translates to:
+  /// **'مثال: reem_learn'**
+  String get registerUsernameHint;
+
+  /// شرح شرط اسم المستخدم تحت الحقل
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر اسم مستخدم باللغة الإنجليزية والأرقام بدون مسافات.'**
+  String get usernameRule;
+
+  /// خطأ صيغة اسم المستخدم
+  ///
+  /// In ar, this message translates to:
+  /// **'من 3 إلى 20 حرفًا إنجليزيًا أو رقمًا أو _ بدون مسافات'**
+  String get usernameInvalid;
+
+  /// خطأ اسم مستخدم مستخدم سابقًا
+  ///
+  /// In ar, this message translates to:
+  /// **'اسم المستخدم محجوز، جرّب اسمًا آخر'**
+  String get usernameTaken;
+
+  /// حقل تأكيد كلمة المرور في التسجيل
+  ///
+  /// In ar, this message translates to:
+  /// **'تأكيد كلمة المرور'**
+  String get confirmPasswordShortLabel;
+
+  /// عنوان قسم وسيلة التحقق
+  ///
+  /// In ar, this message translates to:
+  /// **'طريقة التحقق من الحساب'**
+  String get registerVerificationSection;
+
+  /// تبويب وعنوان حقل الجوال في التسجيل
+  ///
+  /// In ar, this message translates to:
+  /// **'رقم الجوال'**
+  String get contactByPhone;
+
+  /// تبويب وعنوان حقل البريد في التسجيل
+  ///
+  /// In ar, this message translates to:
+  /// **'البريد الإلكتروني'**
+  String get contactByEmail;
+
+  /// ملاحظة تحت حقل وسيلة التواصل
+  ///
+  /// In ar, this message translates to:
+  /// **'يُستخدم للتحقق واستعادة الحساب فقط ولا يظهر للطلاب.'**
+  String get contactUsageNote;
+
+  /// عنوان قسم الجنس
+  ///
+  /// In ar, this message translates to:
+  /// **'الجنس'**
+  String get genderSection;
+
+  /// وسم سرية الجنس
+  ///
+  /// In ar, this message translates to:
+  /// **'سري • للفصل في المطابقة'**
+  String get genderPrivacyTag;
+
+  /// خيار ذكر
+  ///
+  /// In ar, this message translates to:
+  /// **'ذكر'**
+  String get genderMale;
+
+  /// خيار أنثى
+  ///
+  /// In ar, this message translates to:
+  /// **'أنثى'**
+  String get genderFemale;
+
+  /// ملاحظة تحت اختيار الجنس
+  ///
+  /// In ar, this message translates to:
+  /// **'يُستخدم لتعيين مجموعة المطابقة المنفصلة ولا يظهر في الملف العام ولا يمكن تغييره من الملف الشخصي.'**
+  String get genderNote;
+
+  /// خطأ عدم اختيار الجنس
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر الجنس للمتابعة'**
+  String get genderRequired;
+
+  /// زر إنشاء الحساب
+  ///
+  /// In ar, this message translates to:
+  /// **'إرسال رمز التحقق والمتابعة'**
+  String get registerSubmit;
+
+  /// سؤال أسفل نموذج التسجيل
+  ///
+  /// In ar, this message translates to:
+  /// **'لديك حساب بالفعل؟'**
+  String get registerHaveAccount;
+
+  /// ملاحظة أسفل شاشة التسجيل
+  ///
+  /// In ar, this message translates to:
+  /// **'الخطوة التالية: تأكيد رمز OTP ثم إكمال الملف التعليمي'**
+  String get registerFooter;
+
+  /// عنوان شريط صفحة رمز التسجيل
+  ///
+  /// In ar, this message translates to:
+  /// **'التحقق من الحساب'**
+  String get verifyAccountScreenTitle;
+
+  /// عنوان بطاقة رمز التسجيل
+  ///
+  /// In ar, this message translates to:
+  /// **'تحقق من حسابك'**
+  String get verifyAccountTitle;
+
+  /// وصف بطاقة رمز التسجيل
+  ///
+  /// In ar, this message translates to:
+  /// **'أرسلنا رمز التحقق إلى وسيلة التواصل التي اخترتها. أدخل الرمز لإكمال العملية.'**
+  String get verifyAccountSubtitle;
+
+  /// زر تأكيد رمز التسجيل
+  ///
+  /// In ar, this message translates to:
+  /// **'تأكيد رمز التحقق'**
+  String get verifyAccountConfirm;
+
+  /// نص بجانب رابط إعادة الإرسال
+  ///
+  /// In ar, this message translates to:
+  /// **'إعادة الإرسال متاحة خلال مهلة الانتظار'**
+  String get resendAvailableNote;
+
+  /// رابط الرجوع لتغيير وسيلة التواصل
+  ///
+  /// In ar, this message translates to:
+  /// **'تغيير رقم الجوال أو البريد الإلكتروني'**
+  String get changeContactLink;
+
+  /// ملاحظة أسفل صفحة رمز التسجيل
+  ///
+  /// In ar, this message translates to:
+  /// **'صلاحية الرمز وحدود المحاولات تخضع لإعدادات الأمان القابلة للتهيئة.'**
+  String get verifyAccountFooter;
+
+  /// عنوان شريط صفحة نجاح التحقق
+  ///
+  /// In ar, this message translates to:
+  /// **'نجاح التحقق'**
+  String get contactVerifiedScreenTitle;
+
+  /// عنوان صفحة نجاح التحقق
+  ///
+  /// In ar, this message translates to:
+  /// **'تم التحقق من وسيلة التواصل بنجاح'**
+  String get contactVerifiedTitle;
+
+  /// وصف صفحة نجاح التحقق
+  ///
+  /// In ar, this message translates to:
+  /// **'أصبحت وسيلة التواصل موثقة وآمنة لحسابك. أكمل الآن ملفك التعليمي لتحديد مرحلتك وصفك.'**
+  String get contactVerifiedBody;
+
+  /// زر الانتقال للملف التعليمي
+  ///
+  /// In ar, this message translates to:
+  /// **'إكمال الملف التعليمي'**
+  String get completeProfileButton;
+
+  /// ملاحظة أسفل صفحة نجاح التحقق
+  ///
+  /// In ar, this message translates to:
+  /// **'الخطوة التالية: تحديد المرحلة والصف وتاريخ الميلاد.'**
+  String get contactVerifiedFooter;
+
+  /// عنوان شريط صفحة الملف التعليمي
+  ///
+  /// In ar, this message translates to:
+  /// **'أكمل ملفك التعليمي'**
+  String get profileScreenTitle;
+
+  /// نص بطاقة التنبيه في الملف التعليمي
+  ///
+  /// In ar, this message translates to:
+  /// **'نطلب تاريخ الميلاد والمرحلة والصف لتطبيق التوافق العمري (بحد أقصى 24 شهرًا) والتوافق الدراسي في المطابقة.'**
+  String get profileNoteBody;
+
+  /// الجملة العريضة في بطاقة التنبيه
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يُعرض تاريخ ميلادك أو عمرك الدقيق للآخرين أبدًا.'**
+  String get profileNoteEmphasis;
+
+  /// عنوان بطاقة الملف التعليمي
+  ///
+  /// In ar, this message translates to:
+  /// **'البيانات الأساسية والأهلية'**
+  String get profileSectionTitle;
+
+  /// حقل الاسم الظاهر
+  ///
+  /// In ar, this message translates to:
+  /// **'اسم الطالب أو الاسم المعتمد للعرض'**
+  String get displayNameLabel;
+
+  /// تلميح الاسم الظاهر
+  ///
+  /// In ar, this message translates to:
+  /// **'مثال: ريم الشهري'**
+  String get displayNameHint;
+
+  /// خطأ الاسم الفارغ
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب الاسم الذي يظهر للطلاب'**
+  String get displayNameRequired;
+
+  /// حقل تاريخ الميلاد
+  ///
+  /// In ar, this message translates to:
+  /// **'تاريخ الميلاد'**
+  String get birthDateLabel;
+
+  /// تلميح تاريخ الميلاد
+  ///
+  /// In ar, this message translates to:
+  /// **'يوم/شهر/سنة'**
+  String get birthDateHint;
+
+  /// وسم سرية تاريخ الميلاد
+  ///
+  /// In ar, this message translates to:
+  /// **'سري • لا يظهر علنًا'**
+  String get birthDatePrivacyTag;
+
+  /// خطأ تاريخ الميلاد الفارغ
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر تاريخ الميلاد'**
+  String get birthDateRequired;
+
+  /// حقل المرحلة
+  ///
+  /// In ar, this message translates to:
+  /// **'المرحلة الدراسية'**
+  String get stageLabel;
+
+  /// تلميح المرحلة
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر المرحلة'**
+  String get stageHint;
+
+  /// حقل الصف
+  ///
+  /// In ar, this message translates to:
+  /// **'الصف الدراسي'**
+  String get gradeLabel;
+
+  /// تلميح الصف
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر الصف'**
+  String get gradeHint;
+
+  /// خطأ عام لحقل اختيار مطلوب
+  ///
+  /// In ar, this message translates to:
+  /// **'مطلوب'**
+  String get fieldRequired;
+
+  /// اسم المرحلة الابتدائية
+  ///
+  /// In ar, this message translates to:
+  /// **'المرحلة الابتدائية'**
+  String get stagePrimary;
+
+  /// اسم المرحلة المتوسطة
+  ///
+  /// In ar, this message translates to:
+  /// **'المرحلة المتوسطة'**
+  String get stageIntermediate;
+
+  /// اسم المرحلة الثانوية
+  ///
+  /// In ar, this message translates to:
+  /// **'المرحلة الثانوية'**
+  String get stageSecondary;
+
+  /// وصف قصير يلي رقم الصف
+  ///
+  /// In ar, this message translates to:
+  /// **'ابتدائي'**
+  String get stageShortPrimary;
+
+  /// وصف قصير يلي رقم الصف
+  ///
+  /// In ar, this message translates to:
+  /// **'متوسط'**
+  String get stageShortIntermediate;
+
+  /// وصف قصير يلي رقم الصف
+  ///
+  /// In ar, this message translates to:
+  /// **'ثانوي'**
+  String get stageShortSecondary;
+
+  /// اسم الصف: الترتيب ثم المرحلة، مثل «الثاني ثانوي»
+  ///
+  /// In ar, this message translates to:
+  /// **'{number, select, 1{الأول} 2{الثاني} 3{الثالث} 4{الرابع} 5{الخامس} 6{السادس} other{-}} {stage}'**
+  String gradeName(String number, String stage);
+
+  /// حقل الفصل
+  ///
+  /// In ar, this message translates to:
+  /// **'الفصل (عند الحاجة)'**
+  String get classSectionLabel;
+
+  /// تلميح الفصل
+  ///
+  /// In ar, this message translates to:
+  /// **'مثال: أ (اختياري)'**
+  String get classSectionHint;
+
+  /// حقل المدرسة
+  ///
+  /// In ar, this message translates to:
+  /// **'المدرسة'**
+  String get schoolLabel;
+
+  /// تلميح المدرسة
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب اسم مدرستك (اختياري)'**
+  String get schoolHint;
+
+  /// وسم الحقل الاختياري
+  ///
+  /// In ar, this message translates to:
+  /// **'اختياري'**
+  String get optionalTag;
+
+  /// زر حفظ الملف التعليمي
+  ///
+  /// In ar, this message translates to:
+  /// **'حفظ ومتابعة التحقق والأهلية'**
+  String get profileSave;
+
+  /// عنوان صفحة الموافقات وبطاقتها
+  ///
+  /// In ar, this message translates to:
+  /// **'الشروط والأحكام والموافقات'**
+  String get consentsScreenTitle;
+
+  /// نص البطاقة الملونة في صفحة الموافقات
+  ///
+  /// In ar, this message translates to:
+  /// **'مرحبًا بك في منصة حلقة. يرجى الاطلاع على الوثائق التالية وقراءة الشروط والسياسات، ثم استكمال الموافقات المطلوبة للمتابعة.'**
+  String get consentsHeroBody;
+
+  /// تعريف المنصة في صفحة الموافقات
+  ///
+  /// In ar, this message translates to:
+  /// **'حلقة منصة تعليمية مستقلة تتيح لطلاب المدارس من مختلف المراحل تبادل المهارات والمعرفة مجانًا، من خلال التعلم التعاوني والمطابقة الذكية.'**
+  String get consentsAboutNote;
+
+  /// عنوان قائمة الوثائق
+  ///
+  /// In ar, this message translates to:
+  /// **'الوثائق والسياسات'**
+  String get legalDocumentsTitle;
+
+  /// عنوان بطاقة الموافقات
+  ///
+  /// In ar, this message translates to:
+  /// **'الإقرارات والموافقات'**
+  String get consentsSectionTitle;
+
+  /// وسم الموافقة الإلزامية
+  ///
+  /// In ar, this message translates to:
+  /// **'إلزامي'**
+  String get consentRequired;
+
+  /// شارة موافقة ولي الأمر
+  ///
+  /// In ar, this message translates to:
+  /// **'موافقة ولي الأمر'**
+  String get guardianConsentBadge;
+
+  /// نص موافقة ولي الأمر
+  ///
+  /// In ar, this message translates to:
+  /// **'أقر أنا ولي أمر الطالب بأنني اطلعت على الشروط والأحكام وسياسة الخصوصية وسياسات حماية الطلاب والجلسات، وأوافق على مشاركة الطالب في منصة حلقة وفق البنود الموضحة.'**
+  String get guardianConsentText;
+
+  /// شارة إقرار الطالب
+  ///
+  /// In ar, this message translates to:
+  /// **'إقرار الطالب'**
+  String get studentConsentBadge;
+
+  /// نص إقرار الطالب
+  ///
+  /// In ar, this message translates to:
+  /// **'أتعهد أنا الطالب باستخدام منصة حلقة للأغراض التعليمية، واحترام الآخرين، والمحافظة على الخصوصية، والالتزام بقواعد السلوك والتبادل المعرفي.'**
+  String get studentConsentText;
+
+  /// زر الموافقة وإنهاء التسجيل
+  ///
+  /// In ar, this message translates to:
+  /// **'أوافق وأتابع'**
+  String get consentsAccept;
+
+  /// عنوان صفحة نجاح التسجيل
+  ///
+  /// In ar, this message translates to:
+  /// **'تم التسجيل بنجاح!'**
+  String get registrationSuccessTitle;
+
+  /// ترحيب صفحة نجاح التسجيل
+  ///
+  /// In ar, this message translates to:
+  /// **'مرحبًا بك في حلقة'**
+  String get registrationWelcome;
+
+  /// وصف صفحة نجاح التسجيل
+  ///
+  /// In ar, this message translates to:
+  /// **'أصبحت الآن جزءًا من مجتمع يتبادل المعرفة والمهارات. تعلّم مهارة جديدة، وشارك ما تتقنه مع الآخرين.'**
+  String get registrationSuccessBody;
+
+  /// سطر الحساب في بطاقة النجاح
+  ///
+  /// In ar, this message translates to:
+  /// **'تم إنشاء حسابك بنجاح'**
+  String get registrationAccountCreated;
+
+  /// سطر الموافقات في بطاقة النجاح
+  ///
+  /// In ar, this message translates to:
+  /// **'تم تسجيل موافقاتك'**
+  String get registrationConsentsSaved;
+
+  /// زر صفحة نجاح التسجيل
+  ///
+  /// In ar, this message translates to:
+  /// **'ابدأ رحلتك'**
+  String get startJourney;
+
+  /// شارة رأس الوثيقة
+  ///
+  /// In ar, this message translates to:
+  /// **'مسودة للمراجعة والاعتماد'**
+  String get legalDraftBadge;
+
+  /// كلمة تسبق رقم النسخة
+  ///
+  /// In ar, this message translates to:
+  /// **'مسودة'**
+  String get legalDraftWord;
+
+  /// تاريخ آخر تحديث في رأس الوثيقة
+  ///
+  /// In ar, this message translates to:
+  /// **'آخر تحديث: يحدد قبل الإطلاق الرسمي'**
+  String get legalLastUpdated;
+
+  /// وصف النسخة في رأس الوثيقة
+  ///
+  /// In ar, this message translates to:
+  /// **'نسخة استرشادية'**
+  String get legalGuidanceCopy;
+
+  /// اسم وثيقة الشروط (الشريط والقائمة)
+  ///
+  /// In ar, this message translates to:
+  /// **'شروط وأحكام الاستخدام'**
+  String get legalTermsTitle;
+
+  /// عنوان رأس وثيقة الشروط
+  ///
+  /// In ar, this message translates to:
+  /// **'شروط وأحكام استخدام منصة حلقة | Halqa'**
+  String get legalTermsHeroTitle;
+
+  /// ملخص وثيقة الشروط
+  ///
+  /// In ar, this message translates to:
+  /// **'تنظم هذه الوثيقة قواعد استخدام منصة حلقة، والتبادل المعرفي المجاني، والتوافق العمري والتعليمي، وسلوك الطلاب داخل المنصة.'**
+  String get legalTermsSummary;
+
+  /// وصف وثيقة الشروط في القائمة
+  ///
+  /// In ar, this message translates to:
+  /// **'تعرف على شروط التسجيل وحقوق وواجبات المستخدمين وقواعد استخدام المنصة.'**
+  String get legalTermsDescription;
+
+  /// رابط قراءة الشروط
+  ///
+  /// In ar, this message translates to:
+  /// **'قراءة الشروط والأحكام'**
+  String get legalTermsRead;
+
+  /// الشروط: عنوان القسم
+  ///
+  /// In ar, this message translates to:
+  /// **'مقدمة'**
+  String get legalTermsS0Title;
+
+  /// الشروط: نص القسم. «- » بند، «## » عنوان فرعي، «> » ملاحظة، «**مصطلح:**» عريض
+  ///
+  /// In ar, this message translates to:
+  /// **'مرحبًا بك في منصة حلقة، وهي منصة تعليمية رقمية مستقلة تهدف إلى تعزيز التعلم التعاوني وتبادل المهارات والمعرفة بين طلاب المدارس من مختلف المراحل الدراسية.\nتتيح المنصة لكل طالب فرصة تعليم الآخرين مهارة يتقنها، مقابل تعلم مهارة أخرى يرغب في اكتسابها، دون أي مقابل مالي، وذلك من خلال المطابقة الذكية والجلسات التعليمية المنظمة.\nباستخدام المنصة، يلتزم المستخدم بقراءة الشروط والأحكام والسياسات ذات الصلة، والالتزام بالقواعد المعتمدة فيها.'**
+  String get legalTermsS0Body;
+
+  /// الشروط: عنوان القسم
+  ///
+  /// In ar, this message translates to:
+  /// **'المادة 1: التعريفات'**
+  String get legalTermsS1Title;
+
+  /// الشروط: نص القسم
+  ///
+  /// In ar, this message translates to:
+  /// **'> يقصد بالمصطلحات التالية المعاني الموضحة أمام كل منها:\n- **المنصة:** تطبيق حلقة | Halqa وجميع الخدمات والواجهات المرتبطة به.\n- **الطالب:** المستخدم المسجل الذي يستخدم المنصة لأغراض التعلم وتبادل المهارات.\n- **ولي الأمر:** الشخص المخول بالموافقة على مشاركة الطالب عندما تكون موافقته مطلوبة.\n- **مشرف المنصة:** الشخص المخول بمراجعة البلاغات ومتابعة سلامة الاستخدام.\n- **مدير النظام:** المسؤول عن إدارة إعدادات المنصة وحساباتها وصلاحياتها.\n- **التبادل المعرفي:** عملية تعليم طالب لزميله مهارة يتقنها مقابل تعلم مهارة أخرى.\n- **الجلسة:** لقاء تعليمي إلكتروني منظم داخل المنصة.\n- **المطابقة:** عملية اقتراح طالب متوافق من حيث العمر والمرحلة والجنس والمهارات والاهتمامات.'**
+  String get legalTermsS1Body;
+
+  /// الشروط: عنوان القسم
+  ///
+  /// In ar, this message translates to:
+  /// **'المادة 2: أهداف المنصة وطبيعة الخدمة'**
+  String get legalTermsS2Title;
+
+  /// الشروط: نص القسم
+  ///
+  /// In ar, this message translates to:
+  /// **'- تهدف حلقة إلى توفير بيئة تعليمية تشجع الطلاب على تبادل المعرفة.\n- تساعد المنصة في اكتشاف المهارات والمواهب وتطويرها.\n- تعزز التعلم من الأقران والتعاون والمسؤولية والثقة بالنفس.\n- تمثل المنصة وسيلة مساندة للتعلم، ولا تحل محل المعلم أو المدرسة أو المناهج التعليمية.\n- لا تضمن المنصة تحقيق نتيجة تعليمية محددة، وإنما توفر فرصًا للتعلم والتعاون.'**
+  String get legalTermsS2Body;
+
+  /// الشروط: عنوان القسم
+  ///
+  /// In ar, this message translates to:
+  /// **'المادة 3: الفئات المستهدفة وأهلية الاستخدام'**
+  String get legalTermsS3Title;
+
+  /// الشروط: نص القسم
+  ///
+  /// In ar, this message translates to:
+  /// **'> تستهدف المنصة طلاب المراحل الابتدائية والمتوسطة والثانوية.\n- يسجل الطالب باسم مستخدم وكلمة مرور، ويوثّق وسيلة تواصل واحدة: رقم الجوال أو البريد الإلكتروني.\n- يُطلب تاريخ الميلاد والمرحلة والصف والجنس للاستخدام الداخلي في المطابقة فقط.\n- تُطلب موافقة ولي الأمر وإقرار الطالب قبل البدء في استخدام المنصة.\n- اسم المدرسة اختياري، ولا يُشترط كود مدرسة للتسجيل.'**
+  String get legalTermsS3Body;
+
+  /// الشروط: عنوان القسم
+  ///
+  /// In ar, this message translates to:
+  /// **'المادة 4: الحساب وأمانه'**
+  String get legalTermsS4Title;
+
+  /// الشروط: نص القسم
+  ///
+  /// In ar, this message translates to:
+  /// **'- الطالب مسؤول عن سرية كلمة المرور وعدم مشاركتها مع أي شخص.\n- يجب أن تكون البيانات المدخلة صحيحة ومحدثة.\n- لا يجوز إنشاء أكثر من حساب للطالب الواحد، أو استخدام حساب شخص آخر.\n- يحق للمنصة إيقاف الحساب مؤقتًا أو نهائيًا عند مخالفة الشروط.'**
+  String get legalTermsS4Body;
+
+  /// الشروط: عنوان القسم
+  ///
+  /// In ar, this message translates to:
+  /// **'المادة 5: قواعد السلوك'**
+  String get legalTermsS5Title;
+
+  /// الشروط: نص القسم
+  ///
+  /// In ar, this message translates to:
+  /// **'- الاحترام المتبادل واستخدام لغة لائقة في جميع التفاعلات.\n- عدم مشاركة البيانات الشخصية أو وسائل التواصل الخاصة داخل المنصة.\n- عدم نشر محتوى مسيء أو مضلل أو مخالف للأنظمة.\n- الالتزام بالمواعيد المتفق عليها، وإبلاغ الطرف الآخر عند تعذر الحضور.\n- الإبلاغ عن أي سلوك غير لائق عبر أدوات الإبلاغ في المنصة.'**
+  String get legalTermsS5Body;
+
+  /// الشروط: عنوان القسم
+  ///
+  /// In ar, this message translates to:
+  /// **'المادة 6: تعديل الشروط'**
+  String get legalTermsS6Title;
+
+  /// الشروط: نص القسم
+  ///
+  /// In ar, this message translates to:
+  /// **'- يجوز تحديث هذه الشروط عند الحاجة، ويُشعَر المستخدمون بالتعديلات الجوهرية.\n- استمرار استخدام المنصة بعد التحديث يعني الموافقة على الشروط المعدلة.\n> هذه الوثيقة مسودة استرشادية، وتُعتمد صيغتها النهائية قبل الإطلاق الرسمي.'**
+  String get legalTermsS6Body;
+
+  /// اسم وثيقة الخصوصية
+  ///
+  /// In ar, this message translates to:
+  /// **'سياسة الخصوصية وحماية البيانات'**
+  String get legalPrivacyTitle;
+
+  /// عنوان رأس وثيقة الخصوصية
+  ///
+  /// In ar, this message translates to:
+  /// **'سياسة الخصوصية وحماية البيانات — منصة حلقة'**
+  String get legalPrivacyHeroTitle;
+
+  /// ملخص وثيقة الخصوصية
+  ///
+  /// In ar, this message translates to:
+  /// **'توضح هذه السياسة كيفية جمع البيانات واستخدامها وحمايتها، وصلاحيات الوصول، وحقوق الطلاب وأولياء الأمور.'**
+  String get legalPrivacySummary;
+
+  /// وصف وثيقة الخصوصية في القائمة
+  ///
+  /// In ar, this message translates to:
+  /// **'تعرف على البيانات التي تجمعها المنصة وكيفية استخدامها وحمايتها.'**
+  String get legalPrivacyDescription;
+
+  /// رابط قراءة الخصوصية
+  ///
+  /// In ar, this message translates to:
+  /// **'قراءة سياسة الخصوصية'**
+  String get legalPrivacyRead;
+
+  /// الخصوصية: عنوان القسم
+  ///
+  /// In ar, this message translates to:
+  /// **'مقدمة'**
+  String get legalPrivacyS0Title;
+
+  /// الخصوصية: نص القسم
+  ///
+  /// In ar, this message translates to:
+  /// **'توضح هذه السياسة كيفية تعامل منصة حلقة مع البيانات والمعلومات التي يقدمها المستخدمون أو تنتج عن استخدامهم للمنصة، والأغراض التي تستخدم من أجلها، والجهات المخولة بالوصول إليها، والحقوق المتعلقة بها.\nتهدف السياسة إلى توضيح ممارسات الخصوصية بطريقة مفهومة للطلاب وأولياء الأمور، مع مراعاة أن المنصة مخصصة لفئات عمرية مختلفة.'**
+  String get legalPrivacyS0Body;
+
+  /// الخصوصية: عنوان القسم
+  ///
+  /// In ar, this message translates to:
+  /// **'المادة 1: نطاق السياسة'**
+  String get legalPrivacyS1Title;
+
+  /// الخصوصية: نص القسم
+  ///
+  /// In ar, this message translates to:
+  /// **'- تسري هذه السياسة على الطلاب وأولياء الأمور ومشرفي المنصة ومديري النظام.\n- تشمل عمليات التسجيل والاستخدام والمطابقة والطلبات والجلسات والتقييمات والبلاغات.\n- تطبق السياسة على البيانات التي تتم معالجتها من خلال التطبيق والخدمات المرتبطة به.\n- يجب توضيح أي معالجة إضافية قبل تنفيذها.'**
+  String get legalPrivacyS1Body;
+
+  /// الخصوصية: عنوان القسم
+  ///
+  /// In ar, this message translates to:
+  /// **'المادة 2: أنواع البيانات التي قد تجمعها المنصة'**
+  String get legalPrivacyS2Title;
+
+  /// الخصوصية: نص القسم
+  ///
+  /// In ar, this message translates to:
+  /// **'> قد تشمل البيانات، بحسب الوظائف المستخدمة:\n## أ. بيانات الحساب\n- اسم المستخدم.\n- بيانات تسجيل الدخول.\n- معلومات التحقق المرتبطة بالحساب.\n## ب. بيانات التواصل\n- رقم الجوال إذا اختاره الطالب.\n- البريد الإلكتروني إذا اختاره الطالب.\n- حالة التحقق من وسيلة التواصل.\n> لا يشترط جمع رقم الجوال والبريد معًا.\n## ج. البيانات التعليمية\n- المرحلة الدراسية.\n- الصف الدراسي.\n- الفصل عند الحاجة.\n- اسم المدرسة إذا اختار الطالب تقديمه.\n- الاهتمامات والمقررات والمهارات.\n## د. بيانات المطابقة\n- المهارات التي يستطيع الطالب تعليمها.\n- المهارات التي يرغب في تعلمها.\n- تاريخ الميلاد والجنس، للاستخدام الداخلي في المطابقة فقط.\n## هـ. بيانات الاستخدام\n- طلبات التبادل والجلسات والتقييمات والبلاغات.'**
+  String get legalPrivacyS2Body;
+
+  /// الخصوصية: عنوان القسم
+  ///
+  /// In ar, this message translates to:
+  /// **'المادة 3: استخدام البيانات'**
+  String get legalPrivacyS3Title;
+
+  /// الخصوصية: نص القسم
+  ///
+  /// In ar, this message translates to:
+  /// **'- إنشاء الحساب وتأمينه والتحقق من وسيلة التواصل.\n- اقتراح مطابقات متوافقة في العمر والمرحلة والصف والجنس.\n- تنظيم طلبات التبادل والجلسات والتقييمات.\n- مراجعة البلاغات وحماية سلامة الطلاب.\n> لا تُستخدم البيانات لأغراض تجارية أو إعلانية.'**
+  String get legalPrivacyS3Body;
+
+  /// الخصوصية: عنوان القسم
+  ///
+  /// In ar, this message translates to:
+  /// **'المادة 4: بيانات لا تظهر للآخرين'**
+  String get legalPrivacyS4Title;
+
+  /// الخصوصية: نص القسم
+  ///
+  /// In ar, this message translates to:
+  /// **'> لا يظهر في الملف العام للطالب:\n- تاريخ الميلاد أو العمر الدقيق.\n- الجنس.\n- رقم الجوال أو البريد الإلكتروني.'**
+  String get legalPrivacyS4Body;
+
+  /// الخصوصية: عنوان القسم
+  ///
+  /// In ar, this message translates to:
+  /// **'المادة 5: الوصول إلى البيانات وحمايتها'**
+  String get legalPrivacyS5Title;
+
+  /// الخصوصية: نص القسم
+  ///
+  /// In ar, this message translates to:
+  /// **'- يقتصر الوصول على الجهات المخولة، وبقدر ما تتطلبه مهامها.\n- يطلع مشرف المنصة على البيانات اللازمة لمراجعة البلاغات فقط.\n- لا تُباع البيانات ولا تُشارك مع أي طرف خارجي لأغراض تسويقية.\n- تُحدد مدد الاحتفاظ بالبيانات قبل الإطلاق الرسمي.'**
+  String get legalPrivacyS5Body;
+
+  /// الخصوصية: عنوان القسم
+  ///
+  /// In ar, this message translates to:
+  /// **'المادة 6: حقوق الطالب وولي الأمر'**
+  String get legalPrivacyS6Title;
+
+  /// الخصوصية: نص القسم
+  ///
+  /// In ar, this message translates to:
+  /// **'- الاطلاع على البيانات المسجلة وطلب تصحيحها.\n- طلب حذف الحساب وفق الإجراءات المعتمدة.\n- التواصل مع إدارة المنصة بشأن أي استفسار يتعلق بالخصوصية.'**
+  String get legalPrivacyS6Body;
+
+  /// اسم وثيقة الحماية
+  ///
+  /// In ar, this message translates to:
+  /// **'سياسة حماية الطلاب وسلامة التفاعل'**
+  String get legalSafetyTitle;
+
+  /// عنوان رأس وثيقة الحماية
+  ///
+  /// In ar, this message translates to:
+  /// **'سياسة حماية الطلاب وسلامة التفاعل — منصة حلقة'**
+  String get legalSafetyHeroTitle;
+
+  /// ملخص وثيقة الحماية
+  ///
+  /// In ar, this message translates to:
+  /// **'تحدد هذه السياسة قواعد السلامة، والفصل بين المجموعات، والتوافق العمري، والسلوكيات المقبولة والمحظورة، وآليات الإبلاغ.'**
+  String get legalSafetySummary;
+
+  /// وصف وثيقة الحماية في القائمة
+  ///
+  /// In ar, this message translates to:
+  /// **'تعرف على قواعد السلوك ومنع الإساءة والتنمر وآلية الإبلاغ عن المخالفات.'**
+  String get legalSafetyDescription;
+
+  /// رابط قراءة الحماية
+  ///
+  /// In ar, this message translates to:
+  /// **'قراءة سياسة حماية الطلاب'**
+  String get legalSafetyRead;
+
+  /// الحماية: عنوان القسم
+  ///
+  /// In ar, this message translates to:
+  /// **'مقدمة'**
+  String get legalSafetyS0Title;
+
+  /// الحماية: نص القسم
+  ///
+  /// In ar, this message translates to:
+  /// **'تضع منصة حلقة سلامة الطلاب في مقدمة أولوياتها، وتسعى إلى توفير بيئة تعليمية رقمية تشجع التعاون والاحترام وتبادل المعرفة، وتحد من فرص الإساءة أو الاستغلال أو التواصل غير المناسب.\nتسري هذه السياسة على جميع الطلاب والمستخدمين والمشرفين والمسؤولين.'**
+  String get legalSafetyS0Body;
+
+  /// الحماية: عنوان القسم
+  ///
+  /// In ar, this message translates to:
+  /// **'المادة 1: مبادئ حماية الطلاب'**
+  String get legalSafetyS1Title;
+
+  /// الحماية: نص القسم
+  ///
+  /// In ar, this message translates to:
+  /// **'- احترام كرامة جميع الطلاب وحقوقهم.\n- حماية الخصوصية والبيانات الشخصية.\n- منع التنمر والإساءة والتحرش والاستغلال.\n- توفير وسائل واضحة للإبلاغ وطلب المساعدة.\n- التعامل الجاد مع المخاطر والبلاغات.\n- مراعاة اختلاف الأعمار والقدرات والاحتياجات التعليمية.\n- عدم استخدام المنصة للتواصل الشخصي خارج أهداف التعلم.'**
+  String get legalSafetyS1Body;
+
+  /// الحماية: عنوان القسم
+  ///
+  /// In ar, this message translates to:
+  /// **'المادة 2: الفصل بين الطلاب والطالبات'**
+  String get legalSafetyS2Title;
+
+  /// الحماية: نص القسم
+  ///
+  /// In ar, this message translates to:
+  /// **'- يختار الطالب الجنس ضمن بيانات التسجيل المطلوبة.\n- تستخدم هذه المعلومة داخليًا لتنظيم المطابقات.\n- تكون مطابقات الطلاب الذكور منفصلة عن مطابقات الطالبات.\n- يمنع إنشاء مطابقة أو تبادل مختلط.\n- يجب تطبيق الفصل في البحث ونتائج المطابقة واختيار المشاركين والجلسات.\n- لا يظهر الجنس في الملف العام.\n- يجب معالجة تصحيح البيانات الحساسة وفق آلية تحقق مناسبة، وليس من خلال تغيير عشوائي في الملف العام.'**
+  String get legalSafetyS2Body;
+
+  /// الحماية: عنوان القسم
+  ///
+  /// In ar, this message translates to:
+  /// **'المادة 3: التوافق العمري'**
+  String get legalSafetyS3Title;
+
+  /// الحماية: نص القسم
+  ///
+  /// In ar, this message translates to:
+  /// **'- يجب ألا يتجاوز فرق العمر بين طرفي التبادل 24 شهرًا تقويميًا.\n- يعتمد الحساب على تاريخ الميلاد المسجل.\n- تعطى الأولوية للصف نفسه.\n- يمكن أن تشمل المطابقة الصفوف المتجاورة داخل المرحلة نفسها عند تحقق شروط الأهلية.\n- لا تتم المطابقة التلقائية بين مراحل تعليمية مختلفة.\n- لا يجوز تجاوز شرط العمر بسبب ارتفاع درجة تشابه المهارات.\n- لا تظهر تواريخ الميلاد أو الأعمار الدقيقة للطلاب الآخرين.'**
+  String get legalSafetyS3Body;
+
+  /// الحماية: عنوان القسم
+  ///
+  /// In ar, this message translates to:
+  /// **'المادة 4: السلوكيات المحظورة'**
+  String get legalSafetyS4Title;
+
+  /// الحماية: نص القسم
+  ///
+  /// In ar, this message translates to:
+  /// **'- التنمر أو السخرية أو الإساءة بأي شكل.\n- طلب بيانات شخصية أو صور أو وسائل تواصل خارج المنصة.\n- محاولة نقل التواصل أو الجلسات إلى خارج المنصة.\n- ترتيب لقاءات حضورية، فالجلسات إلكترونية داخل المنصة فقط.\n- طلب مقابل مالي أو هدايا مقابل التعليم.'**
+  String get legalSafetyS4Body;
+
+  /// الحماية: عنوان القسم
+  ///
+  /// In ar, this message translates to:
+  /// **'المادة 5: الإبلاغ والمعالجة'**
+  String get legalSafetyS5Title;
+
+  /// الحماية: نص القسم
+  ///
+  /// In ar, this message translates to:
+  /// **'- يستطيع الطالب الإبلاغ عن أي سلوك مقلق من داخل الجلسة أو الملف أو الطلب.\n- يراجع مشرف المنصة البلاغات بسرية وجدية.\n- قد يُقيَّد الحساب المخالف مؤقتًا أثناء المراجعة.\n- تُتخذ الإجراءات المناسبة وفق خطورة المخالفة، وقد تصل إلى إيقاف الحساب.'**
+  String get legalSafetyS5Body;
+
+  /// اسم وثيقة الجلسات
+  ///
+  /// In ar, this message translates to:
+  /// **'سياسة الجلسات والتبادل المعرفي'**
+  String get legalSessionsTitle;
+
+  /// عنوان رأس وثيقة الجلسات
+  ///
+  /// In ar, this message translates to:
+  /// **'سياسة الجلسات والتبادل المعرفي — منصة حلقة'**
+  String get legalSessionsHeroTitle;
+
+  /// ملخص وثيقة الجلسات
+  ///
+  /// In ar, this message translates to:
+  /// **'تنظم هذه السياسة طلبات التبادل المعرفي، ومبدأ التعليم أولًا، والجلسات الإلكترونية، والحضور، والتقييم.'**
+  String get legalSessionsSummary;
+
+  /// وصف وثيقة الجلسات في القائمة
+  ///
+  /// In ar, this message translates to:
+  /// **'تعرف على قواعد التبادل المجاني ومدة الجلسات والحضور والتقييم.'**
+  String get legalSessionsDescription;
+
+  /// رابط قراءة الجلسات
+  ///
+  /// In ar, this message translates to:
+  /// **'قراءة سياسة الجلسات'**
+  String get legalSessionsRead;
+
+  /// الجلسات: عنوان القسم
+  ///
+  /// In ar, this message translates to:
+  /// **'مقدمة'**
+  String get legalSessionsS0Title;
+
+  /// الجلسات: نص القسم
+  ///
+  /// In ar, this message translates to:
+  /// **'تعتمد منصة حلقة على مبدأ التعلم من الأقران، بحيث يقدم كل طالب مهارة أو معرفة يستطيع مشاركتها، مقابل تعلم مهارة أخرى يرغب في اكتسابها.\nتهدف هذه السياسة إلى تنظيم الطلبات والجلسات والتقييم والنزاهة، وضمان وضوح التزامات جميع المشاركين.'**
+  String get legalSessionsS0Body;
+
+  /// الجلسات: عنوان القسم
+  ///
+  /// In ar, this message translates to:
+  /// **'المادة 1: مبدأ التبادل المجاني'**
+  String get legalSessionsS1Title;
+
+  /// الجلسات: نص القسم
+  ///
+  /// In ar, this message translates to:
+  /// **'- جميع عمليات التبادل المعرفي داخل حلقة مجانية بالكامل.\n- لا يجوز طلب أو تقديم مبالغ مالية مقابل التعليم.\n- يمنع تقديم خدمات تجارية أو عروض مدفوعة من خلال التبادل.\n- لا تمثل النقاط أو الأوسمة أو النجوم مقابلًا ماليًا أو حقًا في الحصول على أموال.\n- يقوم التبادل على المنفعة التعليمية المتبادلة.'**
+  String get legalSessionsS1Body;
+
+  /// الجلسات: عنوان القسم
+  ///
+  /// In ar, this message translates to:
+  /// **'المادة 2: المهارات والمقررات'**
+  String get legalSessionsS2Title;
+
+  /// الجلسات: نص القسم
+  ///
+  /// In ar, this message translates to:
+  /// **'- يستطيع الطالب إضافة مهارة يتقنها ويستطيع تعليمها.\n- يستطيع تحديد مهارة أخرى يرغب في تعلمها.\n- يجب تحديد مستوى المهارة والموضوعات التي تشملها.\n- يجب أن تكون المهارة مناسبة لعمر ومستوى المشاركين.\n- قد تخضع المهارات الجديدة لمراجعة قبل ظهورها في نتائج المطابقة.\n- لا يجوز تقديم معلومات مضللة عن المهارة أو مستوى إتقانها.\n- يجب تحديد ما سيقدمه كل طرف بوضوح قبل إرسال الطلب.'**
+  String get legalSessionsS2Body;
+
+  /// الجلسات: عنوان القسم
+  ///
+  /// In ar, this message translates to:
+  /// **'المادة 3: شروط أهلية التبادل'**
+  String get legalSessionsS3Title;
+
+  /// الجلسات: نص القسم
+  ///
+  /// In ar, this message translates to:
+  /// **'> لا يسمح بإنشاء مطابقة إلا عند تحقق الشروط الآتية:\n- اجتياز شروط الأهلية والتحقق اللازمة.\n- توافق الطرفين من حيث الجنس.\n- ألا يتجاوز فرق العمر بين الطرفين 24 شهرًا تقويميًا.\n- توافق المرحلة والصف وفق قواعد المطابقة.\n- وضوح المهارة المعروضة والمهارة المطلوبة.\n- عدم وجود قيد يمنع أحد الطرفين من المشاركة.\n> تطبق شروط الأهلية قبل إظهار التطابقات أو تأكيد الطلبات.'**
+  String get legalSessionsS3Body;
+
+  /// الجلسات: عنوان القسم
+  ///
+  /// In ar, this message translates to:
+  /// **'المادة 4: نوع التبادل'**
+  String get legalSessionsS4Title;
+
+  /// الجلسات: نص القسم
+  ///
+  /// In ar, this message translates to:
+  /// **'- التبادل ثنائي فقط: طالب واحد مع طالب واحد، ولا توجد مجموعات.\n- يبدأ مرسل الطلب بتعليم مهارته أولًا، ثم يعلّمه الطرف الآخر.\n- الجلسات إلكترونية داخل المنصة فقط، ولا توجد لقاءات حضورية.'**
+  String get legalSessionsS4Body;
+
+  /// الجلسات: عنوان القسم
+  ///
+  /// In ar, this message translates to:
+  /// **'المادة 5: الطلب والموعد'**
+  String get legalSessionsS5Title;
+
+  /// الجلسات: نص القسم
+  ///
+  /// In ar, this message translates to:
+  /// **'- يحدد الطلب المهارة التي يعلّمها المرسل، والمهارة التي يريد تعلمها.\n- يتضمن الطلب موعدًا واحدًا بتاريخ مستقبلي ووقت بداية، ومدة الجلسة ثابتة 60 دقيقة.\n- يمكن إرفاق رسالة اختيارية مع الطلب.\n- يقبل المستلم التبادل والموعد معًا، أو يرفض الطلب كاملًا مع ذكر السبب.'**
+  String get legalSessionsS5Body;
+
+  /// الجلسات: عنوان القسم
+  ///
+  /// In ar, this message translates to:
+  /// **'المادة 6: الحضور والتقييم'**
+  String get legalSessionsS6Title;
+
+  /// الجلسات: نص القسم
+  ///
+  /// In ar, this message translates to:
+  /// **'- يلتزم الطرفان بالحضور في الموعد المحدد.\n- التقييم بعد الجلسة إلزامي للطرفين.\n- لا يظهر التقييم إلا بعد أن يرسل الطرفان تقييمهما.\n- يجب أن يكون التقييم صادقًا ومحترمًا ومتعلقًا بالجلسة فقط.'**
+  String get legalSessionsS6Body;
 }
 
 class _AppLocalizationsDelegate

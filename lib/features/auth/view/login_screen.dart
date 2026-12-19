@@ -3,18 +3,14 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/app_routes.dart';
-import '../../../core/theme/app_breakpoints.dart';
-import '../../../core/theme/app_spacing.dart';
 import '../../../core/utils/l10n_extension.dart';
-import '../../../shared/widgets/app_back_header.dart';
-import '../../../shared/widgets/app_constrained_content.dart';
+import '../../../shared/widgets/app_branded_page_scaffold.dart';
+import '../../../shared/widgets/app_page_intro.dart';
 import '../../../shared/widgets/app_snack_bar.dart';
-import '../../../shared/widgets/app_trust_note.dart';
 import '../data/auth_repository.dart';
 import '../viewmodel/login_cubit.dart';
 import '../viewmodel/login_state.dart';
 import '../widgets/login_form.dart';
-import '../widgets/login_intro.dart';
 import '../widgets/login_security_card.dart';
 
 /// شاشة تسجيل الدخول باسم المستخدم وكلمة المرور.
@@ -43,52 +39,22 @@ class LoginScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final margin = EdgeInsets.symmetric(horizontal: context.pageMargin);
-    // TODO(auth): شاشتا إنشاء الحساب واستعادة البيانات لم تُبنيا بعد.
-    void comingSoon() => showAppSnackBar(context, l10n.comingSoon);
     return BlocProvider(
       create: (context) => LoginCubit(context.read<AuthRepository>()),
       child: BlocListener<LoginCubit, LoginState>(
         listenWhen: (a, b) => a.status != b.status,
         listener: _onStatus,
-        child: Scaffold(
-          body: SafeArea(
-            child: AppConstrainedContent(
-              child: Column(
-                children: [
-                  Padding(
-                    padding: margin.copyWith(top: AppSpacing.lg),
-                    child: AppBackHeader(onBack: () => _back(context)),
-                  ),
-                  Expanded(
-                    child: Center(
-                      child: SingleChildScrollView(
-                        padding: margin.copyWith(top: AppSpacing.lg),
-                        child: Column(
-                          spacing: AppSpacing.lg,
-                          children: [
-                            const LoginIntro(),
-                            const LoginSecurityCard(),
-                            LoginForm(
-                              onForgotCredentials: comingSoon,
-                              onRegister: comingSoon,
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
-                  Padding(
-                    padding: margin.copyWith(
-                      top: AppSpacing.sm,
-                      bottom: AppSpacing.lg,
-                    ),
-                    child: AppTrustNote(text: l10n.loginFooter),
-                  ),
-                ],
-              ),
+        child: AppBrandedPageScaffold(
+          onBack: () => _back(context),
+          footerNote: l10n.loginFooter,
+          children: [
+            AppPageIntro(title: l10n.loginTitle, subtitle: l10n.loginSubtitle),
+            const LoginSecurityCard(),
+            LoginForm(
+              onForgotCredentials: () => context.push(AppRoutes.recoverAccount),
+              onRegister: () => context.push(AppRoutes.register),
             ),
-          ),
+          ],
         ),
       ),
     );

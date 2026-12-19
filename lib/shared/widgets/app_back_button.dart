@@ -1,14 +1,22 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/theme/app_extra_colors.dart';
 import '../../core/theme/app_shadows.dart';
 import '../../core/theme/app_sizes.dart';
 
-/// زر الرجوع الدائري الأبيض في رؤوس الصفحات.
+/// زر الرجوع الدائري في رؤوس الصفحات.
 /// السهم arrow_back ينعكس تلقائياً فيشير لليمين في العربية.
 class AppBackButton extends StatelessWidget {
-  const AppBackButton({super.key, required this.onPressed});
+  const AppBackButton({
+    super.key,
+    required this.onPressed,
+    this.tinted = false,
+  });
 
   final VoidCallback onPressed;
+
+  /// بنفسجي فاتح بلا حدود (في الشريط العلوي)، وإلا أبيض بحدود وظل.
+  final bool tinted;
 
   @override
   Widget build(BuildContext context) {
@@ -16,13 +24,17 @@ class AppBackButton extends StatelessWidget {
     return DecoratedBox(
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        boxShadow: AppShadows.sm(colors.shadow),
+        boxShadow: tinted ? null : AppShadows.sm(colors.shadow),
       ),
       child: Material(
-        color: colors.surfaceContainerLowest,
-        shape: CircleBorder(
-          side: BorderSide(color: colors.surfaceContainerHigh),
-        ),
+        color: tinted
+            ? context.extraColors.purpleSoft
+            : colors.surfaceContainerLowest,
+        shape: tinted
+            ? const CircleBorder()
+            : CircleBorder(
+                side: BorderSide(color: colors.surfaceContainerHigh),
+              ),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
           onTap: onPressed,

@@ -30,11 +30,15 @@ class AppPrimaryButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
     final textStyle = Theme.of(context).textTheme.labelLarge;
+    // المعطّل (بلا onPressed وليس أثناء التحميل): بنفسجي فاتح بلا ظل كما في التصميم.
+    final isDisabled = onPressed == null && !isLoading;
+    final foreground = isDisabled ? colors.onSurfaceVariant : colors.onPrimary;
     return DecoratedBox(
       decoration: BoxDecoration(
-        gradient: context.extraColors.brandGradient,
+        gradient: isDisabled ? null : context.extraColors.brandGradient,
+        color: isDisabled ? colors.surfaceContainer : null,
         borderRadius: AppRadius.buttonAll,
-        boxShadow: AppShadows.md(colors.shadow),
+        boxShadow: isDisabled ? null : AppShadows.md(colors.shadow),
       ),
       // Material شفاف حتى يظهر أثر اللمس فوق التدرّج.
       child: Material(
@@ -61,7 +65,7 @@ class AppPrimaryButton extends StatelessWidget {
                     child: Text(
                       label,
                       textAlign: TextAlign.center,
-                      style: textStyle?.copyWith(color: colors.onPrimary),
+                      style: textStyle?.copyWith(color: foreground),
                     ),
                   ),
                   if (isLoading)
@@ -76,7 +80,7 @@ class AppPrimaryButton extends StatelessWidget {
                     Icon(
                       trailingIcon,
                       size: AppSizes.iconSm,
-                      color: colors.onPrimary,
+                      color: foreground,
                     ),
                 ],
               ),

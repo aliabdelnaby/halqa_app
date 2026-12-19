@@ -1,11 +1,50 @@
-/// واجهة المصادقة. التنفيذ الحالي وهمي (Mock)، وربط Supabase Auth مؤجل
-/// حتى يُحسم قرار الدخول باسم المستخدم.
+import '../model/contact_target_model.dart';
+import '../model/registration_model.dart';
+import '../model/student_profile_model.dart';
+
+/// واجهة المصادقة. التنفيذ الحالي وهمي (Mock)، وربط Supabase Auth ومزود OTP
+/// مؤجلان حتى يُحسم قرار الدخول باسم المستخدم.
 abstract interface class AuthRepository {
   /// يرمي [InvalidCredentialsException] إن كانت البيانات غير صحيحة.
   Future<void> signIn({required String username, required String password});
+
+  /// يرسل رمز الاستعادة. لا يكشف إن كان الحساب موجوداً (حفاظاً على الخصوصية).
+  Future<void> sendRecoveryCode(ContactTargetModel target);
+
+  /// يرمي [InvalidCodeException] إن كان الرمز خاطئاً أو منتهياً.
+  Future<void> verifyRecoveryCode(ContactTargetModel target, String code);
+
+  /// يعيّن كلمة المرور الجديدة بعد التحقق من الرمز.
+  Future<void> resetPassword(String newPassword);
+
+  /// ينشئ الحساب ويرسل رمز التحقق لوسيلة التواصل.
+  /// يرمي [UsernameTakenException] إن كان اسم المستخدم محجوزاً.
+  Future<void> register(RegistrationModel registration);
+
+  Future<void> resendRegistrationCode(ContactTargetModel target);
+
+  /// يرمي [InvalidCodeException] إن كان الرمز خاطئاً أو منتهياً.
+  Future<void> verifyRegistrationCode(ContactTargetModel target, String code);
+
+  /// يحفظ الملف التعليمي بعد التحقق من وسيلة التواصل.
+  Future<void> saveStudentProfile(StudentProfileModel profile);
+
+  /// يسجّل موافقة ولي الأمر وإقرار الطالب (آخر خطوة في التسجيل).
+  /// تحديد المربع ليس تحققاً حقيقياً من ولي الأمر.
+  Future<void> acceptConsents();
 }
 
 /// اسم المستخدم أو كلمة المرور غير صحيحة.
 class InvalidCredentialsException implements Exception {
   const InvalidCredentialsException();
+}
+
+/// رمز التحقق غير صحيح أو انتهت صلاحيته.
+class InvalidCodeException implements Exception {
+  const InvalidCodeException();
+}
+
+/// اسم المستخدم محجوز لحساب آخر.
+class UsernameTakenException implements Exception {
+  const UsernameTakenException();
 }

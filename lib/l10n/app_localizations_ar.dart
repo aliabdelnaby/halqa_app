@@ -197,4 +197,650 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get comingSoon => 'هذه الصفحة قيد الإنشاء';
+
+  @override
+  String get recoverAccountTitle => 'استعادة الحساب';
+
+  @override
+  String get recoverAccountCardTitle => 'استعادة مباشرة وآمنة';
+
+  @override
+  String get recoverAccountCardBody =>
+      'استعد اسم المستخدم أو كلمة المرور عبر وسيلة التواصل الموثقة مسبقًا بحسابك.';
+
+  @override
+  String get recoveryByPhone => 'الاستعادة برقم الجوال';
+
+  @override
+  String get recoveryByEmail => 'الاستعادة بالبريد الإلكتروني';
+
+  @override
+  String get recoveryPhoneLabel => 'رقم الجوال الموثق بالحساب';
+
+  @override
+  String get recoveryPhoneInvalid => 'أدخل رقم جوال صحيحًا';
+
+  @override
+  String get recoveryEmailLabel => 'البريد الإلكتروني الموثق بالحساب';
+
+  @override
+  String get recoveryEmailHint => 'name@example.com';
+
+  @override
+  String get recoveryEmailInvalid => 'أدخل بريدًا إلكترونيًا صحيحًا';
+
+  @override
+  String get recoverySendCode => 'متابعة وإرسال رمز التحقق';
+
+  @override
+  String get recoverAccountFooter =>
+      'حفاظًا على الخصوصية، لا نكشف وجود الحساب قبل التحقق من الرمز.';
+
+  @override
+  String get recoveryOtpScreenTitle => 'التحقق من رمز الاستعادة';
+
+  @override
+  String get recoveryOtpTitle => 'أدخل رمز الاستعادة';
+
+  @override
+  String get recoveryOtpSubtitle =>
+      'أدخل الرمز المرسل إلى وسيلتك الموثقة للمتابعة.';
+
+  @override
+  String get recoveryVerify => 'تحقق ومتابعة';
+
+  @override
+  String get recoveryChangeMethod => 'تغيير وسيلة الاستعادة';
+
+  @override
+  String get recoveryResendCode => 'إعادة إرسال الرمز';
+
+  @override
+  String get recoveryCodeResent => 'تم إرسال رمز جديد';
+
+  @override
+  String get recoveryInvalidCode => 'الرمز غير صحيح أو انتهت صلاحيته';
+
+  @override
+  String get recoveryOtpFooter =>
+      'محاولات التحقق ومدة الصلاحية محدودة وفق إعدادات الأمان.';
+
+  @override
+  String get resetPasswordScreenTitle => 'إعادة تعيين كلمة المرور';
+
+  @override
+  String get resetPasswordTitle => 'تعيين كلمة مرور جديدة';
+
+  @override
+  String get newPasswordLabel => 'كلمة المرور الجديدة';
+
+  @override
+  String get confirmPasswordLabel => 'تأكيد كلمة المرور الجديدة';
+
+  @override
+  String get passwordRule => '8 أحرف على الأقل وتتضمن حروفًا وأرقامًا.';
+
+  @override
+  String get passwordsDoNotMatch => 'كلمتا المرور غير متطابقتين';
+
+  @override
+  String get resetPasswordSave => 'حفظ كلمة المرور الجديدة';
+
+  @override
+  String get resetPasswordFooter =>
+      'سيتم إشعار وسيلتك الموثقة وإنهاء الجلسات النشطة الأخرى عند التحديث.';
+
+  @override
+  String get recoverySuccessScreenTitle => 'تمت الاستعادة بنجاح';
+
+  @override
+  String get recoverySuccessTitle => 'تم تحديث بيانات حسابك بنجاح';
+
+  @override
+  String get recoverySuccessBody =>
+      'تم إرسال إشعار تأكيد إلى وسيلة التواصل الموثقة. يمكنك الآن تسجيل الدخول باستخدام كلمة المرور الجديدة.';
+
+  @override
+  String get backToLogin => 'العودة إلى تسجيل الدخول';
+
+  @override
+  String get recoverySuccessFooter => 'حماية حسابك أولوية دائمة في منصة حلقة.';
+
+  @override
+  String get registerTitle => 'إنشاء حساب جديد';
+
+  @override
+  String get registerSubtitle =>
+      'أنشئ حسابك وابدأ رحلتك في التعلم وتبادل المهارات.';
+
+  @override
+  String get registerAccountSection => 'بيانات الحساب';
+
+  @override
+  String get registerUsernameHint => 'مثال: reem_learn';
+
+  @override
+  String get usernameRule =>
+      'اختر اسم مستخدم باللغة الإنجليزية والأرقام بدون مسافات.';
+
+  @override
+  String get usernameInvalid =>
+      'من 3 إلى 20 حرفًا إنجليزيًا أو رقمًا أو _ بدون مسافات';
+
+  @override
+  String get usernameTaken => 'اسم المستخدم محجوز، جرّب اسمًا آخر';
+
+  @override
+  String get confirmPasswordShortLabel => 'تأكيد كلمة المرور';
+
+  @override
+  String get registerVerificationSection => 'طريقة التحقق من الحساب';
+
+  @override
+  String get contactByPhone => 'رقم الجوال';
+
+  @override
+  String get contactByEmail => 'البريد الإلكتروني';
+
+  @override
+  String get contactUsageNote =>
+      'يُستخدم للتحقق واستعادة الحساب فقط ولا يظهر للطلاب.';
+
+  @override
+  String get genderSection => 'الجنس';
+
+  @override
+  String get genderPrivacyTag => 'سري • للفصل في المطابقة';
+
+  @override
+  String get genderMale => 'ذكر';
+
+  @override
+  String get genderFemale => 'أنثى';
+
+  @override
+  String get genderNote =>
+      'يُستخدم لتعيين مجموعة المطابقة المنفصلة ولا يظهر في الملف العام ولا يمكن تغييره من الملف الشخصي.';
+
+  @override
+  String get genderRequired => 'اختر الجنس للمتابعة';
+
+  @override
+  String get registerSubmit => 'إرسال رمز التحقق والمتابعة';
+
+  @override
+  String get registerHaveAccount => 'لديك حساب بالفعل؟';
+
+  @override
+  String get registerFooter =>
+      'الخطوة التالية: تأكيد رمز OTP ثم إكمال الملف التعليمي';
+
+  @override
+  String get verifyAccountScreenTitle => 'التحقق من الحساب';
+
+  @override
+  String get verifyAccountTitle => 'تحقق من حسابك';
+
+  @override
+  String get verifyAccountSubtitle =>
+      'أرسلنا رمز التحقق إلى وسيلة التواصل التي اخترتها. أدخل الرمز لإكمال العملية.';
+
+  @override
+  String get verifyAccountConfirm => 'تأكيد رمز التحقق';
+
+  @override
+  String get resendAvailableNote => 'إعادة الإرسال متاحة خلال مهلة الانتظار';
+
+  @override
+  String get changeContactLink => 'تغيير رقم الجوال أو البريد الإلكتروني';
+
+  @override
+  String get verifyAccountFooter =>
+      'صلاحية الرمز وحدود المحاولات تخضع لإعدادات الأمان القابلة للتهيئة.';
+
+  @override
+  String get contactVerifiedScreenTitle => 'نجاح التحقق';
+
+  @override
+  String get contactVerifiedTitle => 'تم التحقق من وسيلة التواصل بنجاح';
+
+  @override
+  String get contactVerifiedBody =>
+      'أصبحت وسيلة التواصل موثقة وآمنة لحسابك. أكمل الآن ملفك التعليمي لتحديد مرحلتك وصفك.';
+
+  @override
+  String get completeProfileButton => 'إكمال الملف التعليمي';
+
+  @override
+  String get contactVerifiedFooter =>
+      'الخطوة التالية: تحديد المرحلة والصف وتاريخ الميلاد.';
+
+  @override
+  String get profileScreenTitle => 'أكمل ملفك التعليمي';
+
+  @override
+  String get profileNoteBody =>
+      'نطلب تاريخ الميلاد والمرحلة والصف لتطبيق التوافق العمري (بحد أقصى 24 شهرًا) والتوافق الدراسي في المطابقة.';
+
+  @override
+  String get profileNoteEmphasis =>
+      'لا يُعرض تاريخ ميلادك أو عمرك الدقيق للآخرين أبدًا.';
+
+  @override
+  String get profileSectionTitle => 'البيانات الأساسية والأهلية';
+
+  @override
+  String get displayNameLabel => 'اسم الطالب أو الاسم المعتمد للعرض';
+
+  @override
+  String get displayNameHint => 'مثال: ريم الشهري';
+
+  @override
+  String get displayNameRequired => 'اكتب الاسم الذي يظهر للطلاب';
+
+  @override
+  String get birthDateLabel => 'تاريخ الميلاد';
+
+  @override
+  String get birthDateHint => 'يوم/شهر/سنة';
+
+  @override
+  String get birthDatePrivacyTag => 'سري • لا يظهر علنًا';
+
+  @override
+  String get birthDateRequired => 'اختر تاريخ الميلاد';
+
+  @override
+  String get stageLabel => 'المرحلة الدراسية';
+
+  @override
+  String get stageHint => 'اختر المرحلة';
+
+  @override
+  String get gradeLabel => 'الصف الدراسي';
+
+  @override
+  String get gradeHint => 'اختر الصف';
+
+  @override
+  String get fieldRequired => 'مطلوب';
+
+  @override
+  String get stagePrimary => 'المرحلة الابتدائية';
+
+  @override
+  String get stageIntermediate => 'المرحلة المتوسطة';
+
+  @override
+  String get stageSecondary => 'المرحلة الثانوية';
+
+  @override
+  String get stageShortPrimary => 'ابتدائي';
+
+  @override
+  String get stageShortIntermediate => 'متوسط';
+
+  @override
+  String get stageShortSecondary => 'ثانوي';
+
+  @override
+  String gradeName(String number, String stage) {
+    String _temp0 = intl.Intl.selectLogic(number, {
+      '1': 'الأول',
+      '2': 'الثاني',
+      '3': 'الثالث',
+      '4': 'الرابع',
+      '5': 'الخامس',
+      '6': 'السادس',
+      'other': '-',
+    });
+    return '$_temp0 $stage';
+  }
+
+  @override
+  String get classSectionLabel => 'الفصل (عند الحاجة)';
+
+  @override
+  String get classSectionHint => 'مثال: أ (اختياري)';
+
+  @override
+  String get schoolLabel => 'المدرسة';
+
+  @override
+  String get schoolHint => 'اكتب اسم مدرستك (اختياري)';
+
+  @override
+  String get optionalTag => 'اختياري';
+
+  @override
+  String get profileSave => 'حفظ ومتابعة التحقق والأهلية';
+
+  @override
+  String get consentsScreenTitle => 'الشروط والأحكام والموافقات';
+
+  @override
+  String get consentsHeroBody =>
+      'مرحبًا بك في منصة حلقة. يرجى الاطلاع على الوثائق التالية وقراءة الشروط والسياسات، ثم استكمال الموافقات المطلوبة للمتابعة.';
+
+  @override
+  String get consentsAboutNote =>
+      'حلقة منصة تعليمية مستقلة تتيح لطلاب المدارس من مختلف المراحل تبادل المهارات والمعرفة مجانًا، من خلال التعلم التعاوني والمطابقة الذكية.';
+
+  @override
+  String get legalDocumentsTitle => 'الوثائق والسياسات';
+
+  @override
+  String get consentsSectionTitle => 'الإقرارات والموافقات';
+
+  @override
+  String get consentRequired => 'إلزامي';
+
+  @override
+  String get guardianConsentBadge => 'موافقة ولي الأمر';
+
+  @override
+  String get guardianConsentText =>
+      'أقر أنا ولي أمر الطالب بأنني اطلعت على الشروط والأحكام وسياسة الخصوصية وسياسات حماية الطلاب والجلسات، وأوافق على مشاركة الطالب في منصة حلقة وفق البنود الموضحة.';
+
+  @override
+  String get studentConsentBadge => 'إقرار الطالب';
+
+  @override
+  String get studentConsentText =>
+      'أتعهد أنا الطالب باستخدام منصة حلقة للأغراض التعليمية، واحترام الآخرين، والمحافظة على الخصوصية، والالتزام بقواعد السلوك والتبادل المعرفي.';
+
+  @override
+  String get consentsAccept => 'أوافق وأتابع';
+
+  @override
+  String get registrationSuccessTitle => 'تم التسجيل بنجاح!';
+
+  @override
+  String get registrationWelcome => 'مرحبًا بك في حلقة';
+
+  @override
+  String get registrationSuccessBody =>
+      'أصبحت الآن جزءًا من مجتمع يتبادل المعرفة والمهارات. تعلّم مهارة جديدة، وشارك ما تتقنه مع الآخرين.';
+
+  @override
+  String get registrationAccountCreated => 'تم إنشاء حسابك بنجاح';
+
+  @override
+  String get registrationConsentsSaved => 'تم تسجيل موافقاتك';
+
+  @override
+  String get startJourney => 'ابدأ رحلتك';
+
+  @override
+  String get legalDraftBadge => 'مسودة للمراجعة والاعتماد';
+
+  @override
+  String get legalDraftWord => 'مسودة';
+
+  @override
+  String get legalLastUpdated => 'آخر تحديث: يحدد قبل الإطلاق الرسمي';
+
+  @override
+  String get legalGuidanceCopy => 'نسخة استرشادية';
+
+  @override
+  String get legalTermsTitle => 'شروط وأحكام الاستخدام';
+
+  @override
+  String get legalTermsHeroTitle => 'شروط وأحكام استخدام منصة حلقة | Halqa';
+
+  @override
+  String get legalTermsSummary =>
+      'تنظم هذه الوثيقة قواعد استخدام منصة حلقة، والتبادل المعرفي المجاني، والتوافق العمري والتعليمي، وسلوك الطلاب داخل المنصة.';
+
+  @override
+  String get legalTermsDescription =>
+      'تعرف على شروط التسجيل وحقوق وواجبات المستخدمين وقواعد استخدام المنصة.';
+
+  @override
+  String get legalTermsRead => 'قراءة الشروط والأحكام';
+
+  @override
+  String get legalTermsS0Title => 'مقدمة';
+
+  @override
+  String get legalTermsS0Body =>
+      'مرحبًا بك في منصة حلقة، وهي منصة تعليمية رقمية مستقلة تهدف إلى تعزيز التعلم التعاوني وتبادل المهارات والمعرفة بين طلاب المدارس من مختلف المراحل الدراسية.\nتتيح المنصة لكل طالب فرصة تعليم الآخرين مهارة يتقنها، مقابل تعلم مهارة أخرى يرغب في اكتسابها، دون أي مقابل مالي، وذلك من خلال المطابقة الذكية والجلسات التعليمية المنظمة.\nباستخدام المنصة، يلتزم المستخدم بقراءة الشروط والأحكام والسياسات ذات الصلة، والالتزام بالقواعد المعتمدة فيها.';
+
+  @override
+  String get legalTermsS1Title => 'المادة 1: التعريفات';
+
+  @override
+  String get legalTermsS1Body =>
+      '> يقصد بالمصطلحات التالية المعاني الموضحة أمام كل منها:\n- **المنصة:** تطبيق حلقة | Halqa وجميع الخدمات والواجهات المرتبطة به.\n- **الطالب:** المستخدم المسجل الذي يستخدم المنصة لأغراض التعلم وتبادل المهارات.\n- **ولي الأمر:** الشخص المخول بالموافقة على مشاركة الطالب عندما تكون موافقته مطلوبة.\n- **مشرف المنصة:** الشخص المخول بمراجعة البلاغات ومتابعة سلامة الاستخدام.\n- **مدير النظام:** المسؤول عن إدارة إعدادات المنصة وحساباتها وصلاحياتها.\n- **التبادل المعرفي:** عملية تعليم طالب لزميله مهارة يتقنها مقابل تعلم مهارة أخرى.\n- **الجلسة:** لقاء تعليمي إلكتروني منظم داخل المنصة.\n- **المطابقة:** عملية اقتراح طالب متوافق من حيث العمر والمرحلة والجنس والمهارات والاهتمامات.';
+
+  @override
+  String get legalTermsS2Title => 'المادة 2: أهداف المنصة وطبيعة الخدمة';
+
+  @override
+  String get legalTermsS2Body =>
+      '- تهدف حلقة إلى توفير بيئة تعليمية تشجع الطلاب على تبادل المعرفة.\n- تساعد المنصة في اكتشاف المهارات والمواهب وتطويرها.\n- تعزز التعلم من الأقران والتعاون والمسؤولية والثقة بالنفس.\n- تمثل المنصة وسيلة مساندة للتعلم، ولا تحل محل المعلم أو المدرسة أو المناهج التعليمية.\n- لا تضمن المنصة تحقيق نتيجة تعليمية محددة، وإنما توفر فرصًا للتعلم والتعاون.';
+
+  @override
+  String get legalTermsS3Title => 'المادة 3: الفئات المستهدفة وأهلية الاستخدام';
+
+  @override
+  String get legalTermsS3Body =>
+      '> تستهدف المنصة طلاب المراحل الابتدائية والمتوسطة والثانوية.\n- يسجل الطالب باسم مستخدم وكلمة مرور، ويوثّق وسيلة تواصل واحدة: رقم الجوال أو البريد الإلكتروني.\n- يُطلب تاريخ الميلاد والمرحلة والصف والجنس للاستخدام الداخلي في المطابقة فقط.\n- تُطلب موافقة ولي الأمر وإقرار الطالب قبل البدء في استخدام المنصة.\n- اسم المدرسة اختياري، ولا يُشترط كود مدرسة للتسجيل.';
+
+  @override
+  String get legalTermsS4Title => 'المادة 4: الحساب وأمانه';
+
+  @override
+  String get legalTermsS4Body =>
+      '- الطالب مسؤول عن سرية كلمة المرور وعدم مشاركتها مع أي شخص.\n- يجب أن تكون البيانات المدخلة صحيحة ومحدثة.\n- لا يجوز إنشاء أكثر من حساب للطالب الواحد، أو استخدام حساب شخص آخر.\n- يحق للمنصة إيقاف الحساب مؤقتًا أو نهائيًا عند مخالفة الشروط.';
+
+  @override
+  String get legalTermsS5Title => 'المادة 5: قواعد السلوك';
+
+  @override
+  String get legalTermsS5Body =>
+      '- الاحترام المتبادل واستخدام لغة لائقة في جميع التفاعلات.\n- عدم مشاركة البيانات الشخصية أو وسائل التواصل الخاصة داخل المنصة.\n- عدم نشر محتوى مسيء أو مضلل أو مخالف للأنظمة.\n- الالتزام بالمواعيد المتفق عليها، وإبلاغ الطرف الآخر عند تعذر الحضور.\n- الإبلاغ عن أي سلوك غير لائق عبر أدوات الإبلاغ في المنصة.';
+
+  @override
+  String get legalTermsS6Title => 'المادة 6: تعديل الشروط';
+
+  @override
+  String get legalTermsS6Body =>
+      '- يجوز تحديث هذه الشروط عند الحاجة، ويُشعَر المستخدمون بالتعديلات الجوهرية.\n- استمرار استخدام المنصة بعد التحديث يعني الموافقة على الشروط المعدلة.\n> هذه الوثيقة مسودة استرشادية، وتُعتمد صيغتها النهائية قبل الإطلاق الرسمي.';
+
+  @override
+  String get legalPrivacyTitle => 'سياسة الخصوصية وحماية البيانات';
+
+  @override
+  String get legalPrivacyHeroTitle =>
+      'سياسة الخصوصية وحماية البيانات — منصة حلقة';
+
+  @override
+  String get legalPrivacySummary =>
+      'توضح هذه السياسة كيفية جمع البيانات واستخدامها وحمايتها، وصلاحيات الوصول، وحقوق الطلاب وأولياء الأمور.';
+
+  @override
+  String get legalPrivacyDescription =>
+      'تعرف على البيانات التي تجمعها المنصة وكيفية استخدامها وحمايتها.';
+
+  @override
+  String get legalPrivacyRead => 'قراءة سياسة الخصوصية';
+
+  @override
+  String get legalPrivacyS0Title => 'مقدمة';
+
+  @override
+  String get legalPrivacyS0Body =>
+      'توضح هذه السياسة كيفية تعامل منصة حلقة مع البيانات والمعلومات التي يقدمها المستخدمون أو تنتج عن استخدامهم للمنصة، والأغراض التي تستخدم من أجلها، والجهات المخولة بالوصول إليها، والحقوق المتعلقة بها.\nتهدف السياسة إلى توضيح ممارسات الخصوصية بطريقة مفهومة للطلاب وأولياء الأمور، مع مراعاة أن المنصة مخصصة لفئات عمرية مختلفة.';
+
+  @override
+  String get legalPrivacyS1Title => 'المادة 1: نطاق السياسة';
+
+  @override
+  String get legalPrivacyS1Body =>
+      '- تسري هذه السياسة على الطلاب وأولياء الأمور ومشرفي المنصة ومديري النظام.\n- تشمل عمليات التسجيل والاستخدام والمطابقة والطلبات والجلسات والتقييمات والبلاغات.\n- تطبق السياسة على البيانات التي تتم معالجتها من خلال التطبيق والخدمات المرتبطة به.\n- يجب توضيح أي معالجة إضافية قبل تنفيذها.';
+
+  @override
+  String get legalPrivacyS2Title =>
+      'المادة 2: أنواع البيانات التي قد تجمعها المنصة';
+
+  @override
+  String get legalPrivacyS2Body =>
+      '> قد تشمل البيانات، بحسب الوظائف المستخدمة:\n## أ. بيانات الحساب\n- اسم المستخدم.\n- بيانات تسجيل الدخول.\n- معلومات التحقق المرتبطة بالحساب.\n## ب. بيانات التواصل\n- رقم الجوال إذا اختاره الطالب.\n- البريد الإلكتروني إذا اختاره الطالب.\n- حالة التحقق من وسيلة التواصل.\n> لا يشترط جمع رقم الجوال والبريد معًا.\n## ج. البيانات التعليمية\n- المرحلة الدراسية.\n- الصف الدراسي.\n- الفصل عند الحاجة.\n- اسم المدرسة إذا اختار الطالب تقديمه.\n- الاهتمامات والمقررات والمهارات.\n## د. بيانات المطابقة\n- المهارات التي يستطيع الطالب تعليمها.\n- المهارات التي يرغب في تعلمها.\n- تاريخ الميلاد والجنس، للاستخدام الداخلي في المطابقة فقط.\n## هـ. بيانات الاستخدام\n- طلبات التبادل والجلسات والتقييمات والبلاغات.';
+
+  @override
+  String get legalPrivacyS3Title => 'المادة 3: استخدام البيانات';
+
+  @override
+  String get legalPrivacyS3Body =>
+      '- إنشاء الحساب وتأمينه والتحقق من وسيلة التواصل.\n- اقتراح مطابقات متوافقة في العمر والمرحلة والصف والجنس.\n- تنظيم طلبات التبادل والجلسات والتقييمات.\n- مراجعة البلاغات وحماية سلامة الطلاب.\n> لا تُستخدم البيانات لأغراض تجارية أو إعلانية.';
+
+  @override
+  String get legalPrivacyS4Title => 'المادة 4: بيانات لا تظهر للآخرين';
+
+  @override
+  String get legalPrivacyS4Body =>
+      '> لا يظهر في الملف العام للطالب:\n- تاريخ الميلاد أو العمر الدقيق.\n- الجنس.\n- رقم الجوال أو البريد الإلكتروني.';
+
+  @override
+  String get legalPrivacyS5Title => 'المادة 5: الوصول إلى البيانات وحمايتها';
+
+  @override
+  String get legalPrivacyS5Body =>
+      '- يقتصر الوصول على الجهات المخولة، وبقدر ما تتطلبه مهامها.\n- يطلع مشرف المنصة على البيانات اللازمة لمراجعة البلاغات فقط.\n- لا تُباع البيانات ولا تُشارك مع أي طرف خارجي لأغراض تسويقية.\n- تُحدد مدد الاحتفاظ بالبيانات قبل الإطلاق الرسمي.';
+
+  @override
+  String get legalPrivacyS6Title => 'المادة 6: حقوق الطالب وولي الأمر';
+
+  @override
+  String get legalPrivacyS6Body =>
+      '- الاطلاع على البيانات المسجلة وطلب تصحيحها.\n- طلب حذف الحساب وفق الإجراءات المعتمدة.\n- التواصل مع إدارة المنصة بشأن أي استفسار يتعلق بالخصوصية.';
+
+  @override
+  String get legalSafetyTitle => 'سياسة حماية الطلاب وسلامة التفاعل';
+
+  @override
+  String get legalSafetyHeroTitle =>
+      'سياسة حماية الطلاب وسلامة التفاعل — منصة حلقة';
+
+  @override
+  String get legalSafetySummary =>
+      'تحدد هذه السياسة قواعد السلامة، والفصل بين المجموعات، والتوافق العمري، والسلوكيات المقبولة والمحظورة، وآليات الإبلاغ.';
+
+  @override
+  String get legalSafetyDescription =>
+      'تعرف على قواعد السلوك ومنع الإساءة والتنمر وآلية الإبلاغ عن المخالفات.';
+
+  @override
+  String get legalSafetyRead => 'قراءة سياسة حماية الطلاب';
+
+  @override
+  String get legalSafetyS0Title => 'مقدمة';
+
+  @override
+  String get legalSafetyS0Body =>
+      'تضع منصة حلقة سلامة الطلاب في مقدمة أولوياتها، وتسعى إلى توفير بيئة تعليمية رقمية تشجع التعاون والاحترام وتبادل المعرفة، وتحد من فرص الإساءة أو الاستغلال أو التواصل غير المناسب.\nتسري هذه السياسة على جميع الطلاب والمستخدمين والمشرفين والمسؤولين.';
+
+  @override
+  String get legalSafetyS1Title => 'المادة 1: مبادئ حماية الطلاب';
+
+  @override
+  String get legalSafetyS1Body =>
+      '- احترام كرامة جميع الطلاب وحقوقهم.\n- حماية الخصوصية والبيانات الشخصية.\n- منع التنمر والإساءة والتحرش والاستغلال.\n- توفير وسائل واضحة للإبلاغ وطلب المساعدة.\n- التعامل الجاد مع المخاطر والبلاغات.\n- مراعاة اختلاف الأعمار والقدرات والاحتياجات التعليمية.\n- عدم استخدام المنصة للتواصل الشخصي خارج أهداف التعلم.';
+
+  @override
+  String get legalSafetyS2Title => 'المادة 2: الفصل بين الطلاب والطالبات';
+
+  @override
+  String get legalSafetyS2Body =>
+      '- يختار الطالب الجنس ضمن بيانات التسجيل المطلوبة.\n- تستخدم هذه المعلومة داخليًا لتنظيم المطابقات.\n- تكون مطابقات الطلاب الذكور منفصلة عن مطابقات الطالبات.\n- يمنع إنشاء مطابقة أو تبادل مختلط.\n- يجب تطبيق الفصل في البحث ونتائج المطابقة واختيار المشاركين والجلسات.\n- لا يظهر الجنس في الملف العام.\n- يجب معالجة تصحيح البيانات الحساسة وفق آلية تحقق مناسبة، وليس من خلال تغيير عشوائي في الملف العام.';
+
+  @override
+  String get legalSafetyS3Title => 'المادة 3: التوافق العمري';
+
+  @override
+  String get legalSafetyS3Body =>
+      '- يجب ألا يتجاوز فرق العمر بين طرفي التبادل 24 شهرًا تقويميًا.\n- يعتمد الحساب على تاريخ الميلاد المسجل.\n- تعطى الأولوية للصف نفسه.\n- يمكن أن تشمل المطابقة الصفوف المتجاورة داخل المرحلة نفسها عند تحقق شروط الأهلية.\n- لا تتم المطابقة التلقائية بين مراحل تعليمية مختلفة.\n- لا يجوز تجاوز شرط العمر بسبب ارتفاع درجة تشابه المهارات.\n- لا تظهر تواريخ الميلاد أو الأعمار الدقيقة للطلاب الآخرين.';
+
+  @override
+  String get legalSafetyS4Title => 'المادة 4: السلوكيات المحظورة';
+
+  @override
+  String get legalSafetyS4Body =>
+      '- التنمر أو السخرية أو الإساءة بأي شكل.\n- طلب بيانات شخصية أو صور أو وسائل تواصل خارج المنصة.\n- محاولة نقل التواصل أو الجلسات إلى خارج المنصة.\n- ترتيب لقاءات حضورية، فالجلسات إلكترونية داخل المنصة فقط.\n- طلب مقابل مالي أو هدايا مقابل التعليم.';
+
+  @override
+  String get legalSafetyS5Title => 'المادة 5: الإبلاغ والمعالجة';
+
+  @override
+  String get legalSafetyS5Body =>
+      '- يستطيع الطالب الإبلاغ عن أي سلوك مقلق من داخل الجلسة أو الملف أو الطلب.\n- يراجع مشرف المنصة البلاغات بسرية وجدية.\n- قد يُقيَّد الحساب المخالف مؤقتًا أثناء المراجعة.\n- تُتخذ الإجراءات المناسبة وفق خطورة المخالفة، وقد تصل إلى إيقاف الحساب.';
+
+  @override
+  String get legalSessionsTitle => 'سياسة الجلسات والتبادل المعرفي';
+
+  @override
+  String get legalSessionsHeroTitle =>
+      'سياسة الجلسات والتبادل المعرفي — منصة حلقة';
+
+  @override
+  String get legalSessionsSummary =>
+      'تنظم هذه السياسة طلبات التبادل المعرفي، ومبدأ التعليم أولًا، والجلسات الإلكترونية، والحضور، والتقييم.';
+
+  @override
+  String get legalSessionsDescription =>
+      'تعرف على قواعد التبادل المجاني ومدة الجلسات والحضور والتقييم.';
+
+  @override
+  String get legalSessionsRead => 'قراءة سياسة الجلسات';
+
+  @override
+  String get legalSessionsS0Title => 'مقدمة';
+
+  @override
+  String get legalSessionsS0Body =>
+      'تعتمد منصة حلقة على مبدأ التعلم من الأقران، بحيث يقدم كل طالب مهارة أو معرفة يستطيع مشاركتها، مقابل تعلم مهارة أخرى يرغب في اكتسابها.\nتهدف هذه السياسة إلى تنظيم الطلبات والجلسات والتقييم والنزاهة، وضمان وضوح التزامات جميع المشاركين.';
+
+  @override
+  String get legalSessionsS1Title => 'المادة 1: مبدأ التبادل المجاني';
+
+  @override
+  String get legalSessionsS1Body =>
+      '- جميع عمليات التبادل المعرفي داخل حلقة مجانية بالكامل.\n- لا يجوز طلب أو تقديم مبالغ مالية مقابل التعليم.\n- يمنع تقديم خدمات تجارية أو عروض مدفوعة من خلال التبادل.\n- لا تمثل النقاط أو الأوسمة أو النجوم مقابلًا ماليًا أو حقًا في الحصول على أموال.\n- يقوم التبادل على المنفعة التعليمية المتبادلة.';
+
+  @override
+  String get legalSessionsS2Title => 'المادة 2: المهارات والمقررات';
+
+  @override
+  String get legalSessionsS2Body =>
+      '- يستطيع الطالب إضافة مهارة يتقنها ويستطيع تعليمها.\n- يستطيع تحديد مهارة أخرى يرغب في تعلمها.\n- يجب تحديد مستوى المهارة والموضوعات التي تشملها.\n- يجب أن تكون المهارة مناسبة لعمر ومستوى المشاركين.\n- قد تخضع المهارات الجديدة لمراجعة قبل ظهورها في نتائج المطابقة.\n- لا يجوز تقديم معلومات مضللة عن المهارة أو مستوى إتقانها.\n- يجب تحديد ما سيقدمه كل طرف بوضوح قبل إرسال الطلب.';
+
+  @override
+  String get legalSessionsS3Title => 'المادة 3: شروط أهلية التبادل';
+
+  @override
+  String get legalSessionsS3Body =>
+      '> لا يسمح بإنشاء مطابقة إلا عند تحقق الشروط الآتية:\n- اجتياز شروط الأهلية والتحقق اللازمة.\n- توافق الطرفين من حيث الجنس.\n- ألا يتجاوز فرق العمر بين الطرفين 24 شهرًا تقويميًا.\n- توافق المرحلة والصف وفق قواعد المطابقة.\n- وضوح المهارة المعروضة والمهارة المطلوبة.\n- عدم وجود قيد يمنع أحد الطرفين من المشاركة.\n> تطبق شروط الأهلية قبل إظهار التطابقات أو تأكيد الطلبات.';
+
+  @override
+  String get legalSessionsS4Title => 'المادة 4: نوع التبادل';
+
+  @override
+  String get legalSessionsS4Body =>
+      '- التبادل ثنائي فقط: طالب واحد مع طالب واحد، ولا توجد مجموعات.\n- يبدأ مرسل الطلب بتعليم مهارته أولًا، ثم يعلّمه الطرف الآخر.\n- الجلسات إلكترونية داخل المنصة فقط، ولا توجد لقاءات حضورية.';
+
+  @override
+  String get legalSessionsS5Title => 'المادة 5: الطلب والموعد';
+
+  @override
+  String get legalSessionsS5Body =>
+      '- يحدد الطلب المهارة التي يعلّمها المرسل، والمهارة التي يريد تعلمها.\n- يتضمن الطلب موعدًا واحدًا بتاريخ مستقبلي ووقت بداية، ومدة الجلسة ثابتة 60 دقيقة.\n- يمكن إرفاق رسالة اختيارية مع الطلب.\n- يقبل المستلم التبادل والموعد معًا، أو يرفض الطلب كاملًا مع ذكر السبب.';
+
+  @override
+  String get legalSessionsS6Title => 'المادة 6: الحضور والتقييم';
+
+  @override
+  String get legalSessionsS6Body =>
+      '- يلتزم الطرفان بالحضور في الموعد المحدد.\n- التقييم بعد الجلسة إلزامي للطرفين.\n- لا يظهر التقييم إلا بعد أن يرسل الطرفان تقييمهما.\n- يجب أن يكون التقييم صادقًا ومحترمًا ومتعلقًا بالجلسة فقط.';
 }

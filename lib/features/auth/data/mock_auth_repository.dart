@@ -1,12 +1,44 @@
+import '../model/contact_target_model.dart';
+import '../model/registration_model.dart';
+import '../model/student_profile_model.dart';
 import 'auth_repository.dart';
 
-/// مصادقة وهمية لتجربة الواجهة: تقبل أي بيانات بعد تأخير قصير يشبه الشبكة.
+/// مصادقة وهمية لتجربة الواجهة: تقبل أي بيانات وأي رمز بعد تأخير قصير
+/// يشبه الشبكة.
 class MockAuthRepository implements AuthRepository {
   const MockAuthRepository({this.delay = const Duration(milliseconds: 800)});
 
   final Duration delay;
 
+  Future<void> _wait() => Future<void>.delayed(delay);
+
   @override
   Future<void> signIn({required String username, required String password}) =>
-      Future<void>.delayed(delay);
+      _wait();
+
+  @override
+  Future<void> sendRecoveryCode(ContactTargetModel target) => _wait();
+
+  @override
+  Future<void> verifyRecoveryCode(ContactTargetModel target, String code) =>
+      _wait();
+
+  @override
+  Future<void> resetPassword(String newPassword) => _wait();
+
+  @override
+  Future<void> register(RegistrationModel registration) => _wait();
+
+  @override
+  Future<void> resendRegistrationCode(ContactTargetModel target) => _wait();
+
+  @override
+  Future<void> verifyRegistrationCode(ContactTargetModel target, String code) =>
+      _wait();
+
+  @override
+  Future<void> saveStudentProfile(StudentProfileModel profile) => _wait();
+
+  @override
+  Future<void> acceptConsents() => _wait();
 }

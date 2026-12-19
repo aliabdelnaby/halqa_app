@@ -4,11 +4,14 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:halqa_app/core/theme/app_theme.dart';
 import 'package:halqa_app/features/auth/data/auth_repository.dart';
+import 'package:halqa_app/features/auth/data/mock_auth_repository.dart';
 import 'package:halqa_app/features/auth/view/login_screen.dart';
 import 'package:halqa_app/l10n/app_localizations.dart';
 
-/// مصادقة تجريبية تسجّل ما وصلها وترفض بيانات معيّنة.
-class _FakeAuth implements AuthRepository {
+/// مصادقة تجريبية تسجّل ما وصلها وترفض بيانات معيّنة، وتقبل الباقي كالوهمية.
+class _FakeAuth extends MockAuthRepository {
+  _FakeAuth() : super(delay: Duration.zero);
+
   String? lastUsername;
 
   @override

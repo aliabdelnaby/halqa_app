@@ -7,7 +7,8 @@ import '../../../shared/widgets/app_card.dart';
 import '../../../shared/widgets/app_labeled_text_field.dart';
 import '../../../shared/widgets/app_primary_button.dart';
 import '../viewmodel/login_cubit.dart';
-import 'login_register_prompt.dart';
+import 'auth_prompt_link.dart';
+import 'password_visibility_button.dart';
 
 /// بطاقة نموذج الدخول: الحقلان، ورابط النسيان، وزر الدخول، ورابط إنشاء حساب.
 class LoginForm extends StatefulWidget {
@@ -84,19 +85,11 @@ class _LoginFormState extends State<LoginForm> {
                 autofillHints: const [AutofillHints.password],
                 onSubmitted: (_) => _submit(),
                 validator: (v) => _required(v, l10n.passwordRequired),
-                suffix: IconButton(
+                suffix: PasswordVisibilityButton(
+                  isVisible: state.isPasswordVisible,
                   onPressed: context
                       .read<LoginCubit>()
                       .togglePasswordVisibility,
-                  tooltip: state.isPasswordVisible
-                      ? l10n.hidePassword
-                      : l10n.showPassword,
-                  icon: Icon(
-                    state.isPasswordVisible
-                        ? Icons.visibility_off_outlined
-                        : Icons.visibility_outlined,
-                    color: colors.onSurfaceVariant,
-                  ),
                 ),
               ),
               Align(
@@ -121,7 +114,11 @@ class _LoginFormState extends State<LoginForm> {
                 padding: EdgeInsets.symmetric(vertical: AppSpacing.md),
                 child: Divider(height: 1),
               ),
-              LoginRegisterPrompt(onRegister: widget.onRegister),
+              AuthPromptLink(
+                question: l10n.loginNoAccount,
+                actionLabel: l10n.loginCreateAccountLink,
+                onPressed: widget.onRegister,
+              ),
             ],
           ),
         ),
