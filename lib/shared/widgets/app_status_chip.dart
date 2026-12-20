@@ -5,7 +5,7 @@ import '../../core/theme/app_radius.dart';
 import '../../core/theme/app_spacing.dart';
 
 /// ألوان الوسم في التصميم.
-enum AppChipTone { teal, purple, success, warning, error }
+enum AppChipTone { teal, purple, success, warning, error, outline }
 
 /// وسم صغير على شكل كبسولة (حالة، مهارة، عدد).
 class AppStatusChip extends StatelessWidget {
@@ -24,6 +24,8 @@ class AppStatusChip extends StatelessWidget {
       AppChipTone.success => (extra.successContainer, extra.success),
       AppChipTone.warning => (extra.warningContainer, extra.onWarningContainer),
       AppChipTone.error => (colors.errorContainer, colors.onErrorContainer),
+      // أبيض بحدود فاتحة (مثل مهارات «يمكنه تعليمك»).
+      AppChipTone.outline => (colors.surfaceContainerLowest, colors.onSurface),
     };
     return Container(
       padding: const EdgeInsets.symmetric(
@@ -33,6 +35,9 @@ class AppStatusChip extends StatelessWidget {
       decoration: BoxDecoration(
         color: background,
         borderRadius: AppRadius.pillAll,
+        border: tone == AppChipTone.outline
+            ? Border.all(color: colors.surfaceContainerHigh)
+            : null,
       ),
       child: Text(
         label,

@@ -8,6 +8,7 @@ import 'features/matching/data/mock_matching_repository.dart';
 import 'features/onboarding/data/local_onboarding_repository.dart';
 import 'features/profile/data/mock_profile_repository.dart';
 import 'features/settings/data/mock_account_preferences_repository.dart';
+import 'features/skills/data/mock_skills_catalog_repository.dart';
 import 'features/settings/data/local_settings_repository.dart';
 
 Future<void> main() async {
@@ -25,6 +26,7 @@ Future<void> main() async {
       profileRepository: const MockProfileRepository(),
       matchingRepository: const MockMatchingRepository(),
       accountPreferencesRepository: MockAccountPreferencesRepository(),
+      skillsCatalogRepository: const MockSkillsCatalogRepository(),
       child: const MyApp(),
     ),
   );

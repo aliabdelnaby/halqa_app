@@ -18,6 +18,7 @@ import '../features/auth/view/reset_password_screen.dart';
 import '../features/auth/view/student_profile_screen.dart';
 import '../features/auth/view/terms_consents_screen.dart';
 import '../features/home/view/home_screen.dart';
+import '../features/matching/view/explore_screen.dart';
 import '../features/onboarding/view/onboarding_screen.dart';
 import '../features/onboarding/view/splash_screen.dart';
 import '../features/profile/data/profile_repository.dart';
@@ -116,9 +117,9 @@ abstract final class AppRouter {
         ),
         branches: [
           _tab(AppRoutes.home, const HomeScreen()),
-          // TODO(tabs): مهاراتي والتطابقات وإنجازاتي لم تُبنَ بعد.
+          // TODO(tabs): مهاراتي وإنجازاتي لم تُبنَ بعد.
           _tab(AppRoutes.skills, const AppComingSoonView()),
-          _tab(AppRoutes.matches, const AppComingSoonView()),
+          _tab(AppRoutes.matches, const ExploreScreen()),
           _tab(AppRoutes.achievements, const AppComingSoonView()),
           StatefulShellBranch(
             routes: [

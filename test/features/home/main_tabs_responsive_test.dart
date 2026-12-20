@@ -5,7 +5,11 @@ import 'package:material_ui/material_ui.dart';
 import 'package:halqa_app/app/main_shell.dart';
 import 'package:halqa_app/core/utils/l10n_extension.dart';
 import 'package:halqa_app/features/home/view/home_screen.dart';
+import 'package:halqa_app/features/matching/view/explore_screen.dart';
+import 'package:halqa_app/features/matching/widgets/explore_student_card.dart';
 import 'package:halqa_app/features/matching/widgets/match_suggestion_card.dart';
+import 'package:halqa_app/features/skills/widgets/trending_skill_tile.dart';
+import 'package:halqa_app/shared/widgets/app_segmented_tabs.dart';
 import 'package:halqa_app/features/profile/data/profile_repository.dart';
 import 'package:halqa_app/features/profile/view/account_screen.dart';
 import 'package:halqa_app/features/profile/viewmodel/account_cubit.dart';
@@ -50,6 +54,31 @@ void main() {
     () => const _TabFrame(index: 0, child: HomeScreen()),
     interact: (tester) =>
         _scrollTo(tester, find.byType(MatchSuggestionCard).last),
+  );
+
+  testResponsive(
+    'explore students',
+    () => const _TabFrame(index: 2, child: ExploreScreen()),
+    interact: (tester) =>
+        _scrollTo(tester, find.byType(ExploreStudentCard).last),
+  );
+
+  testResponsive(
+    'explore skills',
+    () => const _TabFrame(index: 2, child: ExploreScreen()),
+    interact: (tester) async {
+      // التبويب الأول بالترتيب هو المهارات.
+      await tester.tap(
+        find
+            .descendant(
+              of: find.byType(AppSegmentedTabs),
+              matching: find.byType(InkWell),
+            )
+            .first,
+      );
+      await tester.pump();
+      await _scrollTo(tester, find.byType(TrendingSkillTile).last);
+    },
   );
 
   testResponsive(

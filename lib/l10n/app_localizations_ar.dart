@@ -1105,4 +1105,131 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get signOut => 'تسجيل الخروج';
+
+  @override
+  String get exploreStudentsTitle => 'اكتشف الطلاب';
+
+  @override
+  String get exploreStudentsSubtitle =>
+      'تعرّف على زملاء يشاركونك الاهتمامات، وتبادلوا المهارات والمعرفة';
+
+  @override
+  String get exploreSkillsTitle => 'اكتشف';
+
+  @override
+  String get exploreSkillsSubtitle =>
+      'اكتشف مهارات جديدة وتعرّف على زملاء يشاركونك شغف التعلم';
+
+  @override
+  String get exploreStudentsSearchHint => 'ابحث عن طالب أو مهارة...';
+
+  @override
+  String get exploreSkillsSearchHint => 'ابحث عن مهارة أو مجال تعليمي';
+
+  @override
+  String get exploreClearSearch => 'مسح البحث';
+
+  @override
+  String get exploreFilter => 'تصفية النتائج';
+
+  @override
+  String get exploreTabSkills => 'المهارات';
+
+  @override
+  String get exploreTabStudents => 'الطلاب';
+
+  @override
+  String get exploreStudentsSectionTitle => 'طلاب قد يناسبونك';
+
+  @override
+  String get exploreStudentsSectionSubtitle =>
+      'اقتراحات مبنية على توافق المهارات والمرحلة الدراسية';
+
+  @override
+  String get exploreFreeRemote => 'مجاني • عن بُعد';
+
+  @override
+  String exploreCanTeachYou(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'يمكنها تعليمك',
+      'other': 'يمكنه تعليمك',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String exploreWantsToLearn(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'ترغب في تعلم',
+      'other': 'يرغب في تعلم',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get exploreViewProfile => 'عرض الملف';
+
+  @override
+  String get exploreRequestExchange => 'طلب تبادل';
+
+  @override
+  String get exploreSkillsSectionTitle => 'استكشف المهارات';
+
+  @override
+  String exploreCategoriesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count مجالًا',
+      few: '$count مجالات',
+      two: 'مجالان',
+      one: 'مجال واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String exploreSkillsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count مهارة',
+      few: '$count مهارات',
+      two: 'مهارتان',
+      one: 'مهارة واحدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get exploreAction => 'استكشف';
+
+  @override
+  String get exploreTrendingTitle => 'مهارات رائجة';
+
+  @override
+  String get viewMore => 'عرض المزيد';
+
+  @override
+  String get exploreNoResults => 'لا توجد نتائج مطابقة لبحثك';
+
+  @override
+  String get stagesAll => 'جميع المراحل';
+
+  @override
+  String stagesPair(String first, String second) {
+    return 'المرحلة $first و$second';
+  }
+
+  @override
+  String get stageAdjPrimary => 'الابتدائية';
+
+  @override
+  String get stageAdjIntermediate => 'المتوسطة';
+
+  @override
+  String get stageAdjSecondary => 'الثانوية';
+
+  @override
+  String get listSeparator => '، ';
 }

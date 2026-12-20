@@ -2032,6 +2032,186 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'تسجيل الخروج'**
   String get signOut;
+
+  /// عنوان تبويب الطلاب في صفحة الاكتشاف
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتشف الطلاب'**
+  String get exploreStudentsTitle;
+
+  /// وصف تبويب الطلاب
+  ///
+  /// In ar, this message translates to:
+  /// **'تعرّف على زملاء يشاركونك الاهتمامات، وتبادلوا المهارات والمعرفة'**
+  String get exploreStudentsSubtitle;
+
+  /// عنوان تبويب المهارات في صفحة الاكتشاف
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتشف'**
+  String get exploreSkillsTitle;
+
+  /// وصف تبويب المهارات
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتشف مهارات جديدة وتعرّف على زملاء يشاركونك شغف التعلم'**
+  String get exploreSkillsSubtitle;
+
+  /// تلميح البحث في تبويب الطلاب
+  ///
+  /// In ar, this message translates to:
+  /// **'ابحث عن طالب أو مهارة...'**
+  String get exploreStudentsSearchHint;
+
+  /// تلميح البحث في تبويب المهارات
+  ///
+  /// In ar, this message translates to:
+  /// **'ابحث عن مهارة أو مجال تعليمي'**
+  String get exploreSkillsSearchHint;
+
+  /// زر مسح نص البحث
+  ///
+  /// In ar, this message translates to:
+  /// **'مسح البحث'**
+  String get exploreClearSearch;
+
+  /// زر تصفية نتائج الاكتشاف
+  ///
+  /// In ar, this message translates to:
+  /// **'تصفية النتائج'**
+  String get exploreFilter;
+
+  /// تبويب المهارات
+  ///
+  /// In ar, this message translates to:
+  /// **'المهارات'**
+  String get exploreTabSkills;
+
+  /// تبويب الطلاب
+  ///
+  /// In ar, this message translates to:
+  /// **'الطلاب'**
+  String get exploreTabStudents;
+
+  /// عنوان قائمة الطلاب المقترحين
+  ///
+  /// In ar, this message translates to:
+  /// **'طلاب قد يناسبونك'**
+  String get exploreStudentsSectionTitle;
+
+  /// وصف قائمة الطلاب المقترحين
+  ///
+  /// In ar, this message translates to:
+  /// **'اقتراحات مبنية على توافق المهارات والمرحلة الدراسية'**
+  String get exploreStudentsSectionSubtitle;
+
+  /// وسم: التبادل مجاني وإلكتروني
+  ///
+  /// In ar, this message translates to:
+  /// **'مجاني • عن بُعد'**
+  String get exploreFreeRemote;
+
+  /// عنوان مهارات يعلّمها الطالب المقترح
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{يمكنها تعليمك} other{يمكنه تعليمك}}'**
+  String exploreCanTeachYou(String gender);
+
+  /// عنوان مهارات يريد الطالب المقترح تعلمها
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{ترغب في تعلم} other{يرغب في تعلم}}'**
+  String exploreWantsToLearn(String gender);
+
+  /// زر عرض ملف الطالب
+  ///
+  /// In ar, this message translates to:
+  /// **'عرض الملف'**
+  String get exploreViewProfile;
+
+  /// زر إرسال طلب تبادل
+  ///
+  /// In ar, this message translates to:
+  /// **'طلب تبادل'**
+  String get exploreRequestExchange;
+
+  /// عنوان مجالات المهارات
+  ///
+  /// In ar, this message translates to:
+  /// **'استكشف المهارات'**
+  String get exploreSkillsSectionTitle;
+
+  /// عدد مجالات المهارات
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =1{مجال واحد} =2{مجالان} few{{count} مجالات} other{{count} مجالًا}}'**
+  String exploreCategoriesCount(int count);
+
+  /// عدد المهارات في المجال
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =1{مهارة واحدة} =2{مهارتان} few{{count} مهارات} other{{count} مهارة}}'**
+  String exploreSkillsCount(int count);
+
+  /// رابط استكشاف مجال أو مهارة
+  ///
+  /// In ar, this message translates to:
+  /// **'استكشف'**
+  String get exploreAction;
+
+  /// عنوان المهارات الرائجة
+  ///
+  /// In ar, this message translates to:
+  /// **'مهارات رائجة'**
+  String get exploreTrendingTitle;
+
+  /// رابط عرض المزيد
+  ///
+  /// In ar, this message translates to:
+  /// **'عرض المزيد'**
+  String get viewMore;
+
+  /// رسالة عند عدم وجود نتائج للبحث
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد نتائج مطابقة لبحثك'**
+  String get exploreNoResults;
+
+  /// مهارة متاحة لكل المراحل
+  ///
+  /// In ar, this message translates to:
+  /// **'جميع المراحل'**
+  String get stagesAll;
+
+  /// مرحلتان معاً
+  ///
+  /// In ar, this message translates to:
+  /// **'المرحلة {first} و{second}'**
+  String stagesPair(String first, String second);
+
+  /// صفة المرحلة في عبارة مركبة
+  ///
+  /// In ar, this message translates to:
+  /// **'الابتدائية'**
+  String get stageAdjPrimary;
+
+  /// صفة المرحلة في عبارة مركبة
+  ///
+  /// In ar, this message translates to:
+  /// **'المتوسطة'**
+  String get stageAdjIntermediate;
+
+  /// صفة المرحلة في عبارة مركبة
+  ///
+  /// In ar, this message translates to:
+  /// **'الثانوية'**
+  String get stageAdjSecondary;
+
+  /// فاصل عناصر القائمة في سطر واحد
+  ///
+  /// In ar, this message translates to:
+  /// **'، '**
+  String get listSeparator;
 }
 
 class _AppLocalizationsDelegate

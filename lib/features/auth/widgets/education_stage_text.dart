@@ -30,3 +30,22 @@ extension EducationStageText on EducationStage {
     );
   }
 }
+
+/// المراحل التي تناسبها مهارة: «جميع المراحل»، أو «المرحلة الثانوية»،
+/// أو «المرحلة المتوسطة والثانوية».
+String stagesText(AppLocalizations l10n, List<EducationStage> stages) {
+  String adjective(EducationStage stage) => switch (stage) {
+    EducationStage.primary => l10n.stageAdjPrimary,
+    EducationStage.intermediate => l10n.stageAdjIntermediate,
+    EducationStage.secondary => l10n.stageAdjSecondary,
+  };
+  final sorted = [...stages]..sort((a, b) => a.index.compareTo(b.index));
+  return switch (sorted) {
+    [final only] => only.title(l10n),
+    [final first, final second] => l10n.stagesPair(
+      adjective(first),
+      adjective(second),
+    ),
+    _ => l10n.stagesAll,
+  };
+}

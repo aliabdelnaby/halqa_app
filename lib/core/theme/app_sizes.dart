@@ -40,4 +40,7 @@ abstract final class AppSizes {
 
   /// مربع أيقونة صفوف القوائم (حسابي).
   static const double menuIconBox = 36;
+
+  /// مربع أيقونة بطاقات المجالات والمهارات (الاكتشاف).
+  static const double featureIconBox = 40;
 }

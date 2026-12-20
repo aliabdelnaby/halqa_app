@@ -81,8 +81,8 @@ class MatchSuggestionCard extends StatelessWidget {
                         Text(
                           l10n.matchTeachesLearns(
                             suggestion.gender.name,
-                            suggestion.teaches,
-                            suggestion.learns,
+                            suggestion.teaches.join(l10n.listSeparator),
+                            suggestion.learns.join(l10n.listSeparator),
                           ),
                           style: secondaryText,
                         ),

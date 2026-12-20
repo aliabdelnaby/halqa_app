@@ -24,8 +24,8 @@ class MatchSuggestionModel extends Equatable {
         gender: StudentGender.values.byName(map['gender'] as String),
         stage: EducationStage.values.byName(map['stage'] as String),
         grade: map['grade'] as int,
-        teaches: map['teaches'] as String,
-        learns: map['learns'] as String,
+        teaches: List<String>.from(map['teaches'] as List),
+        learns: List<String>.from(map['learns'] as List),
         isMutual: map['is_mutual'] as bool? ?? false,
       );
 
@@ -35,9 +35,9 @@ class MatchSuggestionModel extends Equatable {
   final EducationStage stage;
   final int grade;
 
-  /// المهارة التي يعلّمها المقترح، والتي يريد تعلمها.
-  final String teaches;
-  final String learns;
+  /// المهارات التي يعلّمها المقترح، والتي يريد تعلمها.
+  final List<String> teaches;
+  final List<String> learns;
 
   /// متبادل: كل طرف يعلّم الآخر. وإلا فالتطابق من طرف واحد.
   final bool isMutual;

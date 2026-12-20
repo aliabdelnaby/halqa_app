@@ -1110,4 +1110,127 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get signOut => 'Sign out';
+
+  @override
+  String get exploreStudentsTitle => 'Discover students';
+
+  @override
+  String get exploreStudentsSubtitle =>
+      'Meet peers who share your interests and exchange skills and knowledge';
+
+  @override
+  String get exploreSkillsTitle => 'Discover';
+
+  @override
+  String get exploreSkillsSubtitle =>
+      'Discover new skills and meet peers who share your passion for learning';
+
+  @override
+  String get exploreStudentsSearchHint => 'Search for a student or skill...';
+
+  @override
+  String get exploreSkillsSearchHint => 'Search for a skill or subject area';
+
+  @override
+  String get exploreClearSearch => 'Clear search';
+
+  @override
+  String get exploreFilter => 'Filter results';
+
+  @override
+  String get exploreTabSkills => 'Skills';
+
+  @override
+  String get exploreTabStudents => 'Students';
+
+  @override
+  String get exploreStudentsSectionTitle => 'Students who may suit you';
+
+  @override
+  String get exploreStudentsSectionSubtitle =>
+      'Suggestions based on matching skills and school stage';
+
+  @override
+  String get exploreFreeRemote => 'Free • Online';
+
+  @override
+  String exploreCanTeachYou(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'Can teach you',
+      'other': 'Can teach you',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String exploreWantsToLearn(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'Wants to learn',
+      'other': 'Wants to learn',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get exploreViewProfile => 'View profile';
+
+  @override
+  String get exploreRequestExchange => 'Request exchange';
+
+  @override
+  String get exploreSkillsSectionTitle => 'Explore skills';
+
+  @override
+  String exploreCategoriesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count areas',
+      one: '1 area',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String exploreSkillsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count skills',
+      one: '1 skill',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get exploreAction => 'Explore';
+
+  @override
+  String get exploreTrendingTitle => 'Trending skills';
+
+  @override
+  String get viewMore => 'View more';
+
+  @override
+  String get exploreNoResults => 'No results match your search';
+
+  @override
+  String get stagesAll => 'All stages';
+
+  @override
+  String stagesPair(String first, String second) {
+    return '$first & $second stages';
+  }
+
+  @override
+  String get stageAdjPrimary => 'Primary';
+
+  @override
+  String get stageAdjIntermediate => 'Intermediate';
+
+  @override
+  String get stageAdjSecondary => 'Secondary';
+
+  @override
+  String get listSeparator => ', ';
 }

@@ -6,6 +6,7 @@ import '../features/matching/data/matching_repository.dart';
 import '../features/onboarding/data/onboarding_repository.dart';
 import '../features/profile/data/profile_repository.dart';
 import '../features/settings/data/account_preferences_repository.dart';
+import '../features/skills/data/skills_catalog_repository.dart';
 import '../features/settings/data/settings_repository.dart';
 import '../features/settings/viewmodel/settings_cubit.dart';
 
@@ -19,6 +20,7 @@ class AppProviders extends StatelessWidget {
     required this.profileRepository,
     required this.matchingRepository,
     required this.accountPreferencesRepository,
+    required this.skillsCatalogRepository,
     required this.child,
   });
 
@@ -28,6 +30,7 @@ class AppProviders extends StatelessWidget {
   final ProfileRepository profileRepository;
   final MatchingRepository matchingRepository;
   final AccountPreferencesRepository accountPreferencesRepository;
+  final SkillsCatalogRepository skillsCatalogRepository;
   final Widget child;
 
   @override
@@ -43,6 +46,9 @@ class AppProviders extends StatelessWidget {
         RepositoryProvider<MatchingRepository>.value(value: matchingRepository),
         RepositoryProvider<AccountPreferencesRepository>.value(
           value: accountPreferencesRepository,
+        ),
+        RepositoryProvider<SkillsCatalogRepository>.value(
+          value: skillsCatalogRepository,
         ),
       ],
       child: BlocProvider(

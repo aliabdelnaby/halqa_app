@@ -11,6 +11,7 @@ import 'package:halqa_app/features/onboarding/data/local_onboarding_repository.d
 import 'package:halqa_app/features/profile/data/mock_profile_repository.dart';
 import 'package:halqa_app/features/settings/data/local_settings_repository.dart';
 import 'package:halqa_app/features/settings/data/mock_account_preferences_repository.dart';
+import 'package:halqa_app/features/skills/data/mock_skills_catalog_repository.dart';
 import 'package:halqa_app/shared/widgets/app_bottom_nav_bar.dart';
 
 Future<void> _tap(WidgetTester tester, Finder finder) async {
@@ -38,6 +39,9 @@ void main() {
         accountPreferencesRepository: MockAccountPreferencesRepository(
           delay: Duration.zero,
         ),
+        skillsCatalogRepository: const MockSkillsCatalogRepository(
+          delay: Duration.zero,
+        ),
         child: const MyApp(),
       ),
     );
@@ -58,8 +62,26 @@ void main() {
       lessThan(AppSizes.bottomNavHeight * 2),
     );
 
+    // «اكتشف فرص التبادل» يفتح الاكتشاف على تبويب الطلاب.
+    await _tap(tester, find.text('اكتشف فرص التبادل'));
+    expect(find.text('اكتشف الطلاب'), findsOneWidget);
+    expect(find.text('فهد العتيبي'), findsOneWidget);
+
+    // البحث يصفّي الطلاب بالاسم أو المهارة.
+    await tester.enterText(find.byType(TextField), 'الجبر');
+    await tester.pumpAndSettle();
+    expect(find.text('عمر الزهراني'), findsOneWidget);
+    expect(find.text('فهد العتيبي'), findsNothing);
+
+    // تبويب المهارات بنفس نص البحث، ثم مسحه.
+    await _tap(tester, find.text('المهارات'));
+    expect(find.text('لا توجد نتائج مطابقة لبحثك'), findsOneWidget);
+    await _tap(tester, find.byTooltip('مسح البحث'));
+    expect(find.text('8 مجالات'), findsOneWidget);
+    expect(find.text('البرمجة والتقنية'), findsOneWidget);
+
     // تبويب لم يُبنَ بعد يعرض «قيد الإنشاء».
-    await _tap(tester, find.text('التطابقات'));
+    await _tap(tester, find.text('إنجازاتي'));
     expect(find.text('هذه الصفحة قيد الإنشاء'), findsOneWidget);
 
     // حسابي ← الإعدادات.

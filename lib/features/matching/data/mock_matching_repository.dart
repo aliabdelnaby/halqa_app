@@ -20,8 +20,8 @@ class MockMatchingRepository implements MatchingRepository {
       gender: StudentGender.male,
       stage: EducationStage.secondary,
       grade: 2,
-      teaches: 'التصميم',
-      learns: 'برمجة Python',
+      teaches: ['التصميم', 'الخط العربي'],
+      learns: ['برمجة Python'],
       isMutual: true,
     ),
     MatchSuggestionModel(
@@ -30,8 +30,8 @@ class MockMatchingRepository implements MatchingRepository {
       gender: StudentGender.male,
       stage: EducationStage.secondary,
       grade: 1,
-      teaches: 'اللغات',
-      learns: 'الرياضيات',
+      teaches: ['اللغة الإنجليزية', 'المحادثة'],
+      learns: ['الرياضيات', 'المونتاج'],
     ),
     MatchSuggestionModel(
       id: 'mock-3',
@@ -39,8 +39,8 @@ class MockMatchingRepository implements MatchingRepository {
       gender: StudentGender.male,
       stage: EducationStage.secondary,
       grade: 2,
-      teaches: 'اللغات',
-      learns: 'العلوم',
+      teaches: ['اللغات', 'العروض التفاعلية'],
+      learns: ['العلوم'],
       isMutual: true,
     ),
     MatchSuggestionModel(
@@ -49,8 +49,8 @@ class MockMatchingRepository implements MatchingRepository {
       gender: StudentGender.male,
       stage: EducationStage.secondary,
       grade: 3,
-      teaches: 'التصميم',
-      learns: 'التصوير',
+      teaches: ['التصميم الجرافيكي'],
+      learns: ['التصوير', 'صناعة الفيديو'],
     ),
     MatchSuggestionModel(
       id: 'mock-5',
@@ -58,8 +58,8 @@ class MockMatchingRepository implements MatchingRepository {
       gender: StudentGender.male,
       stage: EducationStage.secondary,
       grade: 3,
-      teaches: 'الخط العربي',
-      learns: 'العلوم',
+      teaches: ['الرياضيات والجبر'],
+      learns: ['الرسم الرقمي', 'العلوم'],
     ),
   ];
 

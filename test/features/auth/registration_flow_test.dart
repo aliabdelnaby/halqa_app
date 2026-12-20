@@ -8,6 +8,7 @@ import 'package:halqa_app/features/auth/data/mock_auth_repository.dart';
 import 'package:halqa_app/features/matching/data/mock_matching_repository.dart';
 import 'package:halqa_app/features/profile/data/mock_profile_repository.dart';
 import 'package:halqa_app/features/settings/data/mock_account_preferences_repository.dart';
+import 'package:halqa_app/features/skills/data/mock_skills_catalog_repository.dart';
 import 'package:halqa_app/features/auth/model/contact_target_model.dart';
 import 'package:halqa_app/features/auth/model/legal_document.dart';
 import 'package:halqa_app/features/onboarding/data/local_onboarding_repository.dart';
@@ -67,6 +68,9 @@ void main() {
             delay: Duration.zero,
           ),
           accountPreferencesRepository: MockAccountPreferencesRepository(
+            delay: Duration.zero,
+          ),
+          skillsCatalogRepository: const MockSkillsCatalogRepository(
             delay: Duration.zero,
           ),
           child: const MyApp(),
