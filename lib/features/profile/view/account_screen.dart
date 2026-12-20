@@ -52,6 +52,8 @@ class AccountScreen extends StatelessWidget {
                   AccountMenu(
                     incomingRequestsCount: a.incomingRequestsCount,
                     onSettings: () => context.push(AppRoutes.accountSettings),
+                    onRequests: () => context.push(AppRoutes.accountRequests),
+                    onSessions: () => context.push(AppRoutes.accountSessions),
                     onComingSoon: () => _comingSoon(context),
                   ),
                   AppNoteCard(

@@ -13,6 +13,7 @@ import 'package:halqa_app/features/settings/data/local_settings_repository.dart'
 import 'package:halqa_app/features/settings/data/mock_account_preferences_repository.dart';
 import 'package:halqa_app/features/skills/data/mock_skills_catalog_repository.dart';
 import 'package:halqa_app/features/requests/data/mock_exchange_requests_repository.dart';
+import 'package:halqa_app/features/sessions/data/mock_sessions_repository.dart';
 import 'package:halqa_app/shared/widgets/app_bottom_nav_bar.dart';
 import 'package:halqa_app/shared/widgets/app_primary_button.dart';
 
@@ -47,6 +48,7 @@ void main() {
         exchangeRequestsRepository: const MockExchangeRequestsRepository(
           delay: Duration.zero,
         ),
+        sessionsRepository: const MockSessionsRepository(delay: Duration.zero),
         child: const MyApp(),
       ),
     );
@@ -113,6 +115,37 @@ void main() {
 
     // حسابي ← الإعدادات.
     await _tap(tester, find.text('حسابي'));
+    expect(find.text('420'), findsOneWidget);
+
+    // حسابي ← طلبات التبادل: قبول طلب، ورفض آخر بسبب من اللوحة.
+    await _tap(tester, find.text('طلبات التبادل (2 واردة)'));
+    expect(find.text('سيعلّمك'), findsNWidgets(2));
+    expect(find.text('بانتظار ردك'), findsNWidgets(2));
+    await _tap(tester, find.text('قبول التبادل والموعد').first);
+    expect(find.text('تم قبول الطلب والموعد'), findsOneWidget);
+    expect(find.text('بانتظار ردك'), findsOneWidget);
+    await _tap(tester, find.text('رفض الطلب'));
+    final confirm = find.widgetWithText(FilledButton, 'تأكيد الرفض');
+    expect(tester.widget<FilledButton>(confirm).onPressed, isNull);
+    await _tap(tester, find.text('الموعد المقترح لا يناسبني'));
+    await _tap(tester, confirm);
+    expect(find.text('سبب الرفض: الموعد المقترح لا يناسبني'), findsOneWidget);
+    // ننتظر اختفاء رسائل الرد.
+    await tester.pump(const Duration(seconds: 10));
+    await tester.pumpAndSettle();
+
+    // المرسلة بحالاتها الثلاث، و«عرض في جلساتي» يفتح الجلسات.
+    await _tap(tester, find.text('المرسلة'));
+    expect(find.text('الطلبات التي أرسلتها'), findsOneWidget);
+    expect(find.text('بانتظار الرد'), findsOneWidget);
+    expect(find.text('تم رفض الطلب'), findsOneWidget);
+    await _tap(tester, find.text('عرض في جلساتي'));
+    expect(find.text('جلساتي'), findsOneWidget);
+    expect(find.text('الفيزياء ↔ التصميم'), findsOneWidget);
+    expect(find.text('أهداف الجلسة'), findsOneWidget);
+    await _tap(tester, find.text('السابقة'));
+    expect(find.text('مكتملة'), findsNWidgets(2));
+    await _tap(tester, find.byIcon(Icons.arrow_back));
     expect(find.text('420'), findsOneWidget);
     await _tap(tester, find.text('الإعدادات والخصوصية'));
     expect(find.text('+966 ••••••890'), findsOneWidget);

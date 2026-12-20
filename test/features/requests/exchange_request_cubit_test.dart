@@ -1,20 +1,15 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:halqa_app/core/utils/load_status.dart';
-import 'package:halqa_app/features/requests/data/exchange_requests_repository.dart';
 import 'package:halqa_app/features/requests/data/mock_exchange_requests_repository.dart';
 import 'package:halqa_app/features/requests/model/exchange_request_model.dart';
-import 'package:halqa_app/features/requests/model/exchange_request_options_model.dart';
 import 'package:halqa_app/features/requests/viewmodel/exchange_request_cubit.dart';
 import 'package:halqa_app/features/requests/viewmodel/exchange_request_state.dart';
 
 /// يحفظ آخر طلب مرسل حتى نتحقق من محتواه.
-class _RecordingRepository implements ExchangeRequestsRepository {
-  final _mock = const MockExchangeRequestsRepository(delay: Duration.zero);
-  ExchangeRequestModel? sent;
+class _RecordingRepository extends MockExchangeRequestsRepository {
+  _RecordingRepository() : super(delay: Duration.zero);
 
-  @override
-  Future<ExchangeRequestOptionsModel> fetchOptions(String peerId) =>
-      _mock.fetchOptions(peerId);
+  ExchangeRequestModel? sent;
 
   @override
   Future<void> sendRequest(ExchangeRequestModel request) async =>

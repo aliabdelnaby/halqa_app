@@ -9,6 +9,10 @@ import 'package:halqa_app/features/matching/view/explore_screen.dart';
 import 'package:halqa_app/features/matching/view/student_public_profile_screen.dart';
 import 'package:halqa_app/features/matching/widgets/exchange_how_card.dart';
 import 'package:halqa_app/features/requests/view/exchange_request_screen.dart';
+import 'package:halqa_app/features/requests/view/exchange_requests_screen.dart';
+import 'package:halqa_app/features/requests/widgets/exchange_request_card.dart';
+import 'package:halqa_app/features/sessions/view/sessions_screen.dart';
+import 'package:halqa_app/features/sessions/widgets/session_card.dart';
 import 'package:halqa_app/features/requests/widgets/exchange_summary_card.dart';
 import 'package:halqa_app/features/matching/widgets/explore_student_card.dart';
 import 'package:halqa_app/features/matching/widgets/match_suggestion_card.dart';
@@ -50,6 +54,19 @@ class _TabFrame extends StatelessWidget {
 /// يمرّر للعنصر حتى يظهر (التحقق من التجاوز يشمل أسفل الصفحة).
 Future<void> _scrollTo(WidgetTester tester, Finder finder) async {
   await tester.ensureVisible(finder);
+  await tester.pump();
+}
+
+/// يختار تبويباً من AppSegmentedTabs بترتيبه.
+Future<void> _tapTab(WidgetTester tester, int index) async {
+  await tester.tap(
+    find
+        .descendant(
+          of: find.byType(AppSegmentedTabs),
+          matching: find.byType(InkWell),
+        )
+        .at(index),
+  );
   await tester.pump();
 }
 
@@ -107,6 +124,37 @@ void main() {
     interact: (tester) async {
       await _scrollTo(tester, find.byType(ExchangeSummaryCard));
       await _scrollTo(tester, find.byType(AppPrimaryButton));
+    },
+  );
+
+  testResponsive(
+    'exchange requests incoming',
+    () => const _TabFrame(index: 4, child: ExchangeRequestsScreen()),
+    interact: (tester) =>
+        _scrollTo(tester, find.byType(ExchangeRequestCard).last),
+  );
+
+  testResponsive(
+    'exchange requests sent',
+    () => const _TabFrame(index: 4, child: ExchangeRequestsScreen()),
+    interact: (tester) async {
+      await _tapTab(tester, 1);
+      await _scrollTo(tester, find.byType(ExchangeRequestCard).last);
+    },
+  );
+
+  testResponsive(
+    'sessions upcoming',
+    () => const _TabFrame(index: 4, child: SessionsScreen()),
+    interact: (tester) => _scrollTo(tester, find.byType(SessionCard).last),
+  );
+
+  testResponsive(
+    'sessions past',
+    () => const _TabFrame(index: 4, child: SessionsScreen()),
+    interact: (tester) async {
+      await _tapTab(tester, 1);
+      await _scrollTo(tester, find.byType(SessionCard).last);
     },
   );
 

@@ -40,6 +40,10 @@ abstract final class AppRoutes {
   static const String account = '/account';
   static const String accountSettings = '/account/settings';
 
+  /// طلبات التبادل الواردة والمرسلة، وجلساتي (داخل فرع حسابي).
+  static const String accountRequests = '/account/requests';
+  static const String accountSessions = '/account/sessions';
+
   /// صفحة وثيقة قانونية، والجزء الأخير اسم الوثيقة (terms، privacy...).
   static const String legalDocumentPattern = '/legal/:document';
   static String legalDocument(LegalDocument document) =>

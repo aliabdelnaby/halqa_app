@@ -10,6 +10,7 @@ import 'features/profile/data/mock_profile_repository.dart';
 import 'features/requests/data/mock_exchange_requests_repository.dart';
 import 'features/settings/data/mock_account_preferences_repository.dart';
 import 'features/skills/data/mock_skills_catalog_repository.dart';
+import 'features/sessions/data/mock_sessions_repository.dart';
 import 'features/settings/data/local_settings_repository.dart';
 
 Future<void> main() async {
@@ -29,6 +30,7 @@ Future<void> main() async {
       accountPreferencesRepository: MockAccountPreferencesRepository(),
       skillsCatalogRepository: const MockSkillsCatalogRepository(),
       exchangeRequestsRepository: const MockExchangeRequestsRepository(),
+      sessionsRepository: const MockSessionsRepository(),
       child: const MyApp(),
     ),
   );

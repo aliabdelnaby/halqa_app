@@ -2464,6 +2464,330 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'تعذّر إرسال الطلب، حاول مرة أخرى'**
   String get exchangeRequestFailed;
+
+  /// No description provided for @exchangeRequestsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'طلبات التبادل'**
+  String get exchangeRequestsTitle;
+
+  /// جنس الطالب الحالي
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{تابعي طلبات تبادل المهارات الواردة والمرسلة} other{تابع طلبات تبادل المهارات الواردة والمرسلة}}'**
+  String exchangeRequestsSubtitle(String gender);
+
+  /// No description provided for @requestsTabIncoming.
+  ///
+  /// In ar, this message translates to:
+  /// **'الواردة'**
+  String get requestsTabIncoming;
+
+  /// No description provided for @requestsTabSent.
+  ///
+  /// In ar, this message translates to:
+  /// **'المرسلة'**
+  String get requestsTabSent;
+
+  /// No description provided for @requestsFreeNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'التبادل مجاني بالكامل عبر جلسات إلكترونية لمدة {minutes} دقيقة، ويبدأ مرسل الطلب بالتعليم أولًا بعد القبول.'**
+  String requestsFreeNote(int minutes);
+
+  /// No description provided for @sentRequestsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الطلبات التي أرسلتها'**
+  String get sentRequestsTitle;
+
+  /// No description provided for @sentRequestsSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{تابعي حالة طلبات تبادل المهارات التي أرسلتِها إلى زميلاتك} other{تابع حالة طلبات تبادل المهارات التي أرسلتها إلى زملائك}}'**
+  String sentRequestsSubtitle(String gender);
+
+  /// جنس الطالب الحالي (الزميل من الجنس نفسه)
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{ستعلّمك} other{سيعلّمك}}'**
+  String requestPeerTeachesYou(String gender);
+
+  /// No description provided for @requestPeerWantsToLearn.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{ترغب في تعلم} other{يرغب في تعلم}}'**
+  String requestPeerWantsToLearn(String gender);
+
+  /// No description provided for @requestITeachPeer.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{سأعلّمها} other{سأعلّمه}}'**
+  String requestITeachPeer(String gender);
+
+  /// No description provided for @requestILearnFromPeer.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{سأتعلّم منها} other{سأتعلّم منه}}'**
+  String requestILearnFromPeer(String gender);
+
+  /// No description provided for @requestStatusAwaitingYou.
+  ///
+  /// In ar, this message translates to:
+  /// **'بانتظار ردك'**
+  String get requestStatusAwaitingYou;
+
+  /// No description provided for @requestStatusAwaitingPeer.
+  ///
+  /// In ar, this message translates to:
+  /// **'بانتظار الرد'**
+  String get requestStatusAwaitingPeer;
+
+  /// No description provided for @requestStatusAccepted.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم قبول الطلب والموعد'**
+  String get requestStatusAccepted;
+
+  /// No description provided for @requestStatusRejected.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم رفض الطلب'**
+  String get requestStatusRejected;
+
+  /// No description provided for @requestProposedTime.
+  ///
+  /// In ar, this message translates to:
+  /// **'الموعد المقترح'**
+  String get requestProposedTime;
+
+  /// No description provided for @requestSessionDuration.
+  ///
+  /// In ar, this message translates to:
+  /// **'مدة الجلسة: {minutes} دقيقة'**
+  String requestSessionDuration(int minutes);
+
+  /// No description provided for @requestOnlineSession.
+  ///
+  /// In ar, this message translates to:
+  /// **'جلسة إلكترونية داخل منصة حلقة'**
+  String get requestOnlineSession;
+
+  /// No description provided for @requestProposedOn.
+  ///
+  /// In ar, this message translates to:
+  /// **'الموعد المقترح: {date} • {time}'**
+  String requestProposedOn(String date, String time);
+
+  /// No description provided for @requestConfirmedOn.
+  ///
+  /// In ar, this message translates to:
+  /// **'الموعد المؤكد: {date} • {time}'**
+  String requestConfirmedOn(String date, String time);
+
+  /// No description provided for @requestAccept.
+  ///
+  /// In ar, this message translates to:
+  /// **'قبول التبادل والموعد'**
+  String get requestAccept;
+
+  /// No description provided for @requestReject.
+  ///
+  /// In ar, this message translates to:
+  /// **'رفض الطلب'**
+  String get requestReject;
+
+  /// No description provided for @requestViewInSessions.
+  ///
+  /// In ar, this message translates to:
+  /// **'عرض في جلساتي'**
+  String get requestViewInSessions;
+
+  /// No description provided for @requestRejectionLine.
+  ///
+  /// In ar, this message translates to:
+  /// **'سبب الرفض: {reason}'**
+  String requestRejectionLine(String reason);
+
+  /// No description provided for @rejectionReasonSchedule.
+  ///
+  /// In ar, this message translates to:
+  /// **'الموعد المقترح لا يناسبني'**
+  String get rejectionReasonSchedule;
+
+  /// No description provided for @rejectionReasonCannotTeach.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا أستطيع تعليم المهارة المطلوبة حالياً'**
+  String get rejectionReasonCannotTeach;
+
+  /// No description provided for @rejectionReasonNotNeeded.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا أحتاج تعلّم هذه المهارة الآن'**
+  String get rejectionReasonNotNeeded;
+
+  /// No description provided for @rejectionReasonOther.
+  ///
+  /// In ar, this message translates to:
+  /// **'سبب آخر'**
+  String get rejectionReasonOther;
+
+  /// No description provided for @rejectSheetTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'سبب رفض الطلب'**
+  String get rejectSheetTitle;
+
+  /// No description provided for @rejectSheetSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{اختاري سبب الرفض، وسيظهر لزميلتك مع الطلب.} other{اختر سبب الرفض، وسيظهر لزميلك مع الطلب.}}'**
+  String rejectSheetSubtitle(String gender);
+
+  /// No description provided for @rejectSheetNoteHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{اكتبي سبب الرفض} other{اكتب سبب الرفض}}'**
+  String rejectSheetNoteHint(String gender);
+
+  /// No description provided for @rejectSheetConfirm.
+  ///
+  /// In ar, this message translates to:
+  /// **'تأكيد الرفض'**
+  String get rejectSheetConfirm;
+
+  /// No description provided for @requestAcceptedMessage.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم قبول التبادل والموعد'**
+  String get requestAcceptedMessage;
+
+  /// No description provided for @requestRejectedMessage.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم رفض الطلب وإرسال السبب'**
+  String get requestRejectedMessage;
+
+  /// No description provided for @requestReplyFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{تعذّر إرسال الرد، حاولي مرة أخرى} other{تعذّر إرسال الرد، حاول مرة أخرى}}'**
+  String requestReplyFailed(String gender);
+
+  /// No description provided for @requestsEmptyIncoming.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد طلبات واردة الآن'**
+  String get requestsEmptyIncoming;
+
+  /// No description provided for @requestsEmptySent.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{لم ترسلي أي طلب بعد} other{لم ترسل أي طلب بعد}}'**
+  String requestsEmptySent(String gender);
+
+  /// No description provided for @sessionsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'جلساتي'**
+  String get sessionsTitle;
+
+  /// No description provided for @sessionsTabUpcoming.
+  ///
+  /// In ar, this message translates to:
+  /// **'القادمة'**
+  String get sessionsTabUpcoming;
+
+  /// No description provided for @sessionsTabPast.
+  ///
+  /// In ar, this message translates to:
+  /// **'السابقة'**
+  String get sessionsTabPast;
+
+  /// مهارة من يعلّم أولاً ثم المهارة الأخرى
+  ///
+  /// In ar, this message translates to:
+  /// **'{first} ↔ {second}'**
+  String sessionSkillsPair(String first, String second);
+
+  /// No description provided for @sessionParticipants.
+  ///
+  /// In ar, this message translates to:
+  /// **'{me} • {peer} (تبادل ثنائي)'**
+  String sessionParticipants(String me, String peer);
+
+  /// اسم اليوم ثم الوقت، مثل «الأربعاء 4:00 م»
+  ///
+  /// In ar, this message translates to:
+  /// **'{day} {time}'**
+  String sessionDayTime(String day, String time);
+
+  /// No description provided for @sessionOnline.
+  ///
+  /// In ar, this message translates to:
+  /// **'أونلاين داخل حلقة'**
+  String get sessionOnline;
+
+  /// No description provided for @sessionDurationLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'المدة: {minutes} دقيقة'**
+  String sessionDurationLabel(int minutes);
+
+  /// No description provided for @sessionSenderTeachesFirst.
+  ///
+  /// In ar, this message translates to:
+  /// **'المُرسل يعلّم أولاً'**
+  String get sessionSenderTeachesFirst;
+
+  /// No description provided for @sessionGoalsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'أهداف الجلسة'**
+  String get sessionGoalsTitle;
+
+  /// No description provided for @sessionGoalLine.
+  ///
+  /// In ar, this message translates to:
+  /// **'{title} ({minutes} دقيقة)'**
+  String sessionGoalLine(String title, int minutes);
+
+  /// No description provided for @sessionEnterRoom.
+  ///
+  /// In ar, this message translates to:
+  /// **'دخول الغرفة الأونلاين'**
+  String get sessionEnterRoom;
+
+  /// No description provided for @sessionFinishAndRate.
+  ///
+  /// In ar, this message translates to:
+  /// **'إنهاء وتقييم الجلسة'**
+  String get sessionFinishAndRate;
+
+  /// No description provided for @sessionJoin.
+  ///
+  /// In ar, this message translates to:
+  /// **'دخول الجلسة الأونلاين'**
+  String get sessionJoin;
+
+  /// No description provided for @sessionCompleted.
+  ///
+  /// In ar, this message translates to:
+  /// **'مكتملة'**
+  String get sessionCompleted;
+
+  /// No description provided for @sessionsEmptyUpcoming.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد جلسات قادمة'**
+  String get sessionsEmptyUpcoming;
+
+  /// No description provided for @sessionsEmptyPast.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد جلسات سابقة بعد'**
+  String get sessionsEmptyPast;
 }
 
 class _AppLocalizationsDelegate

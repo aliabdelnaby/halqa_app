@@ -22,9 +22,13 @@ class AppTopBar extends StatelessWidget {
     this.centerTitle = true,
     this.subtitle,
     this.trailing,
+    this.bottom,
   });
 
   final String title;
+
+  /// عنصر تحت صف العنوان داخل الشريط نفسه (مثل تبويبات طلبات التبادل).
+  final Widget? bottom;
   final bool showBrandMark;
   final bool centerTitle;
 
@@ -40,8 +44,6 @@ class AppTopBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
-    // مساحة مقابلة لزر الرجوع حتى يبقى العنوان في المنتصف تماماً.
-    const side = SizedBox(width: AppSizes.backButton);
     return DecoratedBox(
       decoration: BoxDecoration(
         color: colors.surfaceContainerLowest,
@@ -57,62 +59,69 @@ class AppTopBar extends StatelessWidget {
                 horizontal: context.pageMargin,
                 vertical: AppSpacing.sm,
               ),
-              child: Row(
-                spacing: AppSpacing.sm,
-                children: [
-                  if (onBack != null)
-                    AppBackButton(onPressed: onBack!, tinted: true)
-                  else
-                    side,
-                  if (showBrandMark)
-                    // الرمز أبيض في الملف، فنلوّنه بالثانوي فوق الشريط الأبيض.
-                    SvgPicture.asset(
-                      AppAssets.logoMark,
-                      width: AppSizes.backButton,
-                      height: AppSizes.backButton,
-                      colorFilter: ColorFilter.mode(
-                        colors.secondary,
-                        BlendMode.srcIn,
-                      ),
-                    ),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: showBrandMark || !centerTitle
-                          ? CrossAxisAlignment.start
-                          : CrossAxisAlignment.center,
-                      children: [
-                        Text(
-                          title,
-                          textAlign: showBrandMark || !centerTitle
-                              ? TextAlign.start
-                              : TextAlign.center,
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                          style: AppTextStyles.appBarTitle.copyWith(
-                            color: colors.onSurface,
-                          ),
-                        ),
-                        if (subtitle case final line?)
-                          Text(
-                            line,
-                            maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
-                            style: Theme.of(context).textTheme.bodySmall
-                                ?.copyWith(color: colors.onSurfaceVariant),
-                          ),
-                      ],
-                    ),
-                  ),
-                  if (trailing case final action?)
-                    action
-                  else if (!showBrandMark)
-                    side,
-                ],
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                spacing: AppSpacing.md,
+                children: [_titleRow(context), ?bottom],
               ),
             ),
           ),
         ),
       ),
+    );
+  }
+
+  Widget _titleRow(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    // مساحة مقابلة لزر الرجوع حتى يبقى العنوان في المنتصف تماماً.
+    const side = SizedBox(width: AppSizes.backButton);
+    return Row(
+      spacing: AppSpacing.sm,
+      children: [
+        if (onBack != null)
+          AppBackButton(onPressed: onBack!, tinted: true)
+        else
+          side,
+        if (showBrandMark)
+          // الرمز أبيض في الملف، فنلوّنه بالثانوي فوق الشريط الأبيض.
+          SvgPicture.asset(
+            AppAssets.logoMark,
+            width: AppSizes.backButton,
+            height: AppSizes.backButton,
+            colorFilter: ColorFilter.mode(colors.secondary, BlendMode.srcIn),
+          ),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: showBrandMark || !centerTitle
+                ? CrossAxisAlignment.start
+                : CrossAxisAlignment.center,
+            children: [
+              Text(
+                title,
+                textAlign: showBrandMark || !centerTitle
+                    ? TextAlign.start
+                    : TextAlign.center,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: AppTextStyles.appBarTitle.copyWith(
+                  color: colors.onSurface,
+                ),
+              ),
+              if (subtitle case final line?)
+                Text(
+                  line,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: Theme.of(context).textTheme.bodySmall
+                      ?.copyWith(color: colors.onSurfaceVariant),
+                ),
+            ],
+          ),
+        ),
+        if (trailing case final action?) action else if (!showBrandMark) side,
+      ],
     );
   }
 }

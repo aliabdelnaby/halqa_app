@@ -26,6 +26,8 @@ import '../features/profile/data/profile_repository.dart';
 import '../features/profile/view/account_screen.dart';
 import '../features/profile/viewmodel/account_cubit.dart';
 import '../features/requests/view/exchange_request_screen.dart';
+import '../features/requests/view/exchange_requests_screen.dart';
+import '../features/sessions/view/sessions_screen.dart';
 import '../features/settings/view/account_settings_screen.dart';
 import '../shared/widgets/app_coming_soon_view.dart';
 import 'app_routes.dart';
@@ -156,6 +158,14 @@ abstract final class AppRouter {
                   GoRoute(
                     path: 'settings',
                     builder: (context, state) => const AccountSettingsScreen(),
+                  ),
+                  GoRoute(
+                    path: 'requests',
+                    builder: (context, state) => const ExchangeRequestsScreen(),
+                  ),
+                  GoRoute(
+                    path: 'sessions',
+                    builder: (context, state) => const SessionsScreen(),
                   ),
                 ],
               ),

@@ -1469,4 +1469,247 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get exchangeRequestFailed => 'تعذّر إرسال الطلب، حاول مرة أخرى';
+
+  @override
+  String get exchangeRequestsTitle => 'طلبات التبادل';
+
+  @override
+  String exchangeRequestsSubtitle(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'تابعي طلبات تبادل المهارات الواردة والمرسلة',
+      'other': 'تابع طلبات تبادل المهارات الواردة والمرسلة',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get requestsTabIncoming => 'الواردة';
+
+  @override
+  String get requestsTabSent => 'المرسلة';
+
+  @override
+  String requestsFreeNote(int minutes) {
+    return 'التبادل مجاني بالكامل عبر جلسات إلكترونية لمدة $minutes دقيقة، ويبدأ مرسل الطلب بالتعليم أولًا بعد القبول.';
+  }
+
+  @override
+  String get sentRequestsTitle => 'الطلبات التي أرسلتها';
+
+  @override
+  String sentRequestsSubtitle(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'تابعي حالة طلبات تبادل المهارات التي أرسلتِها إلى زميلاتك',
+      'other': 'تابع حالة طلبات تبادل المهارات التي أرسلتها إلى زملائك',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String requestPeerTeachesYou(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'ستعلّمك',
+      'other': 'سيعلّمك',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String requestPeerWantsToLearn(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'ترغب في تعلم',
+      'other': 'يرغب في تعلم',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String requestITeachPeer(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'سأعلّمها',
+      'other': 'سأعلّمه',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String requestILearnFromPeer(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'سأتعلّم منها',
+      'other': 'سأتعلّم منه',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get requestStatusAwaitingYou => 'بانتظار ردك';
+
+  @override
+  String get requestStatusAwaitingPeer => 'بانتظار الرد';
+
+  @override
+  String get requestStatusAccepted => 'تم قبول الطلب والموعد';
+
+  @override
+  String get requestStatusRejected => 'تم رفض الطلب';
+
+  @override
+  String get requestProposedTime => 'الموعد المقترح';
+
+  @override
+  String requestSessionDuration(int minutes) {
+    return 'مدة الجلسة: $minutes دقيقة';
+  }
+
+  @override
+  String get requestOnlineSession => 'جلسة إلكترونية داخل منصة حلقة';
+
+  @override
+  String requestProposedOn(String date, String time) {
+    return 'الموعد المقترح: $date • $time';
+  }
+
+  @override
+  String requestConfirmedOn(String date, String time) {
+    return 'الموعد المؤكد: $date • $time';
+  }
+
+  @override
+  String get requestAccept => 'قبول التبادل والموعد';
+
+  @override
+  String get requestReject => 'رفض الطلب';
+
+  @override
+  String get requestViewInSessions => 'عرض في جلساتي';
+
+  @override
+  String requestRejectionLine(String reason) {
+    return 'سبب الرفض: $reason';
+  }
+
+  @override
+  String get rejectionReasonSchedule => 'الموعد المقترح لا يناسبني';
+
+  @override
+  String get rejectionReasonCannotTeach =>
+      'لا أستطيع تعليم المهارة المطلوبة حالياً';
+
+  @override
+  String get rejectionReasonNotNeeded => 'لا أحتاج تعلّم هذه المهارة الآن';
+
+  @override
+  String get rejectionReasonOther => 'سبب آخر';
+
+  @override
+  String get rejectSheetTitle => 'سبب رفض الطلب';
+
+  @override
+  String rejectSheetSubtitle(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'اختاري سبب الرفض، وسيظهر لزميلتك مع الطلب.',
+      'other': 'اختر سبب الرفض، وسيظهر لزميلك مع الطلب.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String rejectSheetNoteHint(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'اكتبي سبب الرفض',
+      'other': 'اكتب سبب الرفض',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get rejectSheetConfirm => 'تأكيد الرفض';
+
+  @override
+  String get requestAcceptedMessage => 'تم قبول التبادل والموعد';
+
+  @override
+  String get requestRejectedMessage => 'تم رفض الطلب وإرسال السبب';
+
+  @override
+  String requestReplyFailed(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'تعذّر إرسال الرد، حاولي مرة أخرى',
+      'other': 'تعذّر إرسال الرد، حاول مرة أخرى',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get requestsEmptyIncoming => 'لا توجد طلبات واردة الآن';
+
+  @override
+  String requestsEmptySent(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'لم ترسلي أي طلب بعد',
+      'other': 'لم ترسل أي طلب بعد',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get sessionsTitle => 'جلساتي';
+
+  @override
+  String get sessionsTabUpcoming => 'القادمة';
+
+  @override
+  String get sessionsTabPast => 'السابقة';
+
+  @override
+  String sessionSkillsPair(String first, String second) {
+    return '$first ↔ $second';
+  }
+
+  @override
+  String sessionParticipants(String me, String peer) {
+    return '$me • $peer (تبادل ثنائي)';
+  }
+
+  @override
+  String sessionDayTime(String day, String time) {
+    return '$day $time';
+  }
+
+  @override
+  String get sessionOnline => 'أونلاين داخل حلقة';
+
+  @override
+  String sessionDurationLabel(int minutes) {
+    return 'المدة: $minutes دقيقة';
+  }
+
+  @override
+  String get sessionSenderTeachesFirst => 'المُرسل يعلّم أولاً';
+
+  @override
+  String get sessionGoalsTitle => 'أهداف الجلسة';
+
+  @override
+  String sessionGoalLine(String title, int minutes) {
+    return '$title ($minutes دقيقة)';
+  }
+
+  @override
+  String get sessionEnterRoom => 'دخول الغرفة الأونلاين';
+
+  @override
+  String get sessionFinishAndRate => 'إنهاء وتقييم الجلسة';
+
+  @override
+  String get sessionJoin => 'دخول الجلسة الأونلاين';
+
+  @override
+  String get sessionCompleted => 'مكتملة';
+
+  @override
+  String get sessionsEmptyUpcoming => 'لا توجد جلسات قادمة';
+
+  @override
+  String get sessionsEmptyPast => 'لا توجد جلسات سابقة بعد';
 }

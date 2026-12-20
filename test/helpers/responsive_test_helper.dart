@@ -12,6 +12,7 @@ import 'package:halqa_app/features/profile/data/mock_profile_repository.dart';
 import 'package:halqa_app/features/settings/data/mock_account_preferences_repository.dart';
 import 'package:halqa_app/features/skills/data/mock_skills_catalog_repository.dart';
 import 'package:halqa_app/features/requests/data/mock_exchange_requests_repository.dart';
+import 'package:halqa_app/features/sessions/data/mock_sessions_repository.dart';
 import 'package:halqa_app/features/onboarding/data/local_onboarding_repository.dart';
 import 'package:halqa_app/features/settings/data/local_settings_repository.dart';
 import 'package:halqa_app/l10n/app_localizations.dart';
@@ -78,6 +79,9 @@ void testResponsive(
                 ),
                 exchangeRequestsRepository:
                     const MockExchangeRequestsRepository(delay: Duration.zero),
+                sessionsRepository: const MockSessionsRepository(
+                  delay: Duration.zero,
+                ),
                 child: _TestApp(locale: locale, screen: buildScreen()),
               ),
             );

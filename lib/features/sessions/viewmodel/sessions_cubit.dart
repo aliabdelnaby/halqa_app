@@ -1,0 +1,39 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+import '../../../core/utils/load_status.dart';
+import '../data/sessions_repository.dart';
+import '../model/session_model.dart';
+import 'sessions_state.dart';
+
+/// جلساتي: تقسيم الجلسات إلى قادمة وسابقة وترتيبها.
+class SessionsCubit extends Cubit<SessionsState> {
+  SessionsCubit(this._repository) : super(const SessionsState());
+
+  final SessionsRepository _repository;
+
+  Future<void> load() async {
+    emit(state.copyWith(status: LoadStatus.loading));
+    try {
+      final sessions = await _repository.fetchSessions();
+      final upcoming = [
+        for (final s in sessions)
+          if (s.status == SessionStatus.upcoming) s,
+      ]..sort((a, b) => a.startsAt.compareTo(b.startsAt));
+      final past = [
+        for (final s in sessions)
+          if (s.status == SessionStatus.completed) s,
+      ]..sort((a, b) => b.startsAt.compareTo(a.startsAt));
+      emit(
+        state.copyWith(
+          status: LoadStatus.success,
+          upcoming: upcoming,
+          past: past,
+        ),
+      );
+    } catch (_) {
+      emit(state.copyWith(status: LoadStatus.failure));
+    }
+  }
+
+  void selectTab(SessionsTab tab) => emit(state.copyWith(tab: tab));
+}

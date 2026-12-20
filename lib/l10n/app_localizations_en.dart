@@ -1466,4 +1466,248 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get exchangeRequestFailed =>
       'Could not send the request, please try again';
+
+  @override
+  String get exchangeRequestsTitle => 'Exchange requests';
+
+  @override
+  String exchangeRequestsSubtitle(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'Follow incoming and sent skill exchange requests',
+      'other': 'Follow incoming and sent skill exchange requests',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get requestsTabIncoming => 'Incoming';
+
+  @override
+  String get requestsTabSent => 'Sent';
+
+  @override
+  String requestsFreeNote(int minutes) {
+    return 'Exchanges are completely free through $minutes-minute online sessions, and the sender teaches first after acceptance.';
+  }
+
+  @override
+  String get sentRequestsTitle => 'Requests you sent';
+
+  @override
+  String sentRequestsSubtitle(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'Track the status of the skill exchange requests you sent to your peers',
+      'other': 'Track the status of the skill exchange requests you sent to your peers',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String requestPeerTeachesYou(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'Will teach you',
+      'other': 'Will teach you',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String requestPeerWantsToLearn(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'Wants to learn',
+      'other': 'Wants to learn',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String requestITeachPeer(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'I\'ll teach',
+      'other': 'I\'ll teach',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String requestILearnFromPeer(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'I\'ll learn',
+      'other': 'I\'ll learn',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get requestStatusAwaitingYou => 'Awaiting your reply';
+
+  @override
+  String get requestStatusAwaitingPeer => 'Awaiting reply';
+
+  @override
+  String get requestStatusAccepted => 'Request and time accepted';
+
+  @override
+  String get requestStatusRejected => 'Request declined';
+
+  @override
+  String get requestProposedTime => 'Proposed time';
+
+  @override
+  String requestSessionDuration(int minutes) {
+    return 'Session length: $minutes min';
+  }
+
+  @override
+  String get requestOnlineSession => 'Online session inside Halqa';
+
+  @override
+  String requestProposedOn(String date, String time) {
+    return 'Proposed: $date • $time';
+  }
+
+  @override
+  String requestConfirmedOn(String date, String time) {
+    return 'Confirmed: $date • $time';
+  }
+
+  @override
+  String get requestAccept => 'Accept exchange & time';
+
+  @override
+  String get requestReject => 'Decline request';
+
+  @override
+  String get requestViewInSessions => 'View in My sessions';
+
+  @override
+  String requestRejectionLine(String reason) {
+    return 'Reason: $reason';
+  }
+
+  @override
+  String get rejectionReasonSchedule => 'The proposed time doesn\'t suit me';
+
+  @override
+  String get rejectionReasonCannotTeach =>
+      'I can\'t teach the requested skill right now';
+
+  @override
+  String get rejectionReasonNotNeeded =>
+      'I don\'t need to learn this skill now';
+
+  @override
+  String get rejectionReasonOther => 'Another reason';
+
+  @override
+  String get rejectSheetTitle => 'Reason for declining';
+
+  @override
+  String rejectSheetSubtitle(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'Choose a reason. Your peer will see it with the request.',
+      'other': 'Choose a reason. Your peer will see it with the request.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String rejectSheetNoteHint(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'Write the reason',
+      'other': 'Write the reason',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get rejectSheetConfirm => 'Confirm decline';
+
+  @override
+  String get requestAcceptedMessage => 'Exchange and time accepted';
+
+  @override
+  String get requestRejectedMessage => 'Request declined and reason sent';
+
+  @override
+  String requestReplyFailed(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'Couldn\'t send your reply. Try again.',
+      'other': 'Couldn\'t send your reply. Try again.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get requestsEmptyIncoming => 'No incoming requests right now';
+
+  @override
+  String requestsEmptySent(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'You haven\'t sent any requests yet',
+      'other': 'You haven\'t sent any requests yet',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get sessionsTitle => 'My sessions';
+
+  @override
+  String get sessionsTabUpcoming => 'Upcoming';
+
+  @override
+  String get sessionsTabPast => 'Past';
+
+  @override
+  String sessionSkillsPair(String first, String second) {
+    return '$first ↔ $second';
+  }
+
+  @override
+  String sessionParticipants(String me, String peer) {
+    return '$me • $peer (one-to-one)';
+  }
+
+  @override
+  String sessionDayTime(String day, String time) {
+    return '$day $time';
+  }
+
+  @override
+  String get sessionOnline => 'Online in Halqa';
+
+  @override
+  String sessionDurationLabel(int minutes) {
+    return 'Duration: $minutes min';
+  }
+
+  @override
+  String get sessionSenderTeachesFirst => 'Sender teaches first';
+
+  @override
+  String get sessionGoalsTitle => 'Session goals';
+
+  @override
+  String sessionGoalLine(String title, int minutes) {
+    return '$title ($minutes min)';
+  }
+
+  @override
+  String get sessionEnterRoom => 'Join online room';
+
+  @override
+  String get sessionFinishAndRate => 'Finish & rate session';
+
+  @override
+  String get sessionJoin => 'Join online session';
+
+  @override
+  String get sessionCompleted => 'Completed';
+
+  @override
+  String get sessionsEmptyUpcoming => 'No upcoming sessions';
+
+  @override
+  String get sessionsEmptyPast => 'No past sessions yet';
 }

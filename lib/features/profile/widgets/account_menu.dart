@@ -11,11 +11,15 @@ class AccountMenu extends StatelessWidget {
     super.key,
     required this.incomingRequestsCount,
     required this.onSettings,
+    required this.onRequests,
+    required this.onSessions,
     required this.onComingSoon,
   });
 
   final int incomingRequestsCount;
   final VoidCallback onSettings;
+  final VoidCallback onRequests;
+  final VoidCallback onSessions;
 
   /// للصفحات التي لم تُبنَ بعد.
   final VoidCallback onComingSoon;
@@ -29,7 +33,7 @@ class AccountMenu extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: AppSpacing.md,
       children: [
-        // TODO(profile): صفحات الملف والطلبات والجلسات والمساعدة.
+        // TODO(profile): صفحتا إكمال الملف والمساعدة.
         AppMenuTile(
           icon: Icons.schedule,
           title: l10n.accountCompleteProfile,
@@ -42,14 +46,14 @@ class AccountMenu extends StatelessWidget {
           icon: Icons.swap_horiz,
           title: l10n.accountExchangeRequests(incomingRequestsCount),
           iconBoxColor: colors.surfaceContainer,
-          onTap: onComingSoon,
+          onTap: onRequests,
         ),
         AppMenuTile(
           icon: Icons.event_note,
           title: l10n.accountActiveSessions,
           iconColor: colors.secondary,
           iconBoxColor: extra.turquoiseSoft,
-          onTap: onComingSoon,
+          onTap: onSessions,
         ),
         AppMenuTile(
           icon: Icons.settings,
