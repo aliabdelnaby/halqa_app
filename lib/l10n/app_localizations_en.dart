@@ -193,10 +193,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get loginInvalidCredentials => 'Incorrect username or password';
 
   @override
-  String get loginSuccessPlaceholder =>
-      'Signed in. The home page is under construction.';
-
-  @override
   String get genericError => 'Something went wrong, please try again';
 
   @override
@@ -323,7 +319,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get registerAccountSection => 'Account details';
 
   @override
-  String get registerUsernameHint => 'e.g. reem_learn';
+  String get registerUsernameHint => 'e.g. khaled_learn';
 
   @override
   String get usernameRule => 'Use English letters and numbers, without spaces.';
@@ -439,7 +435,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get displayNameLabel => 'Student name or display name';
 
   @override
-  String get displayNameHint => 'e.g. Reem Alshehri';
+  String get displayNameHint => 'e.g. Khaled Alshehri';
 
   @override
   String get displayNameRequired => 'Enter the name other students will see';
@@ -844,4 +840,274 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get legalSessionsS6Body =>
       '- Both parties commit to attending at the scheduled time.\n- Rating after the session is required for both parties.\n- A rating is shown only after both parties have submitted theirs.\n- Ratings must be honest, respectful and about the session only.';
+
+  @override
+  String get navHome => 'Home';
+
+  @override
+  String get navSkills => 'My skills';
+
+  @override
+  String get navMatches => 'Matches';
+
+  @override
+  String get navAchievements => 'Achievements';
+
+  @override
+  String get navAccount => 'Account';
+
+  @override
+  String get brandTagline => 'Halqa | Skill exchange platform';
+
+  @override
+  String get notificationsTooltip => 'Notifications';
+
+  @override
+  String stageGradeLine(String stage, String grade) {
+    return '$stage • $grade';
+  }
+
+  @override
+  String gradeWithPrefix(String grade) {
+    return '$grade';
+  }
+
+  @override
+  String get retry => 'Retry';
+
+  @override
+  String get loadError => 'Couldn\'t load the data';
+
+  @override
+  String homeGreeting(String name) {
+    return 'Hello, $name';
+  }
+
+  @override
+  String homeRequestsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count requests',
+      one: '1 request',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeCanTeach => 'I can teach:';
+
+  @override
+  String get homeWantToLearn => 'I want to learn:';
+
+  @override
+  String get homeSmartMatchBadge => 'Weighted smart matching';
+
+  @override
+  String homeOpportunities(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count opportunities',
+      one: '1 opportunity',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String homeHeroTitle(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'A one-to-one exchange that suits you',
+      'other': 'A one-to-one exchange that suits you',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get homeHeroBody =>
+      'A free, safe one-to-one knowledge exchange between two students online, under the platform\'s rules.';
+
+  @override
+  String get homeDiscoverButton => 'Discover exchange opportunities';
+
+  @override
+  String get homeSuggestionsTitle => 'Classmates to exchange with';
+
+  @override
+  String get homeSuggestionsSubtitle =>
+      'Find students who have skills you can learn, and share your skills with them';
+
+  @override
+  String get viewAll => 'View all';
+
+  @override
+  String get matchMutual => 'Mutual exchange';
+
+  @override
+  String get matchOneWay => 'One-way match';
+
+  @override
+  String get matchCompatible => 'Age and grade compatible';
+
+  @override
+  String matchTeachesLearns(String gender, String teach, String learn) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'Teaches $teach • Learns $learn',
+      'other': 'Teaches $teach • Learns $learn',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get matchViewDetails => 'View match details';
+
+  @override
+  String get accountVerified => 'Verified account';
+
+  @override
+  String accountSchoolLine(String school) {
+    return 'School: $school';
+  }
+
+  @override
+  String get accountSchoolNotSet => 'Optional (not set)';
+
+  @override
+  String get accountStatExchanges => 'Exchanges';
+
+  @override
+  String get accountStatPoints => 'Achievement points';
+
+  @override
+  String get accountStatRating => 'Rating';
+
+  @override
+  String get accountCompleteProfile =>
+      'Complete your profile and available times';
+
+  @override
+  String accountExchangeRequests(int count) {
+    return 'Exchange requests ($count incoming)';
+  }
+
+  @override
+  String get accountActiveSessions => 'Active learning sessions';
+
+  @override
+  String get accountSettings => 'Settings and privacy';
+
+  @override
+  String get accountHelp => 'Help, safety and reports';
+
+  @override
+  String get accountProtectedNote =>
+      'Your account is protected by safety and privacy rules; your contact details and date of birth are never shown to any student.';
+
+  @override
+  String get settingsHelpTooltip => 'Help';
+
+  @override
+  String get settingsEdit => 'Edit';
+
+  @override
+  String get settingsContactTitle => 'Verified contact method';
+
+  @override
+  String get settingsVerifiedTag => 'Verified';
+
+  @override
+  String get settingsContactMethodLabel => 'Method (phone or email)';
+
+  @override
+  String get settingsContactValueLabel => 'Verified contact details';
+
+  @override
+  String get settingsContactStatusLabel => 'Verification status';
+
+  @override
+  String get settingsContactStatusValue => 'Verified by code (OTP)';
+
+  @override
+  String get settingsChangeContact => 'Change contact method';
+
+  @override
+  String get settingsContactNote =>
+      'Your mobile number or email is the single verification method for the account. Changing it requires an OTP code, and it is never shown to students.';
+
+  @override
+  String get settingsAccountDataTitle => 'Account and education data';
+
+  @override
+  String get settingsEducationPrefs => 'Learning preferences and times';
+
+  @override
+  String get settingsEducationPrefsHint =>
+      'Stage and grade (school name optional)';
+
+  @override
+  String get settingsRecovery => 'Recover username or password';
+
+  @override
+  String get settingsRecoveryHint =>
+      'Self-service recovery by OTP to your verified contact';
+
+  @override
+  String get settingsNotificationsTitle => 'Notification preferences';
+
+  @override
+  String get settingsNotifyMatches => 'Smart match suggestions';
+
+  @override
+  String get settingsNotifyMatchesHint =>
+      'Alert when a compatible learning partner is available';
+
+  @override
+  String get settingsNotifyRequests => 'Exchange requests and replies';
+
+  @override
+  String get settingsNotifyRequestsHint =>
+      'Instant notice when a request is accepted or declined';
+
+  @override
+  String get settingsNotifySessions => 'Session reminders (60 minutes)';
+
+  @override
+  String get settingsNotifySessionsHint =>
+      'Reminder 15 minutes before the session starts';
+
+  @override
+  String get settingsPrivacyTitle => 'Privacy and safety';
+
+  @override
+  String get settingsPrivacyNote =>
+      'Gender is used internally to keep boys and girls separate, with a maximum age gap of 24 months. Gender, date of birth and contact details stay hidden from your public profile.';
+
+  @override
+  String get settingsRatingsAfterBoth => 'Show ratings after both sides submit';
+
+  @override
+  String get settingsRatingsAfterBothHint => 'Always on to keep ratings fair';
+
+  @override
+  String get settingsShowInMatching => 'Appear in smart match results';
+
+  @override
+  String get settingsShowInMatchingHint =>
+      'Let the system suggest you to compatible students';
+
+  @override
+  String get settingsDocuments => 'Approved documents and policies';
+
+  @override
+  String get settingsDocumentsHint =>
+      'Terms, privacy, student safety and sessions';
+
+  @override
+  String get settingsTermsConsents => 'Terms, conditions and consents';
+
+  @override
+  String get settingsHelpCenter => 'Help, safety and reports center';
+
+  @override
+  String get signOut => 'Sign out';
 }

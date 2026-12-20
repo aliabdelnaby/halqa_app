@@ -4,7 +4,10 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'app/app.dart';
 import 'app/app_providers.dart';
 import 'features/auth/data/mock_auth_repository.dart';
+import 'features/matching/data/mock_matching_repository.dart';
 import 'features/onboarding/data/local_onboarding_repository.dart';
+import 'features/profile/data/mock_profile_repository.dart';
+import 'features/settings/data/mock_account_preferences_repository.dart';
 import 'features/settings/data/local_settings_repository.dart';
 
 Future<void> main() async {
@@ -18,6 +21,10 @@ Future<void> main() async {
       onboardingRepository: LocalOnboardingRepository(prefs),
       // TODO(auth): يُستبدل بتنفيذ Supabase بعد حسم آلية الدخول.
       authRepository: const MockAuthRepository(),
+      // TODO(supabase): بيانات وهمية حتى يُربط الحساب والتطابق بـ Supabase.
+      profileRepository: const MockProfileRepository(),
+      matchingRepository: const MockMatchingRepository(),
+      accountPreferencesRepository: MockAccountPreferencesRepository(),
       child: const MyApp(),
     ),
   );

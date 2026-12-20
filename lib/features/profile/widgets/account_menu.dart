@@ -1,0 +1,70 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../../../core/theme/app_extra_colors.dart';
+import '../../../core/theme/app_spacing.dart';
+import '../../../core/utils/l10n_extension.dart';
+import '../../../shared/widgets/app_menu_tile.dart';
+
+/// قائمة حسابي: إكمال الملف، والطلبات، والجلسات، والإعدادات، والمساعدة.
+class AccountMenu extends StatelessWidget {
+  const AccountMenu({
+    super.key,
+    required this.incomingRequestsCount,
+    required this.onSettings,
+    required this.onComingSoon,
+  });
+
+  final int incomingRequestsCount;
+  final VoidCallback onSettings;
+
+  /// للصفحات التي لم تُبنَ بعد.
+  final VoidCallback onComingSoon;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final colors = Theme.of(context).colorScheme;
+    final extra = context.extraColors;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: AppSpacing.md,
+      children: [
+        // TODO(profile): صفحات الملف والطلبات والجلسات والمساعدة.
+        AppMenuTile(
+          icon: Icons.schedule,
+          title: l10n.accountCompleteProfile,
+          iconColor: colors.secondary,
+          iconBoxColor: extra.turquoiseSoft,
+          borderColor: colors.secondary,
+          onTap: onComingSoon,
+        ),
+        AppMenuTile(
+          icon: Icons.swap_horiz,
+          title: l10n.accountExchangeRequests(incomingRequestsCount),
+          iconBoxColor: colors.surfaceContainer,
+          onTap: onComingSoon,
+        ),
+        AppMenuTile(
+          icon: Icons.event_note,
+          title: l10n.accountActiveSessions,
+          iconColor: colors.secondary,
+          iconBoxColor: extra.turquoiseSoft,
+          onTap: onComingSoon,
+        ),
+        AppMenuTile(
+          icon: Icons.settings,
+          title: l10n.accountSettings,
+          iconBoxColor: colors.surfaceContainer,
+          onTap: onSettings,
+        ),
+        AppMenuTile(
+          icon: Icons.support_agent,
+          title: l10n.accountHelp,
+          iconColor: colors.secondary,
+          iconBoxColor: extra.turquoiseSoft,
+          onTap: onComingSoon,
+        ),
+      ],
+    );
+  }
+}

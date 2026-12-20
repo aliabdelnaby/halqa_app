@@ -7,6 +7,9 @@ import 'package:halqa_app/app/app_providers.dart';
 import 'package:halqa_app/core/theme/app_breakpoints.dart';
 import 'package:halqa_app/core/theme/app_theme.dart';
 import 'package:halqa_app/features/auth/data/mock_auth_repository.dart';
+import 'package:halqa_app/features/matching/data/mock_matching_repository.dart';
+import 'package:halqa_app/features/profile/data/mock_profile_repository.dart';
+import 'package:halqa_app/features/settings/data/mock_account_preferences_repository.dart';
 import 'package:halqa_app/features/onboarding/data/local_onboarding_repository.dart';
 import 'package:halqa_app/features/settings/data/local_settings_repository.dart';
 import 'package:halqa_app/l10n/app_localizations.dart';
@@ -59,6 +62,15 @@ void testResponsive(
                 settingsRepository: LocalSettingsRepository(prefs),
                 onboardingRepository: LocalOnboardingRepository(prefs),
                 authRepository: const MockAuthRepository(delay: Duration.zero),
+                profileRepository: const MockProfileRepository(
+                  delay: Duration.zero,
+                ),
+                matchingRepository: const MockMatchingRepository(
+                  delay: Duration.zero,
+                ),
+                accountPreferencesRepository: MockAccountPreferencesRepository(
+                  delay: Duration.zero,
+                ),
                 child: _TestApp(locale: locale, screen: buildScreen()),
               ),
             );

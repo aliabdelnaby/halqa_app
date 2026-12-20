@@ -1,0 +1,90 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import 'package:halqa_app/app/app.dart';
+import 'package:halqa_app/app/app_providers.dart';
+import 'package:halqa_app/core/theme/app_sizes.dart';
+import 'package:halqa_app/features/auth/data/mock_auth_repository.dart';
+import 'package:halqa_app/features/matching/data/mock_matching_repository.dart';
+import 'package:halqa_app/features/onboarding/data/local_onboarding_repository.dart';
+import 'package:halqa_app/features/profile/data/mock_profile_repository.dart';
+import 'package:halqa_app/features/settings/data/local_settings_repository.dart';
+import 'package:halqa_app/features/settings/data/mock_account_preferences_repository.dart';
+import 'package:halqa_app/shared/widgets/app_bottom_nav_bar.dart';
+
+Future<void> _tap(WidgetTester tester, Finder finder) async {
+  await tester.ensureVisible(finder);
+  await tester.tap(finder);
+  await tester.pumpAndSettle();
+}
+
+void main() {
+  testWidgets('الدخول ← الرئيسية ← حسابي ← الإعدادات (خيار ووثيقة) ← الخروج', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    SharedPreferences.setMockInitialValues({'onboarding_seen': true});
+    final prefs = await SharedPreferences.getInstance();
+    await tester.pumpWidget(
+      AppProviders(
+        settingsRepository: LocalSettingsRepository(prefs),
+        onboardingRepository: LocalOnboardingRepository(prefs),
+        authRepository: const MockAuthRepository(delay: Duration.zero),
+        profileRepository: const MockProfileRepository(delay: Duration.zero),
+        matchingRepository: const MockMatchingRepository(delay: Duration.zero),
+        accountPreferencesRepository: MockAccountPreferencesRepository(
+          delay: Duration.zero,
+        ),
+        child: const MyApp(),
+      ),
+    );
+    await tester.pump(const Duration(seconds: 3));
+    await tester.pumpAndSettle();
+
+    // البوابة ← تسجيل الدخول ← الرئيسية.
+    await _tap(tester, find.text('تسجيل الدخول').last);
+    await tester.enterText(find.byType(TextFormField).first, 'khaled');
+    await tester.enterText(find.byType(TextFormField).last, 'secret');
+    await _tap(tester, find.byIcon(Icons.login));
+    expect(find.text('أهلاً، خالد الشهري'), findsOneWidget);
+    expect(find.text('تبادل ثنائي متوافق معك'), findsOneWidget);
+    expect(find.text('فهد العتيبي'), findsOneWidget);
+    // الشريط بارتفاعه فقط، لا يغطي الصفحة.
+    expect(
+      tester.getSize(find.byType(AppBottomNavBar)).height,
+      lessThan(AppSizes.bottomNavHeight * 2),
+    );
+
+    // تبويب لم يُبنَ بعد يعرض «قيد الإنشاء».
+    await _tap(tester, find.text('التطابقات'));
+    expect(find.text('هذه الصفحة قيد الإنشاء'), findsOneWidget);
+
+    // حسابي ← الإعدادات.
+    await _tap(tester, find.text('حسابي'));
+    expect(find.text('420'), findsOneWidget);
+    await _tap(tester, find.text('الإعدادات والخصوصية'));
+    expect(find.text('+966 ••••••890'), findsOneWidget);
+
+    // إيقاف خيار إشعار.
+    expect(find.byIcon(Icons.radio_button_unchecked), findsNothing);
+    await _tap(tester, find.text('توصيات التطابق الذكي'));
+    expect(find.byIcon(Icons.radio_button_unchecked), findsOneWidget);
+
+    // الوثائق من اللوحة السفلية ثم الرجوع للإعدادات.
+    await _tap(tester, find.text('الوثائق والسياسات المعتمدة'));
+    await _tap(tester, find.text('سياسة الخصوصية وحماية البيانات'));
+    expect(
+      find.text('سياسة الخصوصية وحماية البيانات — منصة حلقة'),
+      findsOneWidget,
+    );
+    await _tap(tester, find.byIcon(Icons.arrow_back));
+    expect(find.text('وسيلة التواصل الموثقة'), findsOneWidget);
+
+    // الخروج يعود للبوابة.
+    await _tap(tester, find.text('تسجيل الخروج'));
+    expect(find.text('مرحبًا بك في حلقة'), findsOneWidget);
+  });
+}

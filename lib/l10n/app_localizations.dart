@@ -437,12 +437,6 @@ abstract class AppLocalizations {
   /// **'اسم المستخدم أو كلمة المرور غير صحيحة'**
   String get loginInvalidCredentials;
 
-  /// رسالة مؤقتة بعد الدخول حتى تُبنى الرئيسية
-  ///
-  /// In ar, this message translates to:
-  /// **'تم تسجيل الدخول. الصفحة الرئيسية قيد الإنشاء.'**
-  String get loginSuccessPlaceholder;
-
   /// خطأ عام غير متوقع
   ///
   /// In ar, this message translates to:
@@ -680,7 +674,7 @@ abstract class AppLocalizations {
   /// تلميح اسم المستخدم في التسجيل
   ///
   /// In ar, this message translates to:
-  /// **'مثال: reem_learn'**
+  /// **'مثال: khaled_learn'**
   String get registerUsernameHint;
 
   /// شرح شرط اسم المستخدم تحت الحقل
@@ -890,7 +884,7 @@ abstract class AppLocalizations {
   /// تلميح الاسم الظاهر
   ///
   /// In ar, this message translates to:
-  /// **'مثال: ريم الشهري'**
+  /// **'مثال: خالد الشهري'**
   String get displayNameHint;
 
   /// خطأ الاسم الفارغ
@@ -1600,6 +1594,444 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'- يلتزم الطرفان بالحضور في الموعد المحدد.\n- التقييم بعد الجلسة إلزامي للطرفين.\n- لا يظهر التقييم إلا بعد أن يرسل الطرفان تقييمهما.\n- يجب أن يكون التقييم صادقًا ومحترمًا ومتعلقًا بالجلسة فقط.'**
   String get legalSessionsS6Body;
+
+  /// تبويب الرئيسية في شريط التنقل
+  ///
+  /// In ar, this message translates to:
+  /// **'الرئيسية'**
+  String get navHome;
+
+  /// تبويب مهاراتي
+  ///
+  /// In ar, this message translates to:
+  /// **'مهاراتي'**
+  String get navSkills;
+
+  /// تبويب التطابقات (الدائرة الوسطى)
+  ///
+  /// In ar, this message translates to:
+  /// **'التطابقات'**
+  String get navMatches;
+
+  /// تبويب إنجازاتي
+  ///
+  /// In ar, this message translates to:
+  /// **'إنجازاتي'**
+  String get navAchievements;
+
+  /// تبويب حسابي
+  ///
+  /// In ar, this message translates to:
+  /// **'حسابي'**
+  String get navAccount;
+
+  /// سطر تحت الشعار في رأس الرئيسية وحسابي
+  ///
+  /// In ar, this message translates to:
+  /// **'Halqa | منصة تبادل المهارات'**
+  String get brandTagline;
+
+  /// زر الإشعارات في الرأس
+  ///
+  /// In ar, this message translates to:
+  /// **'الإشعارات'**
+  String get notificationsTooltip;
+
+  /// المرحلة ثم الصف في سطر واحد
+  ///
+  /// In ar, this message translates to:
+  /// **'{stage} • {grade}'**
+  String stageGradeLine(String stage, String grade);
+
+  /// اسم الصف مسبوقاً بكلمة الصف، مثل «الصف الثاني ثانوي»
+  ///
+  /// In ar, this message translates to:
+  /// **'الصف {grade}'**
+  String gradeWithPrefix(String grade);
+
+  /// زر إعادة التحميل بعد خطأ
+  ///
+  /// In ar, this message translates to:
+  /// **'إعادة المحاولة'**
+  String get retry;
+
+  /// رسالة فشل تحميل محتوى الصفحة
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر تحميل البيانات'**
+  String get loadError;
+
+  /// ترحيب بطاقة الرئيسية
+  ///
+  /// In ar, this message translates to:
+  /// **'أهلاً، {name}'**
+  String homeGreeting(String name);
+
+  /// عدد الطلبات الواردة في بطاقة الترحيب
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =1{طلب واحد} other{{count} طلبات}}'**
+  String homeRequestsCount(int count);
+
+  /// عنوان مهارات الطالب التي يعلّمها
+  ///
+  /// In ar, this message translates to:
+  /// **'أستطيع تعليمها:'**
+  String get homeCanTeach;
+
+  /// عنوان المهارات التي يريد تعلمها
+  ///
+  /// In ar, this message translates to:
+  /// **'أريد تعلمها:'**
+  String get homeWantToLearn;
+
+  /// وسم بطاقة التطابق في الرئيسية
+  ///
+  /// In ar, this message translates to:
+  /// **'التطابق الذكي المرجّح'**
+  String get homeSmartMatchBadge;
+
+  /// عدد فرص التبادل المتاحة
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =1{فرصة واحدة متاحة} other{{count} فرص متاحة}}'**
+  String homeOpportunities(int count);
+
+  /// عنوان بطاقة التطابق، يخاطب الطالب حسب جنسه
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{تبادل ثنائي متوافق معكِ} other{تبادل ثنائي متوافق معك}}'**
+  String homeHeroTitle(String gender);
+
+  /// وصف بطاقة التطابق
+  ///
+  /// In ar, this message translates to:
+  /// **'تبادل معرفي ثنائي مجاني وآمن بين طالبين عبر الإنترنت وفق ضوابط المنصة.'**
+  String get homeHeroBody;
+
+  /// زر بطاقة التطابق
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتشف فرص التبادل'**
+  String get homeDiscoverButton;
+
+  /// عنوان قسم المقترحين
+  ///
+  /// In ar, this message translates to:
+  /// **'زملاء مناسبون للتبادل'**
+  String get homeSuggestionsTitle;
+
+  /// وصف قسم المقترحين
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتشف طلابًا يمتلكون مهارات يمكنك تعلمها، وشاركهم مهاراتك'**
+  String get homeSuggestionsSubtitle;
+
+  /// رابط عرض كل العناصر
+  ///
+  /// In ar, this message translates to:
+  /// **'عرض الكل'**
+  String get viewAll;
+
+  /// نوع التطابق: كل طرف يعلّم الآخر
+  ///
+  /// In ar, this message translates to:
+  /// **'تبادل متبادل'**
+  String get matchMutual;
+
+  /// نوع التطابق: من طرف واحد
+  ///
+  /// In ar, this message translates to:
+  /// **'تطابق أحادي'**
+  String get matchOneWay;
+
+  /// وسم التوافق في بطاقة المقترح
+  ///
+  /// In ar, this message translates to:
+  /// **'متوافق عمريًا ودرسيًا'**
+  String get matchCompatible;
+
+  /// ما يعلّمه المقترح وما يتعلمه
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{تُعلّم {teach} • تتعلم {learn}} other{يُعلّم {teach} • يتعلم {learn}}}'**
+  String matchTeachesLearns(String gender, String teach, String learn);
+
+  /// زر بطاقة المقترح
+  ///
+  /// In ar, this message translates to:
+  /// **'عرض تفاصيل التطابق'**
+  String get matchViewDetails;
+
+  /// وصف شارة التوثيق لقارئ الشاشة
+  ///
+  /// In ar, this message translates to:
+  /// **'حساب موثق'**
+  String get accountVerified;
+
+  /// سطر اسم المدرسة في بطاقة الحساب
+  ///
+  /// In ar, this message translates to:
+  /// **'اسم المدرسة: {school}'**
+  String accountSchoolLine(String school);
+
+  /// عند عدم إدخال اسم المدرسة
+  ///
+  /// In ar, this message translates to:
+  /// **'اختياري (غير محدد)'**
+  String get accountSchoolNotSet;
+
+  /// إحصائية عدد التبادلات
+  ///
+  /// In ar, this message translates to:
+  /// **'تبادلات'**
+  String get accountStatExchanges;
+
+  /// إحصائية نقاط الإنجاز
+  ///
+  /// In ar, this message translates to:
+  /// **'نقطة إنجاز'**
+  String get accountStatPoints;
+
+  /// إحصائية التقييم
+  ///
+  /// In ar, this message translates to:
+  /// **'التقييم'**
+  String get accountStatRating;
+
+  /// صف في حسابي
+  ///
+  /// In ar, this message translates to:
+  /// **'إكمال الملف والأوقات المتاحة'**
+  String get accountCompleteProfile;
+
+  /// صف طلبات التبادل مع عدد الواردة
+  ///
+  /// In ar, this message translates to:
+  /// **'طلبات التبادل ({count} واردة)'**
+  String accountExchangeRequests(int count);
+
+  /// صف في حسابي
+  ///
+  /// In ar, this message translates to:
+  /// **'جلسات التعلم النشطة'**
+  String get accountActiveSessions;
+
+  /// صف في حسابي وعنوان صفحة الإعدادات
+  ///
+  /// In ar, this message translates to:
+  /// **'الإعدادات والخصوصية'**
+  String get accountSettings;
+
+  /// صف في حسابي
+  ///
+  /// In ar, this message translates to:
+  /// **'المساعدة والأمان والبلاغات'**
+  String get accountHelp;
+
+  /// ملاحظة أسفل حسابي
+  ///
+  /// In ar, this message translates to:
+  /// **'حسابك محمي بضوابط السلامة والخصوصية؛ لا تظهر بيانات الاتصال الخاصة أو تاريخ الميلاد لأي طالب.'**
+  String get accountProtectedNote;
+
+  /// زر المساعدة في رأس الإعدادات
+  ///
+  /// In ar, this message translates to:
+  /// **'المساعدة'**
+  String get settingsHelpTooltip;
+
+  /// زر تعديل الملف في الإعدادات
+  ///
+  /// In ar, this message translates to:
+  /// **'تعديل'**
+  String get settingsEdit;
+
+  /// عنوان بطاقة وسيلة التواصل
+  ///
+  /// In ar, this message translates to:
+  /// **'وسيلة التواصل الموثقة'**
+  String get settingsContactTitle;
+
+  /// وسم التوثيق
+  ///
+  /// In ar, this message translates to:
+  /// **'موثق'**
+  String get settingsVerifiedTag;
+
+  /// تسمية نوع الوسيلة
+  ///
+  /// In ar, this message translates to:
+  /// **'الوسيلة المعتمدة (جوال أو بريد)'**
+  String get settingsContactMethodLabel;
+
+  /// تسمية الرقم أو البريد
+  ///
+  /// In ar, this message translates to:
+  /// **'بيانات التواصل الموثقة'**
+  String get settingsContactValueLabel;
+
+  /// تسمية حالة التوثيق
+  ///
+  /// In ar, this message translates to:
+  /// **'حالة التوثيق'**
+  String get settingsContactStatusLabel;
+
+  /// قيمة حالة التوثيق
+  ///
+  /// In ar, this message translates to:
+  /// **'موثق عبر رمز التحقق (OTP)'**
+  String get settingsContactStatusValue;
+
+  /// زر تغيير وسيلة التواصل
+  ///
+  /// In ar, this message translates to:
+  /// **'تغيير وسيلة التواصل'**
+  String get settingsChangeContact;
+
+  /// ملاحظة أسفل بطاقة وسيلة التواصل
+  ///
+  /// In ar, this message translates to:
+  /// **'يُستخدم رقم الجوال أو البريد الإلكتروني كوسيلة توثيق واحدة للحساب، ويتطلب تغييرها التحقق عبر رمز OTP ولا تظهر للطلاب.'**
+  String get settingsContactNote;
+
+  /// عنوان بطاقة البيانات التعليمية
+  ///
+  /// In ar, this message translates to:
+  /// **'الحساب والبيانات التعليمية'**
+  String get settingsAccountDataTitle;
+
+  /// صف التفضيلات التعليمية
+  ///
+  /// In ar, this message translates to:
+  /// **'التفضيلات التعليمية والأوقات'**
+  String get settingsEducationPrefs;
+
+  /// وصف صف التفضيلات التعليمية
+  ///
+  /// In ar, this message translates to:
+  /// **'المرحلة والصف (اسم المدرسة اختياري)'**
+  String get settingsEducationPrefsHint;
+
+  /// صف الاستعادة
+  ///
+  /// In ar, this message translates to:
+  /// **'استعادة اسم المستخدم أو كلمة المرور'**
+  String get settingsRecovery;
+
+  /// وصف صف الاستعادة
+  ///
+  /// In ar, this message translates to:
+  /// **'استعادة ذاتية عبر OTP لوسيلة التواصل الموثقة'**
+  String get settingsRecoveryHint;
+
+  /// عنوان بطاقة الإشعارات
+  ///
+  /// In ar, this message translates to:
+  /// **'تفضيلات الإشعارات'**
+  String get settingsNotificationsTitle;
+
+  /// خيار إشعار
+  ///
+  /// In ar, this message translates to:
+  /// **'توصيات التطابق الذكي'**
+  String get settingsNotifyMatches;
+
+  /// وصف خيار الإشعار
+  ///
+  /// In ar, this message translates to:
+  /// **'تنبيه عند توفر شريك تعلم متوافق'**
+  String get settingsNotifyMatchesHint;
+
+  /// خيار إشعار
+  ///
+  /// In ar, this message translates to:
+  /// **'طلبات التبادل والردود'**
+  String get settingsNotifyRequests;
+
+  /// وصف خيار الإشعار
+  ///
+  /// In ar, this message translates to:
+  /// **'إشعار فوري عند قبول أو رفض طلب'**
+  String get settingsNotifyRequestsHint;
+
+  /// خيار إشعار
+  ///
+  /// In ar, this message translates to:
+  /// **'تذكير الجلسات (60 دقيقة)'**
+  String get settingsNotifySessions;
+
+  /// وصف خيار الإشعار
+  ///
+  /// In ar, this message translates to:
+  /// **'تنبيه قبل موعد الجلسة بـ 15 دقيقة'**
+  String get settingsNotifySessionsHint;
+
+  /// عنوان بطاقة الخصوصية
+  ///
+  /// In ar, this message translates to:
+  /// **'الخصوصية والأمان'**
+  String get settingsPrivacyTitle;
+
+  /// ملاحظة الخصوصية
+  ///
+  /// In ar, this message translates to:
+  /// **'يُستخدم الجنس داخليًا للفصل بين الطلاب مع الالتزام بالتوافق العمري (≤ 24 شهرًا)، ويبقى الجنس وتاريخ الميلاد وبيانات التواصل مخفية في الملف العام.'**
+  String get settingsPrivacyNote;
+
+  /// خيار ثابت لا يتغير
+  ///
+  /// In ar, this message translates to:
+  /// **'إظهار التقييمات بعد إكمال الطرفين'**
+  String get settingsRatingsAfterBoth;
+
+  /// وصف الخيار الثابت
+  ///
+  /// In ar, this message translates to:
+  /// **'مفعل تلقائياً لضمان النزاهة'**
+  String get settingsRatingsAfterBothHint;
+
+  /// خيار خصوصية
+  ///
+  /// In ar, this message translates to:
+  /// **'الظهور في نتائج التطابق الذكي'**
+  String get settingsShowInMatching;
+
+  /// وصف خيار الخصوصية
+  ///
+  /// In ar, this message translates to:
+  /// **'السماح للنظام بترشيحك للطلاب المتوافقين'**
+  String get settingsShowInMatchingHint;
+
+  /// رابط الوثائق
+  ///
+  /// In ar, this message translates to:
+  /// **'الوثائق والسياسات المعتمدة'**
+  String get settingsDocuments;
+
+  /// وصف رابط الوثائق
+  ///
+  /// In ar, this message translates to:
+  /// **'الشروط، الخصوصية، حماية الطلاب، والجلسات'**
+  String get settingsDocumentsHint;
+
+  /// رابط الشروط
+  ///
+  /// In ar, this message translates to:
+  /// **'الشروط والأحكام والموافقات'**
+  String get settingsTermsConsents;
+
+  /// رابط مركز المساعدة
+  ///
+  /// In ar, this message translates to:
+  /// **'مركز المساعدة والأمان والبلاغات'**
+  String get settingsHelpCenter;
+
+  /// زر تسجيل الخروج
+  ///
+  /// In ar, this message translates to:
+  /// **'تسجيل الخروج'**
+  String get signOut;
 }
 
 class _AppLocalizationsDelegate

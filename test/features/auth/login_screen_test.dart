@@ -1,7 +1,9 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'package:halqa_app/app/app_routes.dart';
 import 'package:halqa_app/core/theme/app_theme.dart';
 import 'package:halqa_app/features/auth/data/auth_repository.dart';
 import 'package:halqa_app/features/auth/data/mock_auth_repository.dart';
@@ -22,6 +24,8 @@ class _FakeAuth extends MockAuthRepository {
   }
 }
 
+const _home = 'home';
+
 Future<_FakeAuth> _pumpLogin(WidgetTester tester) async {
   // مقاس هاتف حتى يظهر النموذج كاملاً دون تمرير.
   tester.view.physicalSize = const Size(390, 844);
@@ -31,12 +35,22 @@ Future<_FakeAuth> _pumpLogin(WidgetTester tester) async {
   await tester.pumpWidget(
     RepositoryProvider<AuthRepository>.value(
       value: auth,
-      child: MaterialApp(
+      child: MaterialApp.router(
         theme: AppTheme.light(),
         locale: const Locale('ar'),
         supportedLocales: AppLocalizations.supportedLocales,
         localizationsDelegates: AppLocalizations.localizationsDelegates,
-        home: const LoginScreen(),
+        // الرئيسية هنا علامة فقط، لنتأكد أن الدخول الناجح ينتقل إليها.
+        routerConfig: GoRouter(
+          initialLocation: AppRoutes.login,
+          routes: [
+            GoRoute(
+              path: AppRoutes.login,
+              builder: (_, _) => const LoginScreen(),
+            ),
+            GoRoute(path: AppRoutes.home, builder: (_, _) => const Text(_home)),
+          ],
+        ),
       ),
     ),
   );
@@ -77,16 +91,15 @@ void main() {
     expect(obscured(), isFalse);
   });
 
-  testWidgets('دخول ناجح يرسل الاسم بلا مسافات ويُظهر الرسالة', (tester) async {
+  testWidgets('دخول ناجح يرسل الاسم بلا مسافات وينتقل للرئيسية', (
+    tester,
+  ) async {
     final auth = await _pumpLogin(tester);
 
     await _fillAndSubmit(tester, '  ali  ', 'secret');
 
     expect(auth.lastUsername, 'ali');
-    expect(
-      find.text('تم تسجيل الدخول. الصفحة الرئيسية قيد الإنشاء.'),
-      findsOneWidget,
-    );
+    expect(find.text(_home), findsOneWidget);
   });
 
   testWidgets('بيانات خاطئة تُظهر رسالة الخطأ', (tester) async {

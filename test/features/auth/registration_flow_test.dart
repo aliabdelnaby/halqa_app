@@ -5,6 +5,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:halqa_app/app/app.dart';
 import 'package:halqa_app/app/app_providers.dart';
 import 'package:halqa_app/features/auth/data/mock_auth_repository.dart';
+import 'package:halqa_app/features/matching/data/mock_matching_repository.dart';
+import 'package:halqa_app/features/profile/data/mock_profile_repository.dart';
+import 'package:halqa_app/features/settings/data/mock_account_preferences_repository.dart';
 import 'package:halqa_app/features/auth/model/contact_target_model.dart';
 import 'package:halqa_app/features/auth/model/legal_document.dart';
 import 'package:halqa_app/features/onboarding/data/local_onboarding_repository.dart';
@@ -28,10 +31,10 @@ void main() {
     );
     const email = ContactTargetModel(
       channel: ContactChannel.email,
-      destination: 'reem@mail.com',
+      destination: 'khaled@mail.com',
     );
     expect(phone.masked, '+966 ••••••890');
-    expect(email.masked, 'r•••@mail.com');
+    expect(email.masked, 'k•••@mail.com');
   });
 
   test('تحليل نص الوثيقة', () {
@@ -47,7 +50,7 @@ void main() {
   });
 
   testWidgets(
-    'التسجيل كاملاً: البوابة ← الحساب ← الرمز ← النجاح ← الملف ← الموافقات ← تم',
+    'التسجيل كاملاً: البوابة ← الحساب ← الرمز ← الملف ← الموافقات ← الرئيسية',
     (tester) async {
       tester.view.physicalSize = const Size(390, 844);
       tester.view.devicePixelRatio = 1;
@@ -59,6 +62,13 @@ void main() {
           settingsRepository: LocalSettingsRepository(prefs),
           onboardingRepository: LocalOnboardingRepository(prefs),
           authRepository: const MockAuthRepository(delay: Duration.zero),
+          profileRepository: const MockProfileRepository(delay: Duration.zero),
+          matchingRepository: const MockMatchingRepository(
+            delay: Duration.zero,
+          ),
+          accountPreferencesRepository: MockAccountPreferencesRepository(
+            delay: Duration.zero,
+          ),
           child: const MyApp(),
         ),
       );
@@ -78,7 +88,7 @@ void main() {
       expect(find.text('اختر الجنس للمتابعة'), findsOneWidget);
 
       final fields = find.byType(TextFormField);
-      await tester.enterText(fields.at(0), 'reem_learn');
+      await tester.enterText(fields.at(0), 'khaled_learn');
       await tester.enterText(fields.at(1), 'abcd1234');
       await tester.enterText(fields.at(2), 'abcd1234');
       await tester.enterText(fields.at(3), '512345890');
@@ -102,7 +112,7 @@ void main() {
       expect(find.text('اختر تاريخ الميلاد'), findsOneWidget);
       expect(find.text('مطلوب'), findsNWidgets(2));
 
-      await tester.enterText(find.byType(TextFormField).first, 'ريم');
+      await tester.enterText(find.byType(TextFormField).first, 'خالد');
       await _tap(tester, find.text('يوم/شهر/سنة'));
       await _tap(tester, find.text('15'));
       await _tap(
@@ -133,6 +143,10 @@ void main() {
       await _tapPrimary(tester);
 
       expect(find.text('تم التسجيل بنجاح!'), findsOneWidget);
+
+      // «ابدأ رحلتك» يفتح الرئيسية.
+      await _tapPrimary(tester);
+      expect(find.text('أهلاً، خالد الشهري'), findsOneWidget);
     },
   );
 }

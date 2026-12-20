@@ -1,0 +1,71 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../../app/app_routes.dart';
+import '../../../core/utils/l10n_extension.dart';
+import '../../../shared/widgets/app_scroll_page.dart';
+import '../../../shared/widgets/app_snack_bar.dart';
+import '../../auth/model/legal_document.dart';
+import '../../profile/model/student_account_model.dart';
+import '../viewmodel/account_settings_cubit.dart';
+import 'account_data_card.dart';
+import 'legal_documents_sheet.dart';
+import 'notification_settings_card.dart';
+import 'privacy_settings_card.dart';
+import 'settings_links.dart';
+import 'settings_profile_card.dart';
+import 'sign_out_button.dart';
+import 'verified_contact_card.dart';
+
+/// محتوى الإعدادات والخصوصية بعد التحميل، من الأعلى إلى زر الخروج.
+class AccountSettingsContent extends StatelessWidget {
+  const AccountSettingsContent({super.key, required this.account});
+
+  final StudentAccountModel account;
+
+  void _comingSoon(BuildContext context) =>
+      showAppSnackBar(context, context.l10n.comingSoon);
+
+  @override
+  Widget build(BuildContext context) {
+    final cubit = context.read<AccountSettingsCubit>();
+    final state = context.watch<AccountSettingsCubit>().state;
+    final prefs = state.preferences;
+    // TODO(settings): تعديل الملف، وتغيير وسيلة التواصل، والتفضيلات
+    // التعليمية، ومركز المساعدة.
+    return AppScrollPage(
+      children: [
+        SettingsProfileCard(
+          account: account,
+          onEdit: () => _comingSoon(context),
+        ),
+        VerifiedContactCard(
+          contact: account.contact,
+          isVerified: account.isVerified,
+          onChange: () => _comingSoon(context),
+        ),
+        AccountDataCard(
+          onEducationPrefs: () => _comingSoon(context),
+          onRecovery: () => context.push(AppRoutes.recoverAccount),
+        ),
+        NotificationSettingsCard(
+          preferences: prefs,
+          onChanged: (next) => cubit.update((_) => next),
+        ),
+        PrivacySettingsCard(
+          showInMatching: prefs.showInMatching,
+          onShowInMatchingChanged: (v) =>
+              cubit.update((p) => p.copyWith(showInMatching: v)),
+        ),
+        SettingsLinks(
+          onDocuments: () => showLegalDocumentsSheet(context),
+          onTerms: () =>
+              context.push(AppRoutes.legalDocument(LegalDocument.terms)),
+          onHelp: () => _comingSoon(context),
+        ),
+        SignOutButton(isLoading: state.isSigningOut, onPressed: cubit.signOut),
+      ],
+    );
+  }
+}

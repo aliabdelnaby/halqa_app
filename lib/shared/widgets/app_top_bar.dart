@@ -18,10 +18,14 @@ class AppTopBar extends StatelessWidget {
     required this.title,
     this.onBack,
     this.showBrandMark = false,
+    this.trailing,
   });
 
   final String title;
   final bool showBrandMark;
+
+  /// زر في نهاية الشريط (مثل المساعدة). بلا قيمة تبقى مساحة فارغة مقابلة.
+  final Widget? trailing;
 
   /// بلا زر رجوع إن كان null (مثل صفحة النجاح).
   final VoidCallback? onBack;
@@ -77,7 +81,10 @@ class AppTopBar extends StatelessWidget {
                       ),
                     ),
                   ),
-                  if (!showBrandMark) side,
+                  if (trailing case final action?)
+                    action
+                  else if (!showBrandMark)
+                    side,
                 ],
               ),
             ),

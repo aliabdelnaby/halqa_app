@@ -24,9 +24,8 @@ class LoginScreen extends StatelessWidget {
   void _onStatus(BuildContext context, LoginState state) {
     final l10n = context.l10n;
     switch (state.status) {
-      // TODO(home): الانتقال للرئيسية بعد بنائها.
       case LoginStatus.success:
-        showAppSnackBar(context, l10n.loginSuccessPlaceholder);
+        context.go(AppRoutes.home);
       case LoginStatus.invalidCredentials:
         showAppSnackBar(context, l10n.loginInvalidCredentials);
       case LoginStatus.failure:

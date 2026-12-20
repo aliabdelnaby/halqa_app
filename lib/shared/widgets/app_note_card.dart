@@ -5,13 +5,17 @@ import '../../core/theme/app_radius.dart';
 import '../../core/theme/app_sizes.dart';
 import '../../core/theme/app_spacing.dart';
 
-/// بطاقة تنبيه بنفسجية فاتحة: أيقونة في البداية ونص، وجزء أخير عريض اختياري.
+/// لون بطاقة التنبيه.
+enum AppNoteTone { purple, success }
+
+/// بطاقة تنبيه فاتحة: أيقونة في البداية ونص، وجزء أخير عريض اختياري.
 class AppNoteCard extends StatelessWidget {
   const AppNoteCard({
     super.key,
     required this.icon,
     required this.text,
     this.emphasis,
+    this.tone = AppNoteTone.purple,
   });
 
   final IconData icon;
@@ -20,23 +24,35 @@ class AppNoteCard extends StatelessWidget {
   /// جملة تُلحق بالنص بخط عريض (للتأكيد على ما يهم الطالب).
   final String? emphasis;
 
+  /// أخضر للتطمين بالخصوصية والأمان، وإلا بنفسجي.
+  final AppNoteTone tone;
+
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
-    final style = Theme.of(context).textTheme.bodyMedium
-        ?.copyWith(color: colors.onSurfaceVariant);
+    final extra = context.extraColors;
+    final isSuccess = tone == AppNoteTone.success;
+    final style = Theme.of(context).textTheme.bodyMedium?.copyWith(
+      color: isSuccess ? extra.onSuccessContainer : colors.onSurfaceVariant,
+    );
     return Container(
       padding: const EdgeInsets.all(AppSpacing.lg),
       decoration: BoxDecoration(
-        color: context.extraColors.purpleSoft,
+        color: isSuccess ? extra.successContainer : extra.purpleSoft,
         borderRadius: AppRadius.cardAll,
-        border: Border.all(color: colors.surfaceContainerHighest),
+        border: isSuccess
+            ? null
+            : Border.all(color: colors.surfaceContainerHighest),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         spacing: AppSpacing.md,
         children: [
-          Icon(icon, size: AppSizes.iconMd, color: colors.primary),
+          Icon(
+            icon,
+            size: AppSizes.iconMd,
+            color: isSuccess ? extra.onSuccessContainer : colors.primary,
+          ),
           Expanded(
             child: Text.rich(
               TextSpan(

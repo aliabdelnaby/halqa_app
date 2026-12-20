@@ -1,0 +1,71 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../../app/app_routes.dart';
+import '../../../core/utils/l10n_extension.dart';
+import '../../../shared/widgets/app_brand_top_bar.dart';
+import '../../../shared/widgets/app_error_view.dart';
+import '../../../shared/widgets/app_icon_circle_button.dart';
+import '../../../shared/widgets/app_loading_view.dart';
+import '../../../shared/widgets/app_note_card.dart';
+import '../../../shared/widgets/app_scroll_page.dart';
+import '../../../shared/widgets/app_snack_bar.dart';
+import '../../../core/utils/load_status.dart';
+import '../viewmodel/account_cubit.dart';
+import '../widgets/account_menu.dart';
+import '../widgets/account_profile_card.dart';
+
+/// حسابي: بطاقة الطالب وإحصائياته، وروابط الملف والطلبات والإعدادات.
+class AccountScreen extends StatelessWidget {
+  const AccountScreen({super.key});
+
+  void _comingSoon(BuildContext context) =>
+      showAppSnackBar(context, context.l10n.comingSoon);
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final state = context.watch<AccountCubit>().state;
+    final account = state.account;
+    return Scaffold(
+      body: Column(
+        children: [
+          AppBrandTopBar(
+            actions: [
+              AppIconCircleButton(
+                icon: Icons.notifications,
+                tooltip: l10n.notificationsTooltip,
+                showBadge: true,
+                onPressed: () => _comingSoon(context),
+              ),
+            ],
+          ),
+          Expanded(
+            child: switch (account) {
+              _ when state.status == LoadStatus.failure => AppErrorView(
+                onRetry: context.read<AccountCubit>().load,
+              ),
+              final a? => AppScrollPage(
+                children: [
+                  AccountProfileCard(account: a),
+                  AccountMenu(
+                    incomingRequestsCount: a.incomingRequestsCount,
+                    onSettings: () => context.push(AppRoutes.accountSettings),
+                    onComingSoon: () => _comingSoon(context),
+                  ),
+                  AppNoteCard(
+                    icon: Icons.lock_person,
+                    text: l10n.accountProtectedNote,
+                    tone: AppNoteTone.success,
+                  ),
+                ],
+              ),
+              _ => const AppLoadingView(),
+            },
+          ),
+        ],
+      ),
+    );
+  }
+}

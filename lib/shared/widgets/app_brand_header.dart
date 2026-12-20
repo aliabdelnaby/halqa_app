@@ -6,8 +6,11 @@ import '../../core/utils/l10n_extension.dart';
 import 'app_logo_badge.dart';
 
 /// هوية التطبيق في رأس الصفحات: شارة الشعار، وبجانبها «حلقة» والاسم اللاتيني.
+/// مع [subtitle] يظهر سطر آخر باهت بدل الاسم اللاتيني (رأس التبويبات).
 class AppBrandHeader extends StatelessWidget {
-  const AppBrandHeader({super.key});
+  const AppBrandHeader({super.key, this.subtitle});
+
+  final String? subtitle;
 
   @override
   Widget build(BuildContext context) {
@@ -32,13 +35,23 @@ class AppBrandHeader extends StatelessWidget {
                   color: colors.primary,
                 ),
               ),
-              Text(
-                l10n.brandSubtitle,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                textDirection: TextDirection.ltr,
-                style: text.labelLarge?.copyWith(color: colors.secondary),
-              ),
+              if (subtitle case final line?)
+                Text(
+                  line,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: text.labelLarge?.copyWith(
+                    color: colors.onSurfaceVariant,
+                  ),
+                )
+              else
+                Text(
+                  l10n.brandSubtitle,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  textDirection: TextDirection.ltr,
+                  style: text.labelLarge?.copyWith(color: colors.secondary),
+                ),
             ],
           ),
         ),

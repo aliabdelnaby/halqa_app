@@ -23,6 +23,14 @@ abstract final class AppRoutes {
   static const String registerConsents = '/register/consents';
   static const String registerSuccess = '/register/success';
 
+  /// تبويبات التطبيق بعد الدخول، بترتيب شريط التنقل.
+  static const String home = '/home';
+  static const String skills = '/skills';
+  static const String matches = '/matches';
+  static const String achievements = '/achievements';
+  static const String account = '/account';
+  static const String accountSettings = '/account/settings';
+
   /// صفحة وثيقة قانونية، والجزء الأخير اسم الوثيقة (terms، privacy...).
   static const String legalDocumentPattern = '/legal/:document';
   static String legalDocument(LegalDocument document) =>

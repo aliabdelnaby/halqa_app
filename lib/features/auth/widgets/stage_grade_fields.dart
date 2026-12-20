@@ -2,9 +2,9 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/utils/l10n_extension.dart';
-import '../../../l10n/app_localizations.dart';
 import '../../../shared/widgets/app_labeled_dropdown.dart';
 import '../model/student_profile_model.dart';
+import 'education_stage_text.dart';
 
 /// اختيار المرحلة والصف متجاورين. قائمة الصفوف تتبع المرحلة المختارة.
 class StageGradeFields extends StatelessWidget {
@@ -23,20 +23,6 @@ class StageGradeFields extends StatelessWidget {
   final ValueChanged<int> onGradeChanged;
   final bool enabled;
 
-  static String stageName(AppLocalizations l10n, EducationStage stage) =>
-      switch (stage) {
-        EducationStage.primary => l10n.stagePrimary,
-        EducationStage.intermediate => l10n.stageIntermediate,
-        EducationStage.secondary => l10n.stageSecondary,
-      };
-
-  static String _stageShort(AppLocalizations l10n, EducationStage stage) =>
-      switch (stage) {
-        EducationStage.primary => l10n.stageShortPrimary,
-        EducationStage.intermediate => l10n.stageShortIntermediate,
-        EducationStage.secondary => l10n.stageShortSecondary,
-      };
-
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -54,9 +40,7 @@ class StageGradeFields extends StatelessWidget {
             enabled: enabled,
             onChanged: onStageChanged,
             validator: required,
-            items: {
-              for (final s in EducationStage.values) s: stageName(l10n, s),
-            },
+            items: {for (final s in EducationStage.values) s: s.title(l10n)},
           ),
         ),
         Expanded(
@@ -71,7 +55,7 @@ class StageGradeFields extends StatelessWidget {
             items: {
               if (selectedStage != null)
                 for (var n = 1; n <= selectedStage.gradeCount; n++)
-                  n: l10n.gradeName('$n', _stageShort(l10n, selectedStage)),
+                  n: selectedStage.gradeName(l10n, n),
             },
           ),
         ),

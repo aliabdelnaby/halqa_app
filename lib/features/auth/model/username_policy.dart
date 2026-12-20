@@ -1,5 +1,5 @@
 /// شرط اسم المستخدم في التصميم: حروف إنجليزية وأرقام بلا مسافات.
-/// نسمح بالشرطة السفلية لأنها في مثال التصميم (reem_learn).
+/// نسمح بالشرطة السفلية لأنها في مثال التصميم (khaled_learn).
 abstract final class UsernamePolicy {
   static const int minLength = 3;
   static const int maxLength = 20;

@@ -1,12 +1,13 @@
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../app/app_routes.dart';
 import '../../../core/theme/app_breakpoints.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/utils/l10n_extension.dart';
 import '../../../shared/widgets/app_brand_header.dart';
 import '../../../shared/widgets/app_constrained_content.dart';
 import '../../../shared/widgets/app_primary_button.dart';
-import '../../../shared/widgets/app_snack_bar.dart';
 import '../widgets/registration_success_content.dart';
 
 /// نجاح التسجيل: آخر صفحة، بلا رجوع لخطوات التسجيل.
@@ -45,8 +46,7 @@ class RegistrationSuccessScreen extends StatelessWidget {
                   child: AppPrimaryButton(
                     label: l10n.startJourney,
                     trailingIcon: Icons.arrow_forward,
-                    // TODO(home): الانتقال للرئيسية بعد بنائها.
-                    onPressed: () => showAppSnackBar(context, l10n.comingSoon),
+                    onPressed: () => context.go(AppRoutes.home),
                   ),
                 ),
               ],

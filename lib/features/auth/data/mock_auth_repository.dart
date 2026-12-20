@@ -41,4 +41,7 @@ class MockAuthRepository implements AuthRepository {
 
   @override
   Future<void> acceptConsents() => _wait();
+
+  @override
+  Future<void> signOut() => _wait();
 }

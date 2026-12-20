@@ -189,10 +189,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get loginInvalidCredentials => 'اسم المستخدم أو كلمة المرور غير صحيحة';
 
   @override
-  String get loginSuccessPlaceholder =>
-      'تم تسجيل الدخول. الصفحة الرئيسية قيد الإنشاء.';
-
-  @override
   String get genericError => 'حدث خطأ، حاول مرة أخرى';
 
   @override
@@ -317,7 +313,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get registerAccountSection => 'بيانات الحساب';
 
   @override
-  String get registerUsernameHint => 'مثال: reem_learn';
+  String get registerUsernameHint => 'مثال: khaled_learn';
 
   @override
   String get usernameRule =>
@@ -433,7 +429,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get displayNameLabel => 'اسم الطالب أو الاسم المعتمد للعرض';
 
   @override
-  String get displayNameHint => 'مثال: ريم الشهري';
+  String get displayNameHint => 'مثال: خالد الشهري';
 
   @override
   String get displayNameRequired => 'اكتب الاسم الذي يظهر للطلاب';
@@ -843,4 +839,270 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get legalSessionsS6Body =>
       '- يلتزم الطرفان بالحضور في الموعد المحدد.\n- التقييم بعد الجلسة إلزامي للطرفين.\n- لا يظهر التقييم إلا بعد أن يرسل الطرفان تقييمهما.\n- يجب أن يكون التقييم صادقًا ومحترمًا ومتعلقًا بالجلسة فقط.';
+
+  @override
+  String get navHome => 'الرئيسية';
+
+  @override
+  String get navSkills => 'مهاراتي';
+
+  @override
+  String get navMatches => 'التطابقات';
+
+  @override
+  String get navAchievements => 'إنجازاتي';
+
+  @override
+  String get navAccount => 'حسابي';
+
+  @override
+  String get brandTagline => 'Halqa | منصة تبادل المهارات';
+
+  @override
+  String get notificationsTooltip => 'الإشعارات';
+
+  @override
+  String stageGradeLine(String stage, String grade) {
+    return '$stage • $grade';
+  }
+
+  @override
+  String gradeWithPrefix(String grade) {
+    return 'الصف $grade';
+  }
+
+  @override
+  String get retry => 'إعادة المحاولة';
+
+  @override
+  String get loadError => 'تعذّر تحميل البيانات';
+
+  @override
+  String homeGreeting(String name) {
+    return 'أهلاً، $name';
+  }
+
+  @override
+  String homeRequestsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count طلبات',
+      one: 'طلب واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeCanTeach => 'أستطيع تعليمها:';
+
+  @override
+  String get homeWantToLearn => 'أريد تعلمها:';
+
+  @override
+  String get homeSmartMatchBadge => 'التطابق الذكي المرجّح';
+
+  @override
+  String homeOpportunities(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count فرص متاحة',
+      one: 'فرصة واحدة متاحة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String homeHeroTitle(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'تبادل ثنائي متوافق معكِ',
+      'other': 'تبادل ثنائي متوافق معك',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get homeHeroBody =>
+      'تبادل معرفي ثنائي مجاني وآمن بين طالبين عبر الإنترنت وفق ضوابط المنصة.';
+
+  @override
+  String get homeDiscoverButton => 'اكتشف فرص التبادل';
+
+  @override
+  String get homeSuggestionsTitle => 'زملاء مناسبون للتبادل';
+
+  @override
+  String get homeSuggestionsSubtitle =>
+      'اكتشف طلابًا يمتلكون مهارات يمكنك تعلمها، وشاركهم مهاراتك';
+
+  @override
+  String get viewAll => 'عرض الكل';
+
+  @override
+  String get matchMutual => 'تبادل متبادل';
+
+  @override
+  String get matchOneWay => 'تطابق أحادي';
+
+  @override
+  String get matchCompatible => 'متوافق عمريًا ودرسيًا';
+
+  @override
+  String matchTeachesLearns(String gender, String teach, String learn) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'تُعلّم $teach • تتعلم $learn',
+      'other': 'يُعلّم $teach • يتعلم $learn',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get matchViewDetails => 'عرض تفاصيل التطابق';
+
+  @override
+  String get accountVerified => 'حساب موثق';
+
+  @override
+  String accountSchoolLine(String school) {
+    return 'اسم المدرسة: $school';
+  }
+
+  @override
+  String get accountSchoolNotSet => 'اختياري (غير محدد)';
+
+  @override
+  String get accountStatExchanges => 'تبادلات';
+
+  @override
+  String get accountStatPoints => 'نقطة إنجاز';
+
+  @override
+  String get accountStatRating => 'التقييم';
+
+  @override
+  String get accountCompleteProfile => 'إكمال الملف والأوقات المتاحة';
+
+  @override
+  String accountExchangeRequests(int count) {
+    return 'طلبات التبادل ($count واردة)';
+  }
+
+  @override
+  String get accountActiveSessions => 'جلسات التعلم النشطة';
+
+  @override
+  String get accountSettings => 'الإعدادات والخصوصية';
+
+  @override
+  String get accountHelp => 'المساعدة والأمان والبلاغات';
+
+  @override
+  String get accountProtectedNote =>
+      'حسابك محمي بضوابط السلامة والخصوصية؛ لا تظهر بيانات الاتصال الخاصة أو تاريخ الميلاد لأي طالب.';
+
+  @override
+  String get settingsHelpTooltip => 'المساعدة';
+
+  @override
+  String get settingsEdit => 'تعديل';
+
+  @override
+  String get settingsContactTitle => 'وسيلة التواصل الموثقة';
+
+  @override
+  String get settingsVerifiedTag => 'موثق';
+
+  @override
+  String get settingsContactMethodLabel => 'الوسيلة المعتمدة (جوال أو بريد)';
+
+  @override
+  String get settingsContactValueLabel => 'بيانات التواصل الموثقة';
+
+  @override
+  String get settingsContactStatusLabel => 'حالة التوثيق';
+
+  @override
+  String get settingsContactStatusValue => 'موثق عبر رمز التحقق (OTP)';
+
+  @override
+  String get settingsChangeContact => 'تغيير وسيلة التواصل';
+
+  @override
+  String get settingsContactNote =>
+      'يُستخدم رقم الجوال أو البريد الإلكتروني كوسيلة توثيق واحدة للحساب، ويتطلب تغييرها التحقق عبر رمز OTP ولا تظهر للطلاب.';
+
+  @override
+  String get settingsAccountDataTitle => 'الحساب والبيانات التعليمية';
+
+  @override
+  String get settingsEducationPrefs => 'التفضيلات التعليمية والأوقات';
+
+  @override
+  String get settingsEducationPrefsHint =>
+      'المرحلة والصف (اسم المدرسة اختياري)';
+
+  @override
+  String get settingsRecovery => 'استعادة اسم المستخدم أو كلمة المرور';
+
+  @override
+  String get settingsRecoveryHint =>
+      'استعادة ذاتية عبر OTP لوسيلة التواصل الموثقة';
+
+  @override
+  String get settingsNotificationsTitle => 'تفضيلات الإشعارات';
+
+  @override
+  String get settingsNotifyMatches => 'توصيات التطابق الذكي';
+
+  @override
+  String get settingsNotifyMatchesHint => 'تنبيه عند توفر شريك تعلم متوافق';
+
+  @override
+  String get settingsNotifyRequests => 'طلبات التبادل والردود';
+
+  @override
+  String get settingsNotifyRequestsHint => 'إشعار فوري عند قبول أو رفض طلب';
+
+  @override
+  String get settingsNotifySessions => 'تذكير الجلسات (60 دقيقة)';
+
+  @override
+  String get settingsNotifySessionsHint => 'تنبيه قبل موعد الجلسة بـ 15 دقيقة';
+
+  @override
+  String get settingsPrivacyTitle => 'الخصوصية والأمان';
+
+  @override
+  String get settingsPrivacyNote =>
+      'يُستخدم الجنس داخليًا للفصل بين الطلاب مع الالتزام بالتوافق العمري (≤ 24 شهرًا)، ويبقى الجنس وتاريخ الميلاد وبيانات التواصل مخفية في الملف العام.';
+
+  @override
+  String get settingsRatingsAfterBoth => 'إظهار التقييمات بعد إكمال الطرفين';
+
+  @override
+  String get settingsRatingsAfterBothHint => 'مفعل تلقائياً لضمان النزاهة';
+
+  @override
+  String get settingsShowInMatching => 'الظهور في نتائج التطابق الذكي';
+
+  @override
+  String get settingsShowInMatchingHint =>
+      'السماح للنظام بترشيحك للطلاب المتوافقين';
+
+  @override
+  String get settingsDocuments => 'الوثائق والسياسات المعتمدة';
+
+  @override
+  String get settingsDocumentsHint =>
+      'الشروط، الخصوصية، حماية الطلاب، والجلسات';
+
+  @override
+  String get settingsTermsConsents => 'الشروط والأحكام والموافقات';
+
+  @override
+  String get settingsHelpCenter => 'مركز المساعدة والأمان والبلاغات';
+
+  @override
+  String get signOut => 'تسجيل الخروج';
 }

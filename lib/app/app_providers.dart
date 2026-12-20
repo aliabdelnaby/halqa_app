@@ -2,7 +2,10 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../features/auth/data/auth_repository.dart';
+import '../features/matching/data/matching_repository.dart';
 import '../features/onboarding/data/onboarding_repository.dart';
+import '../features/profile/data/profile_repository.dart';
+import '../features/settings/data/account_preferences_repository.dart';
 import '../features/settings/data/settings_repository.dart';
 import '../features/settings/viewmodel/settings_cubit.dart';
 
@@ -13,12 +16,18 @@ class AppProviders extends StatelessWidget {
     required this.settingsRepository,
     required this.onboardingRepository,
     required this.authRepository,
+    required this.profileRepository,
+    required this.matchingRepository,
+    required this.accountPreferencesRepository,
     required this.child,
   });
 
   final SettingsRepository settingsRepository;
   final OnboardingRepository onboardingRepository;
   final AuthRepository authRepository;
+  final ProfileRepository profileRepository;
+  final MatchingRepository matchingRepository;
+  final AccountPreferencesRepository accountPreferencesRepository;
   final Widget child;
 
   @override
@@ -30,6 +39,11 @@ class AppProviders extends StatelessWidget {
           value: onboardingRepository,
         ),
         RepositoryProvider<AuthRepository>.value(value: authRepository),
+        RepositoryProvider<ProfileRepository>.value(value: profileRepository),
+        RepositoryProvider<MatchingRepository>.value(value: matchingRepository),
+        RepositoryProvider<AccountPreferencesRepository>.value(
+          value: accountPreferencesRepository,
+        ),
       ],
       child: BlocProvider(
         create: (context) => SettingsCubit(context.read<SettingsRepository>()),

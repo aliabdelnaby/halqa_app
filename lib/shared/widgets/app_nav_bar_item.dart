@@ -1,0 +1,66 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../../core/theme/app_sizes.dart';
+import '../../core/theme/app_spacing.dart';
+import 'app_nav_destination.dart';
+
+/// عنصر عادي في شريط التنقل: أيقونة فوق اسم، والنشط بالثانوي وأيقونة ممتلئة.
+/// بلا أيقونة ([showIcon] = false) يبقى مكانها فارغاً تحت الدائرة الوسطى.
+class AppNavBarItem extends StatelessWidget {
+  const AppNavBarItem({
+    super.key,
+    required this.destination,
+    required this.selected,
+    required this.onTap,
+    this.showIcon = true,
+    this.labelColor,
+  });
+
+  final AppNavDestination destination;
+  final bool selected;
+  final VoidCallback onTap;
+  final bool showIcon;
+
+  /// لون ثابت للاسم (اسم الدائرة الوسطى بالأساسي دائماً).
+  final Color? labelColor;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    final color = selected ? colors.secondary : colors.onSurfaceVariant;
+    return Semantics(
+      button: true,
+      selected: selected,
+      label: destination.label,
+      excludeSemantics: true,
+      child: InkWell(
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            spacing: AppSpacing.xs,
+            children: [
+              if (showIcon)
+                Icon(
+                  selected ? destination.selectedIcon : destination.icon,
+                  size: AppSizes.iconLg,
+                  color: color,
+                )
+              else
+                const SizedBox.square(dimension: AppSizes.iconLg),
+              Text(
+                destination.label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                textAlign: TextAlign.center,
+                style: Theme.of(context).textTheme.labelMedium
+                    ?.copyWith(color: labelColor ?? color),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

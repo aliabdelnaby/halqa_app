@@ -5,6 +5,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:halqa_app/app/app.dart';
 import 'package:halqa_app/app/app_providers.dart';
 import 'package:halqa_app/features/auth/data/mock_auth_repository.dart';
+import 'package:halqa_app/features/matching/data/mock_matching_repository.dart';
+import 'package:halqa_app/features/profile/data/mock_profile_repository.dart';
+import 'package:halqa_app/features/settings/data/mock_account_preferences_repository.dart';
 import 'package:halqa_app/features/onboarding/data/local_onboarding_repository.dart';
 import 'package:halqa_app/features/settings/data/local_settings_repository.dart';
 import 'package:halqa_app/shared/widgets/app_primary_button.dart';
@@ -29,6 +32,13 @@ void main() {
           settingsRepository: LocalSettingsRepository(prefs),
           onboardingRepository: LocalOnboardingRepository(prefs),
           authRepository: const MockAuthRepository(delay: Duration.zero),
+          profileRepository: const MockProfileRepository(delay: Duration.zero),
+          matchingRepository: const MockMatchingRepository(
+            delay: Duration.zero,
+          ),
+          accountPreferencesRepository: MockAccountPreferencesRepository(
+            delay: Duration.zero,
+          ),
           child: const MyApp(),
         ),
       );

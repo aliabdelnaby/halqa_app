@@ -21,4 +21,23 @@ abstract final class AppSizes {
   static const double iconNav = 18;
   static const double iconMd = 20;
   static const double iconLg = 24;
+
+  /// الصورة الشخصية الدائرية بمقاساتها الأربعة في التصميم، وسماكة حلقتها.
+  static const double avatarSm = 36;
+  static const double avatarMd = 48;
+  static const double avatarLg = 56;
+  static const double avatarXl = 96;
+  static const double avatarRing = 2;
+
+  /// دائرة «التطابقات» في وسط شريط التنقل: قطرها، وارتفاعها فوق الشريط،
+  /// وسماكة الحلقة بلون الخلفية حولها.
+  static const double navCenterButton = 48;
+  static const double navCenterLift = 20;
+  static const double navCenterRing = 4;
+
+  /// نقطة التنبيه الحمراء فوق زر الإشعارات.
+  static const double badgeDot = 8;
+
+  /// مربع أيقونة صفوف القوائم (حسابي).
+  static const double menuIconBox = 36;
 }
