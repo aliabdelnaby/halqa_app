@@ -2308,6 +2308,162 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'{gender, select, female{ابدئي رحلة تبادل المعرفة وتعلّمي مهارة جديدة مع زميلتك} other{ابدأ رحلة تبادل المعرفة وتعلّم مهارة جديدة مع زميلك}}'**
   String studentProfileCtaCaption(String gender);
+
+  /// جنس الطالب الحالي
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{اتفقي مع زميلتك على تبادل المهارات والمعرفة} other{اتفق مع زميلك على تبادل المهارات والمعرفة}}'**
+  String exchangeRequestSubtitle(String gender);
+
+  /// No description provided for @exchangeTeachTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'المهارة التي سأعلّمها'**
+  String get exchangeTeachTitle;
+
+  /// No description provided for @exchangeTeachSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{اختاري مهارة تستطيعين تعليمها لزميلتك} other{اختر مهارة تستطيع تعليمها لزميلك}}'**
+  String exchangeTeachSubtitle(String gender);
+
+  /// No description provided for @exchangeLearnTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'المهارة التي أريد تعلمها'**
+  String get exchangeLearnTitle;
+
+  /// No description provided for @exchangeLearnSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{اختاري مهارة ترغبين في تعلمها من زميلتك} other{اختر مهارة ترغب في تعلمها من زميلك}}'**
+  String exchangeLearnSubtitle(String gender);
+
+  /// No description provided for @exchangeSummaryTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملخص التبادل المتفق عليه'**
+  String get exchangeSummaryTitle;
+
+  /// No description provided for @exchangeSummaryITeach.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{أنا أعلّم زميلتي ({name})} other{أنا أعلّم زميلي ({name})}}'**
+  String exchangeSummaryITeach(String gender, String name);
+
+  /// No description provided for @exchangeSummaryPeerTeaches.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{زميلتي ({name}) تعلّمني} other{زميلي ({name}) يعلّمني}}'**
+  String exchangeSummaryPeerTeaches(String gender, String name);
+
+  /// No description provided for @exchangeWhoStartsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'من يبدأ أولًا؟'**
+  String get exchangeWhoStartsTitle;
+
+  /// No description provided for @exchangeWhoStartsBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{أنتِ تبدئين بتعليم زميلتك المهارة المتفق عليها أولًا، وبعد ذلك يأتي دور زميلتك لتعلّمك المهارة الأخرى} other{أنت تبدأ بتعليم زميلك المهارة المتفق عليها أولًا، وبعد ذلك يأتي دور زميلك ليعلّمك المهارة الأخرى}}'**
+  String exchangeWhoStartsBody(String gender);
+
+  /// No description provided for @exchangeDetailsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تفاصيل التبادل'**
+  String get exchangeDetailsTitle;
+
+  /// No description provided for @exchangeScheduleTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'موعد الجلسة الأولى'**
+  String get exchangeScheduleTitle;
+
+  /// No description provided for @exchangeDurationChip.
+  ///
+  /// In ar, this message translates to:
+  /// **'{minutes} دقيقة'**
+  String exchangeDurationChip(int minutes);
+
+  /// No description provided for @exchangeScheduleSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{اختاري موعدًا مناسبًا لكِ ليتم عرضه على زميلتك عند إرسال الطلب} other{اختر موعدًا مناسبًا لك ليتم عرضه على زميلك عند إرسال الطلب}}'**
+  String exchangeScheduleSubtitle(String gender);
+
+  /// No description provided for @exchangeDateLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'تاريخ الجلسة'**
+  String get exchangeDateLabel;
+
+  /// No description provided for @exchangeDateHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{اختاري التاريخ} other{اختر التاريخ}}'**
+  String exchangeDateHint(String gender);
+
+  /// No description provided for @exchangeTimeLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'وقت الجلسة'**
+  String get exchangeTimeLabel;
+
+  /// No description provided for @exchangeTimeHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{اختاري وقت البدء} other{اختر وقت البدء}}'**
+  String exchangeTimeHint(String gender);
+
+  /// No description provided for @exchangeTimePastError.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{هذا الوقت مضى، اختاري وقتًا لاحقًا} other{هذا الوقت مضى، اختر وقتًا لاحقًا}}'**
+  String exchangeTimePastError(String gender);
+
+  /// No description provided for @exchangeScheduleNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{سيتم إرسال الموعد المقترح إلى زميلتك للموافقة عليه مع طلب التبادل} other{سيتم إرسال الموعد المقترح إلى زميلك للموافقة عليه مع طلب التبادل}}'**
+  String exchangeScheduleNote(String gender);
+
+  /// No description provided for @exchangeMessageTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{رسالة إلى زميلتك (اختياري)} other{رسالة إلى زميلك (اختياري)}}'**
+  String exchangeMessageTitle(String gender);
+
+  /// No description provided for @exchangeMessageHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{اكتبي رسالة قصيرة تعرّفين فيها زميلتك بسبب رغبتك في التبادل...} other{اكتب رسالة قصيرة تعرّف فيها زميلك بسبب رغبتك في التبادل...}}'**
+  String exchangeMessageHint(String gender);
+
+  /// No description provided for @exchangeSubmit.
+  ///
+  /// In ar, this message translates to:
+  /// **'إرسال طلب التبادل'**
+  String get exchangeSubmit;
+
+  /// No description provided for @exchangeSubmitCaption.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{سيتم إرسال طلبك مع الموعد المقترح إلى زميلتك لمراجعته والرد عليه} other{سيتم إرسال طلبك مع الموعد المقترح إلى زميلك لمراجعته والرد عليه}}'**
+  String exchangeSubmitCaption(String gender);
+
+  /// No description provided for @exchangeRequestSent.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم إرسال طلب التبادل'**
+  String get exchangeRequestSent;
+
+  /// No description provided for @exchangeRequestFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر إرسال الطلب، حاول مرة أخرى'**
+  String get exchangeRequestFailed;
 }
 
 class _AppLocalizationsDelegate

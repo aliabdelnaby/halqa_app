@@ -6,7 +6,7 @@ import '../../core/theme/app_sizes.dart';
 import '../../core/theme/app_spacing.dart';
 
 /// لون بطاقة التنبيه.
-enum AppNoteTone { purple, success }
+enum AppNoteTone { purple, success, teal }
 
 /// بطاقة تنبيه فاتحة: أيقونة في البداية ونص، وجزء أخير عريض اختياري.
 class AppNoteCard extends StatelessWidget {
@@ -24,35 +24,47 @@ class AppNoteCard extends StatelessWidget {
   /// جملة تُلحق بالنص بخط عريض (للتأكيد على ما يهم الطالب).
   final String? emphasis;
 
-  /// أخضر للتطمين بالخصوصية والأمان، وإلا بنفسجي.
+  /// أخضر للتطمين بالخصوصية والأمان، وتركوازي للمعلومات، وإلا بنفسجي.
   final AppNoteTone tone;
 
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
     final extra = context.extraColors;
-    final isSuccess = tone == AppNoteTone.success;
-    final style = Theme.of(context).textTheme.bodyMedium?.copyWith(
-      color: isSuccess ? extra.onSuccessContainer : colors.onSurfaceVariant,
-    );
+    final (background, iconColor, textColor) = switch (tone) {
+      AppNoteTone.purple => (
+        extra.purpleSoft,
+        colors.primary,
+        colors.onSurfaceVariant,
+      ),
+      AppNoteTone.success => (
+        extra.successContainer,
+        extra.onSuccessContainer,
+        extra.onSuccessContainer,
+      ),
+      // تركوازي فاتح للمعلومات المحايدة (مثل ملاحظة الموعد في طلب التبادل).
+      AppNoteTone.teal => (
+        extra.turquoiseSoft,
+        colors.secondary,
+        colors.onSurface,
+      ),
+    };
+    final style = Theme.of(context).textTheme.bodyMedium
+        ?.copyWith(color: textColor);
     return Container(
       padding: const EdgeInsets.all(AppSpacing.lg),
       decoration: BoxDecoration(
-        color: isSuccess ? extra.successContainer : extra.purpleSoft,
+        color: background,
         borderRadius: AppRadius.cardAll,
-        border: isSuccess
-            ? null
-            : Border.all(color: colors.surfaceContainerHighest),
+        border: tone == AppNoteTone.purple
+            ? Border.all(color: colors.surfaceContainerHighest)
+            : null,
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         spacing: AppSpacing.md,
         children: [
-          Icon(
-            icon,
-            size: AppSizes.iconMd,
-            color: isSuccess ? extra.onSuccessContainer : colors.primary,
-          ),
+          Icon(icon, size: AppSizes.iconMd, color: iconColor),
           Expanded(
             child: Text.rich(
               TextSpan(

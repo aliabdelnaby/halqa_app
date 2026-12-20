@@ -8,6 +8,8 @@ import 'package:halqa_app/features/home/view/home_screen.dart';
 import 'package:halqa_app/features/matching/view/explore_screen.dart';
 import 'package:halqa_app/features/matching/view/student_public_profile_screen.dart';
 import 'package:halqa_app/features/matching/widgets/exchange_how_card.dart';
+import 'package:halqa_app/features/requests/view/exchange_request_screen.dart';
+import 'package:halqa_app/features/requests/widgets/exchange_summary_card.dart';
 import 'package:halqa_app/features/matching/widgets/explore_student_card.dart';
 import 'package:halqa_app/features/matching/widgets/match_suggestion_card.dart';
 import 'package:halqa_app/features/skills/widgets/trending_skill_tile.dart';
@@ -92,6 +94,18 @@ void main() {
     ),
     interact: (tester) async {
       await _scrollTo(tester, find.byType(ExchangeHowCard));
+      await _scrollTo(tester, find.byType(AppPrimaryButton));
+    },
+  );
+
+  testResponsive(
+    'exchange request',
+    () => const _TabFrame(
+      index: 2,
+      child: ExchangeRequestScreen(peerId: 'mock-2'),
+    ),
+    interact: (tester) async {
+      await _scrollTo(tester, find.byType(ExchangeSummaryCard));
       await _scrollTo(tester, find.byType(AppPrimaryButton));
     },
   );

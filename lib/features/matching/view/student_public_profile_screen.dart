@@ -8,7 +8,6 @@ import '../../../core/utils/load_status.dart';
 import '../../../shared/widgets/app_error_view.dart';
 import '../../../shared/widgets/app_gradient_logo_mark.dart';
 import '../../../shared/widgets/app_loading_view.dart';
-import '../../../shared/widgets/app_snack_bar.dart';
 import '../../../shared/widgets/app_top_bar.dart';
 import '../../auth/model/registration_model.dart';
 import '../../profile/viewmodel/account_cubit.dart';
@@ -64,9 +63,8 @@ class _StudentProfileView extends StatelessWidget {
                 PublicProfileContent(
                   profile: profile,
                   viewerGender: gender,
-                  // TODO(requests): صفحة إرسال طلب التبادل هي الخطوة التالية.
                   onRequestExchange: () =>
-                      showAppSnackBar(context, l10n.comingSoon),
+                      context.push(AppRoutes.exchangeRequest(profile.id)),
                 ),
               _ => const AppLoadingView(),
             },

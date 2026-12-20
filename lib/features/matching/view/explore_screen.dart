@@ -33,7 +33,7 @@ class ExploreScreen extends StatelessWidget {
 class _ExploreView extends StatelessWidget {
   const _ExploreView();
 
-  // TODO(explore): طلب التبادل والتصفية وصفحات المجالات لم تُبنَ.
+  // TODO(explore): التصفية وصفحات المجالات لم تُبنَ.
   void _comingSoon(BuildContext context) =>
       showAppSnackBar(context, context.l10n.comingSoon);
 
@@ -60,6 +60,10 @@ class _ExploreView extends StatelessWidget {
               onViewProfile: (id) {
                 cubit.selectStudent(id);
                 context.push(AppRoutes.studentProfile(id));
+              },
+              onRequestExchange: (id) {
+                cubit.selectStudent(id);
+                context.push(AppRoutes.exchangeRequest(id));
               },
               onComingSoon: () => _comingSoon(context),
             ),

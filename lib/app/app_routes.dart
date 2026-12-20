@@ -32,6 +32,10 @@ abstract final class AppRoutes {
   static const String studentProfilePattern = 'student/:id';
   static String studentProfile(String id) => '$matches/student/$id';
 
+  /// إرسال طلب تبادل للطالب نفسه (فرعي من ملفه).
+  static const String exchangeRequestPattern = 'request';
+  static String exchangeRequest(String id) => '${studentProfile(id)}/request';
+
   static const String achievements = '/achievements';
   static const String account = '/account';
   static const String accountSettings = '/account/settings';

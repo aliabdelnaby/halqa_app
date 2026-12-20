@@ -20,12 +20,16 @@ class AppTopBar extends StatelessWidget {
     this.onBack,
     this.showBrandMark = false,
     this.centerTitle = true,
+    this.subtitle,
     this.trailing,
   });
 
   final String title;
   final bool showBrandMark;
   final bool centerTitle;
+
+  /// سطر شرح صغير تحت العنوان (مثل صفحة إرسال الطلب).
+  final String? subtitle;
 
   /// زر في نهاية الشريط (مثل المساعدة). بلا قيمة تبقى مساحة فارغة مقابلة.
   final Widget? trailing;
@@ -72,16 +76,31 @@ class AppTopBar extends StatelessWidget {
                       ),
                     ),
                   Expanded(
-                    child: Text(
-                      title,
-                      textAlign: showBrandMark || !centerTitle
-                          ? TextAlign.start
-                          : TextAlign.center,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: AppTextStyles.appBarTitle.copyWith(
-                        color: colors.onSurface,
-                      ),
+                    child: Column(
+                      crossAxisAlignment: showBrandMark || !centerTitle
+                          ? CrossAxisAlignment.start
+                          : CrossAxisAlignment.center,
+                      children: [
+                        Text(
+                          title,
+                          textAlign: showBrandMark || !centerTitle
+                              ? TextAlign.start
+                              : TextAlign.center,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: AppTextStyles.appBarTitle.copyWith(
+                            color: colors.onSurface,
+                          ),
+                        ),
+                        if (subtitle case final line?)
+                          Text(
+                            line,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: Theme.of(context).textTheme.bodySmall
+                                ?.copyWith(color: colors.onSurfaceVariant),
+                          ),
+                      ],
                     ),
                   ),
                   if (trailing case final action?)

@@ -7,6 +7,7 @@ import 'features/auth/data/mock_auth_repository.dart';
 import 'features/matching/data/mock_matching_repository.dart';
 import 'features/onboarding/data/local_onboarding_repository.dart';
 import 'features/profile/data/mock_profile_repository.dart';
+import 'features/requests/data/mock_exchange_requests_repository.dart';
 import 'features/settings/data/mock_account_preferences_repository.dart';
 import 'features/skills/data/mock_skills_catalog_repository.dart';
 import 'features/settings/data/local_settings_repository.dart';
@@ -27,6 +28,7 @@ Future<void> main() async {
       matchingRepository: const MockMatchingRepository(),
       accountPreferencesRepository: MockAccountPreferencesRepository(),
       skillsCatalogRepository: const MockSkillsCatalogRepository(),
+      exchangeRequestsRepository: const MockExchangeRequestsRepository(),
       child: const MyApp(),
     ),
   );

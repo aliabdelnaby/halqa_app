@@ -25,6 +25,7 @@ import '../features/onboarding/view/splash_screen.dart';
 import '../features/profile/data/profile_repository.dart';
 import '../features/profile/view/account_screen.dart';
 import '../features/profile/viewmodel/account_cubit.dart';
+import '../features/requests/view/exchange_request_screen.dart';
 import '../features/settings/view/account_settings_screen.dart';
 import '../shared/widgets/app_coming_soon_view.dart';
 import 'app_routes.dart';
@@ -134,6 +135,14 @@ abstract final class AppRouter {
                 builder: (context, state) => StudentPublicProfileScreen(
                   studentId: state.pathParameters['id']!,
                 ),
+                routes: [
+                  GoRoute(
+                    path: AppRoutes.exchangeRequestPattern,
+                    builder: (context, state) => ExchangeRequestScreen(
+                      peerId: state.pathParameters['id']!,
+                    ),
+                  ),
+                ],
               ),
             ],
           ),

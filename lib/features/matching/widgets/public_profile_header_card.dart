@@ -11,11 +11,18 @@ import '../../../shared/widgets/app_status_chip.dart';
 import '../../auth/widgets/education_stage_text.dart';
 import '../model/student_public_profile_model.dart';
 
-/// رأس الملف: الصورة والاسم والصف ووسم التوافق، ثم النبذة.
+/// رأس الملف: الصورة والاسم والصف ووسم التوافق، ثم النبذة (اختيارية).
 class PublicProfileHeaderCard extends StatelessWidget {
-  const PublicProfileHeaderCard({super.key, required this.profile});
+  const PublicProfileHeaderCard({
+    super.key,
+    required this.profile,
+    this.showBio = true,
+  });
 
   final StudentPublicProfileModel profile;
+
+  /// صفحة الطلب تعرض الزميل بلا نبذة.
+  final bool showBio;
 
   @override
   Widget build(BuildContext context) {
@@ -23,7 +30,7 @@ class PublicProfileHeaderCard extends StatelessWidget {
     final colors = Theme.of(context).colorScheme;
     final text = Theme.of(context).textTheme;
     return AppCard(
-      elevated: true,
+      elevated: showBio,
       padding: const EdgeInsets.all(AppSpacing.xxl),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -62,27 +69,28 @@ class PublicProfileHeaderCard extends StatelessWidget {
               ),
             ],
           ),
-          Container(
-            padding: const EdgeInsets.all(AppSpacing.lg),
-            decoration: BoxDecoration(
-              color: context.extraColors.purpleSoft,
-              borderRadius: AppRadius.cardAll,
+          if (showBio)
+            Container(
+              padding: const EdgeInsets.all(AppSpacing.lg),
+              decoration: BoxDecoration(
+                color: context.extraColors.purpleSoft,
+                borderRadius: AppRadius.cardAll,
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                spacing: AppSpacing.xs,
+                children: [
+                  Text(
+                    l10n.studentProfileAbout,
+                    style: text.labelLarge?.copyWith(color: colors.primary),
+                  ),
+                  Text(
+                    profile.bio,
+                    style: text.bodyMedium?.copyWith(color: colors.onSurface),
+                  ),
+                ],
+              ),
             ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              spacing: AppSpacing.xs,
-              children: [
-                Text(
-                  l10n.studentProfileAbout,
-                  style: text.labelLarge?.copyWith(color: colors.primary),
-                ),
-                Text(
-                  profile.bio,
-                  style: text.bodyMedium?.copyWith(color: colors.onSurface),
-                ),
-              ],
-            ),
-          ),
         ],
       ),
     );

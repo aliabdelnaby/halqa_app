@@ -54,6 +54,9 @@ class StudentPublicProfileModel extends Equatable {
   /// «مهارات يشاركها» هي المهارات التي يعلّمها.
   int get sharedSkillsCount => teaches.length;
 
+  /// الاسم الأول وحده، للجمل القصيرة مثل «زميلي (فهد) يعلّمني».
+  String get firstName => displayName.trim().split(RegExp(r'\s+')).first;
+
   Map<String, dynamic> toMap() => {
     'id': id,
     'display_name': displayName,

@@ -1301,4 +1301,169 @@ class AppLocalizationsEn extends AppLocalizations {
     });
     return '$_temp0';
   }
+
+  @override
+  String exchangeRequestSubtitle(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'Agree with your peer on exchanging skills and knowledge',
+      'other': 'Agree with your peer on exchanging skills and knowledge',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get exchangeTeachTitle => 'The skill I will teach';
+
+  @override
+  String exchangeTeachSubtitle(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'Choose a skill you can teach your peer',
+      'other': 'Choose a skill you can teach your peer',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get exchangeLearnTitle => 'The skill I want to learn';
+
+  @override
+  String exchangeLearnSubtitle(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'Choose a skill you want to learn from your peer',
+      'other': 'Choose a skill you want to learn from your peer',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get exchangeSummaryTitle => 'Agreed exchange summary';
+
+  @override
+  String exchangeSummaryITeach(String gender, String name) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'I teach my peer ($name)',
+      'other': 'I teach my peer ($name)',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String exchangeSummaryPeerTeaches(String gender, String name) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'My peer ($name) teaches me',
+      'other': 'My peer ($name) teaches me',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get exchangeWhoStartsTitle => 'Who starts first?';
+
+  @override
+  String exchangeWhoStartsBody(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'You start by teaching your peer the agreed skill first, then it is your peer\'s turn to teach you the other skill',
+      'other': 'You start by teaching your peer the agreed skill first, then it is your peer\'s turn to teach you the other skill',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get exchangeDetailsTitle => 'Exchange details';
+
+  @override
+  String get exchangeScheduleTitle => 'First session time';
+
+  @override
+  String exchangeDurationChip(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String exchangeScheduleSubtitle(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'Choose a time that suits you; it will be shown to your peer with the request',
+      'other': 'Choose a time that suits you; it will be shown to your peer with the request',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get exchangeDateLabel => 'Session date';
+
+  @override
+  String exchangeDateHint(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'Choose a date',
+      'other': 'Choose a date',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get exchangeTimeLabel => 'Session time';
+
+  @override
+  String exchangeTimeHint(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'Choose a start time',
+      'other': 'Choose a start time',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String exchangeTimePastError(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'This time has passed, choose a later time',
+      'other': 'This time has passed, choose a later time',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String exchangeScheduleNote(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'The proposed time will be sent to your peer for approval with the exchange request',
+      'other': 'The proposed time will be sent to your peer for approval with the exchange request',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String exchangeMessageTitle(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'Message to your peer (optional)',
+      'other': 'Message to your peer (optional)',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String exchangeMessageHint(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'Write a short message telling your peer why you want this exchange...',
+      'other': 'Write a short message telling your peer why you want this exchange...',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get exchangeSubmit => 'Send exchange request';
+
+  @override
+  String exchangeSubmitCaption(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'Your request and proposed time will be sent to your peer to review and reply',
+      'other': 'Your request and proposed time will be sent to your peer to review and reply',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get exchangeRequestSent => 'Exchange request sent';
+
+  @override
+  String get exchangeRequestFailed =>
+      'Could not send the request, please try again';
 }

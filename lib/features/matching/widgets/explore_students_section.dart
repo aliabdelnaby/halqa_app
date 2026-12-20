@@ -22,7 +22,7 @@ class ExploreStudentsSection extends StatelessWidget {
   final String? selectedId;
   final ValueChanged<String> onSelect;
   final ValueChanged<String> onViewProfile;
-  final VoidCallback onRequestExchange;
+  final ValueChanged<String> onRequestExchange;
 
   @override
   Widget build(BuildContext context) {
@@ -67,7 +67,7 @@ class ExploreStudentsSection extends StatelessWidget {
             isSelected: student.id == selectedId,
             onSelect: () => onSelect(student.id),
             onViewProfile: () => onViewProfile(student.id),
-            onRequestExchange: onRequestExchange,
+            onRequestExchange: () => onRequestExchange(student.id),
           ),
       ],
     );

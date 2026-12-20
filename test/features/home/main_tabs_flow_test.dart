@@ -12,7 +12,9 @@ import 'package:halqa_app/features/profile/data/mock_profile_repository.dart';
 import 'package:halqa_app/features/settings/data/local_settings_repository.dart';
 import 'package:halqa_app/features/settings/data/mock_account_preferences_repository.dart';
 import 'package:halqa_app/features/skills/data/mock_skills_catalog_repository.dart';
+import 'package:halqa_app/features/requests/data/mock_exchange_requests_repository.dart';
 import 'package:halqa_app/shared/widgets/app_bottom_nav_bar.dart';
+import 'package:halqa_app/shared/widgets/app_primary_button.dart';
 
 Future<void> _tap(WidgetTester tester, Finder finder) async {
   await tester.ensureVisible(finder);
@@ -40,6 +42,9 @@ void main() {
           delay: Duration.zero,
         ),
         skillsCatalogRepository: const MockSkillsCatalogRepository(
+          delay: Duration.zero,
+        ),
+        exchangeRequestsRepository: const MockExchangeRequestsRepository(
           delay: Duration.zero,
         ),
         child: const MyApp(),
@@ -79,11 +84,18 @@ void main() {
     expect(find.text('عمر الزهراني'), findsOneWidget);
     expect(find.text('الرياضيات والجبر'), findsOneWidget);
     expect(find.text('290'), findsOneWidget);
+    // «إرسال طلب تبادل» يفتح النموذج بأول مهارة من كل جهة، والزر معطّل
+    // حتى يُختار الموعد.
     await _tap(tester, find.text('إرسال طلب تبادل'));
-    expect(find.text('هذه الصفحة قيد الإنشاء'), findsOneWidget);
-    // ننتظر اختفاء الرسالة حتى لا تتكرر مع رسالة التبويب التالي.
-    await tester.pump(const Duration(seconds: 10));
-    await tester.pumpAndSettle();
+    expect(find.text('المهارة التي سأعلّمها'), findsOneWidget);
+    expect(find.text('أنا أعلّم زميلي (عمر)'), findsOneWidget);
+    await _tap(tester, find.text('برمجة Python'));
+    expect(find.text('برمجة Python'), findsNWidgets(2));
+    final submit = find.widgetWithText(AppPrimaryButton, 'إرسال طلب التبادل');
+    await tester.ensureVisible(submit);
+    expect(tester.widget<AppPrimaryButton>(submit).onPressed, isNull);
+    await _tap(tester, find.byIcon(Icons.arrow_back));
+    expect(find.text('الملف الشخصي للطالب'), findsOneWidget);
     await _tap(tester, find.byIcon(Icons.arrow_back));
     expect(find.text('اكتشف الطلاب'), findsOneWidget);
     expect(find.text('عمر الزهراني'), findsOneWidget);
