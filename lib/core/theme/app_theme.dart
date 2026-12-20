@@ -105,7 +105,7 @@ abstract final class AppTheme {
         color: scheme.surfaceContainerLowest,
         shape: RoundedRectangleBorder(
           borderRadius: AppRadius.cardAll,
-          // حدود البطاقات في Figma ‎#E7E0EF‎ = surfaceContainerHigh.
+          // حدود البطاقات = surfaceContainerHigh (رمادي محايد بدل ‎#E7E0EF‎ في Figma).
           side: BorderSide(color: scheme.surfaceContainerHigh),
         ),
       ),

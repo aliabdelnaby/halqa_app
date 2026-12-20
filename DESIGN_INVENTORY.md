@@ -337,4 +337,6 @@
 | 6 | صور الـ avatars التجريبية لا تدخل assets | بيانات تجريبية، والصور الحقيقية ستأتي من المستخدمين. |
 | 7 | displayLarge = 36/45، وtitleSmall = Cairo SemiBold 14/20 | قيم Figma هي المرجع عند الاختلاف مع md. |
 | 8 | معرّف التطبيق `com.halqa.app` (Android وiOS) | `com.example` مرفوض في المتاجر. |
+| 9 | الرماديات محايدة: `onSurfaceVariant` ‎#4A4A4A‎ (بدل ‎#494551‎)، `outline` ‎#757575‎ (بدل ‎#7A7582‎)، `outlineVariant` ‎#C8C8C8‎ (بدل ‎#CBC4D3‎)، `surfaceContainerHigh` ‎#E5E5E5‎ (بدل ‎#E7E0EF‎) | درجات Figma مشتقة من البنفسجي فظهرت وردية. الخلفيات البنفسجية الفاتحة (purpleSoft وsurfaceContainer) باقية كما هي. |
+| 10 | لافندر أبرد بلا ميل للوردي: `purpleSoft` و`surfaceContainerLow` ‎#EFEEFB‎ (بدل ‎#F6EDFF‎)، `surfaceContainer` ‎#E3E0F8‎ (بدل ‎#E9DDFF‎)، `surfaceContainerHighest` ‎#CCC6F0‎ (بدل ‎#D0BCFF‎) | قيم Figma ظهرت وردية على شاشات الجوال. الأحمر والأخضر متساويان تقريباً والأزرق أعلى، فيبقى اللون بنفسجياً هادئاً. |
 | — | frame «Html → Body» | لم يُحسم بعد، يُراجع عند الوصول لشاشة الجلسات. |
