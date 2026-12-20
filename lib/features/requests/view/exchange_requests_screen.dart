@@ -59,6 +59,11 @@ class _ExchangeRequestsView extends StatelessWidget {
       RequestReplyResult.none => null,
     };
     if (message != null) showAppSnackBar(context, message);
+    // عدّاد الواردة في حسابي والرئيسية يُقرأ من الحساب، فنحدّثه بعد الرد.
+    if (state.replyResult
+        case RequestReplyResult.accepted || RequestReplyResult.rejected) {
+      context.read<AccountCubit>().load();
+    }
   }
 
   @override

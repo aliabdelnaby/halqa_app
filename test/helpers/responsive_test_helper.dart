@@ -77,9 +77,10 @@ void testResponsive(
                 skillsCatalogRepository: const MockSkillsCatalogRepository(
                   delay: Duration.zero,
                 ),
-                exchangeRequestsRepository:
-                    const MockExchangeRequestsRepository(delay: Duration.zero),
-                sessionsRepository: const MockSessionsRepository(
+                exchangeRequestsRepository: MockExchangeRequestsRepository(
+                  delay: Duration.zero,
+                ),
+                sessionsRepository: MockSessionsRepository(
                   delay: Duration.zero,
                 ),
                 child: _TestApp(locale: locale, screen: buildScreen()),

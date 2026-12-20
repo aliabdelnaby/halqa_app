@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:halqa_app/core/utils/load_status.dart';
+import 'package:halqa_app/features/requests/data/mock_exchange_store.dart';
 import 'package:halqa_app/features/sessions/data/mock_sessions_repository.dart';
 import 'package:halqa_app/features/sessions/viewmodel/sessions_cubit.dart';
 import 'package:halqa_app/features/sessions/viewmodel/sessions_state.dart';
@@ -9,7 +10,7 @@ void main() {
     final cubit = SessionsCubit(
       MockSessionsRepository(
         delay: Duration.zero,
-        now: () => DateTime(2026, 12, 20, 15),
+        store: MockExchangeStore(now: () => DateTime(2026, 12, 20, 15)),
       ),
     );
     addTearDown(cubit.close);

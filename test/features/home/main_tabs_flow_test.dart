@@ -13,6 +13,7 @@ import 'package:halqa_app/features/settings/data/local_settings_repository.dart'
 import 'package:halqa_app/features/settings/data/mock_account_preferences_repository.dart';
 import 'package:halqa_app/features/skills/data/mock_skills_catalog_repository.dart';
 import 'package:halqa_app/features/requests/data/mock_exchange_requests_repository.dart';
+import 'package:halqa_app/features/requests/data/mock_exchange_store.dart';
 import 'package:halqa_app/features/sessions/data/mock_sessions_repository.dart';
 import 'package:halqa_app/shared/widgets/app_bottom_nav_bar.dart';
 import 'package:halqa_app/shared/widgets/app_primary_button.dart';
@@ -32,12 +33,17 @@ void main() {
     addTearDown(tester.view.reset);
     SharedPreferences.setMockInitialValues({'onboarding_seen': true});
     final prefs = await SharedPreferences.getInstance();
+    // مخزن مشترك كما في التطبيق، حتى نتحقق من ترابط الصفحات.
+    final store = MockExchangeStore();
     await tester.pumpWidget(
       AppProviders(
         settingsRepository: LocalSettingsRepository(prefs),
         onboardingRepository: LocalOnboardingRepository(prefs),
         authRepository: const MockAuthRepository(delay: Duration.zero),
-        profileRepository: const MockProfileRepository(delay: Duration.zero),
+        profileRepository: MockProfileRepository(
+          delay: Duration.zero,
+          store: store,
+        ),
         matchingRepository: const MockMatchingRepository(delay: Duration.zero),
         accountPreferencesRepository: MockAccountPreferencesRepository(
           delay: Duration.zero,
@@ -45,10 +51,14 @@ void main() {
         skillsCatalogRepository: const MockSkillsCatalogRepository(
           delay: Duration.zero,
         ),
-        exchangeRequestsRepository: const MockExchangeRequestsRepository(
+        exchangeRequestsRepository: MockExchangeRequestsRepository(
           delay: Duration.zero,
+          store: store,
         ),
-        sessionsRepository: const MockSessionsRepository(delay: Duration.zero),
+        sessionsRepository: MockSessionsRepository(
+          delay: Duration.zero,
+          store: store,
+        ),
         child: const MyApp(),
       ),
     );
@@ -142,11 +152,17 @@ void main() {
     await _tap(tester, find.text('عرض في جلساتي'));
     expect(find.text('جلساتي'), findsOneWidget);
     expect(find.text('الفيزياء ↔ التصميم'), findsOneWidget);
-    expect(find.text('أهداف الجلسة'), findsOneWidget);
+    // الطلب الوارد المقبول صار جلسة قادمة، وهو الأقرب موعداً فصار المفصّل
+    // (بلا أهداف لأنها لا تُحدد عند القبول).
+    expect(find.text('التصميم الجرافيكي ↔ برمجة Python'), findsOneWidget);
+    expect(find.text('دخول الغرفة الأونلاين'), findsOneWidget);
+    expect(find.text('أهداف الجلسة'), findsNothing);
     await _tap(tester, find.text('السابقة'));
     expect(find.text('مكتملة'), findsNWidgets(2));
     await _tap(tester, find.byIcon(Icons.arrow_back));
     expect(find.text('420'), findsOneWidget);
+    // عدّاد الواردة في حسابي نقص بعد الرد على الطلبين.
+    expect(find.text('طلبات التبادل (0 واردة)'), findsOneWidget);
     await _tap(tester, find.text('الإعدادات والخصوصية'));
     expect(find.text('+966 ••••••890'), findsOneWidget);
 

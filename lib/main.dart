@@ -11,12 +11,15 @@ import 'features/requests/data/mock_exchange_requests_repository.dart';
 import 'features/settings/data/mock_account_preferences_repository.dart';
 import 'features/skills/data/mock_skills_catalog_repository.dart';
 import 'features/sessions/data/mock_sessions_repository.dart';
+import 'features/requests/data/mock_exchange_store.dart';
 import 'features/settings/data/local_settings_repository.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   // نحمّل الإعدادات قبل أول إطار حتى يظهر التطبيق بالثيم واللغة المحفوظين.
   final prefs = await SharedPreferences.getInstance();
+  // مخزن وهمي واحد يربط الطلبات والجلسات وعدّاد حسابي ببعضها.
+  final exchangeStore = MockExchangeStore();
 
   runApp(
     AppProviders(
@@ -25,12 +28,14 @@ Future<void> main() async {
       // TODO(auth): يُستبدل بتنفيذ Supabase بعد حسم آلية الدخول.
       authRepository: const MockAuthRepository(),
       // TODO(supabase): بيانات وهمية حتى يُربط الحساب والتطابق بـ Supabase.
-      profileRepository: const MockProfileRepository(),
+      profileRepository: MockProfileRepository(store: exchangeStore),
       matchingRepository: const MockMatchingRepository(),
       accountPreferencesRepository: MockAccountPreferencesRepository(),
       skillsCatalogRepository: const MockSkillsCatalogRepository(),
-      exchangeRequestsRepository: const MockExchangeRequestsRepository(),
-      sessionsRepository: const MockSessionsRepository(),
+      exchangeRequestsRepository: MockExchangeRequestsRepository(
+        store: exchangeStore,
+      ),
+      sessionsRepository: MockSessionsRepository(store: exchangeStore),
       child: const MyApp(),
     ),
   );

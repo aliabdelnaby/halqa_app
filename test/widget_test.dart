@@ -35,10 +35,10 @@ Future<SharedPreferences> _startApp(
       skillsCatalogRepository: const MockSkillsCatalogRepository(
         delay: Duration.zero,
       ),
-      exchangeRequestsRepository: const MockExchangeRequestsRepository(
+      exchangeRequestsRepository: MockExchangeRequestsRepository(
         delay: Duration.zero,
       ),
-      sessionsRepository: const MockSessionsRepository(delay: Duration.zero),
+      sessionsRepository: MockSessionsRepository(delay: Duration.zero),
       child: const MyApp(),
     ),
   );

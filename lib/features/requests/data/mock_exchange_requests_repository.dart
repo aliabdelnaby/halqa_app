@@ -6,29 +6,26 @@ import '../model/exchange_request_model.dart';
 import '../model/exchange_request_options_model.dart';
 import '../model/rejection_reason_model.dart';
 import 'exchange_requests_repository.dart';
-import 'mock_exchange_requests.dart';
+import 'mock_exchange_store.dart';
 
-/// طلبات وهمية: الخيارات من الحساب والزميل الوهميين، والإرسال والرد ينجحان
-/// دائماً. الرد لا يُحفظ، فتعود القوائم لحالتها عند فتح الصفحة من جديد.
+/// طلبات وهمية من المخزن المشترك: الإرسال يضيف لـ«المرسلة»، والقبول يضيف
+/// جلسة، والرد يبقى محفوظاً حتى يُغلق التطبيق.
 class MockExchangeRequestsRepository implements ExchangeRequestsRepository {
-  const MockExchangeRequestsRepository({
+  MockExchangeRequestsRepository({
     this.delay = const Duration(milliseconds: 600),
-    this.now,
-  });
+    MockExchangeStore? store,
+  }) : _store = store ?? MockExchangeStore();
 
   final Duration delay;
+  final MockExchangeStore _store;
 
-  /// ساعة قابلة للتثبيت في الاختبارات؛ المواعيد الوهمية تُحسب منها.
-  final DateTime Function()? now;
-
-  DateTime get _now => (now ?? DateTime.now)();
+  static const _matching = MockMatchingRepository(delay: Duration.zero);
 
   @override
   Future<ExchangeRequestOptionsModel> fetchOptions(String peerId) async {
-    const instant = Duration.zero;
     final (account, peer) = await (
-      const MockProfileRepository(delay: instant).fetchCurrentAccount(),
-      const MockMatchingRepository(delay: instant).fetchStudentProfile(peerId),
+      const MockProfileRepository(delay: Duration.zero).fetchCurrentAccount(),
+      _matching.fetchStudentProfile(peerId),
     ).wait;
     await Future<void>.delayed(delay);
     return ExchangeRequestOptionsModel(
@@ -39,25 +36,47 @@ class MockExchangeRequestsRepository implements ExchangeRequestsRepository {
   }
 
   @override
-  Future<void> sendRequest(ExchangeRequestModel request) =>
-      Future<void>.delayed(delay);
+  Future<void> sendRequest(ExchangeRequestModel request) async {
+    final peer = await _matching.fetchStudentProfile(request.peerId);
+    await Future<void>.delayed(delay);
+    _store.addSent(
+      ExchangeRequestItemModel(
+        id: _store.newId('out'),
+        direction: RequestDirection.sent,
+        peerName: peer.displayName,
+        peerStage: peer.stage,
+        peerGrade: peer.grade,
+        myTeachSkill: request.teachSkill,
+        myLearnSkill: request.learnSkill,
+        startsAt: request.startsAt,
+      ),
+    );
+  }
 
   @override
   Future<List<ExchangeRequestItemModel>> fetchIncoming() async {
     await Future<void>.delayed(delay);
-    return mockIncomingRequests(_now);
+    return _store.incoming;
   }
 
   @override
   Future<List<ExchangeRequestItemModel>> fetchSent() async {
     await Future<void>.delayed(delay);
-    return mockSentRequests(_now);
+    return _store.sent;
   }
 
   @override
-  Future<void> acceptRequest(String requestId) => Future<void>.delayed(delay);
+  Future<void> acceptRequest(String requestId) async {
+    await Future<void>.delayed(delay);
+    _store.acceptIncoming(requestId);
+  }
 
   @override
-  Future<void> rejectRequest(String requestId, RejectionReasonModel reason) =>
-      Future<void>.delayed(delay);
+  Future<void> rejectRequest(
+    String requestId,
+    RejectionReasonModel reason,
+  ) async {
+    await Future<void>.delayed(delay);
+    _store.rejectIncoming(requestId, reason);
+  }
 }

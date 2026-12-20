@@ -46,7 +46,8 @@ abstract final class AppColors {
   static const Color surfaceContainerLow = purpleSoft;
   static const Color surfaceContainer = Color(0xFFE3E0F8); // Figma #E9DDFF
   static const Color surfaceContainerHigh = Color(0xFFE5E5E5); // Figma #E7E0EF
-  static const Color surfaceContainerHighest = Color(0xFFCCC6F0); // Figma #D0BCFF
+  // Figma #D0BCFF
+  static const Color surfaceContainerHighest = Color(0xFFCCC6F0);
   static const Color outline = Color(0xFF757575); // Figma #7A7582
   static const Color outlineVariant = Color(0xFFC8C8C8); // Figma #CBC4D3
   static const Color inverseSurface = Color(0xFF213145);
