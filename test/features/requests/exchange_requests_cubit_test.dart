@@ -110,4 +110,10 @@ void main() {
     expect(cubit.state.replyResult, RequestReplyResult.failed);
     expect(cubit.state.busyRequestId, isNull);
   });
+
+  test('إغلاق الصفحة أثناء الرد لا يرمي خطأً', () async {
+    final pending = cubit.accept('in-1');
+    await cubit.close();
+    await expectLater(pending, completes);
+  });
 }

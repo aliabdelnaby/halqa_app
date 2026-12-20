@@ -18,7 +18,7 @@
 ```
 lib/
   main.dart
-  app/                 app.dart، app_router.dart، app_providers.dart
+  app/                 app.dart، app_providers.dart، app_router.dart (يجمع auth_routes وmain_tabs_route)
   core/
     theme/             app_colors، app_extra_colors، app_typography، app_text_styles،
                        app_spacing، app_radius، app_sizes، app_shadows، app_breakpoints، app_theme

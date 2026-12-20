@@ -20,6 +20,8 @@ class ExchangeRequestsCubit extends Cubit<ExchangeRequestsState> {
         _repository.fetchIncoming(),
         _repository.fetchSent(),
       ).wait;
+      // قد يُغلق الطالب الصفحة قبل وصول البيانات.
+      if (isClosed) return;
       emit(
         state.copyWith(
           status: LoadStatus.success,
@@ -28,7 +30,7 @@ class ExchangeRequestsCubit extends Cubit<ExchangeRequestsState> {
         ),
       );
     } catch (_) {
-      emit(state.copyWith(status: LoadStatus.failure));
+      if (!isClosed) emit(state.copyWith(status: LoadStatus.failure));
     }
   }
 
@@ -77,6 +79,7 @@ class ExchangeRequestsCubit extends Cubit<ExchangeRequestsState> {
     );
     try {
       await send();
+      if (isClosed) return;
       emit(
         state.copyWith(
           incoming: [
@@ -87,6 +90,7 @@ class ExchangeRequestsCubit extends Cubit<ExchangeRequestsState> {
         ),
       );
     } catch (_) {
+      if (isClosed) return;
       emit(
         state.copyWith(
           busyRequestId: () => null,

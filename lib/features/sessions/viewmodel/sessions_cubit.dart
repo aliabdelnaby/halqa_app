@@ -15,6 +15,8 @@ class SessionsCubit extends Cubit<SessionsState> {
     emit(state.copyWith(status: LoadStatus.loading));
     try {
       final sessions = await _repository.fetchSessions();
+      // قد يُغلق الطالب الصفحة قبل وصول البيانات.
+      if (isClosed) return;
       final upcoming = [
         for (final s in sessions)
           if (s.status == SessionStatus.upcoming) s,
@@ -31,7 +33,7 @@ class SessionsCubit extends Cubit<SessionsState> {
         ),
       );
     } catch (_) {
-      emit(state.copyWith(status: LoadStatus.failure));
+      if (!isClosed) emit(state.copyWith(status: LoadStatus.failure));
     }
   }
 
