@@ -14,11 +14,13 @@ class ExploreContent extends StatelessWidget {
     super.key,
     required this.state,
     required this.onSelectStudent,
+    required this.onViewProfile,
     required this.onComingSoon,
   });
 
   final ExploreState state;
   final ValueChanged<String> onSelectStudent;
+  final ValueChanged<String> onViewProfile;
   final VoidCallback onComingSoon;
 
   @override
@@ -39,7 +41,7 @@ class ExploreContent extends StatelessWidget {
               students: state.visibleStudents,
               selectedId: state.selectedStudentId,
               onSelect: onSelectStudent,
-              onViewProfile: onComingSoon,
+              onViewProfile: onViewProfile,
               onRequestExchange: onComingSoon,
             ),
             ExploreTab.skills => SkillsCatalogSection(

@@ -19,6 +19,7 @@ import '../features/auth/view/student_profile_screen.dart';
 import '../features/auth/view/terms_consents_screen.dart';
 import '../features/home/view/home_screen.dart';
 import '../features/matching/view/explore_screen.dart';
+import '../features/matching/view/student_public_profile_screen.dart';
 import '../features/onboarding/view/onboarding_screen.dart';
 import '../features/onboarding/view/splash_screen.dart';
 import '../features/profile/data/profile_repository.dart';
@@ -31,11 +32,16 @@ import 'main_shell.dart';
 
 /// مسارات التطبيق.
 abstract final class AppRouter {
-  /// فرع تبويب بصفحة واحدة.
-  static StatefulShellBranch _tab(String path, Widget screen) =>
-      StatefulShellBranch(
-        routes: [GoRoute(path: path, builder: (context, state) => screen)],
-      );
+  /// فرع تبويب بصفحته الرئيسية وصفحاته الفرعية إن وجدت.
+  static StatefulShellBranch _tab(
+    String path,
+    Widget screen, {
+    List<RouteBase> routes = const [],
+  }) => StatefulShellBranch(
+    routes: [
+      GoRoute(path: path, builder: (context, state) => screen, routes: routes),
+    ],
+  );
 
   static LegalDocument? _legalDocument(GoRouterState state) =>
       LegalDocument.values.asNameMap()[state.pathParameters['document']];
@@ -119,7 +125,18 @@ abstract final class AppRouter {
           _tab(AppRoutes.home, const HomeScreen()),
           // TODO(tabs): مهاراتي وإنجازاتي لم تُبنَ بعد.
           _tab(AppRoutes.skills, const AppComingSoonView()),
-          _tab(AppRoutes.matches, const ExploreScreen()),
+          _tab(
+            AppRoutes.matches,
+            const ExploreScreen(),
+            routes: [
+              GoRoute(
+                path: AppRoutes.studentProfilePattern,
+                builder: (context, state) => StudentPublicProfileScreen(
+                  studentId: state.pathParameters['id']!,
+                ),
+              ),
+            ],
+          ),
           _tab(AppRoutes.achievements, const AppComingSoonView()),
           StatefulShellBranch(
             routes: [

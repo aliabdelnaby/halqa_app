@@ -1,6 +1,8 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../app/app_routes.dart';
 import '../../../core/utils/l10n_extension.dart';
 import '../../../core/utils/load_status.dart';
 import '../../../shared/widgets/app_error_view.dart';
@@ -31,7 +33,7 @@ class ExploreScreen extends StatelessWidget {
 class _ExploreView extends StatelessWidget {
   const _ExploreView();
 
-  // TODO(explore): الملف الشخصي وطلب التبادل والتصفية وصفحات المجالات لم تُبنَ.
+  // TODO(explore): طلب التبادل والتصفية وصفحات المجالات لم تُبنَ.
   void _comingSoon(BuildContext context) =>
       showAppSnackBar(context, context.l10n.comingSoon);
 
@@ -55,6 +57,10 @@ class _ExploreView extends StatelessWidget {
             LoadStatus.success => ExploreContent(
               state: state,
               onSelectStudent: cubit.selectStudent,
+              onViewProfile: (id) {
+                cubit.selectStudent(id);
+                context.push(AppRoutes.studentProfile(id));
+              },
               onComingSoon: () => _comingSoon(context),
             ),
             LoadStatus.failure => SliverFillRemaining(

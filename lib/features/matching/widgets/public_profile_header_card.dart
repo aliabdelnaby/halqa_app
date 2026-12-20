@@ -1,0 +1,90 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../../../core/theme/app_extra_colors.dart';
+import '../../../core/theme/app_radius.dart';
+import '../../../core/theme/app_sizes.dart';
+import '../../../core/theme/app_spacing.dart';
+import '../../../core/utils/l10n_extension.dart';
+import '../../../shared/widgets/app_avatar.dart';
+import '../../../shared/widgets/app_card.dart';
+import '../../../shared/widgets/app_status_chip.dart';
+import '../../auth/widgets/education_stage_text.dart';
+import '../model/student_public_profile_model.dart';
+
+/// رأس الملف: الصورة والاسم والصف ووسم التوافق، ثم النبذة.
+class PublicProfileHeaderCard extends StatelessWidget {
+  const PublicProfileHeaderCard({super.key, required this.profile});
+
+  final StudentPublicProfileModel profile;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final colors = Theme.of(context).colorScheme;
+    final text = Theme.of(context).textTheme;
+    return AppCard(
+      elevated: true,
+      padding: const EdgeInsets.all(AppSpacing.xxl),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: AppSpacing.xl,
+        children: [
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            spacing: AppSpacing.md,
+            children: [
+              AppAvatar(name: profile.displayName, size: AppSizes.avatarLg),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  spacing: AppSpacing.xs,
+                  children: [
+                    Text(
+                      profile.displayName,
+                      style: text.headlineMedium?.copyWith(
+                        color: colors.onSurface,
+                      ),
+                    ),
+                    Text(
+                      profile.stage.gradeLine(l10n, profile.grade),
+                      style: text.bodyMedium?.copyWith(
+                        color: colors.onSurfaceVariant,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Flexible(
+                child: AppStatusChip(
+                  label: l10n.matchCompatible,
+                  tone: AppChipTone.success,
+                ),
+              ),
+            ],
+          ),
+          Container(
+            padding: const EdgeInsets.all(AppSpacing.lg),
+            decoration: BoxDecoration(
+              color: context.extraColors.purpleSoft,
+              borderRadius: AppRadius.cardAll,
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: AppSpacing.xs,
+              children: [
+                Text(
+                  l10n.studentProfileAbout,
+                  style: text.labelLarge?.copyWith(color: colors.primary),
+                ),
+                Text(
+                  profile.bio,
+                  style: text.bodyMedium?.copyWith(color: colors.onSurface),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

@@ -6,6 +6,8 @@ import 'package:halqa_app/app/main_shell.dart';
 import 'package:halqa_app/core/utils/l10n_extension.dart';
 import 'package:halqa_app/features/home/view/home_screen.dart';
 import 'package:halqa_app/features/matching/view/explore_screen.dart';
+import 'package:halqa_app/features/matching/view/student_public_profile_screen.dart';
+import 'package:halqa_app/features/matching/widgets/exchange_how_card.dart';
 import 'package:halqa_app/features/matching/widgets/explore_student_card.dart';
 import 'package:halqa_app/features/matching/widgets/match_suggestion_card.dart';
 import 'package:halqa_app/features/skills/widgets/trending_skill_tile.dart';
@@ -17,6 +19,7 @@ import 'package:halqa_app/features/settings/view/account_settings_screen.dart';
 import 'package:halqa_app/features/settings/widgets/settings_check_row.dart';
 import 'package:halqa_app/features/settings/widgets/sign_out_button.dart';
 import 'package:halqa_app/shared/widgets/app_bottom_nav_bar.dart';
+import 'package:halqa_app/shared/widgets/app_primary_button.dart';
 
 import '../../helpers/responsive_test_helper.dart';
 
@@ -78,6 +81,18 @@ void main() {
       );
       await tester.pump();
       await _scrollTo(tester, find.byType(TrendingSkillTile).last);
+    },
+  );
+
+  testResponsive(
+    'student public profile',
+    () => const _TabFrame(
+      index: 2,
+      child: StudentPublicProfileScreen(studentId: 'mock-2'),
+    ),
+    interact: (tester) async {
+      await _scrollTo(tester, find.byType(ExchangeHowCard));
+      await _scrollTo(tester, find.byType(AppPrimaryButton));
     },
   );
 

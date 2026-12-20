@@ -1233,4 +1233,72 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get listSeparator => ', ';
+
+  @override
+  String get studentProfileTitle => 'Student profile';
+
+  @override
+  String get studentProfileAbout => 'About me';
+
+  @override
+  String get studentProfileTeachTitle => 'Skills I can teach';
+
+  @override
+  String get studentProfileLearnTitle => 'Skills I want to learn';
+
+  @override
+  String get studentProfileActivityTitle => 'My activity on Halqa';
+
+  @override
+  String get studentProfileSessionsStat => 'Completed sessions';
+
+  @override
+  String get studentProfileSkillsStat => 'Skills shared';
+
+  @override
+  String get studentProfilePointsStat => 'Points earned';
+
+  @override
+  String get exchangeHowTitle => 'How does the exchange work?';
+
+  @override
+  String get exchangeRuleFree => 'The exchange is completely free';
+
+  @override
+  String get exchangeRuleOnline => 'Sessions are online inside Halqa';
+
+  @override
+  String get exchangeRuleDuration => 'Each session lasts 60 minutes';
+
+  @override
+  String exchangeRulePair(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'One-to-one exchange between two students only',
+      'other': 'One-to-one exchange between two students only',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String exchangeRuleSenderFirst(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'The student who sends the request teaches first, then learns the other skill.',
+      'other': 'The student who sends the request teaches first, then learns the other skill.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get sendExchangeRequest => 'Send exchange request';
+
+  @override
+  String studentProfileCtaCaption(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female':
+          'Start exchanging knowledge and learn a new skill with your peer',
+      'other':
+          'Start exchanging knowledge and learn a new skill with your peer',
+    });
+    return '$_temp0';
+  }
 }

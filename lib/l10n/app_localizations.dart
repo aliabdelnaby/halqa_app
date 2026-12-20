@@ -1748,7 +1748,7 @@ abstract class AppLocalizations {
   /// وسم التوافق في بطاقة المقترح
   ///
   /// In ar, this message translates to:
-  /// **'متوافق عمريًا ودرسيًا'**
+  /// **'متوافق عمريًا ودراسيًا'**
   String get matchCompatible;
 
   /// ما يعلّمه المقترح وما يتعلمه
@@ -2212,6 +2212,102 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'، '**
   String get listSeparator;
+
+  /// عنوان صفحة الملف العام لطالب
+  ///
+  /// In ar, this message translates to:
+  /// **'الملف الشخصي للطالب'**
+  String get studentProfileTitle;
+
+  /// No description provided for @studentProfileAbout.
+  ///
+  /// In ar, this message translates to:
+  /// **'نبذة عني'**
+  String get studentProfileAbout;
+
+  /// No description provided for @studentProfileTeachTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'المهارات التي أستطيع تعليمها'**
+  String get studentProfileTeachTitle;
+
+  /// No description provided for @studentProfileLearnTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'المهارات التي أرغب في تعلمها'**
+  String get studentProfileLearnTitle;
+
+  /// No description provided for @studentProfileActivityTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'نشاطي في حلقة'**
+  String get studentProfileActivityTitle;
+
+  /// No description provided for @studentProfileSessionsStat.
+  ///
+  /// In ar, this message translates to:
+  /// **'جلسة مكتملة'**
+  String get studentProfileSessionsStat;
+
+  /// No description provided for @studentProfileSkillsStat.
+  ///
+  /// In ar, this message translates to:
+  /// **'مهارات يشاركها'**
+  String get studentProfileSkillsStat;
+
+  /// No description provided for @studentProfilePointsStat.
+  ///
+  /// In ar, this message translates to:
+  /// **'نقطة مكتسبة'**
+  String get studentProfilePointsStat;
+
+  /// No description provided for @exchangeHowTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'كيف يتم التبادل؟'**
+  String get exchangeHowTitle;
+
+  /// No description provided for @exchangeRuleFree.
+  ///
+  /// In ar, this message translates to:
+  /// **'التبادل مجاني بالكامل'**
+  String get exchangeRuleFree;
+
+  /// No description provided for @exchangeRuleOnline.
+  ///
+  /// In ar, this message translates to:
+  /// **'الجلسات إلكترونية داخل منصة حلقة'**
+  String get exchangeRuleOnline;
+
+  /// No description provided for @exchangeRuleDuration.
+  ///
+  /// In ar, this message translates to:
+  /// **'مدة الجلسة 60 دقيقة'**
+  String get exchangeRuleDuration;
+
+  /// جنس الطالب الحالي
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{التبادل ثنائي بين طالبتين فقط} other{التبادل ثنائي بين طالبين فقط}}'**
+  String exchangeRulePair(String gender);
+
+  /// No description provided for @exchangeRuleSenderFirst.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{الطالبة التي ترسل طلب التبادل تعلّم أولًا ثم تتعلم المهارة المقابلة.} other{الطالب الذي يرسل طلب التبادل يعلّم أولًا ثم يتعلم المهارة المقابلة.}}'**
+  String exchangeRuleSenderFirst(String gender);
+
+  /// No description provided for @sendExchangeRequest.
+  ///
+  /// In ar, this message translates to:
+  /// **'إرسال طلب تبادل'**
+  String get sendExchangeRequest;
+
+  /// No description provided for @studentProfileCtaCaption.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{ابدئي رحلة تبادل المعرفة وتعلّمي مهارة جديدة مع زميلتك} other{ابدأ رحلة تبادل المعرفة وتعلّم مهارة جديدة مع زميلك}}'**
+  String studentProfileCtaCaption(String gender);
 }
 
 class _AppLocalizationsDelegate

@@ -2,7 +2,9 @@ import '../../auth/model/registration_model.dart';
 import '../../auth/model/student_profile_model.dart';
 import '../model/match_overview_model.dart';
 import '../model/match_suggestion_model.dart';
+import '../model/student_public_profile_model.dart';
 import 'matching_repository.dart';
+import 'mock_student_profiles.dart';
 
 /// اقتراحات وهمية متنوعة حتى يُبنى التطابق الحقيقي. كلها من المرحلة
 /// الثانوية والصفوف المجاورة لصف الحساب الوهمي (الثاني)، ومن الجنس نفسه.
@@ -72,5 +74,26 @@ class MockMatchingRepository implements MatchingRepository {
   Future<MatchOverviewModel> fetchOverview() async {
     await Future<void>.delayed(delay);
     return _overview;
+  }
+
+  /// يبني الملف من بيانات المقترح نفسه حتى تتطابق المهارات في الصفحتين.
+  @override
+  Future<StudentPublicProfileModel> fetchStudentProfile(
+    String studentId,
+  ) async {
+    await Future<void>.delayed(delay);
+    final student = _suggestions.firstWhere((s) => s.id == studentId);
+    final (bio, sessions, points) = mockProfileExtras[studentId]!;
+    return StudentPublicProfileModel(
+      id: student.id,
+      displayName: student.displayName,
+      stage: student.stage,
+      grade: student.grade,
+      bio: bio,
+      teaches: [for (final t in student.teaches) mockSkillDetails[t]!],
+      learns: [for (final t in student.learns) mockSkillDetails[t]!],
+      completedSessions: sessions,
+      points: points,
+    );
   }
 }

@@ -21,7 +21,7 @@ class ExploreStudentsSection extends StatelessWidget {
   final List<MatchSuggestionModel> students;
   final String? selectedId;
   final ValueChanged<String> onSelect;
-  final VoidCallback onViewProfile;
+  final ValueChanged<String> onViewProfile;
   final VoidCallback onRequestExchange;
 
   @override
@@ -66,7 +66,7 @@ class ExploreStudentsSection extends StatelessWidget {
             student: student,
             isSelected: student.id == selectedId,
             onSelect: () => onSelect(student.id),
-            onViewProfile: onViewProfile,
+            onViewProfile: () => onViewProfile(student.id),
             onRequestExchange: onRequestExchange,
           ),
       ],

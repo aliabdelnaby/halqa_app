@@ -73,6 +73,21 @@ void main() {
     expect(find.text('عمر الزهراني'), findsOneWidget);
     expect(find.text('فهد العتيبي'), findsNothing);
 
+    // «عرض الملف» يفتح الملف العام للطالب، والرجوع يحفظ البحث.
+    await _tap(tester, find.text('عرض الملف'));
+    expect(find.text('الملف الشخصي للطالب'), findsOneWidget);
+    expect(find.text('عمر الزهراني'), findsOneWidget);
+    expect(find.text('الرياضيات والجبر'), findsOneWidget);
+    expect(find.text('290'), findsOneWidget);
+    await _tap(tester, find.text('إرسال طلب تبادل'));
+    expect(find.text('هذه الصفحة قيد الإنشاء'), findsOneWidget);
+    // ننتظر اختفاء الرسالة حتى لا تتكرر مع رسالة التبويب التالي.
+    await tester.pump(const Duration(seconds: 10));
+    await tester.pumpAndSettle();
+    await _tap(tester, find.byIcon(Icons.arrow_back));
+    expect(find.text('اكتشف الطلاب'), findsOneWidget);
+    expect(find.text('عمر الزهراني'), findsOneWidget);
+
     // تبويب المهارات بنفس نص البحث، ثم مسحه.
     await _tap(tester, find.text('المهارات'));
     expect(find.text('لا توجد نتائج مطابقة لبحثك'), findsOneWidget);

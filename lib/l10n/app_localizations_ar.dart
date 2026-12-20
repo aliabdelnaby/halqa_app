@@ -946,7 +946,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get matchOneWay => 'تطابق أحادي';
 
   @override
-  String get matchCompatible => 'متوافق عمريًا ودرسيًا';
+  String get matchCompatible => 'متوافق عمريًا ودراسيًا';
 
   @override
   String matchTeachesLearns(String gender, String teach, String learn) {
@@ -1232,4 +1232,71 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get listSeparator => '، ';
+
+  @override
+  String get studentProfileTitle => 'الملف الشخصي للطالب';
+
+  @override
+  String get studentProfileAbout => 'نبذة عني';
+
+  @override
+  String get studentProfileTeachTitle => 'المهارات التي أستطيع تعليمها';
+
+  @override
+  String get studentProfileLearnTitle => 'المهارات التي أرغب في تعلمها';
+
+  @override
+  String get studentProfileActivityTitle => 'نشاطي في حلقة';
+
+  @override
+  String get studentProfileSessionsStat => 'جلسة مكتملة';
+
+  @override
+  String get studentProfileSkillsStat => 'مهارات يشاركها';
+
+  @override
+  String get studentProfilePointsStat => 'نقطة مكتسبة';
+
+  @override
+  String get exchangeHowTitle => 'كيف يتم التبادل؟';
+
+  @override
+  String get exchangeRuleFree => 'التبادل مجاني بالكامل';
+
+  @override
+  String get exchangeRuleOnline => 'الجلسات إلكترونية داخل منصة حلقة';
+
+  @override
+  String get exchangeRuleDuration => 'مدة الجلسة 60 دقيقة';
+
+  @override
+  String exchangeRulePair(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'التبادل ثنائي بين طالبتين فقط',
+      'other': 'التبادل ثنائي بين طالبين فقط',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String exchangeRuleSenderFirst(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'الطالبة التي ترسل طلب التبادل تعلّم أولًا ثم تتعلم المهارة المقابلة.',
+      'other':
+          'الطالب الذي يرسل طلب التبادل يعلّم أولًا ثم يتعلم المهارة المقابلة.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get sendExchangeRequest => 'إرسال طلب تبادل';
+
+  @override
+  String studentProfileCtaCaption(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'ابدئي رحلة تبادل المعرفة وتعلّمي مهارة جديدة مع زميلتك',
+      'other': 'ابدأ رحلة تبادل المعرفة وتعلّم مهارة جديدة مع زميلك',
+    });
+    return '$_temp0';
+  }
 }

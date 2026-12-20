@@ -27,6 +27,11 @@ abstract final class AppRoutes {
   static const String home = '/home';
   static const String skills = '/skills';
   static const String matches = '/matches';
+
+  /// الملف العام لطالب داخل تبويب التطابقات (يبقى شريط التنقل ظاهراً).
+  static const String studentProfilePattern = 'student/:id';
+  static String studentProfile(String id) => '$matches/student/$id';
+
   static const String achievements = '/achievements';
   static const String account = '/account';
   static const String accountSettings = '/account/settings';

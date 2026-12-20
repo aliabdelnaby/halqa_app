@@ -12,17 +12,20 @@ import 'app_constrained_content.dart';
 
 /// الشريط العلوي الأبيض: عنوان في المنتصف، وزر رجوع اختياري في البداية.
 /// مع [showBrandMark] يصبح العنوان في البداية وقبله رمز الشعار (صفحات الوثائق).
+/// ومع [centerTitle] = false يبقى العنوان في البداية بجانب زر الرجوع.
 class AppTopBar extends StatelessWidget {
   const AppTopBar({
     super.key,
     required this.title,
     this.onBack,
     this.showBrandMark = false,
+    this.centerTitle = true,
     this.trailing,
   });
 
   final String title;
   final bool showBrandMark;
+  final bool centerTitle;
 
   /// زر في نهاية الشريط (مثل المساعدة). بلا قيمة تبقى مساحة فارغة مقابلة.
   final Widget? trailing;
@@ -71,7 +74,7 @@ class AppTopBar extends StatelessWidget {
                   Expanded(
                     child: Text(
                       title,
-                      textAlign: showBrandMark
+                      textAlign: showBrandMark || !centerTitle
                           ? TextAlign.start
                           : TextAlign.center,
                       maxLines: 2,
