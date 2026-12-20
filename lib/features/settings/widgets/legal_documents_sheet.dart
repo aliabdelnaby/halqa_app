@@ -13,6 +13,8 @@ import '../../auth/widgets/legal_document_text.dart';
 Future<void> showLegalDocumentsSheet(BuildContext context) =>
     showModalBottomSheet<void>(
       context: context,
+      // فوق شريط التنقل السفلي، حتى لا يغطي آخر الوثائق.
+      useRootNavigator: true,
       isScrollControlled: true,
       showDragHandle: true,
       builder: (sheetContext) => const _LegalDocumentsSheet(),
