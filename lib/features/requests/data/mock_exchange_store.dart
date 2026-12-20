@@ -33,7 +33,7 @@ class MockExchangeStore {
   void addSent(ExchangeRequestItemModel request) => _sent.insert(0, request);
 
   /// القبول يثبّت الموعد ويضيف الجلسة لجلساتي. مرسل الطلب (الزميل) يعلّم
-  /// أولاً، فمهارته هي الأولى.
+  /// أولاً، فمهارته هي الأولى، وأهدافه تصبح أهداف الجلسة.
   void acceptIncoming(String requestId) {
     final request = _replacePending(
       requestId,
@@ -46,6 +46,7 @@ class MockExchangeStore {
         firstSkill: request.myLearnSkill,
         secondSkill: request.myTeachSkill,
         startsAt: request.startsAt,
+        goals: request.goals,
       ),
     );
   }

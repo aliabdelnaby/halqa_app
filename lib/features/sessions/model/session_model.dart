@@ -3,25 +3,6 @@ import 'package:equatable/equatable.dart';
 /// حالة الجلسة: قادمة أو مكتملة.
 enum SessionStatus { upcoming, completed }
 
-/// هدف من أهداف الجلسة ومدته.
-class SessionGoalModel extends Equatable {
-  const SessionGoalModel({required this.title, required this.minutes});
-
-  factory SessionGoalModel.fromMap(Map<String, dynamic> map) =>
-      SessionGoalModel(
-        title: map['title'] as String,
-        minutes: map['minutes'] as int,
-      );
-
-  final String title;
-  final int minutes;
-
-  Map<String, dynamic> toMap() => {'title': title, 'minutes': minutes};
-
-  @override
-  List<Object?> get props => [title, minutes];
-}
-
 /// جلسة تبادل ثنائية إلكترونية داخل المنصة بين الطالب الحالي وزميل.
 class SessionModel extends Equatable {
   const SessionModel({
@@ -42,10 +23,7 @@ class SessionModel extends Equatable {
     secondSkill: map['second_skill'] as String,
     startsAt: DateTime.parse(map['starts_at'] as String).toLocal(),
     durationMinutes: map['duration_minutes'] as int? ?? 60,
-    goals: [
-      for (final g in map['goals'] as List? ?? const [])
-        SessionGoalModel.fromMap(g as Map<String, dynamic>),
-    ],
+    goals: [for (final g in map['goals'] as List? ?? const []) g as String],
     status: SessionStatus.values.byName(map['status'] as String),
   );
 
@@ -57,7 +35,9 @@ class SessionModel extends Equatable {
   final String secondSkill;
   final DateTime startsAt;
   final int durationMinutes;
-  final List<SessionGoalModel> goals;
+
+  /// ما سيتناوله الطرفان، يكتبه مرسل الطلب للجزأين (عناوين بلا مدد).
+  final List<String> goals;
   final SessionStatus status;
 
   Map<String, dynamic> toMap() => {
@@ -67,7 +47,7 @@ class SessionModel extends Equatable {
     'second_skill': secondSkill,
     'starts_at': startsAt.toUtc().toIso8601String(),
     'duration_minutes': durationMinutes,
-    'goals': [for (final g in goals) g.toMap()],
+    'goals': goals,
     'status': status.name,
   };
 

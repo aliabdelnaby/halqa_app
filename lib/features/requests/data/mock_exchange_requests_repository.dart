@@ -49,6 +49,7 @@ class MockExchangeRequestsRepository implements ExchangeRequestsRepository {
         myTeachSkill: request.teachSkill,
         myLearnSkill: request.learnSkill,
         startsAt: request.startsAt,
+        goals: request.goals,
       ),
     );
   }

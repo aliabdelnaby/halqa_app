@@ -11,6 +11,7 @@ import '../model/exchange_request_options_model.dart';
 import '../viewmodel/exchange_request_cubit.dart';
 import '../viewmodel/exchange_request_state.dart';
 import 'exchange_details_card.dart';
+import 'exchange_goals_card.dart';
 import 'exchange_message_card.dart';
 import 'exchange_summary_card.dart';
 import 'session_schedule_card.dart';
@@ -75,12 +76,13 @@ class ExchangeRequestContent extends StatelessWidget {
           onDate: cubit.selectDate,
           onStartMinutes: cubit.selectStartMinutes,
         ),
+        ExchangeGoalsCard(gender: gender, onChanged: cubit.updateGoals),
         ExchangeMessageCard(gender: gender, onChanged: cubit.updateMessage),
         Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           spacing: AppSpacing.md,
           children: [
-            // معطّل حتى يكتمل الموعد، كما في التصميم.
+            // معطّل حتى يكتمل الموعد (كما في التصميم) ويُكتب هدف واحد على الأقل.
             AppPrimaryButton(
               label: l10n.exchangeSubmit,
               isLoading: state.submitStatus == SubmitStatus.submitting,

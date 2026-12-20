@@ -1689,8 +1689,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sessionGoalsTitle => 'Session goals';
 
   @override
-  String sessionGoalLine(String title, int minutes) {
-    return '$title ($minutes min)';
+  String sessionGoalLine(String title) {
+    return '• $title';
   }
 
   @override
@@ -1710,4 +1710,24 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sessionsEmptyPast => 'No past sessions yet';
+
+  @override
+  String get exchangeGoalsTitle => 'What will you cover in the session?';
+
+  @override
+  String exchangeGoalsSubtitle(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'Write the lessons or goals you will teach and learn so you are both prepared (at least one goal)',
+      'other': 'Write the lessons or goals you will teach and learn so you are both prepared (at least one goal)',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String exchangeGoalHint(int number) {
+    return 'Goal $number: e.g. explain Newton\'s laws';
+  }
+
+  @override
+  String get exchangeGoalAdd => 'Add a goal';
 }

@@ -833,12 +833,18 @@
   "@sessionDurationLabel": { "placeholders": {"minutes":{"type":"int"}} },
   "sessionSenderTeachesFirst": "المُرسل يعلّم أولاً",
   "sessionGoalsTitle": "أهداف الجلسة",
-  "sessionGoalLine": "{title} ({minutes} دقيقة)",
-  "@sessionGoalLine": { "placeholders": {"title":{"type":"String"},"minutes":{"type":"int"}} },
+  "sessionGoalLine": "• {title}",
+  "@sessionGoalLine": { "placeholders": {"title":{"type":"String"}} },
   "sessionEnterRoom": "دخول الغرفة الأونلاين",
   "sessionFinishAndRate": "إنهاء وتقييم الجلسة",
   "sessionJoin": "دخول الجلسة الأونلاين",
   "sessionCompleted": "مكتملة",
   "sessionsEmptyUpcoming": "لا توجد جلسات قادمة",
-  "sessionsEmptyPast": "لا توجد جلسات سابقة بعد"
+  "sessionsEmptyPast": "لا توجد جلسات سابقة بعد",
+  "exchangeGoalsTitle": "ماذا ستتناولون في الجلسة؟",
+  "exchangeGoalsSubtitle": "{gender, select, female{اكتبي الدروس أو الأهداف التي ستعلّمينها وتتعلمينها حتى تستعدا للجلسة (هدف واحد على الأقل)} other{اكتب الدروس أو الأهداف التي ستعلّمها وتتعلمها حتى تستعدا للجلسة (هدف واحد على الأقل)}}",
+  "@exchangeGoalsSubtitle": { "placeholders": {"gender":{"type":"String"}} },
+  "exchangeGoalHint": "الهدف {number}: مثلاً شرح قوانين نيوتن",
+  "@exchangeGoalHint": { "placeholders": {"number":{"type":"int"}} },
+  "exchangeGoalAdd": "إضافة هدف"
 }

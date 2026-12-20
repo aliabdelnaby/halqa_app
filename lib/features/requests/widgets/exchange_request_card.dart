@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../shared/widgets/app_card.dart';
 import '../../auth/model/registration_model.dart';
+import '../../sessions/widgets/session_goals_list.dart';
 import '../model/exchange_request_item_model.dart';
 import 'accepted_request_footer.dart';
 import 'rejection_reason_box.dart';
@@ -51,6 +52,8 @@ class ExchangeRequestCard extends StatelessWidget {
         children: [
           RequestPeerHeader(request: request),
           RequestSkillsBox(request: request, gender: gender),
+          // المستلم يرى ما سيتناولانه قبل أن يقرر.
+          if (request.goals.isNotEmpty) SessionGoalsList(goals: request.goals),
           if (awaitingMe)
             RequestScheduleBox(startsAt: request.startsAt)
           else

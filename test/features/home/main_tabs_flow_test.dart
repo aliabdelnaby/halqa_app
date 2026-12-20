@@ -153,10 +153,13 @@ void main() {
     expect(find.text('جلساتي'), findsOneWidget);
     expect(find.text('الفيزياء ↔ التصميم'), findsOneWidget);
     // الطلب الوارد المقبول صار جلسة قادمة، وهو الأقرب موعداً فصار المفصّل
-    // (بلا أهداف لأنها لا تُحدد عند القبول).
+    // بأهداف المرسل نفسها.
     expect(find.text('التصميم الجرافيكي ↔ برمجة Python'), findsOneWidget);
     expect(find.text('دخول الغرفة الأونلاين'), findsOneWidget);
-    expect(find.text('أهداف الجلسة'), findsNothing);
+    expect(
+      find.text('• مبادئ اختيار الألوان والخطوط في التصميم'),
+      findsOneWidget,
+    );
     await _tap(tester, find.text('السابقة'));
     expect(find.text('مكتملة'), findsNWidgets(2));
     await _tap(tester, find.byIcon(Icons.arrow_back));

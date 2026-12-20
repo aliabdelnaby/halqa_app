@@ -15,6 +15,7 @@ class ExchangeRequestState extends Equatable {
     this.learnSkill,
     this.date,
     this.startMinutes,
+    this.goals = const [],
     this.message = '',
     this.submitStatus = SubmitStatus.idle,
     this.isTimeInPast = false,
@@ -31,6 +32,9 @@ class ExchangeRequestState extends Equatable {
   final DateTime? date;
   final int? startMinutes;
 
+  /// أهداف الجلسة كما كُتبت في الحقول (قد يكون بعضها فارغاً).
+  final List<String> goals;
+
   final String message;
   final SubmitStatus submitStatus;
 
@@ -43,7 +47,14 @@ class ExchangeRequestState extends Equatable {
     _ => null,
   };
 
+  /// الأهداف المكتوبة فعلاً بعد حذف الفراغات.
+  List<String> get filledGoals => [
+    for (final g in goals)
+      if (g.trim() case final t when t.isNotEmpty) t,
+  ];
+
   bool get canSubmit =>
+      filledGoals.isNotEmpty &&
       teachSkill != null &&
       learnSkill != null &&
       startsAt != null &&
@@ -57,6 +68,7 @@ class ExchangeRequestState extends Equatable {
     String? learnSkill,
     DateTime? date,
     int? startMinutes,
+    List<String>? goals,
     String? message,
     SubmitStatus? submitStatus,
     bool? isTimeInPast,
@@ -67,6 +79,7 @@ class ExchangeRequestState extends Equatable {
     learnSkill: learnSkill ?? this.learnSkill,
     date: date ?? this.date,
     startMinutes: startMinutes ?? this.startMinutes,
+    goals: goals ?? this.goals,
     message: message ?? this.message,
     submitStatus: submitStatus ?? this.submitStatus,
     isTimeInPast: isTimeInPast ?? this.isTimeInPast,
@@ -80,6 +93,7 @@ class ExchangeRequestState extends Equatable {
     learnSkill,
     date,
     startMinutes,
+    goals,
     message,
     submitStatus,
     isTimeInPast,

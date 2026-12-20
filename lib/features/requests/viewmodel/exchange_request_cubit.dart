@@ -5,7 +5,7 @@ import '../data/exchange_requests_repository.dart';
 import '../model/exchange_request_model.dart';
 import 'exchange_request_state.dart';
 
-/// يحمّل خيارات الطلب ويدير الاختيارات والموعد والرسالة ثم يرسل الطلب.
+/// يحمّل خيارات الطلب ويدير الاختيارات والموعد والأهداف والرسالة ثم يرسله.
 class ExchangeRequestCubit extends Cubit<ExchangeRequestState> {
   ExchangeRequestCubit(this._requests, this.peerId, {DateTime Function()? now})
     : _now = now ?? DateTime.now,
@@ -60,6 +60,10 @@ class ExchangeRequestCubit extends Cubit<ExchangeRequestState> {
   void selectStartMinutes(int minutes) =>
       emit(_withPastCheck(state.copyWith(startMinutes: minutes)));
 
+  /// نص حقول الأهداف كلها بترتيبها، تُرسل كاملة بعد كل تعديل أو حذف.
+  void updateGoals(List<String> goals) =>
+      emit(state.copyWith(goals: List.unmodifiable(goals)));
+
   void updateMessage(String message) => emit(state.copyWith(message: message));
 
   /// الموعد يجب أن يكون في المستقبل حسب قواعد المنتج.
@@ -82,6 +86,7 @@ class ExchangeRequestCubit extends Cubit<ExchangeRequestState> {
           teachSkill: state.teachSkill!,
           learnSkill: state.learnSkill!,
           startsAt: state.startsAt!,
+          goals: state.filledGoals,
           message: message.isEmpty ? null : message,
         ),
       );

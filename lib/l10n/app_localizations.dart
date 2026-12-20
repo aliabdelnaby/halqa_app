@@ -2750,8 +2750,8 @@ abstract class AppLocalizations {
   /// No description provided for @sessionGoalLine.
   ///
   /// In ar, this message translates to:
-  /// **'{title} ({minutes} دقيقة)'**
-  String sessionGoalLine(String title, int minutes);
+  /// **'• {title}'**
+  String sessionGoalLine(String title);
 
   /// No description provided for @sessionEnterRoom.
   ///
@@ -2788,6 +2788,30 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'لا توجد جلسات سابقة بعد'**
   String get sessionsEmptyPast;
+
+  /// No description provided for @exchangeGoalsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'ماذا ستتناولون في الجلسة؟'**
+  String get exchangeGoalsTitle;
+
+  /// No description provided for @exchangeGoalsSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{اكتبي الدروس أو الأهداف التي ستعلّمينها وتتعلمينها حتى تستعدا للجلسة (هدف واحد على الأقل)} other{اكتب الدروس أو الأهداف التي ستعلّمها وتتعلمها حتى تستعدا للجلسة (هدف واحد على الأقل)}}'**
+  String exchangeGoalsSubtitle(String gender);
+
+  /// No description provided for @exchangeGoalHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'الهدف {number}: مثلاً شرح قوانين نيوتن'**
+  String exchangeGoalHint(int number);
+
+  /// No description provided for @exchangeGoalAdd.
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة هدف'**
+  String get exchangeGoalAdd;
 }
 
 class _AppLocalizationsDelegate

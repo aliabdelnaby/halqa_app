@@ -32,6 +32,7 @@ void main() {
         teachSkill: 'العلوم',
         learnSkill: 'الرياضيات والجبر',
         startsAt: startsAt,
+        goals: const ['الكسور'],
       ),
     );
     final sent = await requests.fetchSent();
@@ -40,6 +41,7 @@ void main() {
     expect(sent.first.status, RequestStatus.pending);
     expect(sent.first.myLearnSkill, 'الرياضيات والجبر');
     expect(sent.first.startsAt, startsAt);
+    expect(sent.first.goals, ['الكسور']);
   });
 
   test('القبول يضيف جلسة يبدأ فيها المرسل، وينقص عدّاد الحساب', () async {
@@ -53,6 +55,9 @@ void main() {
     expect(added.firstSkill, 'التصميم الجرافيكي');
     expect(added.secondSkill, 'برمجة Python');
     expect(added.startsAt, accepted.startsAt);
+    // أهداف المرسل تصبح أهداف الجلسة.
+    expect(added.goals, accepted.goals);
+    expect(added.goals, isNotEmpty);
     expect((await profile.fetchCurrentAccount()).incomingRequestsCount, 1);
   });
 

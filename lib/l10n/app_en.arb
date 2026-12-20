@@ -484,12 +484,18 @@
   "@sessionDurationLabel": { "placeholders": {"minutes":{"type":"int"}} },
   "sessionSenderTeachesFirst": "Sender teaches first",
   "sessionGoalsTitle": "Session goals",
-  "sessionGoalLine": "{title} ({minutes} min)",
-  "@sessionGoalLine": { "placeholders": {"title":{"type":"String"},"minutes":{"type":"int"}} },
+  "sessionGoalLine": "• {title}",
+  "@sessionGoalLine": { "placeholders": {"title":{"type":"String"}} },
   "sessionEnterRoom": "Join online room",
   "sessionFinishAndRate": "Finish & rate session",
   "sessionJoin": "Join online session",
   "sessionCompleted": "Completed",
   "sessionsEmptyUpcoming": "No upcoming sessions",
-  "sessionsEmptyPast": "No past sessions yet"
+  "sessionsEmptyPast": "No past sessions yet",
+  "exchangeGoalsTitle": "What will you cover in the session?",
+  "exchangeGoalsSubtitle": "{gender, select, female{Write the lessons or goals you will teach and learn so you are both prepared (at least one goal)} other{Write the lessons or goals you will teach and learn so you are both prepared (at least one goal)}}",
+  "@exchangeGoalsSubtitle": { "placeholders": {"gender":{"type":"String"}} },
+  "exchangeGoalHint": "Goal {number}: e.g. explain Newton's laws",
+  "@exchangeGoalHint": { "placeholders": {"number":{"type":"int"}} },
+  "exchangeGoalAdd": "Add a goal"
 }

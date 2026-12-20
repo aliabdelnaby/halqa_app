@@ -53,6 +53,7 @@ void main() {
   });
 
   test('وقت مضى اليوم يمنع الإرسال، ووقت لاحق يسمح به', () {
+    cubit.updateGoals(['قوانين نيوتن']);
     cubit.selectDate(DateTime(2026, 12, 20));
     cubit.selectStartMinutes(10 * 60);
     expect(cubit.state.isTimeInPast, isTrue);
@@ -74,6 +75,7 @@ void main() {
       ..selectLearnSkill('الخط العربي')
       ..selectDate(DateTime(2026, 12, 22))
       ..selectStartMinutes(16 * 60 + 30)
+      ..updateGoals(['  قوانين نيوتن ', '', 'مبادئ الخط الكوفي'])
       ..updateMessage('  مرحباً  ');
     await cubit.submit();
 
@@ -85,10 +87,24 @@ void main() {
         teachSkill: 'برمجة Python',
         learnSkill: 'الخط العربي',
         startsAt: DateTime(2026, 12, 22, 16, 30),
+        goals: const ['قوانين نيوتن', 'مبادئ الخط الكوفي'],
         message: 'مرحباً',
       ),
     );
     expect(repository.sent!.toMap()['duration_minutes'], 60);
+  });
+
+  test('الأهداف إلزامية: لا إرسال بلا هدف مكتوب', () async {
+    cubit
+      ..selectDate(DateTime(2026, 12, 21))
+      ..selectStartMinutes(8 * 60)
+      ..updateGoals(['   ']);
+    expect(cubit.state.canSubmit, isFalse);
+    await cubit.submit();
+    expect(repository.sent, isNull);
+
+    cubit.updateGoals(['', 'هدف']);
+    expect(cubit.state.canSubmit, isTrue);
   });
 
   test('رسالة فارغة لا تُرسل، والإرسال بلا موعد لا يحدث', () async {
@@ -98,9 +114,11 @@ void main() {
     cubit
       ..selectDate(DateTime(2026, 12, 21))
       ..selectStartMinutes(8 * 60)
+      ..updateGoals(['هدف'])
       ..updateMessage('   ');
     await cubit.submit();
-    expect(repository.sent?.message, isNull);
+    expect(repository.sent, isNotNull);
+    expect(repository.sent!.message, isNull);
   });
 
   test('زميل غير موجود يعرض الخطأ', () async {

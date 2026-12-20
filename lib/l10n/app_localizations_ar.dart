@@ -1691,8 +1691,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get sessionGoalsTitle => 'أهداف الجلسة';
 
   @override
-  String sessionGoalLine(String title, int minutes) {
-    return '$title ($minutes دقيقة)';
+  String sessionGoalLine(String title) {
+    return '• $title';
   }
 
   @override
@@ -1712,4 +1712,24 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get sessionsEmptyPast => 'لا توجد جلسات سابقة بعد';
+
+  @override
+  String get exchangeGoalsTitle => 'ماذا ستتناولون في الجلسة؟';
+
+  @override
+  String exchangeGoalsSubtitle(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'اكتبي الدروس أو الأهداف التي ستعلّمينها وتتعلمينها حتى تستعدا للجلسة (هدف واحد على الأقل)',
+      'other': 'اكتب الدروس أو الأهداف التي ستعلّمها وتتعلمها حتى تستعدا للجلسة (هدف واحد على الأقل)',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String exchangeGoalHint(int number) {
+    return 'الهدف $number: مثلاً شرح قوانين نيوتن';
+  }
+
+  @override
+  String get exchangeGoalAdd => 'إضافة هدف';
 }

@@ -1,4 +1,5 @@
 import '../../auth/model/student_profile_model.dart';
+import '../../sessions/data/mock_sessions.dart';
 import '../model/exchange_request_item_model.dart';
 import '../model/rejection_reason_model.dart';
 
@@ -17,6 +18,10 @@ List<ExchangeRequestItemModel> mockIncomingRequests(DateTime now) => [
     myTeachSkill: 'برمجة Python',
     myLearnSkill: 'التصميم الجرافيكي',
     startsAt: _at(now, 2, 17),
+    goals: const [
+      'مبادئ اختيار الألوان والخطوط في التصميم',
+      'كتابة أول برنامج بلغة Python يطبع رسالة ترحيب',
+    ],
   ),
   ExchangeRequestItemModel(
     id: 'in-2',
@@ -27,6 +32,10 @@ List<ExchangeRequestItemModel> mockIncomingRequests(DateTime now) => [
     myTeachSkill: 'العلوم',
     myLearnSkill: 'المحادثة الإنجليزية',
     startsAt: _at(now, 4, 19),
+    goals: const [
+      'التعريف بالنفس وطرح الأسئلة بالإنجليزية',
+      'مراجعة درس الخلية ومكوناتها',
+    ],
   ),
 ];
 
@@ -42,6 +51,10 @@ List<ExchangeRequestItemModel> mockSentRequests(DateTime now) => [
     myTeachSkill: 'برمجة Python',
     myLearnSkill: 'التصميم',
     startsAt: _at(now, 1, 17),
+    goals: const [
+      'أساسيات المتغيرات والشروط في Python',
+      'مبادئ التصميم الأولى: التباين والمحاذاة',
+    ],
   ),
   ExchangeRequestItemModel(
     id: 'out-2',
@@ -52,6 +65,7 @@ List<ExchangeRequestItemModel> mockSentRequests(DateTime now) => [
     myTeachSkill: 'الفيزياء',
     myLearnSkill: 'التصميم',
     startsAt: _at(now, 3, 16),
+    goals: mockPhysicsDesignGoals,
     status: RequestStatus.accepted,
   ),
   ExchangeRequestItemModel(
@@ -63,6 +77,7 @@ List<ExchangeRequestItemModel> mockSentRequests(DateTime now) => [
     myTeachSkill: 'العلوم',
     myLearnSkill: 'المونتاج',
     startsAt: _at(now, -4, 16),
+    goals: const ['تجربة علمية بسيطة عن الكثافة', 'قص المقاطع وترتيبها'],
     status: RequestStatus.rejected,
     rejection: const RejectionReasonModel(
       reason: RejectionReason.scheduleNotSuitable,

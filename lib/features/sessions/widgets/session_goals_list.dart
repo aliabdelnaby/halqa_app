@@ -2,13 +2,12 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/utils/l10n_extension.dart';
-import '../model/session_model.dart';
 
-/// «أهداف الجلسة»: كل هدف في سطر ومعه مدته.
+/// «أهداف الجلسة»: كل هدف في سطر. تُستخدم في جلساتي وفي بطاقة الطلب.
 class SessionGoalsList extends StatelessWidget {
   const SessionGoalsList({super.key, required this.goals});
 
-  final List<SessionGoalModel> goals;
+  final List<String> goals;
 
   @override
   Widget build(BuildContext context) {
@@ -27,7 +26,7 @@ class SessionGoalsList extends StatelessWidget {
           Padding(
             padding: const EdgeInsetsDirectional.only(start: AppSpacing.md),
             child: Text(
-              l10n.sessionGoalLine(goal.title, goal.minutes),
+              l10n.sessionGoalLine(goal),
               style: text.bodyMedium?.copyWith(color: colors.onSurfaceVariant),
             ),
           ),

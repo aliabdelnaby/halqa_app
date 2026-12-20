@@ -20,6 +20,7 @@ class ExchangeRequestItemModel extends Equatable {
     required this.myTeachSkill,
     required this.myLearnSkill,
     required this.startsAt,
+    this.goals = const [],
     this.status = RequestStatus.pending,
     this.rejection,
   });
@@ -34,6 +35,7 @@ class ExchangeRequestItemModel extends Equatable {
         myTeachSkill: map['my_teach_skill'] as String,
         myLearnSkill: map['my_learn_skill'] as String,
         startsAt: DateTime.parse(map['starts_at'] as String).toLocal(),
+        goals: [for (final g in map['goals'] as List? ?? const []) g as String],
         status: RequestStatus.values.byName(map['status'] as String),
         rejection: switch (map['rejection']) {
           final Map<String, dynamic> r => RejectionReasonModel.fromMap(r),
@@ -53,6 +55,9 @@ class ExchangeRequestItemModel extends Equatable {
 
   /// موعد الجلسة الأولى (المقترح، أو المؤكد بعد القبول).
   final DateTime startsAt;
+
+  /// أهداف الجلسة كما كتبها مرسل الطلب، وتنتقل للجلسة عند القبول.
+  final List<String> goals;
   final RequestStatus status;
 
   /// سبب الرفض، موجود فقط مع [RequestStatus.rejected].
@@ -72,6 +77,7 @@ class ExchangeRequestItemModel extends Equatable {
     myTeachSkill: myTeachSkill,
     myLearnSkill: myLearnSkill,
     startsAt: startsAt,
+    goals: goals,
     status: status ?? this.status,
     rejection: rejection ?? this.rejection,
   );
@@ -85,6 +91,7 @@ class ExchangeRequestItemModel extends Equatable {
     'my_teach_skill': myTeachSkill,
     'my_learn_skill': myLearnSkill,
     'starts_at': startsAt.toUtc().toIso8601String(),
+    'goals': goals,
     'status': status.name,
     'rejection': rejection?.toMap(),
   };
@@ -99,6 +106,7 @@ class ExchangeRequestItemModel extends Equatable {
     myTeachSkill,
     myLearnSkill,
     startsAt,
+    goals,
     status,
     rejection,
   ];
