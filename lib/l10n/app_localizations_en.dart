@@ -1730,4 +1730,154 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get exchangeGoalAdd => 'Add a goal';
+
+  @override
+  String get mySkillsSubtitle => 'Saudi curriculum subjects and your skills.';
+
+  @override
+  String get mySkillsAdd => 'Add';
+
+  @override
+  String get mySkillsTabTeach => 'Skills I can teach';
+
+  @override
+  String get mySkillsTabLearn => 'Skills I want to learn';
+
+  @override
+  String mySkillsEmptyTeach(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'Add a skill you can teach to start exchanging.',
+      'other': 'Add a skill you can teach to start exchanging.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String mySkillsEmptyLearn(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'Add a skill you want to learn to find someone to teach you.',
+      'other': 'Add a skill you want to learn to find someone to teach you.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get mySkillsAddSkill => 'Add skill';
+
+  @override
+  String mySkillEditTooltip(String skill) {
+    return 'Edit $skill';
+  }
+
+  @override
+  String skillCategoryLevel(String category, String level) {
+    return '$category • $level';
+  }
+
+  @override
+  String get skillLevelBeginner => 'Beginner';
+
+  @override
+  String get skillLevelIntermediate => 'Intermediate';
+
+  @override
+  String get skillLevelAdvanced => 'Advanced';
+
+  @override
+  String get skillFormEditTitle => 'Edit skill';
+
+  @override
+  String get skillFormKindTeach => 'I can teach it';
+
+  @override
+  String get skillFormKindLearn => 'I want to learn it';
+
+  @override
+  String get skillFormSubject => 'Subject';
+
+  @override
+  String skillFormSubjectHint(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'Choose a subject',
+      'other': 'Choose a subject',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get skillFormNoSubjects =>
+      'All available subjects are already in your skills.';
+
+  @override
+  String get skillFormTeachLevel => 'Your level';
+
+  @override
+  String get skillFormLearnLevel => 'Level';
+
+  @override
+  String skillFormLearnLevelNote(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'You start as a beginner learner in this skill.',
+      'other': 'You start as a beginner learner in this skill.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get skillFormLessons => 'Lessons or units';
+
+  @override
+  String get skillFormOptional => '(optional)';
+
+  @override
+  String skillFormLessonsCounter(int count, int max) {
+    return '$count/$max';
+  }
+
+  @override
+  String skillFormLessonsHint(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'Write the lessons or parts you want to focus on',
+      'other': 'Write the lessons or parts you want to focus on',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String skillFormPrivacyNote(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'Don\'t write phone numbers, links or personal information.',
+      'other': 'Don\'t write phone numbers, links or personal information.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get skillFormSave => 'Save skill';
+
+  @override
+  String get skillFormDelete => 'Delete skill';
+
+  @override
+  String get skillDeleteConfirmTitle => 'Delete skill?';
+
+  @override
+  String skillDeleteConfirmBody(String skill) {
+    return '“$skill” will be removed from your skills and won\'t appear in exchange requests.';
+  }
+
+  @override
+  String get skillDeleteCancel => 'Cancel';
+
+  @override
+  String get skillAdded => 'Skill added';
+
+  @override
+  String get skillUpdated => 'Changes saved';
+
+  @override
+  String get skillDeleted => 'Skill deleted';
+
+  @override
+  String get skillSaveFailed => 'Couldn\'t save the skill, try again';
 }

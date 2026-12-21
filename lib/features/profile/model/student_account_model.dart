@@ -63,24 +63,26 @@ class StudentAccountModel extends Equatable {
   final List<String> teachSkills;
   final List<String> learnSkills;
 
-  /// نسخة بعدد طلبات واردة محدّث (بعد الرد على طلب).
-  StudentAccountModel copyWith({int? incomingRequestsCount}) =>
-      StudentAccountModel(
-        displayName: displayName,
-        gender: gender,
-        stage: stage,
-        grade: grade,
-        contact: contact,
-        schoolName: schoolName,
-        isVerified: isVerified,
-        exchangesCount: exchangesCount,
-        achievementPoints: achievementPoints,
-        rating: rating,
-        incomingRequestsCount:
-            incomingRequestsCount ?? this.incomingRequestsCount,
-        teachSkills: teachSkills,
-        learnSkills: learnSkills,
-      );
+  /// نسخة بعدد طلبات واردة أو مهارات محدّثة (بعد الرد على طلب أو تعديل مهاراتي).
+  StudentAccountModel copyWith({
+    int? incomingRequestsCount,
+    List<String>? teachSkills,
+    List<String>? learnSkills,
+  }) => StudentAccountModel(
+    displayName: displayName,
+    gender: gender,
+    stage: stage,
+    grade: grade,
+    contact: contact,
+    schoolName: schoolName,
+    isVerified: isVerified,
+    exchangesCount: exchangesCount,
+    achievementPoints: achievementPoints,
+    rating: rating,
+    incomingRequestsCount: incomingRequestsCount ?? this.incomingRequestsCount,
+    teachSkills: teachSkills ?? this.teachSkills,
+    learnSkills: learnSkills ?? this.learnSkills,
+  );
 
   Map<String, dynamic> toMap() => {
     'display_name': displayName,

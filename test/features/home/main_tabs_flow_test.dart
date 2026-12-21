@@ -15,6 +15,8 @@ import 'package:halqa_app/features/skills/data/mock_skills_catalog_repository.da
 import 'package:halqa_app/features/requests/data/mock_exchange_requests_repository.dart';
 import 'package:halqa_app/features/requests/data/mock_exchange_store.dart';
 import 'package:halqa_app/features/sessions/data/mock_sessions_repository.dart';
+import 'package:halqa_app/features/skills/data/mock_my_skills_repository.dart';
+import 'package:halqa_app/features/skills/data/mock_my_skills_store.dart';
 import 'package:halqa_app/shared/widgets/app_bottom_nav_bar.dart';
 import 'package:halqa_app/shared/widgets/app_primary_button.dart';
 
@@ -35,6 +37,7 @@ void main() {
     final prefs = await SharedPreferences.getInstance();
     // مخزن مشترك كما في التطبيق، حتى نتحقق من ترابط الصفحات.
     final store = MockExchangeStore();
+    final skillsStore = MockMySkillsStore();
     await tester.pumpWidget(
       AppProviders(
         settingsRepository: LocalSettingsRepository(prefs),
@@ -43,6 +46,7 @@ void main() {
         profileRepository: MockProfileRepository(
           delay: Duration.zero,
           store: store,
+          skillsStore: skillsStore,
         ),
         matchingRepository: const MockMatchingRepository(delay: Duration.zero),
         accountPreferencesRepository: MockAccountPreferencesRepository(
@@ -54,10 +58,15 @@ void main() {
         exchangeRequestsRepository: MockExchangeRequestsRepository(
           delay: Duration.zero,
           store: store,
+          skillsStore: skillsStore,
         ),
         sessionsRepository: MockSessionsRepository(
           delay: Duration.zero,
           store: store,
+        ),
+        mySkillsRepository: MockMySkillsRepository(
+          delay: Duration.zero,
+          store: skillsStore,
         ),
         child: const MyApp(),
       ),
@@ -101,8 +110,9 @@ void main() {
     await _tap(tester, find.text('إرسال طلب تبادل'));
     expect(find.text('المهارة التي سأعلّمها'), findsOneWidget);
     expect(find.text('أنا أعلّم زميلي (عمر)'), findsOneWidget);
-    await _tap(tester, find.text('برمجة Python'));
-    expect(find.text('برمجة Python'), findsNWidgets(2));
+    // مهارات «أعلّمها» من مهاراتي، واختيار غير الأولى يحدّث الملخص.
+    await _tap(tester, find.text('الفيزياء'));
+    expect(find.text('الفيزياء'), findsNWidgets(2));
     final submit = find.widgetWithText(AppPrimaryButton, 'إرسال طلب التبادل');
     await tester.ensureVisible(submit);
     expect(tester.widget<AppPrimaryButton>(submit).onPressed, isNull);

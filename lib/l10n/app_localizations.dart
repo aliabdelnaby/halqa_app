@@ -2812,6 +2812,216 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'إضافة هدف'**
   String get exchangeGoalAdd;
+
+  /// No description provided for @mySkillsSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'مواد المناهج السعودية ومهاراتك.'**
+  String get mySkillsSubtitle;
+
+  /// No description provided for @mySkillsAdd.
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة'**
+  String get mySkillsAdd;
+
+  /// No description provided for @mySkillsTabTeach.
+  ///
+  /// In ar, this message translates to:
+  /// **'مهارات أستطيع تعليمها'**
+  String get mySkillsTabTeach;
+
+  /// No description provided for @mySkillsTabLearn.
+  ///
+  /// In ar, this message translates to:
+  /// **'مهارات أريد تعلمها'**
+  String get mySkillsTabLearn;
+
+  /// No description provided for @mySkillsEmptyTeach.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{أضيفي مهارة تستطيعين تعليمها لتبدئي التبادل.} other{أضف مهارة تستطيع تعليمها لتبدأ التبادل.}}'**
+  String mySkillsEmptyTeach(String gender);
+
+  /// No description provided for @mySkillsEmptyLearn.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{أضيفي مهارة تريدين تعلمها لتجدي من يعلّمك.} other{أضف مهارة تريد تعلمها لتجد من يعلّمك.}}'**
+  String mySkillsEmptyLearn(String gender);
+
+  /// No description provided for @mySkillsAddSkill.
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة مهارة'**
+  String get mySkillsAddSkill;
+
+  /// No description provided for @mySkillEditTooltip.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعديل {skill}'**
+  String mySkillEditTooltip(String skill);
+
+  /// No description provided for @skillCategoryLevel.
+  ///
+  /// In ar, this message translates to:
+  /// **'{category} • {level}'**
+  String skillCategoryLevel(String category, String level);
+
+  /// No description provided for @skillLevelBeginner.
+  ///
+  /// In ar, this message translates to:
+  /// **'مبتدئ'**
+  String get skillLevelBeginner;
+
+  /// No description provided for @skillLevelIntermediate.
+  ///
+  /// In ar, this message translates to:
+  /// **'متوسط'**
+  String get skillLevelIntermediate;
+
+  /// No description provided for @skillLevelAdvanced.
+  ///
+  /// In ar, this message translates to:
+  /// **'متقدم'**
+  String get skillLevelAdvanced;
+
+  /// No description provided for @skillFormEditTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعديل المهارة'**
+  String get skillFormEditTitle;
+
+  /// No description provided for @skillFormKindTeach.
+  ///
+  /// In ar, this message translates to:
+  /// **'أستطيع تعليمها'**
+  String get skillFormKindTeach;
+
+  /// No description provided for @skillFormKindLearn.
+  ///
+  /// In ar, this message translates to:
+  /// **'أريد تعلمها'**
+  String get skillFormKindLearn;
+
+  /// No description provided for @skillFormSubject.
+  ///
+  /// In ar, this message translates to:
+  /// **'المادة'**
+  String get skillFormSubject;
+
+  /// No description provided for @skillFormSubjectHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{اختاري المادة} other{اختر المادة}}'**
+  String skillFormSubjectHint(String gender);
+
+  /// No description provided for @skillFormNoSubjects.
+  ///
+  /// In ar, this message translates to:
+  /// **'أُضيفت كل المواد المتاحة إلى مهاراتك.'**
+  String get skillFormNoSubjects;
+
+  /// No description provided for @skillFormTeachLevel.
+  ///
+  /// In ar, this message translates to:
+  /// **'مستوى إتقانك'**
+  String get skillFormTeachLevel;
+
+  /// No description provided for @skillFormLearnLevel.
+  ///
+  /// In ar, this message translates to:
+  /// **'المستوى'**
+  String get skillFormLearnLevel;
+
+  /// No description provided for @skillFormLearnLevelNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{تبدئين كمتعلمة مبتدئة في هذه المهارة.} other{تبدأ كمتعلم مبتدئ في هذه المهارة.}}'**
+  String skillFormLearnLevelNote(String gender);
+
+  /// No description provided for @skillFormLessons.
+  ///
+  /// In ar, this message translates to:
+  /// **'الدروس أو الوحدات'**
+  String get skillFormLessons;
+
+  /// No description provided for @skillFormOptional.
+  ///
+  /// In ar, this message translates to:
+  /// **'(اختياري)'**
+  String get skillFormOptional;
+
+  /// No description provided for @skillFormLessonsCounter.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count}/{max}'**
+  String skillFormLessonsCounter(int count, int max);
+
+  /// No description provided for @skillFormLessonsHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{اكتبي الدروس أو الأجزاء التي تريدين التركيز عليها} other{اكتب الدروس أو الأجزاء التي تريد التركيز عليها}}'**
+  String skillFormLessonsHint(String gender);
+
+  /// No description provided for @skillFormPrivacyNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{لا تكتبي أرقام تواصل أو روابط أو معلومات شخصية.} other{لا تكتب أرقام تواصل أو روابط أو معلومات شخصية.}}'**
+  String skillFormPrivacyNote(String gender);
+
+  /// No description provided for @skillFormSave.
+  ///
+  /// In ar, this message translates to:
+  /// **'حفظ المهارة'**
+  String get skillFormSave;
+
+  /// No description provided for @skillFormDelete.
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف المهارة'**
+  String get skillFormDelete;
+
+  /// No description provided for @skillDeleteConfirmTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف المهارة؟'**
+  String get skillDeleteConfirmTitle;
+
+  /// No description provided for @skillDeleteConfirmBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'ستُحذف «{skill}» من مهاراتك، ولن تظهر في طلبات التبادل.'**
+  String skillDeleteConfirmBody(String skill);
+
+  /// No description provided for @skillDeleteCancel.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاء'**
+  String get skillDeleteCancel;
+
+  /// No description provided for @skillAdded.
+  ///
+  /// In ar, this message translates to:
+  /// **'تمت إضافة المهارة'**
+  String get skillAdded;
+
+  /// No description provided for @skillUpdated.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم حفظ التعديلات'**
+  String get skillUpdated;
+
+  /// No description provided for @skillDeleted.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم حذف المهارة'**
+  String get skillDeleted;
+
+  /// No description provided for @skillSaveFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر حفظ المهارة، حاول مرة أخرى'**
+  String get skillSaveFailed;
 }
 
 class _AppLocalizationsDelegate

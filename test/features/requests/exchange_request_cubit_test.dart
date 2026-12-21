@@ -35,14 +35,15 @@ void main() {
     expect(cubit.state.status, LoadStatus.success);
     expect(options.peer.firstName, 'فهد');
     expect(options.teachOptions.map((s) => s.title), [
-      'العلوم',
       'برمجة Python',
+      'الفيزياء',
+      'مهارات الإلقاء',
     ]);
     expect(options.learnOptions.map((s) => s.title), [
       'التصميم',
       'الخط العربي',
     ]);
-    expect(cubit.state.teachSkill, 'العلوم');
+    expect(cubit.state.teachSkill, 'برمجة Python');
     expect(cubit.state.learnSkill, 'التصميم');
     expect(cubit.state.canSubmit, isFalse);
   });

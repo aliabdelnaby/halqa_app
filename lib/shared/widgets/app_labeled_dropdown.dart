@@ -14,6 +14,7 @@ class AppLabeledDropdown<T> extends StatelessWidget {
     required this.onChanged,
     this.validator,
     this.enabled = true,
+    this.isRequired = false,
   });
 
   final String label;
@@ -26,6 +27,9 @@ class AppLabeledDropdown<T> extends StatelessWidget {
   final FormFieldValidator<T>? validator;
   final bool enabled;
 
+  /// نجمة حمراء بعد العنوان للحقل الإلزامي.
+  final bool isRequired;
+
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
@@ -35,7 +39,19 @@ class AppLabeledDropdown<T> extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: AppSpacing.sm,
       children: [
-        Text(label, style: text.labelLarge?.copyWith(color: colors.onSurface)),
+        Text.rich(
+          TextSpan(
+            text: label,
+            children: [
+              if (isRequired)
+                TextSpan(
+                  text: ' *',
+                  style: TextStyle(color: colors.error),
+                ),
+            ],
+          ),
+          style: text.labelLarge?.copyWith(color: colors.onSurface),
+        ),
         DropdownButtonFormField<T>(
           // المفتاح يعيد بناء الحقل عند تغيّر القيم (مثل صفوف مرحلة أخرى).
           key: ValueKey(items.keys.join()),

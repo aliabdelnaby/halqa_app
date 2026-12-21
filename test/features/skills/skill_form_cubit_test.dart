@@ -1,0 +1,120 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:halqa_app/core/utils/load_status.dart';
+import 'package:halqa_app/features/skills/data/mock_my_skills_repository.dart';
+import 'package:halqa_app/features/skills/data/mock_my_skills_store.dart';
+import 'package:halqa_app/features/skills/data/mock_skill_subjects.dart';
+import 'package:halqa_app/features/skills/model/my_skill_model.dart';
+import 'package:halqa_app/features/skills/viewmodel/my_skills_cubit.dart';
+import 'package:halqa_app/features/skills/viewmodel/skill_form_cubit.dart';
+import 'package:halqa_app/features/skills/viewmodel/skill_form_state.dart';
+
+void main() {
+  late MockMySkillsStore store;
+  late MockMySkillsRepository repository;
+
+  setUp(() {
+    store = MockMySkillsStore();
+    repository = MockMySkillsRepository(delay: Duration.zero, store: store);
+  });
+
+  Future<SkillFormCubit> form({
+    SkillKind kind = SkillKind.teach,
+    String? edit,
+  }) async {
+    final cubit = SkillFormCubit(
+      repository,
+      initialKind: kind,
+      editSubjectId: edit,
+    );
+    addTearDown(cubit.close);
+    await cubit.load();
+    return cubit;
+  }
+
+  test('مهاراتي: تبويبان بعدّاد، والتعليم أولاً', () async {
+    final cubit = MySkillsCubit(repository);
+    addTearDown(cubit.close);
+    await cubit.load();
+    expect(cubit.state.status, LoadStatus.success);
+    expect(cubit.state.visible.map((s) => s.subject.title), [
+      'برمجة Python',
+      'الفيزياء',
+      'مهارات الإلقاء',
+    ]);
+    cubit.selectTab(SkillKind.learn);
+    expect(cubit.state.visible, hasLength(2));
+  });
+
+  test('الإضافة تخفي المواد المضافة، وتحتاج مادة ومستوى', () async {
+    final cubit = await form();
+    expect(cubit.state.subjects, hasLength(mockSkillSubjects.length - 5));
+    expect(cubit.state.subjects.map((s) => s.id), isNot(contains('python')));
+    expect(cubit.state.canSave, isFalse);
+
+    cubit.selectSubject('chemistry');
+    expect(cubit.state.canSave, isFalse);
+    cubit
+      ..selectLevel(SkillLevel.intermediate)
+      ..updateLessons('  الروابط الكيميائية  ');
+    await cubit.save();
+
+    expect(cubit.state.result, SkillFormResult.added);
+    final added = store.skills.last;
+    expect(added.subject.id, 'chemistry');
+    expect(added.level, SkillLevel.intermediate);
+    expect(added.lessons, 'الروابط الكيميائية');
+    expect(store.titlesOf(SkillKind.teach), contains('الكيمياء'));
+  });
+
+  test('مهارة التعلم مبتدئ دائماً ولا تحتاج اختيار مستوى', () async {
+    final cubit = await form(kind: SkillKind.learn);
+    cubit
+      ..selectLevel(SkillLevel.advanced)
+      ..selectSubject('math');
+    expect(cubit.state.canSave, isTrue);
+    await cubit.save();
+    final added = store.skills.last;
+    expect(added.kind, SkillKind.learn);
+    expect(added.level, SkillLevel.beginner);
+    expect(added.lessons, isNull);
+  });
+
+  test('التعديل يعبّئ القيم، ونقلها للتعلم يبقيها في مكانها', () async {
+    final cubit = await form(edit: 'physics');
+    expect(cubit.state.isEditing, isTrue);
+    expect(cubit.state.level, SkillLevel.intermediate);
+    expect(cubit.state.lessons, 'قوانين نيوتن للحركة والزخم الخطي');
+    // مادة المهارة نفسها متاحة في القائمة.
+    expect(cubit.state.subjects.map((s) => s.id), contains('physics'));
+
+    cubit.selectKind(SkillKind.learn);
+    await cubit.save();
+    expect(cubit.state.result, SkillFormResult.updated);
+    expect(store.skills, hasLength(5));
+    expect(store.skills[1].kind, SkillKind.learn);
+    expect(store.skills[1].level, SkillLevel.beginner);
+  });
+
+  test('الحذف يزيل المهارة', () async {
+    final cubit = await form(edit: 'robotics');
+    await cubit.delete();
+    expect(cubit.state.result, SkillFormResult.deleted);
+    expect(store.titlesOf(SkillKind.learn), ['التصميم الجرافيكي']);
+  });
+
+  test('مادة مضافة لا تُضاف مرة ثانية، ومعرّف غير موجود يعرض الخطأ', () async {
+    final skill = store.skills.first;
+    expect(
+      () => store.save(
+        MySkillModel(
+          subject: skill.subject,
+          kind: SkillKind.learn,
+          level: SkillLevel.beginner,
+        ),
+      ),
+      throwsStateError,
+    );
+    final missing = await form(edit: 'missing');
+    expect(missing.state.status, LoadStatus.failure);
+  });
+}

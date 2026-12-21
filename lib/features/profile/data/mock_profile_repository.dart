@@ -2,19 +2,24 @@ import '../../auth/model/contact_target_model.dart';
 import '../../auth/model/registration_model.dart';
 import '../../auth/model/student_profile_model.dart';
 import '../../requests/data/mock_exchange_store.dart';
+import '../../skills/data/mock_my_skills_store.dart';
+import '../../skills/model/my_skill_model.dart';
 import '../model/student_account_model.dart';
 import 'profile_repository.dart';
 
 /// حساب وهمي بنفس بيانات التصميم، حتى يُربط Supabase. مع [store] يُحسب عدد
-/// الطلبات الواردة من المخزن المشترك فينقص بعد الرد.
+/// الطلبات الواردة من المخزن المشترك فينقص بعد الرد، ومع [skillsStore] تأتي
+/// المهارات من «مهاراتي» فتتحدث بعد الإضافة والتعديل.
 class MockProfileRepository implements ProfileRepository {
   const MockProfileRepository({
     this.delay = const Duration(milliseconds: 600),
     this.store,
+    this.skillsStore,
   });
 
   final Duration delay;
   final MockExchangeStore? store;
+  final MockMySkillsStore? skillsStore;
 
   static const _account = StudentAccountModel(
     displayName: 'خالد عبدالله الشهري',
@@ -30,18 +35,17 @@ class MockProfileRepository implements ProfileRepository {
     achievementPoints: 420,
     rating: 4.9,
     incomingRequestsCount: 2,
-    teachSkills: ['العلوم', 'برمجة Python'],
-    learnSkills: ['التصميم', 'اللغات'],
   );
 
   @override
   Future<StudentAccountModel> fetchCurrentAccount() async {
     await Future<void>.delayed(delay);
-    return switch (store) {
-      final s? => _account.copyWith(
-        incomingRequestsCount: s.pendingIncomingCount,
-      ),
-      null => _account,
-    };
+    // بلا مخزن مشترك نأخذ المهارات الأولى نفسها من مخزن جديد.
+    final skills = skillsStore ?? MockMySkillsStore();
+    return _account.copyWith(
+      incomingRequestsCount: store?.pendingIncomingCount,
+      teachSkills: skills.titlesOf(SkillKind.teach),
+      learnSkills: skills.titlesOf(SkillKind.learn),
+    );
   }
 }

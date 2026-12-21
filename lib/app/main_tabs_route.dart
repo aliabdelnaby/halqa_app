@@ -11,6 +11,10 @@ import '../features/profile/viewmodel/account_cubit.dart';
 import '../features/requests/view/exchange_request_screen.dart';
 import '../features/requests/view/exchange_requests_screen.dart';
 import '../features/sessions/view/sessions_screen.dart';
+import '../features/skills/view/my_skills_screen.dart';
+import '../features/skills/view/skill_form_screen.dart';
+import '../features/auth/model/registration_model.dart';
+import '../features/skills/model/my_skill_model.dart';
 import '../features/settings/view/account_settings_screen.dart';
 import '../shared/widgets/app_coming_soon_view.dart';
 import 'app_routes.dart';
@@ -29,58 +33,91 @@ abstract final class MainTabsRoute {
     ],
   );
 
-  static StatefulShellRoute get route => StatefulShellRoute.indexedStack(
-    builder: (context, state, shell) => BlocProvider(
-      create: (context) =>
-          AccountCubit(context.read<ProfileRepository>())..load(),
-      child: MainShell(navigationShell: shell),
-    ),
-    branches: [
-      _tab(AppRoutes.home, const HomeScreen()),
-      // TODO(tabs): مهاراتي وإنجازاتي لم تُبنَ بعد.
-      _tab(AppRoutes.skills, const AppComingSoonView()),
-      _tab(
-        AppRoutes.matches,
-        const ExploreScreen(),
-        routes: [
-          GoRoute(
-            path: AppRoutes.studentProfilePattern,
-            builder: (context, state) => StudentPublicProfileScreen(
-              studentId: state.pathParameters['id']!,
-            ),
+  /// جنس الطالب يأتي مع الانتقال لأن النموذج فوق التبويبات فلا يرى حسابها.
+  static StudentGender _gender(GoRouterState state) =>
+      state.extra is StudentGender
+      ? state.extra! as StudentGender
+      : StudentGender.male;
+
+  /// [rootKey] للصفحات التي تُفتح فوق شريط التنقل (نموذج المهارة).
+  static StatefulShellRoute route(GlobalKey<NavigatorState> rootKey) =>
+      StatefulShellRoute.indexedStack(
+        builder: (context, state, shell) => BlocProvider(
+          create: (context) =>
+              AccountCubit(context.read<ProfileRepository>())..load(),
+          child: MainShell(navigationShell: shell),
+        ),
+        branches: [
+          _tab(AppRoutes.home, const HomeScreen()),
+          _tab(
+            AppRoutes.skills,
+            const MySkillsScreen(),
             routes: [
               GoRoute(
-                path: AppRoutes.exchangeRequestPattern,
-                builder: (context, state) =>
-                    ExchangeRequestScreen(peerId: state.pathParameters['id']!),
+                path: AppRoutes.skillAddPattern,
+                parentNavigatorKey: rootKey,
+                builder: (context, state) => SkillFormScreen(
+                  gender: _gender(state),
+                  initialKind:
+                      SkillKind.values
+                          .asNameMap()[state.uri.queryParameters['kind']] ??
+                      SkillKind.teach,
+                ),
+              ),
+              GoRoute(
+                path: AppRoutes.skillEditPattern,
+                parentNavigatorKey: rootKey,
+                builder: (context, state) => SkillFormScreen(
+                  gender: _gender(state),
+                  editSubjectId: state.pathParameters['subjectId'],
+                ),
+              ),
+            ],
+          ),
+          // TODO(tabs): إنجازاتي لم تُبنَ بعد.
+          _tab(
+            AppRoutes.matches,
+            const ExploreScreen(),
+            routes: [
+              GoRoute(
+                path: AppRoutes.studentProfilePattern,
+                builder: (context, state) => StudentPublicProfileScreen(
+                  studentId: state.pathParameters['id']!,
+                ),
+                routes: [
+                  GoRoute(
+                    path: AppRoutes.exchangeRequestPattern,
+                    builder: (context, state) => ExchangeRequestScreen(
+                      peerId: state.pathParameters['id']!,
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+          _tab(AppRoutes.achievements, const AppComingSoonView()),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: AppRoutes.account,
+                builder: (context, state) => const AccountScreen(),
+                routes: [
+                  GoRoute(
+                    path: 'settings',
+                    builder: (context, state) => const AccountSettingsScreen(),
+                  ),
+                  GoRoute(
+                    path: 'requests',
+                    builder: (context, state) => const ExchangeRequestsScreen(),
+                  ),
+                  GoRoute(
+                    path: 'sessions',
+                    builder: (context, state) => const SessionsScreen(),
+                  ),
+                ],
               ),
             ],
           ),
         ],
-      ),
-      _tab(AppRoutes.achievements, const AppComingSoonView()),
-      StatefulShellBranch(
-        routes: [
-          GoRoute(
-            path: AppRoutes.account,
-            builder: (context, state) => const AccountScreen(),
-            routes: [
-              GoRoute(
-                path: 'settings',
-                builder: (context, state) => const AccountSettingsScreen(),
-              ),
-              GoRoute(
-                path: 'requests',
-                builder: (context, state) => const ExchangeRequestsScreen(),
-              ),
-              GoRoute(
-                path: 'sessions',
-                builder: (context, state) => const SessionsScreen(),
-              ),
-            ],
-          ),
-        ],
-      ),
-    ],
-  );
+      );
 }

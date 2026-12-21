@@ -1,4 +1,5 @@
 import '../features/auth/model/legal_document.dart';
+import '../features/skills/model/my_skill_model.dart';
 
 /// أسماء المسارات في مكان واحد.
 abstract final class AppRoutes {
@@ -26,6 +27,13 @@ abstract final class AppRoutes {
   /// تبويبات التطبيق بعد الدخول، بترتيب شريط التنقل.
   static const String home = '/home';
   static const String skills = '/skills';
+
+  /// إضافة مهارة وتعديلها، فوق شريط التنقل كما في التصميم.
+  static const String skillAddPattern = 'add';
+  static const String skillEditPattern = 'edit/:subjectId';
+  static String skillAdd(SkillKind kind) => '$skills/add?kind=${kind.name}';
+  static String skillEdit(String subjectId) => '$skills/edit/$subjectId';
+
   static const String matches = '/matches';
 
   /// الملف العام لطالب داخل تبويب التطابقات (يبقى شريط التنقل ظاهراً).

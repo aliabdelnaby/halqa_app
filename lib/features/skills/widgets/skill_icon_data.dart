@@ -18,5 +18,7 @@ IconData skillIconData(String key) => switch (key) {
   'slideshow' => Icons.slideshow,
   'science' => Icons.science,
   'camera' => Icons.photo_camera,
+  'robot' => Icons.smart_toy,
+  'campaign' => Icons.campaign,
   _ => Icons.lightbulb,
 };

@@ -9,6 +9,8 @@ import 'features/onboarding/data/local_onboarding_repository.dart';
 import 'features/profile/data/mock_profile_repository.dart';
 import 'features/requests/data/mock_exchange_requests_repository.dart';
 import 'features/settings/data/mock_account_preferences_repository.dart';
+import 'features/skills/data/mock_my_skills_repository.dart';
+import 'features/skills/data/mock_my_skills_store.dart';
 import 'features/skills/data/mock_skills_catalog_repository.dart';
 import 'features/sessions/data/mock_sessions_repository.dart';
 import 'features/requests/data/mock_exchange_store.dart';
@@ -20,6 +22,8 @@ Future<void> main() async {
   final prefs = await SharedPreferences.getInstance();
   // مخزن وهمي واحد يربط الطلبات والجلسات وعدّاد حسابي ببعضها.
   final exchangeStore = MockExchangeStore();
+  // ومخزن مهاراتي يقرؤه الحساب وصفحة الطلب فتظهر الإضافة والتعديل فيهما.
+  final skillsStore = MockMySkillsStore();
 
   runApp(
     AppProviders(
@@ -28,14 +32,19 @@ Future<void> main() async {
       // TODO(auth): يُستبدل بتنفيذ Supabase بعد حسم آلية الدخول.
       authRepository: const MockAuthRepository(),
       // TODO(supabase): بيانات وهمية حتى يُربط الحساب والتطابق بـ Supabase.
-      profileRepository: MockProfileRepository(store: exchangeStore),
+      profileRepository: MockProfileRepository(
+        store: exchangeStore,
+        skillsStore: skillsStore,
+      ),
       matchingRepository: const MockMatchingRepository(),
       accountPreferencesRepository: MockAccountPreferencesRepository(),
       skillsCatalogRepository: const MockSkillsCatalogRepository(),
       exchangeRequestsRepository: MockExchangeRequestsRepository(
         store: exchangeStore,
+        skillsStore: skillsStore,
       ),
       sessionsRepository: MockSessionsRepository(store: exchangeStore),
+      mySkillsRepository: MockMySkillsRepository(store: skillsStore),
       child: const MyApp(),
     ),
   );

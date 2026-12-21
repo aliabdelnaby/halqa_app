@@ -11,6 +11,7 @@ import 'package:halqa_app/features/settings/data/mock_account_preferences_reposi
 import 'package:halqa_app/features/skills/data/mock_skills_catalog_repository.dart';
 import 'package:halqa_app/features/requests/data/mock_exchange_requests_repository.dart';
 import 'package:halqa_app/features/sessions/data/mock_sessions_repository.dart';
+import 'package:halqa_app/features/skills/data/mock_my_skills_repository.dart';
 import 'package:halqa_app/features/auth/model/contact_target_model.dart';
 import 'package:halqa_app/features/auth/model/legal_document.dart';
 import 'package:halqa_app/features/onboarding/data/local_onboarding_repository.dart';
@@ -79,6 +80,7 @@ void main() {
             delay: Duration.zero,
           ),
           sessionsRepository: MockSessionsRepository(delay: Duration.zero),
+          mySkillsRepository: MockMySkillsRepository(delay: Duration.zero),
           child: const MyApp(),
         ),
       );

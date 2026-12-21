@@ -8,6 +8,7 @@ import '../../core/theme/app_text_styles.dart';
 
 /// تبويبات متجاورة داخل كبسولة بنفسجية فاتحة، والمختار ممتلئ بالأساسي.
 /// مع [counts] تظهر بعد كل اسم دائرة بالعدد (مثل الطلبات الواردة والمرسلة).
+/// ومع [teal] يمتلئ المختار بالتركوازي (مثل مهاراتي).
 class AppSegmentedTabs extends StatelessWidget {
   const AppSegmentedTabs({
     super.key,
@@ -15,6 +16,7 @@ class AppSegmentedTabs extends StatelessWidget {
     required this.selectedIndex,
     required this.onChanged,
     this.counts,
+    this.teal = false,
   });
 
   final List<String> labels;
@@ -23,6 +25,7 @@ class AppSegmentedTabs extends StatelessWidget {
 
   /// بنفس ترتيب [labels].
   final List<int>? counts;
+  final bool teal;
 
   @override
   Widget build(BuildContext context) {
@@ -46,7 +49,7 @@ class AppSegmentedTabs extends StatelessWidget {
                   button: true,
                   child: Material(
                     color: i == selectedIndex
-                        ? colors.primary
+                        ? (teal ? colors.secondary : colors.primary)
                         : Colors.transparent,
                     shape: const StadiumBorder(),
                     clipBehavior: Clip.antiAlias,
@@ -80,6 +83,7 @@ class AppSegmentedTabs extends StatelessWidget {
                                 _CountBadge(
                                   count: values[i],
                                   selected: i == selectedIndex,
+                                  teal: teal,
                                 ),
                             ],
                           ),
@@ -96,12 +100,18 @@ class AppSegmentedTabs extends StatelessWidget {
   }
 }
 
-/// دائرة العدد: تركوازية فوق التبويب المختار، وبنفسجية فاتحة فوق غيره.
+/// دائرة العدد: تركوازية فوق التبويب المختار (وبيضاء فوق التركوازي)،
+/// وبنفسجية فاتحة فوق غيره.
 class _CountBadge extends StatelessWidget {
-  const _CountBadge({required this.count, required this.selected});
+  const _CountBadge({
+    required this.count,
+    required this.selected,
+    required this.teal,
+  });
 
   final int count;
   final bool selected;
+  final bool teal;
 
   @override
   Widget build(BuildContext context) {
@@ -114,13 +124,21 @@ class _CountBadge extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xs),
       alignment: Alignment.center,
       decoration: BoxDecoration(
-        color: selected ? colors.secondary : colors.surfaceContainer,
+        color: switch ((selected, teal)) {
+          (true, true) => colors.onSecondary,
+          (true, false) => colors.secondary,
+          _ => colors.surfaceContainer,
+        },
         borderRadius: AppRadius.pillAll,
       ),
       child: Text(
         '$count',
         style: AppTextStyles.labelCairo.copyWith(
-          color: selected ? colors.onSecondary : colors.primary,
+          color: switch ((selected, teal)) {
+            (true, true) => colors.secondary,
+            (true, false) => colors.onSecondary,
+            _ => colors.primary,
+          },
         ),
       ),
     );

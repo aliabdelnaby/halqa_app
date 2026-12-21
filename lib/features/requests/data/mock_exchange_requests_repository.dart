@@ -1,6 +1,7 @@
 import '../../matching/data/mock_matching_repository.dart';
-import '../../matching/data/mock_student_profiles.dart';
-import '../../profile/data/mock_profile_repository.dart';
+import '../../skills/data/mock_my_skills_store.dart';
+import '../../skills/model/my_skill_model.dart';
+import '../../skills/model/profile_skill_model.dart';
 import '../model/exchange_request_item_model.dart';
 import '../model/exchange_request_model.dart';
 import '../model/exchange_request_options_model.dart';
@@ -9,28 +10,37 @@ import 'exchange_requests_repository.dart';
 import 'mock_exchange_store.dart';
 
 /// طلبات وهمية من المخزن المشترك: الإرسال يضيف لـ«المرسلة»، والقبول يضيف
-/// جلسة، والرد يبقى محفوظاً حتى يُغلق التطبيق.
+/// جلسة، والرد يبقى محفوظاً حتى يُغلق التطبيق. مهارات «أعلّمها» من [skillsStore].
 class MockExchangeRequestsRepository implements ExchangeRequestsRepository {
   MockExchangeRequestsRepository({
     this.delay = const Duration(milliseconds: 600),
     MockExchangeStore? store,
-  }) : _store = store ?? MockExchangeStore();
+    MockMySkillsStore? skillsStore,
+  }) : _store = store ?? MockExchangeStore(),
+       _skills = skillsStore ?? MockMySkillsStore();
 
   final Duration delay;
   final MockExchangeStore _store;
+  final MockMySkillsStore _skills;
 
   static const _matching = MockMatchingRepository(delay: Duration.zero);
 
   @override
   Future<ExchangeRequestOptionsModel> fetchOptions(String peerId) async {
-    final (account, peer) = await (
-      const MockProfileRepository(delay: Duration.zero).fetchCurrentAccount(),
-      _matching.fetchStudentProfile(peerId),
-    ).wait;
+    final peer = await _matching.fetchStudentProfile(peerId);
     await Future<void>.delayed(delay);
     return ExchangeRequestOptionsModel(
       peer: peer,
-      teachOptions: [for (final s in account.teachSkills) mockSkillDetails[s]!],
+      // وصف المهارة: دروسها إن كُتبت، وإلا تصنيفها.
+      teachOptions: [
+        for (final s in _skills.skills)
+          if (s.kind == SkillKind.teach)
+            ProfileSkillModel(
+              title: s.subject.title,
+              description: s.lessons ?? s.subject.categoryTitle,
+              iconKey: s.subject.iconKey,
+            ),
+      ],
       learnOptions: peer.teaches,
     );
   }

@@ -7,13 +7,16 @@ import '../../core/theme/app_sizes.dart';
 import '../../core/theme/app_spacing.dart';
 
 /// الزر الرئيسي في التصميم: بعرض كامل، بتدرّج الهوية ونص أبيض،
-/// وأيقونة اختيارية بعد النص.
+/// وأيقونة اختيارية بعد النص أو قبله. مع [expanded] = false يأخذ عرض محتواه
+/// (مثل «+ إضافة» في رأس مهاراتي).
 class AppPrimaryButton extends StatelessWidget {
   const AppPrimaryButton({
     super.key,
     required this.label,
     required this.onPressed,
     this.trailingIcon,
+    this.leadingIcon,
+    this.expanded = true,
     this.isLoading = false,
   });
 
@@ -22,6 +25,10 @@ class AppPrimaryButton extends StatelessWidget {
 
   /// استخدم أيقونة تنعكس مع الاتجاه (مثل arrow_forward) حتى تشير للأمام في اللغتين.
   final IconData? trailingIcon;
+
+  /// أيقونة قبل النص (مثل علامة الإضافة).
+  final IconData? leadingIcon;
+  final bool expanded;
 
   /// أثناء الإرسال: مؤشر تحميل مكان الأيقونة، والزر لا يستقبل ضغطاً.
   final bool isLoading;
@@ -48,19 +55,22 @@ class AppPrimaryButton extends StatelessWidget {
           borderRadius: AppRadius.buttonAll,
           // ارتفاع أدنى لا ثابت: يكبر الزر مع تكبير الخط بدل أن يُقص النص.
           child: ConstrainedBox(
-            constraints: const BoxConstraints(
-              minHeight: AppSizes.buttonHeight,
-              minWidth: double.infinity,
+            constraints: BoxConstraints(
+              minHeight: expanded ? AppSizes.buttonHeight : AppSizes.iconButton,
+              minWidth: expanded ? double.infinity : 0,
             ),
             child: Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: AppSpacing.lg,
+              padding: EdgeInsets.symmetric(
+                horizontal: expanded ? AppSpacing.lg : AppSpacing.md,
                 vertical: AppSpacing.sm,
               ),
               child: Row(
+                mainAxisSize: expanded ? MainAxisSize.max : MainAxisSize.min,
                 mainAxisAlignment: MainAxisAlignment.center,
-                spacing: AppSpacing.sm,
+                spacing: expanded ? AppSpacing.sm : AppSpacing.xs,
                 children: [
+                  if (leadingIcon != null && !isLoading)
+                    Icon(leadingIcon, size: AppSizes.iconSm, color: foreground),
                   Flexible(
                     child: Text(
                       label,
