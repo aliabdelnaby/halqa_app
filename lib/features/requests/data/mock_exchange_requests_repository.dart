@@ -37,7 +37,7 @@ class MockExchangeRequestsRepository implements ExchangeRequestsRepository {
           if (s.kind == SkillKind.teach)
             ProfileSkillModel(
               title: s.subject.title,
-              description: s.lessons ?? s.subject.categoryTitle,
+              description: s.lessons ?? s.subject.categoryTitle ?? '',
               iconKey: s.subject.iconKey,
             ),
       ],

@@ -47,8 +47,9 @@ void main() {
 
   test('الإضافة تخفي المواد المضافة، وتحتاج مادة ومستوى', () async {
     final cubit = await form();
-    expect(cubit.state.subjects, hasLength(mockSkillSubjects.length - 5));
-    expect(cubit.state.subjects.map((s) => s.id), isNot(contains('python')));
+    // من القائمة أُضيفت الفيزياء والروبوتات فقط، والبقية مكتوبة بـ«أخرى».
+    expect(cubit.state.subjects, hasLength(mockSkillSubjects.length - 2));
+    expect(cubit.state.subjects.map((s) => s.id), isNot(contains('physics')));
     expect(cubit.state.canSave, isFalse);
 
     cubit.selectSubject('chemistry');
@@ -100,6 +101,48 @@ void main() {
     await cubit.delete();
     expect(cubit.state.result, SkillFormResult.deleted);
     expect(store.titlesOf(SkillKind.learn), ['التصميم الجرافيكي']);
+  });
+
+  test('«أخرى» تحتاج اسماً غير مكرر، وتُحفظ مهارة مكتوبة', () async {
+    final cubit = await form();
+    cubit
+      ..selectSubject('chemistry')
+      ..selectLevel(SkillLevel.advanced)
+      ..selectOther();
+    expect(cubit.state.subject, isNull);
+    expect(cubit.state.canSave, isFalse);
+
+    // الاسم المضاف لا يتكرر مهما اختلفت المسافات وحالة الحروف.
+    cubit.updateCustomTitle('  برمجة   PYTHON ');
+    expect(cubit.state.isCustomTitleTaken, isTrue);
+    expect(cubit.state.canSave, isFalse);
+
+    cubit.updateCustomTitle('  الخط   العربي ');
+    expect(cubit.state.canSave, isTrue);
+    await cubit.save();
+    final added = store.skills.last;
+    expect(added.subject.isCustom, isTrue);
+    expect(added.subject.title, 'الخط العربي');
+    expect(added.subject.categoryTitle, isNull);
+  });
+
+  test('تعديل مهارة مكتوبة يعبّئ اسمها ويحتفظ بمعرّفها', () async {
+    final cubit = await form(edit: 'custom-python');
+    expect(cubit.state.isOther, isTrue);
+    expect(cubit.state.customTitle, 'برمجة Python');
+    // اسمها نفسه ليس مكرراً عند تعديلها.
+    expect(cubit.state.canSave, isTrue);
+
+    cubit.updateCustomTitle('Python للمبتدئين');
+    await cubit.save();
+    expect(store.skills.first.subject.id, 'custom-python');
+    expect(store.skills.first.subject.title, 'Python للمبتدئين');
+
+    // والعودة لمادة من القائمة تستبدلها بها.
+    final again = await form(edit: 'custom-python');
+    again.selectSubject('math');
+    await again.save();
+    expect(store.skills.first.subject.id, 'math');
   });
 
   test('مادة مضافة لا تُضاف مرة ثانية، ومعرّف غير موجود يعرض الخطأ', () async {

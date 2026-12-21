@@ -54,7 +54,8 @@ class MySkillCard extends StatelessWidget {
                         ),
                         Text(
                           l10n.skillCategoryLevel(
-                            skill.subject.categoryTitle,
+                            skill.subject.categoryTitle ??
+                                l10n.skillSubjectOther,
                             level,
                           ),
                           style: text.bodySmall?.copyWith(

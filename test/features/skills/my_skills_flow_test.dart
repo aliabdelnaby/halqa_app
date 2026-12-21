@@ -15,6 +15,10 @@ import 'package:halqa_app/features/settings/data/mock_account_preferences_reposi
 import 'package:halqa_app/features/skills/data/mock_my_skills_repository.dart';
 import 'package:halqa_app/features/skills/data/mock_my_skills_store.dart';
 import 'package:halqa_app/features/skills/data/mock_skills_catalog_repository.dart';
+import 'package:halqa_app/features/skills/widgets/skill_custom_title_field.dart';
+import 'package:halqa_app/features/skills/widgets/skill_lessons_field.dart';
+import 'package:halqa_app/features/skills/widgets/skill_subject_field.dart';
+import 'package:halqa_app/features/skills/widgets/skill_subject_sheet.dart';
 import 'package:halqa_app/shared/widgets/app_bottom_nav_bar.dart';
 import 'package:halqa_app/shared/widgets/app_primary_button.dart';
 
@@ -86,7 +90,8 @@ void main() {
     );
     expect(find.text('برمجة Python'), findsOneWidget);
     expect(find.text('مهارات الإلقاء'), findsOneWidget);
-    expect(find.text('البرمجة • متقدم'), findsOneWidget);
+    // Python مكتوبة بـ«أخرى» فتصنيفها «أخرى».
+    expect(find.text('أخرى • متقدم'), findsOneWidget);
 
     // «إضافة» تفتح النموذج فوق الشريط، والحفظ معطّل حتى المادة والمستوى.
     await _tap(tester, find.text('إضافة'));
@@ -95,10 +100,21 @@ void main() {
     final save = find.widgetWithText(AppPrimaryButton, 'حفظ المهارة');
     expect(tester.widget<AppPrimaryButton>(save).onPressed, isNull);
     expect(find.text('اختر المادة'), findsOneWidget);
-    await _tap(tester, find.byType(DropdownButtonFormField<String>));
-    // المضافة سابقاً لا تظهر في القائمة.
+    // لوحة المواد: المضافة سابقاً لا تظهر، والبحث يصفّي.
+    await _tap(tester, find.byType(SkillSubjectField));
+    expect(find.text('مواد أساسية'), findsOneWidget);
     expect(find.text('الفيزياء'), findsNothing);
+    await tester.enterText(
+      find.descendant(
+        of: find.byType(SkillSubjectSheet),
+        matching: find.byType(TextField),
+      ),
+      'كيم',
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('الرياضيات'), findsNothing);
     await _tap(tester, find.text('الكيمياء').last);
+    expect(find.byType(SkillSubjectSheet), findsNothing);
     await _tap(tester, find.text('متوسط'));
     await tester.enterText(find.byType(TextField).last, 'الروابط');
     await tester.pump();
@@ -125,13 +141,44 @@ void main() {
     await _tap(tester, find.text('مهارات أريد تعلمها'));
     expect(find.text('الفيزياء'), findsOneWidget);
 
-    // حذف برمجة الروبوتات بعد التأكيد.
-    await _tap(tester, find.text('برمجة الروبوتات'));
+    // حذف الروبوتات بعد التأكيد.
+    await _tap(tester, find.text('الروبوتات'));
     await _tap(tester, find.text('حذف المهارة'));
     expect(find.text('حذف المهارة؟'), findsOneWidget);
     await _tap(tester, find.text('حذف المهارة').last);
     expect(find.text('تم حذف المهارة'), findsOneWidget);
-    expect(find.text('برمجة الروبوتات'), findsNothing);
+    expect(find.text('الروبوتات'), findsNothing);
+    await _waitSnackBar(tester);
+
+    // «أخرى»: الخطأ يظهر بعد مغادرة الحقل فارغاً، ثم تُحفظ المهارة المكتوبة.
+    await _tap(tester, find.text('إضافة'));
+    await _tap(tester, find.byType(SkillSubjectField));
+    await _tap(tester, find.text('أخرى').last);
+    expect(find.text('اسم المهارة *', findRichText: true), findsOneWidget);
+    expect(find.text('اكتب اسم المهارة'), findsNothing);
+    final name = find.descendant(
+      of: find.byType(SkillCustomTitleField),
+      matching: find.byType(TextField),
+    );
+    // تبويب التعلم مفتوح فالمهارة للتعلم؛ ننتقل لحقل الدروس فيُغادَر الاسم.
+    await _tap(tester, name);
+    await _tap(
+      tester,
+      find.descendant(
+        of: find.byType(SkillLessonsField),
+        matching: find.byType(TextField),
+      ),
+    );
+    expect(find.text('اكتب اسم المهارة'), findsOneWidget);
+    await tester.enterText(name, 'مهارات الإلقاء');
+    await tester.pump();
+    expect(find.text('هذه المهارة مضافة في مهاراتك.'), findsOneWidget);
+    await tester.enterText(name, 'الخط العربي');
+    await tester.pump();
+    expect(find.text('11/40'), findsOneWidget);
+    await _tap(tester, save);
+    expect(find.text('تمت إضافة المهارة'), findsOneWidget);
+    expect(find.text('الخط العربي'), findsOneWidget);
     await _waitSnackBar(tester);
 
     // الرئيسية تقرأ المهارات المحدّثة من الحساب.
@@ -144,6 +191,7 @@ void main() {
     );
     expect(find.text('الكيمياء'), findsOneWidget);
     expect(find.text('الفيزياء'), findsOneWidget);
-    expect(find.text('برمجة الروبوتات'), findsNothing);
+    expect(find.text('الروبوتات'), findsNothing);
+    expect(find.text('الخط العربي'), findsOneWidget);
   });
 }

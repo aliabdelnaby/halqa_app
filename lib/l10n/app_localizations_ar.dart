@@ -1807,9 +1807,6 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get skillFormNoSubjects => 'أُضيفت كل المواد المتاحة إلى مهاراتك.';
-
-  @override
   String get skillFormTeachLevel => 'مستوى إتقانك';
 
   @override
@@ -1881,4 +1878,59 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get skillSaveFailed => 'تعذّر حفظ المهارة، حاول مرة أخرى';
+
+  @override
+  String get skillSubjectGroupCore => 'مواد أساسية';
+
+  @override
+  String get skillSubjectGroupElective => 'مواد اختيارية';
+
+  @override
+  String get skillSubjectOther => 'أخرى';
+
+  @override
+  String get skillSubjectSheetNote => 'المواد المعروضة تناسب مرحلتك الدراسية.';
+
+  @override
+  String skillSubjectSearchHint(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'ابحثي عن مادة...',
+      'other': 'ابحث عن مادة...',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String skillSubjectNoResults(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'لا توجد مادة بهذا الاسم. اختاري «أخرى» واكتبيها.',
+      'other': 'لا توجد مادة بهذا الاسم. اختر «أخرى» واكتبها.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get skillSubjectSheetClose => 'إغلاق';
+
+  @override
+  String get skillFormCustomTitle => 'اسم المهارة';
+
+  @override
+  String get skillFormCustomTitleHint => 'مثال: برمجة Python أو الروبوتات';
+
+  @override
+  String skillFormCustomTitleRequired(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'اكتبي اسم المهارة',
+      'other': 'اكتب اسم المهارة',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get skillFormCustomTitleTaken => 'هذه المهارة مضافة في مهاراتك.';
+
+  @override
+  String get skillFormCustomReviewNote =>
+      'تُراجَع المهارات الجديدة قبل ظهورها للآخرين.';
 }

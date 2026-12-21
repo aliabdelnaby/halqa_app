@@ -1805,10 +1805,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get skillFormNoSubjects =>
-      'All available subjects are already in your skills.';
-
-  @override
   String get skillFormTeachLevel => 'Your level';
 
   @override
@@ -1880,4 +1876,61 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get skillSaveFailed => 'Couldn\'t save the skill, try again';
+
+  @override
+  String get skillSubjectGroupCore => 'Core subjects';
+
+  @override
+  String get skillSubjectGroupElective => 'Electives';
+
+  @override
+  String get skillSubjectOther => 'Other';
+
+  @override
+  String get skillSubjectSheetNote =>
+      'The subjects shown suit your school stage.';
+
+  @override
+  String skillSubjectSearchHint(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'Search for a subject...',
+      'other': 'Search for a subject...',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String skillSubjectNoResults(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'No subject with this name. Choose “Other” and type it.',
+      'other': 'No subject with this name. Choose “Other” and type it.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get skillSubjectSheetClose => 'Close';
+
+  @override
+  String get skillFormCustomTitle => 'Skill name';
+
+  @override
+  String get skillFormCustomTitleHint => 'e.g. Python programming or Robotics';
+
+  @override
+  String skillFormCustomTitleRequired(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'Enter the skill name',
+      'other': 'Enter the skill name',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get skillFormCustomTitleTaken =>
+      'This skill is already in your skills.';
+
+  @override
+  String get skillFormCustomReviewNote =>
+      'New skills are reviewed before others can see them.';
 }

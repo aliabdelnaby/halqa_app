@@ -2915,12 +2915,6 @@ abstract class AppLocalizations {
   /// **'{gender, select, female{اختاري المادة} other{اختر المادة}}'**
   String skillFormSubjectHint(String gender);
 
-  /// No description provided for @skillFormNoSubjects.
-  ///
-  /// In ar, this message translates to:
-  /// **'أُضيفت كل المواد المتاحة إلى مهاراتك.'**
-  String get skillFormNoSubjects;
-
   /// No description provided for @skillFormTeachLevel.
   ///
   /// In ar, this message translates to:
@@ -3022,6 +3016,78 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'تعذّر حفظ المهارة، حاول مرة أخرى'**
   String get skillSaveFailed;
+
+  /// No description provided for @skillSubjectGroupCore.
+  ///
+  /// In ar, this message translates to:
+  /// **'مواد أساسية'**
+  String get skillSubjectGroupCore;
+
+  /// No description provided for @skillSubjectGroupElective.
+  ///
+  /// In ar, this message translates to:
+  /// **'مواد اختيارية'**
+  String get skillSubjectGroupElective;
+
+  /// No description provided for @skillSubjectOther.
+  ///
+  /// In ar, this message translates to:
+  /// **'أخرى'**
+  String get skillSubjectOther;
+
+  /// No description provided for @skillSubjectSheetNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'المواد المعروضة تناسب مرحلتك الدراسية.'**
+  String get skillSubjectSheetNote;
+
+  /// No description provided for @skillSubjectSearchHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{ابحثي عن مادة...} other{ابحث عن مادة...}}'**
+  String skillSubjectSearchHint(String gender);
+
+  /// No description provided for @skillSubjectNoResults.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{لا توجد مادة بهذا الاسم. اختاري «أخرى» واكتبيها.} other{لا توجد مادة بهذا الاسم. اختر «أخرى» واكتبها.}}'**
+  String skillSubjectNoResults(String gender);
+
+  /// No description provided for @skillSubjectSheetClose.
+  ///
+  /// In ar, this message translates to:
+  /// **'إغلاق'**
+  String get skillSubjectSheetClose;
+
+  /// No description provided for @skillFormCustomTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسم المهارة'**
+  String get skillFormCustomTitle;
+
+  /// No description provided for @skillFormCustomTitleHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'مثال: برمجة Python أو الروبوتات'**
+  String get skillFormCustomTitleHint;
+
+  /// No description provided for @skillFormCustomTitleRequired.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{اكتبي اسم المهارة} other{اكتب اسم المهارة}}'**
+  String skillFormCustomTitleRequired(String gender);
+
+  /// No description provided for @skillFormCustomTitleTaken.
+  ///
+  /// In ar, this message translates to:
+  /// **'هذه المهارة مضافة في مهاراتك.'**
+  String get skillFormCustomTitleTaken;
+
+  /// No description provided for @skillFormCustomReviewNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'تُراجَع المهارات الجديدة قبل ظهورها للآخرين.'**
+  String get skillFormCustomReviewNote;
 }
 
 class _AppLocalizationsDelegate

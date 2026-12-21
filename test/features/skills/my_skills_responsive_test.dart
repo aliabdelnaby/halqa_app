@@ -12,7 +12,11 @@ import 'package:halqa_app/features/skills/data/mock_my_skills_store.dart';
 import 'package:halqa_app/features/skills/data/my_skills_repository.dart';
 import 'package:halqa_app/features/skills/view/my_skills_screen.dart';
 import 'package:halqa_app/features/skills/view/skill_form_screen.dart';
+import 'package:halqa_app/features/skills/data/mock_skill_subjects.dart';
 import 'package:halqa_app/features/skills/widgets/my_skill_card.dart';
+import 'package:halqa_app/features/skills/widgets/skill_delete_button.dart';
+import 'package:halqa_app/features/skills/widgets/skill_subject_sheet.dart';
+import 'package:halqa_app/features/skills/widgets/skill_subject_tile.dart';
 import 'package:halqa_app/shared/widgets/app_bottom_nav_bar.dart';
 import 'package:halqa_app/shared/widgets/app_primary_button.dart';
 import 'package:halqa_app/shared/widgets/app_segmented_tabs.dart';
@@ -115,6 +119,27 @@ void main() {
       gender: StudentGender.male,
       editSubjectId: 'physics',
     ),
-    interact: (tester) => _scrollTo(tester, find.byIcon(Icons.delete_outline)),
+    interact: (tester) => _scrollTo(tester, find.byType(SkillDeleteButton)),
+  );
+
+  testResponsive(
+    'skill form edit custom',
+    () => const SkillFormScreen(
+      gender: StudentGender.female,
+      editSubjectId: 'custom-python',
+    ),
+    interact: (tester) => _scrollTo(tester, find.byType(SkillDeleteButton)),
+  );
+
+  testResponsive(
+    'skill subject sheet',
+    () => Scaffold(
+      body: SkillSubjectSheet(
+        subjects: mockSkillSubjects,
+        selected: 'physics',
+        gender: StudentGender.male,
+      ),
+    ),
+    interact: (tester) => _scrollTo(tester, find.byType(SkillSubjectTile).last),
   );
 }

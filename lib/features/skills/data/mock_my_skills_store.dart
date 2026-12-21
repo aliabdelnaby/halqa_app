@@ -1,4 +1,5 @@
 import '../model/my_skill_model.dart';
+import '../model/skill_title.dart';
 import 'mock_skill_subjects.dart';
 
 /// مهارات الطالب في الذاكرة، يتشاركها «مهاراتي» والحساب وصفحة الطلب، فتظهر
@@ -18,10 +19,15 @@ class MockMySkillsStore {
   ];
 
   /// يضيف [skill]، أو يستبدل به [replacing] في مكانه عند التعديل.
-  /// المادة لا تتكرر في القائمتين معاً، فتُرمى حالة خطأ إن سبق إضافتها.
+  /// المادة (أو الاسم المكتوب بـ«أخرى») لا تتكرر في القائمتين معاً، فتُرمى
+  /// حالة خطأ إن سبق إضافتها.
   void save(MySkillModel skill, {MySkillModel? replacing}) {
+    final title = normalizeSkillTitle(skill.subject.title);
     final taken = _skills.any(
-      (s) => s.subject.id == skill.subject.id && s != replacing,
+      (s) =>
+          s != replacing &&
+          (s.subject.id == skill.subject.id ||
+              normalizeSkillTitle(s.subject.title) == title),
     );
     if (taken) throw StateError('Subject ${skill.subject.id} already added');
     final index = replacing == null ? -1 : _skills.indexOf(replacing);

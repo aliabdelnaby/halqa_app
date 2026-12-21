@@ -3,6 +3,7 @@ import 'package:equatable/equatable.dart';
 import '../../../core/utils/load_status.dart';
 import '../model/my_skill_model.dart';
 import '../model/skill_subject_model.dart';
+import '../model/skill_title.dart';
 
 /// نتيجة النموذج بعد الحفظ أو الحذف، تعرضها «مهاراتي» في رسالة.
 enum SkillFormResult { added, updated, deleted }
@@ -18,6 +19,9 @@ class SkillFormState extends Equatable {
     this.editing,
     this.kind = SkillKind.teach,
     this.subjectId,
+    this.isOther = false,
+    this.customTitle = '',
+    this.takenTitles = const {},
     this.level,
     this.lessons = '',
     this.submit = SkillFormSubmit.idle,
@@ -35,6 +39,14 @@ class SkillFormState extends Equatable {
   final SkillKind kind;
   final String? subjectId;
 
+  /// اختار «أخرى» فيكتب اسم المهارة بنفسه في [customTitle].
+  final bool isOther;
+  final String customTitle;
+
+  /// أسماء المهارات المضافة (عدا التي تُعدَّل) بصيغة المقارنة، حتى لا يتكرر
+  /// الاسم المكتوب.
+  final Set<String> takenTitles;
+
   /// مستوى الإتقان لمهارة التعليم (مهارة التعلم مبتدئ دائماً).
   final SkillLevel? level;
   final String lessons;
@@ -48,12 +60,20 @@ class SkillFormState extends Equatable {
       submit == SkillFormSubmit.saving || submit == SkillFormSubmit.deleting;
 
   SkillSubjectModel? get subject =>
-      subjects.where((s) => s.id == subjectId).firstOrNull;
+      isOther ? null : subjects.where((s) => s.id == subjectId).firstOrNull;
+
+  bool get isCustomTitleEmpty => cleanSkillTitle(customTitle).isEmpty;
+
+  bool get isCustomTitleTaken =>
+      takenTitles.contains(normalizeSkillTitle(customTitle));
+
+  bool get hasSubject =>
+      isOther ? !isCustomTitleEmpty && !isCustomTitleTaken : subject != null;
 
   SkillLevel? get effectiveLevel =>
       kind == SkillKind.learn ? SkillLevel.beginner : level;
 
-  bool get canSave => subject != null && effectiveLevel != null && !isBusy;
+  bool get canSave => hasSubject && effectiveLevel != null && !isBusy;
 
   SkillFormState copyWith({
     LoadStatus? status,
@@ -61,6 +81,9 @@ class SkillFormState extends Equatable {
     MySkillModel? editing,
     SkillKind? kind,
     String? subjectId,
+    bool? isOther,
+    String? customTitle,
+    Set<String>? takenTitles,
     SkillLevel? level,
     String? lessons,
     SkillFormSubmit? submit,
@@ -71,6 +94,9 @@ class SkillFormState extends Equatable {
     editing: editing ?? this.editing,
     kind: kind ?? this.kind,
     subjectId: subjectId ?? this.subjectId,
+    isOther: isOther ?? this.isOther,
+    customTitle: customTitle ?? this.customTitle,
+    takenTitles: takenTitles ?? this.takenTitles,
     level: level ?? this.level,
     lessons: lessons ?? this.lessons,
     submit: submit ?? this.submit,
@@ -84,6 +110,9 @@ class SkillFormState extends Equatable {
     editing,
     kind,
     subjectId,
+    isOther,
+    customTitle,
+    takenTitles,
     level,
     lessons,
     submit,
