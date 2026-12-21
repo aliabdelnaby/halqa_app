@@ -3,6 +3,8 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'package:halqa_app/features/moderation/data/mock_moderation_repository.dart';
+import 'package:halqa_app/features/moderation/data/mock_moderation_store.dart';
 import 'package:halqa_app/app/app_providers.dart';
 import 'package:halqa_app/core/theme/app_breakpoints.dart';
 import 'package:halqa_app/core/theme/app_theme.dart';
@@ -82,6 +84,10 @@ void testResponsive(
                   delay: Duration.zero,
                 ),
                 sessionsRepository: MockSessionsRepository(
+                  delay: Duration.zero,
+                ),
+                moderationRepository: MockModerationRepository(
+                  store: MockModerationStore(),
                   delay: Duration.zero,
                 ),
                 mySkillsRepository: MockMySkillsRepository(

@@ -5,6 +5,8 @@ import 'app/app.dart';
 import 'app/app_providers.dart';
 import 'features/auth/data/mock_auth_repository.dart';
 import 'features/matching/data/mock_matching_repository.dart';
+import 'features/moderation/data/mock_moderation_repository.dart';
+import 'features/moderation/data/mock_moderation_store.dart';
 import 'features/onboarding/data/local_onboarding_repository.dart';
 import 'features/profile/data/mock_profile_repository.dart';
 import 'features/requests/data/mock_exchange_requests_repository.dart';
@@ -24,6 +26,8 @@ Future<void> main() async {
   final exchangeStore = MockExchangeStore();
   // ومخزن مهاراتي يقرؤه الحساب وصفحة الطلب فتظهر الإضافة والتعديل فيهما.
   final skillsStore = MockMySkillsStore();
+  // ومخزن الحظر يخفي المحظورين من التطابقات والرئيسية.
+  final moderationStore = MockModerationStore();
 
   runApp(
     AppProviders(
@@ -36,7 +40,9 @@ Future<void> main() async {
         store: exchangeStore,
         skillsStore: skillsStore,
       ),
-      matchingRepository: const MockMatchingRepository(),
+      matchingRepository: MockMatchingRepository(
+        moderationStore: moderationStore,
+      ),
       accountPreferencesRepository: MockAccountPreferencesRepository(),
       skillsCatalogRepository: const MockSkillsCatalogRepository(),
       exchangeRequestsRepository: MockExchangeRequestsRepository(
@@ -45,6 +51,7 @@ Future<void> main() async {
       ),
       sessionsRepository: MockSessionsRepository(store: exchangeStore),
       mySkillsRepository: MockMySkillsRepository(store: skillsStore),
+      moderationRepository: MockModerationRepository(store: moderationStore),
       child: const MyApp(),
     ),
   );

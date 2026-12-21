@@ -59,6 +59,8 @@ class AccountSettingsContent extends StatelessWidget {
               cubit.update((p) => p.copyWith(showInMatching: v)),
         ),
         SettingsLinks(
+          gender: account.gender,
+          onBlocked: () => context.push(AppRoutes.blockedStudents),
           onDocuments: () => showLegalDocumentsSheet(context),
           onTerms: () =>
               context.push(AppRoutes.legalDocument(LegalDocument.terms)),

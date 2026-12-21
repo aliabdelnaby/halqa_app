@@ -3,7 +3,9 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../features/home/view/home_screen.dart';
-import '../features/matching/view/explore_screen.dart';
+import '../features/matching/view/match_details_screen.dart';
+import '../features/matching/view/matches_screen.dart';
+import '../features/moderation/view/blocked_students_screen.dart';
 import '../features/matching/view/student_public_profile_screen.dart';
 import '../features/profile/data/profile_repository.dart';
 import '../features/profile/view/account_screen.dart';
@@ -77,8 +79,13 @@ abstract final class MainTabsRoute {
           // TODO(tabs): إنجازاتي لم تُبنَ بعد.
           _tab(
             AppRoutes.matches,
-            const ExploreScreen(),
+            const MatchesScreen(),
             routes: [
+              GoRoute(
+                path: AppRoutes.matchDetailsPattern,
+                builder: (context, state) =>
+                    MatchDetailsScreen(studentId: state.pathParameters['id']!),
+              ),
               GoRoute(
                 path: AppRoutes.studentProfilePattern,
                 builder: (context, state) => StudentPublicProfileScreen(
@@ -105,6 +112,13 @@ abstract final class MainTabsRoute {
                   GoRoute(
                     path: 'settings',
                     builder: (context, state) => const AccountSettingsScreen(),
+                    routes: [
+                      GoRoute(
+                        path: 'blocked',
+                        builder: (context, state) =>
+                            const BlockedStudentsScreen(),
+                      ),
+                    ],
                   ),
                   GoRoute(
                     path: 'requests',

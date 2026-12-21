@@ -2,6 +2,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'package:halqa_app/features/moderation/data/mock_moderation_repository.dart';
+import 'package:halqa_app/features/moderation/data/mock_moderation_store.dart';
 import 'package:halqa_app/app/app.dart';
 import 'package:halqa_app/app/app_providers.dart';
 import 'package:halqa_app/core/theme/app_sizes.dart';
@@ -17,6 +19,7 @@ import 'package:halqa_app/features/requests/data/mock_exchange_store.dart';
 import 'package:halqa_app/features/sessions/data/mock_sessions_repository.dart';
 import 'package:halqa_app/features/skills/data/mock_my_skills_repository.dart';
 import 'package:halqa_app/features/skills/data/mock_my_skills_store.dart';
+import 'package:halqa_app/shared/widgets/app_back_button.dart';
 import 'package:halqa_app/shared/widgets/app_bottom_nav_bar.dart';
 import 'package:halqa_app/shared/widgets/app_primary_button.dart';
 
@@ -38,6 +41,7 @@ void main() {
     // مخزن مشترك كما في التطبيق، حتى نتحقق من ترابط الصفحات.
     final store = MockExchangeStore();
     final skillsStore = MockMySkillsStore();
+    final moderationStore = MockModerationStore();
     await tester.pumpWidget(
       AppProviders(
         settingsRepository: LocalSettingsRepository(prefs),
@@ -48,7 +52,10 @@ void main() {
           store: store,
           skillsStore: skillsStore,
         ),
-        matchingRepository: const MockMatchingRepository(delay: Duration.zero),
+        matchingRepository: MockMatchingRepository(
+          delay: Duration.zero,
+          moderationStore: moderationStore,
+        ),
         accountPreferencesRepository: MockAccountPreferencesRepository(
           delay: Duration.zero,
         ),
@@ -63,6 +70,10 @@ void main() {
         sessionsRepository: MockSessionsRepository(
           delay: Duration.zero,
           store: store,
+        ),
+        moderationRepository: MockModerationRepository(
+          store: moderationStore,
+          delay: Duration.zero,
         ),
         mySkillsRepository: MockMySkillsRepository(
           delay: Duration.zero,
@@ -88,23 +99,61 @@ void main() {
       lessThan(AppSizes.bottomNavHeight * 2),
     );
 
-    // «اكتشف فرص التبادل» يفتح الاكتشاف على تبويب الطلاب.
-    await _tap(tester, find.text('اكتشف فرص التبادل'));
-    expect(find.text('اكتشف الطلاب'), findsOneWidget);
-    expect(find.text('فهد العتيبي'), findsOneWidget);
+    // «عرض تفاصيل التطابق» في الرئيسية يفتح تفاصيل التطابق نفسها.
+    await _tap(tester, find.text('عرض تفاصيل التطابق').first);
+    expect(find.text('تفاصيل التطابق الذكي'), findsOneWidget);
+    expect(find.text('تحليل نسبة التوافق (96%)'), findsOneWidget);
+    await _tap(tester, find.byType(AppBackButton));
+    await _tap(tester, find.text('الرئيسية'));
+    expect(find.text('أهلاً، خالد الشهري'), findsOneWidget);
 
-    // البحث يصفّي الطلاب بالاسم أو المهارة.
+    // «اكتشف فرص التبادل» يفتح التطابقات الذكية مرتبة بالنسبة.
+    await _tap(tester, find.text('اكتشف فرص التبادل'));
+    expect(find.text('التطابقات الذكية'), findsOneWidget);
+    expect(find.text('fahad_design'), findsOneWidget);
+    expect(find.text('الكل (5)'), findsOneWidget);
+
+    // شريحة «تبادل أحادي» تخفي المتبادل.
+    await _tap(tester, find.text('تبادل أحادي').first);
+    expect(find.text('fahad_design'), findsNothing);
+    expect(find.text('abdulrahman_eng'), findsOneWidget);
+    await _tap(tester, find.text('الكل (5)'));
+
+    // «كيف نحسب؟» يعرض الأوزان ثم يُغلق.
+    await _tap(tester, find.text('كيف نحسب نسبة التطابق؟'));
+    expect(find.text('توافق المهارات'), findsOneWidget);
+    expect(find.text('50%'), findsOneWidget);
+    await _tap(tester, find.byTooltip('إغلاق'));
+    expect(find.text('توافق المهارات'), findsNothing);
+
+    // التصفية: العدد حي في الزر، والإغلاق بالزر يطبّقها.
+    await _tap(tester, find.byTooltip('تصفية التطابقات'));
     await tester.enterText(find.byType(TextField), 'الجبر');
     await tester.pumpAndSettle();
-    expect(find.text('عمر الزهراني'), findsOneWidget);
-    expect(find.text('فهد العتيبي'), findsNothing);
+    await _tap(tester, find.text('عرض النتائج (1)'));
+    expect(find.text('omar_math'), findsOneWidget);
+    expect(find.text('fahad_design'), findsNothing);
+    expect(find.text('الكل (1)'), findsOneWidget);
 
-    // «عرض الملف» يفتح الملف العام للطالب، والرجوع يحفظ البحث.
-    await _tap(tester, find.text('عرض الملف'));
+    // «عرض تفاصيل التطابق» يفتح التفاصيل: الأحادي بمهارة واحدة وصفر في
+    // التبادل المتبادل.
+    await _tap(tester, find.text('عرض تفاصيل التطابق'));
+    expect(find.text('تفاصيل التطابق الذكي'), findsOneWidget);
+    expect(find.text('المهارة المتاحة للتعلم'), findsOneWidget);
+    expect(find.text('تحليل نسبة التوافق (58%)'), findsOneWidget);
+    expect(find.text('42 / 50'), findsOneWidget);
+    expect(find.text('0 / 30'), findsOneWidget);
+    expect(
+      find.text('لم يطلب هذا الطالب مهارة تعلّمها أنت بعد.'),
+      findsOneWidget,
+    );
+    // رابط الملف العام، ثم الرجوع للتفاصيل.
+    await _tap(tester, find.text('عرض الملف العام للطالب'));
     expect(find.text('الملف الشخصي للطالب'), findsOneWidget);
     expect(find.text('عمر الزهراني'), findsOneWidget);
-    expect(find.text('الرياضيات والجبر'), findsOneWidget);
     expect(find.text('290'), findsOneWidget);
+    await _tap(tester, find.byIcon(Icons.arrow_back));
+    expect(find.text('تفاصيل التطابق الذكي'), findsOneWidget);
     // «إرسال طلب تبادل» يفتح النموذج بأول مهارة من كل جهة، والزر معطّل
     // حتى يُختار الموعد.
     await _tap(tester, find.text('إرسال طلب تبادل'));
@@ -117,17 +166,40 @@ void main() {
     await tester.ensureVisible(submit);
     expect(tester.widget<AppPrimaryButton>(submit).onPressed, isNull);
     await _tap(tester, find.byIcon(Icons.arrow_back));
-    expect(find.text('الملف الشخصي للطالب'), findsOneWidget);
-    await _tap(tester, find.byIcon(Icons.arrow_back));
-    expect(find.text('اكتشف الطلاب'), findsOneWidget);
-    expect(find.text('عمر الزهراني'), findsOneWidget);
+    expect(find.text('تفاصيل التطابق الذكي'), findsOneWidget);
+    // في التفاصيل سهم الأحادي أيضاً، فنضغط زر الرجوع نفسه.
+    await _tap(tester, find.byType(AppBackButton));
+    expect(find.text('omar_math'), findsOneWidget);
 
-    // تبويب المهارات بنفس نص البحث، ثم مسحه.
-    await _tap(tester, find.text('المهارات'));
-    expect(find.text('لا توجد نتائج مطابقة لبحثك'), findsOneWidget);
-    await _tap(tester, find.byTooltip('مسح البحث'));
-    expect(find.text('8 مجالات'), findsOneWidget);
-    expect(find.text('البرمجة والتقنية'), findsOneWidget);
+    // إعادة الضبط من اللوحة تعيد الكل.
+    await _tap(tester, find.byTooltip('تصفية التطابقات'));
+    await _tap(tester, find.text('إعادة ضبط'));
+    await _tap(tester, find.text('عرض النتائج (5)'));
+    expect(find.text('الكل (5)'), findsOneWidget);
+
+    // تفاصيل المتبادل (الأول محدد)، ثم البلاغ بـ«أخرى» والحظر من قائمة ⋮.
+    await _tap(tester, find.text('عرض تفاصيل التطابق').first);
+    expect(find.text('ملخص المهارات المتبادلة'), findsOneWidget);
+    expect(find.text('30 / 30'), findsOneWidget);
+    await _tap(tester, find.byTooltip('خيارات أخرى'));
+    await _tap(tester, find.text('إبلاغ عن هذا الطالب'));
+    final send = find.widgetWithText(FilledButton, 'إرسال البلاغ');
+    await _tap(tester, find.text('أخرى'));
+    expect(tester.widget<FilledButton>(send).onPressed, isNull);
+    await tester.enterText(find.byType(TextField), 'رسائل مزعجة');
+    await tester.pump();
+    await _tap(tester, send);
+    expect(find.text('تم استلام البلاغ'), findsOneWidget);
+    await _tap(tester, find.byTooltip('خيارات أخرى'));
+    await _tap(tester, find.text('حظر'));
+    expect(find.text('حظر fahad_design؟'), findsOneWidget);
+    await _tap(tester, find.widgetWithText(FilledButton, 'حظر'));
+    // يعود للتطابقات بدون المحظور.
+    expect(find.text('تم حظر fahad_design'), findsOneWidget);
+    expect(find.text('الكل (4)'), findsOneWidget);
+    expect(find.text('fahad_design'), findsNothing);
+    await tester.pump(const Duration(seconds: 10));
+    await tester.pumpAndSettle();
 
     // تبويب لم يُبنَ بعد يعرض «قيد الإنشاء».
     await _tap(tester, find.text('إنجازاتي'));
@@ -193,6 +265,16 @@ void main() {
     );
     await _tap(tester, find.byIcon(Icons.arrow_back));
     expect(find.text('وسيلة التواصل الموثقة'), findsOneWidget);
+
+    // المحظورون: إلغاء حظر فهد يعيده للتطابقات.
+    await _tap(tester, find.text('الطلاب المحظورون'));
+    expect(find.text('fahad_design'), findsOneWidget);
+    await _tap(tester, find.text('إلغاء الحظر'));
+    expect(find.text('تم إلغاء حظر fahad_design'), findsOneWidget);
+    expect(find.text('لا يوجد طلاب محظورون'), findsOneWidget);
+    await _tap(tester, find.byIcon(Icons.arrow_back));
+    await tester.pump(const Duration(seconds: 10));
+    await tester.pumpAndSettle();
 
     // الخروج يعود للبوابة.
     await _tap(tester, find.text('تسجيل الخروج'));

@@ -14,10 +14,14 @@ class HomeTopBar extends StatelessWidget {
     super.key,
     required this.onNotifications,
     required this.onAccount,
+    this.leadingActions = const [],
   });
 
   final VoidCallback onNotifications;
   final VoidCallback onAccount;
+
+  /// أزرار إضافية قبل الإشعارات (مثل التصفية في التطابقات).
+  final List<Widget> leadingActions;
 
   @override
   Widget build(BuildContext context) {
@@ -25,6 +29,7 @@ class HomeTopBar extends StatelessWidget {
     final account = context.select((AccountCubit c) => c.state.account);
     return AppBrandTopBar(
       actions: [
+        ...leadingActions,
         AppIconCircleButton(
           icon: Icons.notifications,
           tooltip: l10n.notificationsTooltip,

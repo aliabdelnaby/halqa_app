@@ -36,6 +36,10 @@ abstract final class AppRoutes {
 
   static const String matches = '/matches';
 
+  /// تفاصيل تطابق داخل تبويب التطابقات.
+  static const String matchDetailsPattern = 'match/:id';
+  static String matchDetails(String id) => '$matches/match/$id';
+
   /// الملف العام لطالب داخل تبويب التطابقات (يبقى شريط التنقل ظاهراً).
   static const String studentProfilePattern = 'student/:id';
   static String studentProfile(String id) => '$matches/student/$id';
@@ -47,6 +51,9 @@ abstract final class AppRoutes {
   static const String achievements = '/achievements';
   static const String account = '/account';
   static const String accountSettings = '/account/settings';
+
+  /// الطلاب المحظورون وإلغاء الحظر (من الإعدادات).
+  static const String blockedStudents = '/account/settings/blocked';
 
   /// طلبات التبادل الواردة والمرسلة، وجلساتي (داخل فرع حسابي).
   static const String accountRequests = '/account/requests';

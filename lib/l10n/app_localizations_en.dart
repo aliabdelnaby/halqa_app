@@ -1933,4 +1933,460 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get skillFormCustomReviewNote =>
       'New skills are reviewed before others can see them.';
+
+  @override
+  String get matchesHeroTitle => 'Smart matches';
+
+  @override
+  String get matchesHeroBadge => 'Reference model';
+
+  @override
+  String matchesHeroSubtitle(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'We rank students by skill fit and mutual exchange.',
+      'other': 'We rank students by skill fit and mutual exchange.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get matchesHowLink => 'How is the match score calculated?';
+
+  @override
+  String matchesSafetyNote(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'We show you students from your school stage with a suitable age gap.',
+      'other': 'We show you students from your school stage with a suitable age gap.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String matchesTypeAll(int count) {
+    return 'All ($count)';
+  }
+
+  @override
+  String get matchesTypeMutual => 'Mutual only';
+
+  @override
+  String get matchesTypeOneWay => 'One-way';
+
+  @override
+  String get matchesFilter => 'Filter';
+
+  @override
+  String get matchesFilterTooltip => 'Filter matches';
+
+  @override
+  String get matchMutualChip => 'Mutual exchange';
+
+  @override
+  String get matchOneWayChip => 'One-way exchange';
+
+  @override
+  String matchExchangesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count completed exchanges',
+      one: '1 completed exchange',
+      zero: 'No completed exchanges',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get matchCompatibleChip => 'Age and school compatible';
+
+  @override
+  String get matchReasonTitle => 'Why this match?';
+
+  @override
+  String matchReasonMutual(String gender, String teach, String learn) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female':
+          'You teach $teach and want to learn $learn; she teaches $learn and wants to learn $teach.',
+      'other':
+          'You teach $teach and want to learn $learn; he teaches $learn and wants to learn $teach.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String matchReasonOneWay(String gender, String learn) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female':
+          'She can teach you $learn, though she doesn’t match your teaching skills yet.',
+      'other':
+          'He can teach you $learn, though he doesn’t match your teaching skills yet.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String matchScore(int score) {
+    return '$score%';
+  }
+
+  @override
+  String matchScoreSemantics(int score) {
+    return 'Match score $score%';
+  }
+
+  @override
+  String get matchesEmptyTitle => 'No matches right now';
+
+  @override
+  String matchesEmptyBody(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'We’ll let you know when a suitable student appears',
+      'other': 'We’ll let you know when a suitable student appears',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String matchesNoSkillsTitle(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'Add your skills so we can find matches',
+      'other': 'Add your skills so we can find matches',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String matchesNoSkillsAction(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'Go to My skills',
+      'other': 'Go to My skills',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get matchesLoadFailed => 'Couldn’t load matches';
+
+  @override
+  String get matchesFilteredEmpty => 'No matches for this filter.';
+
+  @override
+  String get matchesFilterReset => 'Reset';
+
+  @override
+  String matchHowSubtitle(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'The score is an estimate to help you choose, not a judgment of the student.',
+      'other': 'The score is an estimate to help you choose, not a judgment of the student.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get matchFactorSkills => 'Skill fit';
+
+  @override
+  String get matchFactorMutual => 'Mutual exchange';
+
+  @override
+  String get matchFactorLevel => 'Mastery level';
+
+  @override
+  String matchFactorSkillsHint(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'Does she teach a subject you want to learn?',
+      'other': 'Does he teach a subject you want to learn?',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String matchFactorMutualHint(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'Can you teach her what she wants to learn?',
+      'other': 'Can you teach him what he wants to learn?',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String matchFactorLevelHint(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'Is her level right for yours?',
+      'other': 'Is his level right for yours?',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String matchHowNote(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'We only show you students from your school stage with a suitable age gap, and we never show personal data.',
+      'other': 'We only show you students from your school stage with a suitable age gap, and we never show personal data.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get matchFilterTitle => 'Filter matches';
+
+  @override
+  String get matchFilterAuto => 'Applied automatically';
+
+  @override
+  String matchFilterAutoNote(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'We show you students from your school stage with a suitable age gap, without showing any personal data.',
+      'other': 'We show you students from your school stage with a suitable age gap, without showing any personal data.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String matchFilterSearchHint(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'Search for a skill or username...',
+      'other': 'Search for a skill or username...',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get matchFilterSubject => 'Subject';
+
+  @override
+  String get matchSubjectMath => 'Math';
+
+  @override
+  String get matchSubjectPhysics => 'Physics';
+
+  @override
+  String get matchSubjectComputer => 'Computer';
+
+  @override
+  String get matchSubjectEnglish => 'English';
+
+  @override
+  String get matchFilterMinScore => 'Minimum match';
+
+  @override
+  String matchFilterShow(int count) {
+    return 'Show results ($count)';
+  }
+
+  @override
+  String get matchDetailsTitle => 'Smart match details';
+
+  @override
+  String get matchDetailsMoreTooltip => 'More options';
+
+  @override
+  String matchDetailsYou(String gender) {
+    return 'You';
+  }
+
+  @override
+  String matchDetailsYouTeach(String gender, String skill) {
+    return 'You teach: $skill';
+  }
+
+  @override
+  String matchDetailsYouLearnFrom(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'You learn from her',
+      'other': 'You learn from him',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String matchDetailsPeerTeaches(String gender, String skill) {
+    return 'Teaches you: $skill';
+  }
+
+  @override
+  String matchDetailsCompatibleBody(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'We show you students from your school stage with a suitable age gap based on the entered data, without showing any personal data.',
+      'other': 'We show you students from your school stage with a suitable age gap based on the entered data, without showing any personal data.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get matchDetailsSkillsMutualTitle => 'Exchanged skills summary';
+
+  @override
+  String get matchDetailsSkillsOneWayTitle => 'Skill available to learn';
+
+  @override
+  String matchDetailsYouTeachTile(String gender) {
+    return 'You teach it';
+  }
+
+  @override
+  String matchDetailsPeerTeachesTile(String gender) {
+    return 'Teaches it to you';
+  }
+
+  @override
+  String matchDetailsYourLevel(String level) {
+    return 'Your level: $level';
+  }
+
+  @override
+  String matchDetailsLevel(String level) {
+    return 'Level: $level';
+  }
+
+  @override
+  String matchDetailsBreakdownTitle(int score) {
+    return 'Match score breakdown ($score%)';
+  }
+
+  @override
+  String matchDetailsFactorLabel(String factor, int weight) {
+    return '$factor (weight $weight%)';
+  }
+
+  @override
+  String matchDetailsFactorValue(int value, int max) {
+    return '$value / $max';
+  }
+
+  @override
+  String matchDetailsNoMutualNote(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'This student hasn\'t asked for a skill you teach yet.',
+      'other': 'This student hasn\'t asked for a skill you teach yet.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get matchDetailsHowTitle => 'How the exchange will work';
+
+  @override
+  String get matchDetailsHowOnline =>
+      'One online session inside the platform, 60 minutes long.';
+
+  @override
+  String matchDetailsHowSenderFirst(String gender) {
+    return 'The request sender teaches first, then the other student teaches back.';
+  }
+
+  @override
+  String get matchDetailsHowSplitTip =>
+      'Tip: 30 minutes each, and you can agree on another split during the session.';
+
+  @override
+  String get matchDetailsHowSchedule =>
+      'The time is set in the exchange request and agreed by both sides.';
+
+  @override
+  String matchDetailsViewProfile(String gender) {
+    return 'View the student\'s public profile';
+  }
+
+  @override
+  String get matchDetailsLoadFailed => 'Couldn\'t load the details';
+
+  @override
+  String matchDetailsLoadFailedBody(String gender) {
+    return 'Check your internet connection and try again.';
+  }
+
+  @override
+  String studentReportAction(String gender) {
+    return 'Report this student';
+  }
+
+  @override
+  String get studentBlockAction => 'Block';
+
+  @override
+  String get reportReasonBehavior => 'Inappropriate behavior';
+
+  @override
+  String get reportReasonMisleading => 'Misleading information';
+
+  @override
+  String get reportReasonPersonalData => 'Asking for personal data';
+
+  @override
+  String get reportReasonOther => 'Other';
+
+  @override
+  String reportNoteHint(String gender) {
+    return 'Write the reason for the report';
+  }
+
+  @override
+  String get reportSubmit => 'Send report';
+
+  @override
+  String get reportSent => 'Report received';
+
+  @override
+  String get reportSheetClose => 'Close';
+
+  @override
+  String blockSheetTitle(String username) {
+    return 'Block $username?';
+  }
+
+  @override
+  String blockSheetBody(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'She won\'t appear in your matches or home anymore. You can unblock her anytime from settings.',
+      'other': 'He won\'t appear in your matches or home anymore. You can unblock him anytime from settings.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get blockCancel => 'Cancel';
+
+  @override
+  String blockDone(String username) {
+    return '$username was blocked';
+  }
+
+  @override
+  String moderationFailed(String gender) {
+    return 'Something went wrong, please try again.';
+  }
+
+  @override
+  String settingsBlocked(String gender) {
+    return 'Blocked students';
+  }
+
+  @override
+  String settingsBlockedHint(String gender) {
+    return 'Who you blocked, and unblocking';
+  }
+
+  @override
+  String blockedNote(String gender) {
+    return 'Students you block don\'t appear in your matches or home. Unblock them to see them again.';
+  }
+
+  @override
+  String blockedEmptyTitle(String gender) {
+    return 'No blocked students';
+  }
+
+  @override
+  String blockedEmptyBody(String gender) {
+    return 'When you block a student from a match page they appear here, and you can unblock them anytime.';
+  }
+
+  @override
+  String get unblockAction => 'Unblock';
+
+  @override
+  String unblockDone(String username) {
+    return '$username was unblocked';
+  }
 }

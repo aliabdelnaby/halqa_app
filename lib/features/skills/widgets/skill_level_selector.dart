@@ -6,16 +6,20 @@ import '../../../core/utils/l10n_extension.dart';
 import '../model/my_skill_model.dart';
 import 'skill_level_text.dart';
 
-/// «مستوى إتقانك»: ثلاث كبسولات متجاورة، والمختارة ممتلئة بالتركوازي.
+/// «مستوى إتقانك» (أو [title]): ثلاث كبسولات متجاورة، والمختارة ممتلئة بالتركوازي.
 class SkillLevelSelector extends StatelessWidget {
   const SkillLevelSelector({
     super.key,
     required this.selected,
     required this.onSelect,
+    this.title,
   });
 
   final SkillLevel? selected;
   final ValueChanged<SkillLevel> onSelect;
+
+  /// الافتراضي «مستوى إتقانك».
+  final String? title;
 
   @override
   Widget build(BuildContext context) {
@@ -27,7 +31,7 @@ class SkillLevelSelector extends StatelessWidget {
       spacing: AppSpacing.sm,
       children: [
         Text(
-          l10n.skillFormTeachLevel,
+          title ?? l10n.skillFormTeachLevel,
           style: text.labelLarge?.copyWith(color: colors.onSurface),
         ),
         IntrinsicHeight(

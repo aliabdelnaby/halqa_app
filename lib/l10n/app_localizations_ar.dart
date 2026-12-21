@@ -1933,4 +1933,526 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get skillFormCustomReviewNote =>
       'تُراجَع المهارات الجديدة قبل ظهورها للآخرين.';
+
+  @override
+  String get matchesHeroTitle => 'التطابقات الذكية';
+
+  @override
+  String get matchesHeroBadge => 'نموذج مرجعي';
+
+  @override
+  String matchesHeroSubtitle(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'نرتب لكِ الطالبات حسب توافق المهارات والتبادل المتبادل.',
+      'other': 'نرتب لك الطلاب حسب توافق المهارات والتبادل المتبادل.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get matchesHowLink => 'كيف نحسب نسبة التطابق؟';
+
+  @override
+  String matchesSafetyNote(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'نعرض لكِ طالبات من مرحلتك الدراسية وبفارق عمري مناسب.',
+      'other': 'نعرض لك طلاباً من مرحلتك الدراسية وبفارق عمري مناسب.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String matchesTypeAll(int count) {
+    return 'الكل ($count)';
+  }
+
+  @override
+  String get matchesTypeMutual => 'تبادل متبادل فقط';
+
+  @override
+  String get matchesTypeOneWay => 'تبادل أحادي';
+
+  @override
+  String get matchesFilter => 'تصفية';
+
+  @override
+  String get matchesFilterTooltip => 'تصفية التطابقات';
+
+  @override
+  String get matchMutualChip => 'تبادل متبادل';
+
+  @override
+  String get matchOneWayChip => 'تبادل أحادي';
+
+  @override
+  String matchExchangesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count تبادل مكتمل',
+      few: '$count تبادلات مكتملة',
+      two: 'تبادلان مكتملان',
+      one: 'تبادل واحد مكتمل',
+      zero: 'لا تبادلات مكتملة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get matchCompatibleChip => 'متوافق عمريًا ودراسيًا';
+
+  @override
+  String get matchReasonTitle => 'لماذا نرشح هذا التطابق؟';
+
+  @override
+  String matchReasonMutual(String gender, String teach, String learn) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female':
+          'أنتِ تعلّمين $teach وتريدين تعلم $learn، وهي تعلّم $learn وتريد تعلم $teach.',
+      'other':
+          'أنت تعلّم $teach وتريد تعلم $learn، وهو يعلّم $learn ويريد تعلم $teach.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String matchReasonOneWay(String gender, String learn) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female':
+          'يمكنها تعليمك $learn، بينما لا تطابق مهاراتك التعليمية حالياً.',
+      'other': 'يمكنه تعليمك $learn، بينما لا يطابق مهاراتك التعليمية حالياً.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String matchScore(int score) {
+    return '$score%';
+  }
+
+  @override
+  String matchScoreSemantics(int score) {
+    return 'نسبة التطابق $score%';
+  }
+
+  @override
+  String get matchesEmptyTitle => 'لا توجد تطابقات الآن';
+
+  @override
+  String matchesEmptyBody(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'سنُعلمكِ عند ظهور طالبة مناسبة',
+      'other': 'سنُعلمك عند ظهور طالب مناسب',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String matchesNoSkillsTitle(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'أضيفي مهاراتك لنجد لكِ تطابقات',
+      'other': 'أضف مهاراتك لنجد لك تطابقات',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String matchesNoSkillsAction(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'اذهبي إلى مهاراتي',
+      'other': 'اذهب إلى مهاراتي',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get matchesLoadFailed => 'تعذّر تحميل التطابقات';
+
+  @override
+  String get matchesFilteredEmpty => 'لا توجد تطابقات بهذه التصفية.';
+
+  @override
+  String get matchesFilterReset => 'إعادة ضبط';
+
+  @override
+  String matchHowSubtitle(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'النسبة تقدير يساعدك على الاختيار، وليست حكماً على الطالبة.',
+      'other': 'النسبة تقدير يساعدك على الاختيار، وليست حكماً على الطالب.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get matchFactorSkills => 'توافق المهارات';
+
+  @override
+  String get matchFactorMutual => 'التبادل المتبادل';
+
+  @override
+  String get matchFactorLevel => 'مستوى الإتقان';
+
+  @override
+  String matchFactorSkillsHint(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'هل تعلّم مادة تريدين تعلمها؟',
+      'other': 'هل يعلّم مادة تريد تعلمها؟',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String matchFactorMutualHint(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'هل تعلّمينها ما تريد تعلمه؟',
+      'other': 'هل تعلّمه ما يريد تعلمه؟',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String matchFactorLevelHint(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'هل مستواها مناسب لمستواكِ؟',
+      'other': 'هل مستواه مناسب لمستواك؟',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String matchHowNote(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'نعرض لكِ فقط طالبات من مرحلتك الدراسية وبفارق عمري مناسب، ولا نعرض بيانات شخصية.',
+      'other': 'نعرض لك فقط طلاباً من مرحلتك الدراسية وبفارق عمري مناسب، ولا نعرض بيانات شخصية.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get matchFilterTitle => 'تصفية التطابقات';
+
+  @override
+  String get matchFilterAuto => 'مُطبَّق تلقائياً';
+
+  @override
+  String matchFilterAutoNote(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'نعرض لكِ طالبات من مرحلتك الدراسية وبفارق عمري مناسب، دون عرض أي بيانات شخصية.',
+      'other': 'نعرض لك طلاباً من مرحلتك الدراسية وبفارق عمري مناسب، دون عرض أي بيانات شخصية.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String matchFilterSearchHint(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'ابحثي عن مهارة أو اسم مستخدم...',
+      'other': 'ابحث عن مهارة أو اسم مستخدم...',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get matchFilterSubject => 'المادة';
+
+  @override
+  String get matchSubjectMath => 'الرياضيات';
+
+  @override
+  String get matchSubjectPhysics => 'الفيزياء';
+
+  @override
+  String get matchSubjectComputer => 'الحاسب';
+
+  @override
+  String get matchSubjectEnglish => 'اللغة الإنجليزية';
+
+  @override
+  String get matchFilterMinScore => 'الحد الأدنى للتطابق';
+
+  @override
+  String matchFilterShow(int count) {
+    return 'عرض النتائج ($count)';
+  }
+
+  @override
+  String get matchDetailsTitle => 'تفاصيل التطابق الذكي';
+
+  @override
+  String get matchDetailsMoreTooltip => 'خيارات أخرى';
+
+  @override
+  String matchDetailsYou(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'أنتِ',
+      'other': 'أنت',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String matchDetailsYouTeach(String gender, String skill) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'تعلّمين: $skill',
+      'other': 'تعلّم: $skill',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String matchDetailsYouLearnFrom(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'تتعلّمين منها',
+      'other': 'تتعلّم منه',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String matchDetailsPeerTeaches(String gender, String skill) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'تعلّمكِ: $skill',
+      'other': 'يعلّمك: $skill',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String matchDetailsCompatibleBody(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'نعرض لكِ طالبات من مرحلتكِ الدراسية وبفارق عمري مناسب بحسب البيانات المُدخلة، دون عرض أي بيانات شخصية.',
+      'other': 'نعرض لك طلاباً من مرحلتك الدراسية وبفارق عمري مناسب بحسب البيانات المُدخلة، دون عرض أي بيانات شخصية.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get matchDetailsSkillsMutualTitle => 'ملخص المهارات المتبادلة';
+
+  @override
+  String get matchDetailsSkillsOneWayTitle => 'المهارة المتاحة للتعلم';
+
+  @override
+  String matchDetailsYouTeachTile(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'تعلّمينها أنتِ',
+      'other': 'تعلّمها أنت',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String matchDetailsPeerTeachesTile(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'تعلّمكِ إياها',
+      'other': 'يعلّمك إياها',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String matchDetailsYourLevel(String level) {
+    return 'مستواك: $level';
+  }
+
+  @override
+  String matchDetailsLevel(String level) {
+    return 'المستوى: $level';
+  }
+
+  @override
+  String matchDetailsBreakdownTitle(int score) {
+    return 'تحليل نسبة التوافق ($score%)';
+  }
+
+  @override
+  String matchDetailsFactorLabel(String factor, int weight) {
+    return '$factor (الوزن $weight%)';
+  }
+
+  @override
+  String matchDetailsFactorValue(int value, int max) {
+    return '$value / $max';
+  }
+
+  @override
+  String matchDetailsNoMutualNote(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'لم تطلب هذه الطالبة مهارة تعلّمينها أنتِ بعد.',
+      'other': 'لم يطلب هذا الطالب مهارة تعلّمها أنت بعد.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get matchDetailsHowTitle => 'كيف سيجري التبادل';
+
+  @override
+  String get matchDetailsHowOnline =>
+      'جلسة واحدة إلكترونية داخل المنصة، مدتها 60 دقيقة.';
+
+  @override
+  String matchDetailsHowSenderFirst(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'تبدأ مرسلة الطلب بالتعليم أولاً، ثم تعلّمها الطالبة الأخرى.',
+      'other': 'يبدأ مرسل الطلب بالتعليم أولاً، ثم يعلّمه الطالب الآخر.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get matchDetailsHowSplitTip =>
+      'اقتراح: 30 دقيقة لكل طرف، ويمكنكما الاتفاق على تقسيم آخر أثناء الجلسة.';
+
+  @override
+  String get matchDetailsHowSchedule =>
+      'الموعد يُحدَّد في طلب التبادل ويوافق عليه الطرفان.';
+
+  @override
+  String matchDetailsViewProfile(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'عرض الملف العام للطالبة',
+      'other': 'عرض الملف العام للطالب',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get matchDetailsLoadFailed => 'تعذّر تحميل التفاصيل';
+
+  @override
+  String matchDetailsLoadFailedBody(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'تحققي من اتصالكِ بالإنترنت ثم أعيدي المحاولة.',
+      'other': 'تحقق من اتصالك بالإنترنت ثم أعد المحاولة.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String studentReportAction(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'إبلاغ عن هذه الطالبة',
+      'other': 'إبلاغ عن هذا الطالب',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get studentBlockAction => 'حظر';
+
+  @override
+  String get reportReasonBehavior => 'سلوك غير لائق';
+
+  @override
+  String get reportReasonMisleading => 'معلومات مضللة';
+
+  @override
+  String get reportReasonPersonalData => 'طلب بيانات شخصية';
+
+  @override
+  String get reportReasonOther => 'أخرى';
+
+  @override
+  String reportNoteHint(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'اكتبي سبب البلاغ',
+      'other': 'اكتب سبب البلاغ',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get reportSubmit => 'إرسال البلاغ';
+
+  @override
+  String get reportSent => 'تم استلام البلاغ';
+
+  @override
+  String get reportSheetClose => 'إغلاق';
+
+  @override
+  String blockSheetTitle(String username) {
+    return 'حظر $username؟';
+  }
+
+  @override
+  String blockSheetBody(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'لن تظهر لكِ بعد الآن في التطابقات ولا في الرئيسية. يمكنكِ إلغاء الحظر في أي وقت من الإعدادات.',
+      'other': 'لن يظهر لك بعد الآن في التطابقات ولا في الرئيسية. يمكنك إلغاء الحظر في أي وقت من الإعدادات.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get blockCancel => 'إلغاء';
+
+  @override
+  String blockDone(String username) {
+    return 'تم حظر $username';
+  }
+
+  @override
+  String moderationFailed(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'تعذّر إتمام العملية، حاولي مرة أخرى.',
+      'other': 'تعذّر إتمام العملية، حاول مرة أخرى.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String settingsBlocked(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'الطالبات المحظورات',
+      'other': 'الطلاب المحظورون',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String settingsBlockedHint(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'من حظرتِهن، وإلغاء الحظر',
+      'other': 'من حظرتهم، وإلغاء الحظر',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String blockedNote(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'من تحظرينهن لا يظهرن لكِ في التطابقات ولا في الرئيسية. ألغي الحظر ليظهرن من جديد.',
+      'other': 'من تحظرهم لا يظهرون لك في التطابقات ولا في الرئيسية. ألغِ الحظر ليظهروا من جديد.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String blockedEmptyTitle(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'لا توجد طالبات محظورات',
+      'other': 'لا يوجد طلاب محظورون',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String blockedEmptyBody(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'عند حظر طالبة من صفحة التطابق تظهر هنا، ويمكنكِ إلغاء حظرها في أي وقت.',
+      'other':
+          'عند حظر طالب من صفحة التطابق يظهر هنا، ويمكنك إلغاء حظره في أي وقت.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get unblockAction => 'إلغاء الحظر';
+
+  @override
+  String unblockDone(String username) {
+    return 'تم إلغاء حظر $username';
+  }
 }

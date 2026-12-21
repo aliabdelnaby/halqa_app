@@ -64,7 +64,10 @@ class _HomeView extends StatelessWidget {
                 selectedSuggestionId: home.selectedSuggestionId,
                 onSelectSuggestion: context.read<HomeCubit>().selectSuggestion,
                 onDiscover: () => context.go(AppRoutes.matches),
-                onViewDetails: () => _comingSoon(context),
+                onViewDetails: (id) {
+                  context.read<HomeCubit>().selectSuggestion(id);
+                  context.push(AppRoutes.matchDetails(id));
+                },
               ),
               _ => const AppLoadingView(),
             },

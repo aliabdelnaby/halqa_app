@@ -2,6 +2,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'package:halqa_app/features/moderation/data/mock_moderation_repository.dart';
+import 'package:halqa_app/features/moderation/data/mock_moderation_store.dart';
 import 'package:halqa_app/app/app.dart';
 import 'package:halqa_app/app/app_providers.dart';
 import 'package:halqa_app/features/auth/data/mock_auth_repository.dart';
@@ -50,6 +52,10 @@ void main() {
             delay: Duration.zero,
           ),
           sessionsRepository: MockSessionsRepository(delay: Duration.zero),
+          moderationRepository: MockModerationRepository(
+            store: MockModerationStore(),
+            delay: Duration.zero,
+          ),
           mySkillsRepository: MockMySkillsRepository(delay: Duration.zero),
           child: const MyApp(),
         ),

@@ -9,13 +9,20 @@ import '../../../shared/widgets/app_error_view.dart';
 import '../../../shared/widgets/app_gradient_logo_mark.dart';
 import '../../../shared/widgets/app_loading_view.dart';
 import '../../../shared/widgets/app_top_bar.dart';
+import '../../moderation/data/moderation_repository.dart';
+import '../../moderation/model/blocked_student_model.dart';
+import '../../moderation/viewmodel/student_safety_cubit.dart';
+import '../../moderation/widgets/student_actions_menu.dart';
+import '../../moderation/widgets/student_safety_listener.dart';
 import '../../auth/model/registration_model.dart';
 import '../../profile/viewmodel/account_cubit.dart';
 import '../data/matching_repository.dart';
 import '../viewmodel/public_profile_cubit.dart';
+import '../viewmodel/public_profile_state.dart';
+import '../../../core/theme/app_spacing.dart';
 import '../widgets/public_profile_content.dart';
 
-/// الملف الشخصي العام لطالب، يُفتح من «عرض الملف» في الاكتشاف.
+/// الملف الشخصي العام لطالب، يُفتح من تفاصيل التطابق. فيه أيضاً البلاغ والحظر.
 class StudentPublicProfileScreen extends StatelessWidget {
   const StudentPublicProfileScreen({super.key, required this.studentId});
 
@@ -23,10 +30,18 @@ class StudentPublicProfileScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (context) =>
-          PublicProfileCubit(context.read<MatchingRepository>(), studentId)
-            ..load(),
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider(
+          create: (context) =>
+              PublicProfileCubit(context.read<MatchingRepository>(), studentId)
+                ..load(),
+        ),
+        BlocProvider(
+          create: (context) =>
+              StudentSafetyCubit(context.read<ModerationRepository>()),
+        ),
+      ],
       child: const _StudentProfileView(),
     );
   }
@@ -37,12 +52,28 @@ class _StudentProfileView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = context.l10n;
     final state = context.watch<PublicProfileCubit>().state;
     // الحساب محمّل فوق التبويبات؛ قبل وصوله نصوغ بالمذكر.
     final gender =
         context.select((AccountCubit c) => c.state.account?.gender) ??
         StudentGender.male;
+    final profile = state.profile;
+    return StudentSafetyListener(
+      gender: gender,
+      username: profile?.username,
+      // المحظور لم يعد متاحاً، فنعود لقائمة التطابقات.
+      onBlocked: () => context.go(AppRoutes.matches),
+      child: _scaffold(context, state, gender),
+    );
+  }
+
+  Widget _scaffold(
+    BuildContext context,
+    PublicProfileState state,
+    StudentGender gender,
+  ) {
+    final l10n = context.l10n;
+    final profile = state.profile;
     return Scaffold(
       body: Column(
         children: [
@@ -52,7 +83,22 @@ class _StudentProfileView extends StatelessWidget {
             onBack: () => context.canPop()
                 ? context.pop()
                 : context.go(AppRoutes.matches),
-            trailing: const AppGradientLogoMark(),
+            trailing: Row(
+              mainAxisSize: MainAxisSize.min,
+              spacing: AppSpacing.sm,
+              children: [
+                if (profile != null)
+                  StudentActionsMenu(
+                    gender: gender,
+                    student: BlockedStudentModel(
+                      id: profile.id,
+                      username: profile.username,
+                      displayName: profile.displayName,
+                    ),
+                  ),
+                const AppGradientLogoMark(),
+              ],
+            ),
           ),
           Expanded(
             child: switch (state.profile) {

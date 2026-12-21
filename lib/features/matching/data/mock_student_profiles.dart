@@ -48,6 +48,16 @@ const mockSkillDetails = <String, ProfileSkillModel>{
     description: 'تصميم عروض تقديمية تفاعلية تشد انتباه الزملاء.',
     iconKey: 'slideshow',
   ),
+  'الروبوتات': ProfileSkillModel(
+    title: 'الروبوتات',
+    description: 'تجميع الروبوتات البسيطة وبرمجة حركتها بالحساسات.',
+    iconKey: 'robot',
+  ),
+  'الفيزياء': ProfileSkillModel(
+    title: 'الفيزياء',
+    description: 'فهم قوانين الحركة وحل مسائلها بخطوات واضحة.',
+    iconKey: 'science',
+  ),
   'العلوم': ProfileSkillModel(
     title: 'العلوم',
     description: 'فهم التجارب العلمية وربط المفاهيم بالحياة اليومية.',
@@ -93,7 +103,7 @@ const mockProfileExtras = <String, (String bio, int sessions, int points)>{
     210,
   ),
   'mock-3': (
-    'مهتم باللغات وتصميم العروض التفاعلية، وأرغب في تقوية فهمي للعلوم.',
+    'أحب بناء الروبوتات وتصميم العروض التفاعلية، وأرغب في تقوية فهمي للفيزياء.',
     15,
     420,
   ),

@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../features/auth/data/auth_repository.dart';
 import '../features/matching/data/matching_repository.dart';
+import '../features/moderation/data/moderation_repository.dart';
 import '../features/onboarding/data/onboarding_repository.dart';
 import '../features/profile/data/profile_repository.dart';
 import '../features/requests/data/exchange_requests_repository.dart';
@@ -27,6 +28,7 @@ class AppProviders extends StatelessWidget {
     required this.exchangeRequestsRepository,
     required this.sessionsRepository,
     required this.mySkillsRepository,
+    required this.moderationRepository,
     required this.child,
   });
 
@@ -40,6 +42,7 @@ class AppProviders extends StatelessWidget {
   final ExchangeRequestsRepository exchangeRequestsRepository;
   final SessionsRepository sessionsRepository;
   final MySkillsRepository mySkillsRepository;
+  final ModerationRepository moderationRepository;
   final Widget child;
 
   @override
@@ -64,6 +67,9 @@ class AppProviders extends StatelessWidget {
         ),
         RepositoryProvider<SessionsRepository>.value(value: sessionsRepository),
         RepositoryProvider<MySkillsRepository>.value(value: mySkillsRepository),
+        RepositoryProvider<ModerationRepository>.value(
+          value: moderationRepository,
+        ),
       ],
       child: BlocProvider(
         create: (context) => SettingsCubit(context.read<SettingsRepository>()),

@@ -5,7 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:halqa_app/app/main_shell.dart';
 import 'package:halqa_app/core/utils/l10n_extension.dart';
 import 'package:halqa_app/features/home/view/home_screen.dart';
-import 'package:halqa_app/features/matching/view/explore_screen.dart';
+import 'package:halqa_app/features/matching/view/matches_screen.dart';
 import 'package:halqa_app/features/matching/view/student_public_profile_screen.dart';
 import 'package:halqa_app/features/matching/widgets/exchange_how_card.dart';
 import 'package:halqa_app/features/requests/view/exchange_request_screen.dart';
@@ -14,9 +14,9 @@ import 'package:halqa_app/features/requests/widgets/exchange_request_card.dart';
 import 'package:halqa_app/features/sessions/view/sessions_screen.dart';
 import 'package:halqa_app/features/sessions/widgets/session_card.dart';
 import 'package:halqa_app/features/requests/widgets/exchange_summary_card.dart';
-import 'package:halqa_app/features/matching/widgets/explore_student_card.dart';
+import 'package:halqa_app/features/matching/widgets/match_card.dart';
+import 'package:halqa_app/features/matching/widgets/match_choice_pill.dart';
 import 'package:halqa_app/features/matching/widgets/match_suggestion_card.dart';
-import 'package:halqa_app/features/skills/widgets/trending_skill_tile.dart';
 import 'package:halqa_app/shared/widgets/app_segmented_tabs.dart';
 import 'package:halqa_app/features/profile/data/profile_repository.dart';
 import 'package:halqa_app/features/profile/view/account_screen.dart';
@@ -79,27 +79,18 @@ void main() {
   );
 
   testResponsive(
-    'explore students',
-    () => const _TabFrame(index: 2, child: ExploreScreen()),
-    interact: (tester) =>
-        _scrollTo(tester, find.byType(ExploreStudentCard).last),
+    'smart matches',
+    () => const _TabFrame(index: 2, child: MatchesScreen()),
+    interact: (tester) => _scrollTo(tester, find.byType(MatchCard).last),
   );
 
   testResponsive(
-    'explore skills',
-    () => const _TabFrame(index: 2, child: ExploreScreen()),
+    'smart matches one-way',
+    () => const _TabFrame(index: 2, child: MatchesScreen()),
     interact: (tester) async {
-      // التبويب الأول بالترتيب هو المهارات.
-      await tester.tap(
-        find
-            .descendant(
-              of: find.byType(AppSegmentedTabs),
-              matching: find.byType(InkWell),
-            )
-            .first,
-      );
+      await tester.tap(find.byType(MatchChoicePill).at(2));
       await tester.pump();
-      await _scrollTo(tester, find.byType(TrendingSkillTile).last);
+      await _scrollTo(tester, find.byType(MatchCard).last);
     },
   );
 

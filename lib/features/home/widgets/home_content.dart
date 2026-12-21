@@ -29,7 +29,7 @@ class HomeContent extends StatelessWidget {
 
   /// يفتح تبويب التطابقات (من زر البطاقة ورابط «عرض الكل»).
   final VoidCallback onDiscover;
-  final VoidCallback onViewDetails;
+  final ValueChanged<String> onViewDetails;
 
   @override
   Widget build(BuildContext context) {
@@ -54,7 +54,7 @@ class HomeContent extends StatelessWidget {
             suggestion: suggestion,
             isSelected: suggestion.id == selectedSuggestionId,
             onSelect: () => onSelectSuggestion(suggestion.id),
-            onViewDetails: onViewDetails,
+            onViewDetails: () => onViewDetails(suggestion.id),
           ),
       ],
     );

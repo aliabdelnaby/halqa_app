@@ -3088,6 +3088,558 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'تُراجَع المهارات الجديدة قبل ظهورها للآخرين.'**
   String get skillFormCustomReviewNote;
+
+  /// No description provided for @matchesHeroTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'التطابقات الذكية'**
+  String get matchesHeroTitle;
+
+  /// No description provided for @matchesHeroBadge.
+  ///
+  /// In ar, this message translates to:
+  /// **'نموذج مرجعي'**
+  String get matchesHeroBadge;
+
+  /// No description provided for @matchesHeroSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{نرتب لكِ الطالبات حسب توافق المهارات والتبادل المتبادل.} other{نرتب لك الطلاب حسب توافق المهارات والتبادل المتبادل.}}'**
+  String matchesHeroSubtitle(String gender);
+
+  /// No description provided for @matchesHowLink.
+  ///
+  /// In ar, this message translates to:
+  /// **'كيف نحسب نسبة التطابق؟'**
+  String get matchesHowLink;
+
+  /// No description provided for @matchesSafetyNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{نعرض لكِ طالبات من مرحلتك الدراسية وبفارق عمري مناسب.} other{نعرض لك طلاباً من مرحلتك الدراسية وبفارق عمري مناسب.}}'**
+  String matchesSafetyNote(String gender);
+
+  /// No description provided for @matchesTypeAll.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكل ({count})'**
+  String matchesTypeAll(int count);
+
+  /// No description provided for @matchesTypeMutual.
+  ///
+  /// In ar, this message translates to:
+  /// **'تبادل متبادل فقط'**
+  String get matchesTypeMutual;
+
+  /// No description provided for @matchesTypeOneWay.
+  ///
+  /// In ar, this message translates to:
+  /// **'تبادل أحادي'**
+  String get matchesTypeOneWay;
+
+  /// No description provided for @matchesFilter.
+  ///
+  /// In ar, this message translates to:
+  /// **'تصفية'**
+  String get matchesFilter;
+
+  /// No description provided for @matchesFilterTooltip.
+  ///
+  /// In ar, this message translates to:
+  /// **'تصفية التطابقات'**
+  String get matchesFilterTooltip;
+
+  /// No description provided for @matchMutualChip.
+  ///
+  /// In ar, this message translates to:
+  /// **'تبادل متبادل'**
+  String get matchMutualChip;
+
+  /// No description provided for @matchOneWayChip.
+  ///
+  /// In ar, this message translates to:
+  /// **'تبادل أحادي'**
+  String get matchOneWayChip;
+
+  /// No description provided for @matchExchangesCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =0{لا تبادلات مكتملة} =1{تبادل واحد مكتمل} =2{تبادلان مكتملان} few{{count} تبادلات مكتملة} other{{count} تبادل مكتمل}}'**
+  String matchExchangesCount(int count);
+
+  /// No description provided for @matchCompatibleChip.
+  ///
+  /// In ar, this message translates to:
+  /// **'متوافق عمريًا ودراسيًا'**
+  String get matchCompatibleChip;
+
+  /// No description provided for @matchReasonTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'لماذا نرشح هذا التطابق؟'**
+  String get matchReasonTitle;
+
+  /// No description provided for @matchReasonMutual.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{أنتِ تعلّمين {teach} وتريدين تعلم {learn}، وهي تعلّم {learn} وتريد تعلم {teach}.} other{أنت تعلّم {teach} وتريد تعلم {learn}، وهو يعلّم {learn} ويريد تعلم {teach}.}}'**
+  String matchReasonMutual(String gender, String teach, String learn);
+
+  /// No description provided for @matchReasonOneWay.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{يمكنها تعليمك {learn}، بينما لا تطابق مهاراتك التعليمية حالياً.} other{يمكنه تعليمك {learn}، بينما لا يطابق مهاراتك التعليمية حالياً.}}'**
+  String matchReasonOneWay(String gender, String learn);
+
+  /// No description provided for @matchScore.
+  ///
+  /// In ar, this message translates to:
+  /// **'{score}%'**
+  String matchScore(int score);
+
+  /// No description provided for @matchScoreSemantics.
+  ///
+  /// In ar, this message translates to:
+  /// **'نسبة التطابق {score}%'**
+  String matchScoreSemantics(int score);
+
+  /// No description provided for @matchesEmptyTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد تطابقات الآن'**
+  String get matchesEmptyTitle;
+
+  /// No description provided for @matchesEmptyBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{سنُعلمكِ عند ظهور طالبة مناسبة} other{سنُعلمك عند ظهور طالب مناسب}}'**
+  String matchesEmptyBody(String gender);
+
+  /// No description provided for @matchesNoSkillsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{أضيفي مهاراتك لنجد لكِ تطابقات} other{أضف مهاراتك لنجد لك تطابقات}}'**
+  String matchesNoSkillsTitle(String gender);
+
+  /// No description provided for @matchesNoSkillsAction.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{اذهبي إلى مهاراتي} other{اذهب إلى مهاراتي}}'**
+  String matchesNoSkillsAction(String gender);
+
+  /// No description provided for @matchesLoadFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر تحميل التطابقات'**
+  String get matchesLoadFailed;
+
+  /// No description provided for @matchesFilteredEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد تطابقات بهذه التصفية.'**
+  String get matchesFilteredEmpty;
+
+  /// No description provided for @matchesFilterReset.
+  ///
+  /// In ar, this message translates to:
+  /// **'إعادة ضبط'**
+  String get matchesFilterReset;
+
+  /// No description provided for @matchHowSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{النسبة تقدير يساعدك على الاختيار، وليست حكماً على الطالبة.} other{النسبة تقدير يساعدك على الاختيار، وليست حكماً على الطالب.}}'**
+  String matchHowSubtitle(String gender);
+
+  /// No description provided for @matchFactorSkills.
+  ///
+  /// In ar, this message translates to:
+  /// **'توافق المهارات'**
+  String get matchFactorSkills;
+
+  /// No description provided for @matchFactorMutual.
+  ///
+  /// In ar, this message translates to:
+  /// **'التبادل المتبادل'**
+  String get matchFactorMutual;
+
+  /// No description provided for @matchFactorLevel.
+  ///
+  /// In ar, this message translates to:
+  /// **'مستوى الإتقان'**
+  String get matchFactorLevel;
+
+  /// No description provided for @matchFactorSkillsHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{هل تعلّم مادة تريدين تعلمها؟} other{هل يعلّم مادة تريد تعلمها؟}}'**
+  String matchFactorSkillsHint(String gender);
+
+  /// No description provided for @matchFactorMutualHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{هل تعلّمينها ما تريد تعلمه؟} other{هل تعلّمه ما يريد تعلمه؟}}'**
+  String matchFactorMutualHint(String gender);
+
+  /// No description provided for @matchFactorLevelHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{هل مستواها مناسب لمستواكِ؟} other{هل مستواه مناسب لمستواك؟}}'**
+  String matchFactorLevelHint(String gender);
+
+  /// No description provided for @matchHowNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{نعرض لكِ فقط طالبات من مرحلتك الدراسية وبفارق عمري مناسب، ولا نعرض بيانات شخصية.} other{نعرض لك فقط طلاباً من مرحلتك الدراسية وبفارق عمري مناسب، ولا نعرض بيانات شخصية.}}'**
+  String matchHowNote(String gender);
+
+  /// No description provided for @matchFilterTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تصفية التطابقات'**
+  String get matchFilterTitle;
+
+  /// No description provided for @matchFilterAuto.
+  ///
+  /// In ar, this message translates to:
+  /// **'مُطبَّق تلقائياً'**
+  String get matchFilterAuto;
+
+  /// No description provided for @matchFilterAutoNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{نعرض لكِ طالبات من مرحلتك الدراسية وبفارق عمري مناسب، دون عرض أي بيانات شخصية.} other{نعرض لك طلاباً من مرحلتك الدراسية وبفارق عمري مناسب، دون عرض أي بيانات شخصية.}}'**
+  String matchFilterAutoNote(String gender);
+
+  /// No description provided for @matchFilterSearchHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{ابحثي عن مهارة أو اسم مستخدم...} other{ابحث عن مهارة أو اسم مستخدم...}}'**
+  String matchFilterSearchHint(String gender);
+
+  /// No description provided for @matchFilterSubject.
+  ///
+  /// In ar, this message translates to:
+  /// **'المادة'**
+  String get matchFilterSubject;
+
+  /// No description provided for @matchSubjectMath.
+  ///
+  /// In ar, this message translates to:
+  /// **'الرياضيات'**
+  String get matchSubjectMath;
+
+  /// No description provided for @matchSubjectPhysics.
+  ///
+  /// In ar, this message translates to:
+  /// **'الفيزياء'**
+  String get matchSubjectPhysics;
+
+  /// No description provided for @matchSubjectComputer.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحاسب'**
+  String get matchSubjectComputer;
+
+  /// No description provided for @matchSubjectEnglish.
+  ///
+  /// In ar, this message translates to:
+  /// **'اللغة الإنجليزية'**
+  String get matchSubjectEnglish;
+
+  /// No description provided for @matchFilterMinScore.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحد الأدنى للتطابق'**
+  String get matchFilterMinScore;
+
+  /// No description provided for @matchFilterShow.
+  ///
+  /// In ar, this message translates to:
+  /// **'عرض النتائج ({count})'**
+  String matchFilterShow(int count);
+
+  /// No description provided for @matchDetailsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تفاصيل التطابق الذكي'**
+  String get matchDetailsTitle;
+
+  /// No description provided for @matchDetailsMoreTooltip.
+  ///
+  /// In ar, this message translates to:
+  /// **'خيارات أخرى'**
+  String get matchDetailsMoreTooltip;
+
+  /// No description provided for @matchDetailsYou.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{أنتِ} other{أنت}}'**
+  String matchDetailsYou(String gender);
+
+  /// No description provided for @matchDetailsYouTeach.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{تعلّمين: {skill}} other{تعلّم: {skill}}}'**
+  String matchDetailsYouTeach(String gender, String skill);
+
+  /// No description provided for @matchDetailsYouLearnFrom.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{تتعلّمين منها} other{تتعلّم منه}}'**
+  String matchDetailsYouLearnFrom(String gender);
+
+  /// No description provided for @matchDetailsPeerTeaches.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{تعلّمكِ: {skill}} other{يعلّمك: {skill}}}'**
+  String matchDetailsPeerTeaches(String gender, String skill);
+
+  /// No description provided for @matchDetailsCompatibleBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{نعرض لكِ طالبات من مرحلتكِ الدراسية وبفارق عمري مناسب بحسب البيانات المُدخلة، دون عرض أي بيانات شخصية.} other{نعرض لك طلاباً من مرحلتك الدراسية وبفارق عمري مناسب بحسب البيانات المُدخلة، دون عرض أي بيانات شخصية.}}'**
+  String matchDetailsCompatibleBody(String gender);
+
+  /// No description provided for @matchDetailsSkillsMutualTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملخص المهارات المتبادلة'**
+  String get matchDetailsSkillsMutualTitle;
+
+  /// No description provided for @matchDetailsSkillsOneWayTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'المهارة المتاحة للتعلم'**
+  String get matchDetailsSkillsOneWayTitle;
+
+  /// No description provided for @matchDetailsYouTeachTile.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{تعلّمينها أنتِ} other{تعلّمها أنت}}'**
+  String matchDetailsYouTeachTile(String gender);
+
+  /// No description provided for @matchDetailsPeerTeachesTile.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{تعلّمكِ إياها} other{يعلّمك إياها}}'**
+  String matchDetailsPeerTeachesTile(String gender);
+
+  /// No description provided for @matchDetailsYourLevel.
+  ///
+  /// In ar, this message translates to:
+  /// **'مستواك: {level}'**
+  String matchDetailsYourLevel(String level);
+
+  /// No description provided for @matchDetailsLevel.
+  ///
+  /// In ar, this message translates to:
+  /// **'المستوى: {level}'**
+  String matchDetailsLevel(String level);
+
+  /// No description provided for @matchDetailsBreakdownTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحليل نسبة التوافق ({score}%)'**
+  String matchDetailsBreakdownTitle(int score);
+
+  /// No description provided for @matchDetailsFactorLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'{factor} (الوزن {weight}%)'**
+  String matchDetailsFactorLabel(String factor, int weight);
+
+  /// No description provided for @matchDetailsFactorValue.
+  ///
+  /// In ar, this message translates to:
+  /// **'{value} / {max}'**
+  String matchDetailsFactorValue(int value, int max);
+
+  /// No description provided for @matchDetailsNoMutualNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{لم تطلب هذه الطالبة مهارة تعلّمينها أنتِ بعد.} other{لم يطلب هذا الطالب مهارة تعلّمها أنت بعد.}}'**
+  String matchDetailsNoMutualNote(String gender);
+
+  /// No description provided for @matchDetailsHowTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'كيف سيجري التبادل'**
+  String get matchDetailsHowTitle;
+
+  /// No description provided for @matchDetailsHowOnline.
+  ///
+  /// In ar, this message translates to:
+  /// **'جلسة واحدة إلكترونية داخل المنصة، مدتها 60 دقيقة.'**
+  String get matchDetailsHowOnline;
+
+  /// No description provided for @matchDetailsHowSenderFirst.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{تبدأ مرسلة الطلب بالتعليم أولاً، ثم تعلّمها الطالبة الأخرى.} other{يبدأ مرسل الطلب بالتعليم أولاً، ثم يعلّمه الطالب الآخر.}}'**
+  String matchDetailsHowSenderFirst(String gender);
+
+  /// No description provided for @matchDetailsHowSplitTip.
+  ///
+  /// In ar, this message translates to:
+  /// **'اقتراح: 30 دقيقة لكل طرف، ويمكنكما الاتفاق على تقسيم آخر أثناء الجلسة.'**
+  String get matchDetailsHowSplitTip;
+
+  /// No description provided for @matchDetailsHowSchedule.
+  ///
+  /// In ar, this message translates to:
+  /// **'الموعد يُحدَّد في طلب التبادل ويوافق عليه الطرفان.'**
+  String get matchDetailsHowSchedule;
+
+  /// No description provided for @matchDetailsViewProfile.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{عرض الملف العام للطالبة} other{عرض الملف العام للطالب}}'**
+  String matchDetailsViewProfile(String gender);
+
+  /// No description provided for @matchDetailsLoadFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر تحميل التفاصيل'**
+  String get matchDetailsLoadFailed;
+
+  /// No description provided for @matchDetailsLoadFailedBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{تحققي من اتصالكِ بالإنترنت ثم أعيدي المحاولة.} other{تحقق من اتصالك بالإنترنت ثم أعد المحاولة.}}'**
+  String matchDetailsLoadFailedBody(String gender);
+
+  /// No description provided for @studentReportAction.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{إبلاغ عن هذه الطالبة} other{إبلاغ عن هذا الطالب}}'**
+  String studentReportAction(String gender);
+
+  /// No description provided for @studentBlockAction.
+  ///
+  /// In ar, this message translates to:
+  /// **'حظر'**
+  String get studentBlockAction;
+
+  /// No description provided for @reportReasonBehavior.
+  ///
+  /// In ar, this message translates to:
+  /// **'سلوك غير لائق'**
+  String get reportReasonBehavior;
+
+  /// No description provided for @reportReasonMisleading.
+  ///
+  /// In ar, this message translates to:
+  /// **'معلومات مضللة'**
+  String get reportReasonMisleading;
+
+  /// No description provided for @reportReasonPersonalData.
+  ///
+  /// In ar, this message translates to:
+  /// **'طلب بيانات شخصية'**
+  String get reportReasonPersonalData;
+
+  /// No description provided for @reportReasonOther.
+  ///
+  /// In ar, this message translates to:
+  /// **'أخرى'**
+  String get reportReasonOther;
+
+  /// No description provided for @reportNoteHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{اكتبي سبب البلاغ} other{اكتب سبب البلاغ}}'**
+  String reportNoteHint(String gender);
+
+  /// No description provided for @reportSubmit.
+  ///
+  /// In ar, this message translates to:
+  /// **'إرسال البلاغ'**
+  String get reportSubmit;
+
+  /// No description provided for @reportSent.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم استلام البلاغ'**
+  String get reportSent;
+
+  /// No description provided for @reportSheetClose.
+  ///
+  /// In ar, this message translates to:
+  /// **'إغلاق'**
+  String get reportSheetClose;
+
+  /// No description provided for @blockSheetTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'حظر {username}؟'**
+  String blockSheetTitle(String username);
+
+  /// No description provided for @blockSheetBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{لن تظهر لكِ بعد الآن في التطابقات ولا في الرئيسية. يمكنكِ إلغاء الحظر في أي وقت من الإعدادات.} other{لن يظهر لك بعد الآن في التطابقات ولا في الرئيسية. يمكنك إلغاء الحظر في أي وقت من الإعدادات.}}'**
+  String blockSheetBody(String gender);
+
+  /// No description provided for @blockCancel.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاء'**
+  String get blockCancel;
+
+  /// No description provided for @blockDone.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم حظر {username}'**
+  String blockDone(String username);
+
+  /// No description provided for @moderationFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{تعذّر إتمام العملية، حاولي مرة أخرى.} other{تعذّر إتمام العملية، حاول مرة أخرى.}}'**
+  String moderationFailed(String gender);
+
+  /// No description provided for @settingsBlocked.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{الطالبات المحظورات} other{الطلاب المحظورون}}'**
+  String settingsBlocked(String gender);
+
+  /// No description provided for @settingsBlockedHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{من حظرتِهن، وإلغاء الحظر} other{من حظرتهم، وإلغاء الحظر}}'**
+  String settingsBlockedHint(String gender);
+
+  /// No description provided for @blockedNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{من تحظرينهن لا يظهرن لكِ في التطابقات ولا في الرئيسية. ألغي الحظر ليظهرن من جديد.} other{من تحظرهم لا يظهرون لك في التطابقات ولا في الرئيسية. ألغِ الحظر ليظهروا من جديد.}}'**
+  String blockedNote(String gender);
+
+  /// No description provided for @blockedEmptyTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{لا توجد طالبات محظورات} other{لا يوجد طلاب محظورون}}'**
+  String blockedEmptyTitle(String gender);
+
+  /// No description provided for @blockedEmptyBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{عند حظر طالبة من صفحة التطابق تظهر هنا، ويمكنكِ إلغاء حظرها في أي وقت.} other{عند حظر طالب من صفحة التطابق يظهر هنا، ويمكنك إلغاء حظره في أي وقت.}}'**
+  String blockedEmptyBody(String gender);
+
+  /// No description provided for @unblockAction.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاء الحظر'**
+  String get unblockAction;
+
+  /// No description provided for @unblockDone.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم إلغاء حظر {username}'**
+  String unblockDone(String username);
 }
 
 class _AppLocalizationsDelegate

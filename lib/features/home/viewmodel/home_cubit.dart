@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../core/utils/load_status.dart';
@@ -6,9 +8,19 @@ import 'home_state.dart';
 
 /// يحمّل فرص التبادل والمقترحين للرئيسية، ويحفظ الزميل المحدد.
 class HomeCubit extends Cubit<HomeState> {
-  HomeCubit(this._repository) : super(const HomeState());
+  HomeCubit(this._repository) : super(const HomeState()) {
+    // الحظر وإلغاؤه يغيّران المقترحين، فنعيد التحميل.
+    _changes = _repository.changes.listen((_) => load());
+  }
 
   final MatchingRepository _repository;
+  late final StreamSubscription<void> _changes;
+
+  @override
+  Future<void> close() {
+    _changes.cancel();
+    return super.close();
+  }
 
   Future<void> load() async {
     emit(

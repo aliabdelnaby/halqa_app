@@ -43,4 +43,14 @@ abstract final class AppSizes {
 
   /// مربع أيقونة بطاقات المجالات والمهارات (الاكتشاف).
   static const double featureIconBox = 40;
+
+  // دائرة نسبة التطابق وسُمك حلقتها.
+  static const double matchScoreRing = 56;
+  static const double matchScoreStroke = 5;
+
+  // مربع أيقونة رسائل الحالة (لا توجد تطابقات، أضف مهاراتك، الخطأ).
+  static const double messageIconBox = 64;
+
+  // ارتفاع شريط نسبة العامل في «كيف نحسب؟».
+  static const double progressBar = 8;
 }

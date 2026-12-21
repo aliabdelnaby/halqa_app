@@ -9,6 +9,7 @@ class StudentPublicProfileModel extends Equatable {
   const StudentPublicProfileModel({
     required this.id,
     required this.displayName,
+    required this.username,
     required this.stage,
     required this.grade,
     required this.bio,
@@ -26,6 +27,7 @@ class StudentPublicProfileModel extends Equatable {
     return StudentPublicProfileModel(
       id: map['id'] as String,
       displayName: map['display_name'] as String,
+      username: map['username'] as String,
       stage: EducationStage.values.byName(map['stage'] as String),
       grade: map['grade'] as int,
       bio: map['bio'] as String,
@@ -38,6 +40,9 @@ class StudentPublicProfileModel extends Equatable {
 
   final String id;
   final String displayName;
+
+  /// اسم المستخدم (لتأكيد الحظر ورسالته).
+  final String username;
   final EducationStage stage;
   final int grade;
 
@@ -60,6 +65,7 @@ class StudentPublicProfileModel extends Equatable {
   Map<String, dynamic> toMap() => {
     'id': id,
     'display_name': displayName,
+    'username': username,
     'stage': stage.name,
     'grade': grade,
     'bio': bio,
@@ -73,6 +79,7 @@ class StudentPublicProfileModel extends Equatable {
   List<Object> get props => [
     id,
     displayName,
+    username,
     stage,
     grade,
     bio,

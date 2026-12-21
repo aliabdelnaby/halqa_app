@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/theme/app_extra_colors.dart';
 import '../../core/theme/app_radius.dart';
+import '../../core/theme/app_sizes.dart';
 import '../../core/theme/app_spacing.dart';
 
 /// ألوان الوسم في التصميم.
@@ -9,10 +10,18 @@ enum AppChipTone { teal, purple, success, warning, error, outline }
 
 /// وسم صغير على شكل كبسولة (حالة، مهارة، عدد).
 class AppStatusChip extends StatelessWidget {
-  const AppStatusChip({super.key, required this.label, required this.tone});
+  const AppStatusChip({
+    super.key,
+    required this.label,
+    required this.tone,
+    this.icon,
+  });
 
   final String label;
   final AppChipTone tone;
+
+  /// أيقونة صغيرة اختيارية قبل النص (مثل درع التوافق).
+  final IconData? icon;
 
   @override
   Widget build(BuildContext context) {
@@ -39,12 +48,22 @@ class AppStatusChip extends StatelessWidget {
             ? Border.all(color: colors.surfaceContainerHigh)
             : null,
       ),
-      child: Text(
-        label,
-        maxLines: 2,
-        overflow: TextOverflow.ellipsis,
-        style: Theme.of(context).textTheme.labelLarge
-            ?.copyWith(color: foreground),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        spacing: AppSpacing.xs,
+        children: [
+          if (icon != null)
+            Icon(icon, size: AppSizes.iconSm, color: foreground),
+          Flexible(
+            child: Text(
+              label,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: Theme.of(context).textTheme.labelLarge
+                  ?.copyWith(color: foreground),
+            ),
+          ),
+        ],
       ),
     );
   }
