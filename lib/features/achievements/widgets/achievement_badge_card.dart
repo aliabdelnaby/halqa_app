@@ -74,7 +74,7 @@ class AchievementBadgeCard extends StatelessWidget {
               style: text.titleMedium?.copyWith(color: colors.onSurface),
             ),
             Text(
-              kind.body(l10n, gender),
+              kind.body(l10n, gender, target: badge.target),
               style: text.bodySmall?.copyWith(color: colors.onSurfaceVariant),
             ),
             if (!earned && badge.progress != null && badge.target != null)
