@@ -2695,4 +2695,223 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get monthlyGoalFailed => 'تعذّر حفظ الهدف، حاول مرة أخرى.';
+
+  @override
+  String get notificationsTitle => 'الإشعارات';
+
+  @override
+  String get notificationsMarkAllRead => 'قراءة الكل';
+
+  @override
+  String get notificationsAllRead => 'تمت القراءة';
+
+  @override
+  String get notificationsSettingsTooltip => 'إعدادات الإشعارات';
+
+  @override
+  String get notificationsToday => 'اليوم';
+
+  @override
+  String get notificationsThisWeek => 'هذا الأسبوع';
+
+  @override
+  String get notificationsOlder => 'أقدم';
+
+  @override
+  String get notificationsLoadFailed => 'تعذّر تحميل الإشعارات';
+
+  @override
+  String get notificationsEmptyTitle => 'لا توجد إشعارات بعد';
+
+  @override
+  String get notificationsEmptyBody =>
+      'سنُعلمك عند وصول طلبات أو تطابقات جديدة.';
+
+  @override
+  String get notificationsUnread => 'غير مقروء';
+
+  @override
+  String get notificationsMarkFailed => 'تعذّر تحديث الإشعارات، حاول مرة أخرى.';
+
+  @override
+  String get notificationFullMatchTitle => 'تطابق كامل جديد';
+
+  @override
+  String notificationFullMatchBody(int score, String username) {
+    return 'ظهر تطابق كامل جديد بنسبة $score% مع $username.';
+  }
+
+  @override
+  String get notificationNewRequestTitle => 'طلب تبادل جديد';
+
+  @override
+  String notificationNewRequestBody(
+    String gender,
+    String username,
+    String teach,
+    String learn,
+  ) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'أرسلت لكِ $username طلب تبادل: $teach مقابل $learn.',
+      'other': 'أرسل لك $username طلب تبادل: $teach مقابل $learn.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get notificationSessionReminderTitle => 'تذكير بالجلسة';
+
+  @override
+  String notificationSessionReminderBody(
+    String gender,
+    String username,
+    String time,
+  ) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'جلستكِ مع $username اليوم الساعة $time.',
+      'other': 'جلستك مع $username اليوم الساعة $time.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get notificationRequestAcceptedTitle => 'تم قبول طلبك';
+
+  @override
+  String notificationRequestAcceptedBody(
+    String gender,
+    String username,
+    String day,
+    String time,
+  ) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'قَبِلت $username طلبكِ. الجلسة يوم $day $time.',
+      'other': 'قَبِل $username طلبك. الجلسة يوم $day $time.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get notificationRatingTitle => 'تقييم مطلوب';
+
+  @override
+  String notificationRatingBody(String gender, String username) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'قيّمي جلستكِ مع $username لتحصلي على نقاطكِ.',
+      'other': 'قيّم جلستك مع $username لتحصل على نقاطك.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get notificationPointsTitle => 'نقاط جديدة';
+
+  @override
+  String notificationPointsBody(String gender, int points) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'حصلتِ على +$points نقطة',
+      'other': 'حصلت على +$points نقطة',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get notificationRequestRejectedTitle => 'تم رفض طلبك';
+
+  @override
+  String notificationRequestRejectedBody(String gender, String username) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'رفضت $username طلبكِ. اضغطي لمعرفة السبب.',
+      'other': 'رفض $username طلبك. اضغط لمعرفة السبب.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get notificationSkillApprovedTitle => 'مراجعة مهارة';
+
+  @override
+  String notificationSkillApprovedBody(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'تمت الموافقة على مهارتكِ الجديدة',
+      'other': 'تمت الموافقة على مهارتك الجديدة',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get notificationReportTitle => 'تحديث على بلاغ';
+
+  @override
+  String notificationReportBody(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'تم استلام بلاغكِ وهو قيد المراجعة.',
+      'other': 'تم استلام بلاغك وهو قيد المراجعة.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get notificationJustNow => 'الآن';
+
+  @override
+  String notificationMinutesAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'منذ $count دقيقة',
+      many: 'منذ $count دقيقة',
+      few: 'منذ $count دقائق',
+      two: 'منذ دقيقتين',
+      one: 'منذ دقيقة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String notificationHoursAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'منذ $count ساعة',
+      many: 'منذ $count ساعة',
+      few: 'منذ $count ساعات',
+      two: 'منذ ساعتين',
+      one: 'منذ ساعة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String notificationYesterdayAt(String time) {
+    return 'أمس • $time';
+  }
+
+  @override
+  String notificationDaysAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'قبل $count يوم',
+      many: 'قبل $count يوماً',
+      few: 'قبل $count أيام',
+      two: 'قبل يومين',
+      one: 'قبل يوم',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String notificationWeeksAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'قبل $count أسبوع',
+      many: 'قبل $count أسبوعاً',
+      few: 'قبل $count أسابيع',
+      two: 'قبل أسبوعين',
+      one: 'قبل أسبوع',
+    );
+    return '$_temp0';
+  }
 }

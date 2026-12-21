@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:halqa_app/features/achievements/data/mock_achievements_repository.dart';
+import 'package:halqa_app/features/notifications/data/mock_notifications_repository.dart';
 import 'package:halqa_app/features/moderation/data/mock_moderation_repository.dart';
 import 'package:halqa_app/features/moderation/data/mock_moderation_store.dart';
 import 'package:halqa_app/app/app.dart';
@@ -71,6 +72,9 @@ void main() {
         sessionsRepository: MockSessionsRepository(
           delay: Duration.zero,
           store: store,
+        ),
+        notificationsRepository: MockNotificationsRepository(
+          delay: Duration.zero,
         ),
         achievementsRepository: MockAchievementsRepository(
           delay: Duration.zero,
@@ -230,6 +234,25 @@ void main() {
     expect(find.text('+100'), findsNWidgets(4));
     await _tap(tester, find.byType(AppBackButton));
     expect(find.text('إنجازاتي والتقدم'), findsOneWidget);
+
+    // الجرس يفتح الإشعارات فوق الشريط: «قراءة الكل» ثم إشعار النقاط.
+    await _tap(tester, find.byTooltip('الإشعارات'));
+    expect(find.text('تطابق كامل جديد'), findsOneWidget);
+    expect(find.byType(AppBottomNavBar), findsNothing);
+    await _tap(tester, find.text('قراءة الكل'));
+    expect(find.text('تمت القراءة'), findsOneWidget);
+    await _tap(tester, find.text('نقاط جديدة'));
+    expect(find.text('+100'), findsNWidgets(4));
+    await _tap(tester, find.byType(AppBackButton));
+    expect(find.text('إنجازاتي والتقدم'), findsOneWidget);
+
+    // القراءة محفوظة، وإشعار الرفض يفتح الطلبات على «المرسلة».
+    await _tap(tester, find.byTooltip('الإشعارات'));
+    expect(find.text('تمت القراءة'), findsOneWidget);
+    await _tap(tester, find.text('تم رفض طلبك'));
+    expect(find.text('طلبات التبادل'), findsOneWidget);
+    expect(find.text('بانتظار الرد'), findsOneWidget);
+    await _tap(tester, find.byType(AppBackButton));
 
     // حسابي ← الإعدادات.
     await _tap(tester, find.text('حسابي'));

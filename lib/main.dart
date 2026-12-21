@@ -18,6 +18,7 @@ import 'features/skills/data/mock_skills_catalog_repository.dart';
 import 'features/sessions/data/mock_sessions_repository.dart';
 import 'features/requests/data/mock_exchange_store.dart';
 import 'features/settings/data/local_settings_repository.dart';
+import 'features/notifications/data/mock_notifications_repository.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -54,6 +55,7 @@ Future<void> main() async {
       mySkillsRepository: MockMySkillsRepository(store: skillsStore),
       moderationRepository: MockModerationRepository(store: moderationStore),
       achievementsRepository: MockAchievementsRepository(),
+      notificationsRepository: MockNotificationsRepository(),
       child: const MyApp(),
     ),
   );

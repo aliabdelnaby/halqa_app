@@ -3940,6 +3940,236 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'تعذّر حفظ الهدف، حاول مرة أخرى.'**
   String get monthlyGoalFailed;
+
+  /// عنوان صفحة الإشعارات
+  ///
+  /// In ar, this message translates to:
+  /// **'الإشعارات'**
+  String get notificationsTitle;
+
+  /// No description provided for @notificationsMarkAllRead.
+  ///
+  /// In ar, this message translates to:
+  /// **'قراءة الكل'**
+  String get notificationsMarkAllRead;
+
+  /// No description provided for @notificationsAllRead.
+  ///
+  /// In ar, this message translates to:
+  /// **'تمت القراءة'**
+  String get notificationsAllRead;
+
+  /// No description provided for @notificationsSettingsTooltip.
+  ///
+  /// In ar, this message translates to:
+  /// **'إعدادات الإشعارات'**
+  String get notificationsSettingsTooltip;
+
+  /// No description provided for @notificationsToday.
+  ///
+  /// In ar, this message translates to:
+  /// **'اليوم'**
+  String get notificationsToday;
+
+  /// No description provided for @notificationsThisWeek.
+  ///
+  /// In ar, this message translates to:
+  /// **'هذا الأسبوع'**
+  String get notificationsThisWeek;
+
+  /// No description provided for @notificationsOlder.
+  ///
+  /// In ar, this message translates to:
+  /// **'أقدم'**
+  String get notificationsOlder;
+
+  /// No description provided for @notificationsLoadFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر تحميل الإشعارات'**
+  String get notificationsLoadFailed;
+
+  /// No description provided for @notificationsEmptyTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد إشعارات بعد'**
+  String get notificationsEmptyTitle;
+
+  /// No description provided for @notificationsEmptyBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'سنُعلمك عند وصول طلبات أو تطابقات جديدة.'**
+  String get notificationsEmptyBody;
+
+  /// No description provided for @notificationsUnread.
+  ///
+  /// In ar, this message translates to:
+  /// **'غير مقروء'**
+  String get notificationsUnread;
+
+  /// No description provided for @notificationsMarkFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر تحديث الإشعارات، حاول مرة أخرى.'**
+  String get notificationsMarkFailed;
+
+  /// No description provided for @notificationFullMatchTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تطابق كامل جديد'**
+  String get notificationFullMatchTitle;
+
+  /// No description provided for @notificationFullMatchBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'ظهر تطابق كامل جديد بنسبة {score}% مع {username}.'**
+  String notificationFullMatchBody(int score, String username);
+
+  /// No description provided for @notificationNewRequestTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'طلب تبادل جديد'**
+  String get notificationNewRequestTitle;
+
+  /// No description provided for @notificationNewRequestBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{أرسلت لكِ {username} طلب تبادل: {teach} مقابل {learn}.} other{أرسل لك {username} طلب تبادل: {teach} مقابل {learn}.}}'**
+  String notificationNewRequestBody(
+    String gender,
+    String username,
+    String teach,
+    String learn,
+  );
+
+  /// No description provided for @notificationSessionReminderTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تذكير بالجلسة'**
+  String get notificationSessionReminderTitle;
+
+  /// No description provided for @notificationSessionReminderBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{جلستكِ مع {username} اليوم الساعة {time}.} other{جلستك مع {username} اليوم الساعة {time}.}}'**
+  String notificationSessionReminderBody(
+    String gender,
+    String username,
+    String time,
+  );
+
+  /// No description provided for @notificationRequestAcceptedTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم قبول طلبك'**
+  String get notificationRequestAcceptedTitle;
+
+  /// No description provided for @notificationRequestAcceptedBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{قَبِلت {username} طلبكِ. الجلسة يوم {day} {time}.} other{قَبِل {username} طلبك. الجلسة يوم {day} {time}.}}'**
+  String notificationRequestAcceptedBody(
+    String gender,
+    String username,
+    String day,
+    String time,
+  );
+
+  /// No description provided for @notificationRatingTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تقييم مطلوب'**
+  String get notificationRatingTitle;
+
+  /// No description provided for @notificationRatingBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{قيّمي جلستكِ مع {username} لتحصلي على نقاطكِ.} other{قيّم جلستك مع {username} لتحصل على نقاطك.}}'**
+  String notificationRatingBody(String gender, String username);
+
+  /// No description provided for @notificationPointsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'نقاط جديدة'**
+  String get notificationPointsTitle;
+
+  /// No description provided for @notificationPointsBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{حصلتِ على +{points} نقطة} other{حصلت على +{points} نقطة}}'**
+  String notificationPointsBody(String gender, int points);
+
+  /// No description provided for @notificationRequestRejectedTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم رفض طلبك'**
+  String get notificationRequestRejectedTitle;
+
+  /// No description provided for @notificationRequestRejectedBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{رفضت {username} طلبكِ. اضغطي لمعرفة السبب.} other{رفض {username} طلبك. اضغط لمعرفة السبب.}}'**
+  String notificationRequestRejectedBody(String gender, String username);
+
+  /// No description provided for @notificationSkillApprovedTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'مراجعة مهارة'**
+  String get notificationSkillApprovedTitle;
+
+  /// No description provided for @notificationSkillApprovedBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{تمت الموافقة على مهارتكِ الجديدة} other{تمت الموافقة على مهارتك الجديدة}}'**
+  String notificationSkillApprovedBody(String gender);
+
+  /// No description provided for @notificationReportTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحديث على بلاغ'**
+  String get notificationReportTitle;
+
+  /// No description provided for @notificationReportBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{تم استلام بلاغكِ وهو قيد المراجعة.} other{تم استلام بلاغك وهو قيد المراجعة.}}'**
+  String notificationReportBody(String gender);
+
+  /// No description provided for @notificationJustNow.
+  ///
+  /// In ar, this message translates to:
+  /// **'الآن'**
+  String get notificationJustNow;
+
+  /// No description provided for @notificationMinutesAgo.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =1{منذ دقيقة} =2{منذ دقيقتين} few{منذ {count} دقائق} many{منذ {count} دقيقة} other{منذ {count} دقيقة}}'**
+  String notificationMinutesAgo(int count);
+
+  /// No description provided for @notificationHoursAgo.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =1{منذ ساعة} =2{منذ ساعتين} few{منذ {count} ساعات} many{منذ {count} ساعة} other{منذ {count} ساعة}}'**
+  String notificationHoursAgo(int count);
+
+  /// No description provided for @notificationYesterdayAt.
+  ///
+  /// In ar, this message translates to:
+  /// **'أمس • {time}'**
+  String notificationYesterdayAt(String time);
+
+  /// No description provided for @notificationDaysAgo.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =1{قبل يوم} =2{قبل يومين} few{قبل {count} أيام} many{قبل {count} يوماً} other{قبل {count} يوم}}'**
+  String notificationDaysAgo(int count);
+
+  /// No description provided for @notificationWeeksAgo.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =1{قبل أسبوع} =2{قبل أسبوعين} few{قبل {count} أسابيع} many{قبل {count} أسبوعاً} other{قبل {count} أسبوع}}'**
+  String notificationWeeksAgo(int count);
 }
 
 class _AppLocalizationsDelegate

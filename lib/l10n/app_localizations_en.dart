@@ -2629,4 +2629,180 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get monthlyGoalFailed => 'Couldn\'t save the goal, please try again.';
+
+  @override
+  String get notificationsTitle => 'Notifications';
+
+  @override
+  String get notificationsMarkAllRead => 'Mark all read';
+
+  @override
+  String get notificationsAllRead => 'All read';
+
+  @override
+  String get notificationsSettingsTooltip => 'Notification settings';
+
+  @override
+  String get notificationsToday => 'Today';
+
+  @override
+  String get notificationsThisWeek => 'This week';
+
+  @override
+  String get notificationsOlder => 'Older';
+
+  @override
+  String get notificationsLoadFailed => 'Couldn\'t load notifications';
+
+  @override
+  String get notificationsEmptyTitle => 'No notifications yet';
+
+  @override
+  String get notificationsEmptyBody =>
+      'We\'ll let you know when new requests or matches arrive.';
+
+  @override
+  String get notificationsUnread => 'Unread';
+
+  @override
+  String get notificationsMarkFailed =>
+      'Couldn\'t update notifications. Please try again.';
+
+  @override
+  String get notificationFullMatchTitle => 'New full match';
+
+  @override
+  String notificationFullMatchBody(int score, String username) {
+    return 'A new $score% full match with $username.';
+  }
+
+  @override
+  String get notificationNewRequestTitle => 'New exchange request';
+
+  @override
+  String notificationNewRequestBody(
+    String gender,
+    String username,
+    String teach,
+    String learn,
+  ) {
+    return '$username sent you an exchange request: $teach for $learn.';
+  }
+
+  @override
+  String get notificationSessionReminderTitle => 'Session reminder';
+
+  @override
+  String notificationSessionReminderBody(
+    String gender,
+    String username,
+    String time,
+  ) {
+    return 'Your session with $username is today at $time.';
+  }
+
+  @override
+  String get notificationRequestAcceptedTitle => 'Your request was accepted';
+
+  @override
+  String notificationRequestAcceptedBody(
+    String gender,
+    String username,
+    String day,
+    String time,
+  ) {
+    return '$username accepted your request. The session is on $day at $time.';
+  }
+
+  @override
+  String get notificationRatingTitle => 'Rating required';
+
+  @override
+  String notificationRatingBody(String gender, String username) {
+    return 'Rate your session with $username to get your points.';
+  }
+
+  @override
+  String get notificationPointsTitle => 'New points';
+
+  @override
+  String notificationPointsBody(String gender, int points) {
+    return 'You earned +$points points';
+  }
+
+  @override
+  String get notificationRequestRejectedTitle => 'Your request was declined';
+
+  @override
+  String notificationRequestRejectedBody(String gender, String username) {
+    return '$username declined your request. Tap to see the reason.';
+  }
+
+  @override
+  String get notificationSkillApprovedTitle => 'Skill review';
+
+  @override
+  String notificationSkillApprovedBody(String gender) {
+    return 'Your new skill was approved';
+  }
+
+  @override
+  String get notificationReportTitle => 'Report update';
+
+  @override
+  String notificationReportBody(String gender) {
+    return 'Your report was received and is under review.';
+  }
+
+  @override
+  String get notificationJustNow => 'Just now';
+
+  @override
+  String notificationMinutesAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count minutes ago',
+      one: '1 minute ago',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String notificationHoursAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count hours ago',
+      one: '1 hour ago',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String notificationYesterdayAt(String time) {
+    return 'Yesterday • $time';
+  }
+
+  @override
+  String notificationDaysAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days ago',
+      one: '1 day ago',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String notificationWeeksAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count weeks ago',
+      one: '1 week ago',
+    );
+    return '$_temp0';
+  }
 }

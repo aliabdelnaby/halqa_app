@@ -15,6 +15,7 @@ import '../../../core/utils/load_status.dart';
 import '../viewmodel/account_cubit.dart';
 import '../widgets/account_menu.dart';
 import '../widgets/account_profile_card.dart';
+import '../../notifications/view/open_notifications.dart';
 
 /// حسابي: بطاقة الطالب وإحصائياته، وروابط الملف والطلبات والإعدادات.
 class AccountScreen extends StatelessWidget {
@@ -37,7 +38,7 @@ class AccountScreen extends StatelessWidget {
                 icon: Icons.notifications,
                 tooltip: l10n.notificationsTooltip,
                 showBadge: true,
-                onPressed: () => _comingSoon(context),
+                onPressed: context.openNotifications,
               ),
             ],
           ),

@@ -13,6 +13,7 @@ import '../data/achievements_repository.dart';
 import '../viewmodel/achievements_cubit.dart';
 import '../widgets/achievements_content.dart';
 import '../widgets/monthly_goal_sheet.dart';
+import '../../notifications/view/open_notifications.dart';
 
 /// تبويب إنجازاتي: النقاط والتقييم والأرقام، والهدف الشهري، والمهارات،
 /// والأوسمة، وسجل التبادلات المكتملة.
@@ -73,8 +74,7 @@ class _AchievementsView extends StatelessWidget {
                 onPressed: () => context.push(AppRoutes.accountSessions),
               ),
             ],
-            // TODO(notifications): صفحة الإشعارات لم تُبنَ.
-            onNotifications: () => showAppSnackBar(context, l10n.comingSoon),
+            onNotifications: context.openNotifications,
             onAccount: () => context.go(AppRoutes.account),
           ),
           Expanded(

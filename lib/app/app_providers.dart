@@ -5,6 +5,7 @@ import '../features/achievements/data/achievements_repository.dart';
 import '../features/auth/data/auth_repository.dart';
 import '../features/matching/data/matching_repository.dart';
 import '../features/moderation/data/moderation_repository.dart';
+import '../features/notifications/data/notifications_repository.dart';
 import '../features/onboarding/data/onboarding_repository.dart';
 import '../features/profile/data/profile_repository.dart';
 import '../features/requests/data/exchange_requests_repository.dart';
@@ -31,6 +32,7 @@ class AppProviders extends StatelessWidget {
     required this.mySkillsRepository,
     required this.moderationRepository,
     required this.achievementsRepository,
+    required this.notificationsRepository,
     required this.child,
   });
 
@@ -46,6 +48,7 @@ class AppProviders extends StatelessWidget {
   final MySkillsRepository mySkillsRepository;
   final ModerationRepository moderationRepository;
   final AchievementsRepository achievementsRepository;
+  final NotificationsRepository notificationsRepository;
   final Widget child;
 
   @override
@@ -75,6 +78,9 @@ class AppProviders extends StatelessWidget {
         ),
         RepositoryProvider<AchievementsRepository>.value(
           value: achievementsRepository,
+        ),
+        RepositoryProvider<NotificationsRepository>.value(
+          value: notificationsRepository,
         ),
       ],
       child: BlocProvider(

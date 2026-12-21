@@ -6,7 +6,6 @@ import '../../../app/app_routes.dart';
 import '../../../core/utils/l10n_extension.dart';
 import '../../../core/utils/load_status.dart';
 import '../../../shared/widgets/app_icon_circle_button.dart';
-import '../../../shared/widgets/app_snack_bar.dart';
 import '../../auth/model/registration_model.dart';
 import '../../home/widgets/home_top_bar.dart';
 import '../../profile/viewmodel/account_cubit.dart';
@@ -17,6 +16,7 @@ import '../viewmodel/matches_cubit.dart';
 import '../widgets/match_filter_sheet.dart';
 import '../widgets/match_how_sheet.dart';
 import '../widgets/matches_content.dart';
+import '../../notifications/view/open_notifications.dart';
 
 /// تبويب التطابقات: «التطابقات الذكية» مرتبة بالنسبة، مع التصفية والشرح.
 class MatchesScreen extends StatelessWidget {
@@ -77,8 +77,7 @@ class _MatchesView extends StatelessWidget {
                     onPressed: () => _openFilter(context, gender),
                   ),
               ],
-              // TODO(notifications): صفحة الإشعارات لم تُبنَ.
-              onNotifications: () => showAppSnackBar(context, l10n.comingSoon),
+              onNotifications: context.openNotifications,
               onAccount: () => context.go(AppRoutes.account),
             ),
             Expanded(

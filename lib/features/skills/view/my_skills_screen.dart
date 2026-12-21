@@ -16,6 +16,7 @@ import '../model/my_skill_model.dart';
 import '../viewmodel/my_skills_cubit.dart';
 import '../viewmodel/skill_form_state.dart';
 import '../widgets/my_skills_content.dart';
+import '../../notifications/view/open_notifications.dart';
 
 /// تبويب مهاراتي: ما أستطيع تعليمه وما أريد تعلمه، والإضافة والتعديل.
 class MySkillsScreen extends StatelessWidget {
@@ -64,9 +65,7 @@ class _MySkillsView extends StatelessWidget {
       body: Column(
         children: [
           HomeTopBar(
-            // TODO(notifications): صفحة الإشعارات لم تُبنَ.
-            onNotifications: () =>
-                showAppSnackBar(context, context.l10n.comingSoon),
+            onNotifications: context.openNotifications,
             onAccount: () => context.go(AppRoutes.account),
           ),
           Expanded(

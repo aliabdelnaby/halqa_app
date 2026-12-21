@@ -21,13 +21,20 @@ import '../widgets/reject_request_sheet.dart';
 
 /// طلبات التبادل الواردة والمرسلة (من حسابي).
 class ExchangeRequestsScreen extends StatelessWidget {
-  const ExchangeRequestsScreen({super.key});
+  const ExchangeRequestsScreen({
+    super.key,
+    this.initialTab = RequestsTab.incoming,
+  });
+
+  /// «المرسلة» عند الفتح من إشعار رفض طلب.
+  final RequestsTab initialTab;
 
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (context) =>
           ExchangeRequestsCubit(context.read<ExchangeRequestsRepository>())
+            ..selectTab(initialTab)
             ..load(),
       child: const _ExchangeRequestsView(),
     );

@@ -53,4 +53,10 @@ abstract final class AppSizes {
 
   // ارتفاع شريط نسبة العامل في «كيف نحسب؟».
   static const double progressBar = 8;
+
+  // كبسولة هيكلية في الرأس أثناء التحميل (مكان «قراءة الكل»).
+  static const double headerSkeletonPill = 80;
+
+  // أيقونة الحالة الفارغة داخل دائرتها الكبيرة (لا توجد إشعارات).
+  static const double emptyStateIcon = 40;
 }

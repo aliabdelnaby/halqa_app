@@ -63,7 +63,14 @@ abstract final class AppRoutes {
 
   /// طلبات التبادل الواردة والمرسلة، وجلساتي (داخل فرع حسابي).
   static const String accountRequests = '/account/requests';
+
+  /// طلبات التبادل، ومع [sent] تُفتح على «المرسلة».
+  static String exchangeRequests({bool sent = false}) =>
+      '$accountRequests${sent ? '?tab=sent' : ''}';
   static const String accountSessions = '/account/sessions';
+
+  /// الإشعارات فوق شريط التنقل، تُفتح من جرس أي تبويب.
+  static const String notifications = '/notifications';
 
   /// صفحة وثيقة قانونية، والجزء الأخير اسم الوثيقة (terms، privacy...).
   static const String legalDocumentPattern = '/legal/:document';
