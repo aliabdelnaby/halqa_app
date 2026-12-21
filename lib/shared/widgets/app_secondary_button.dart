@@ -10,6 +10,9 @@ enum AppSecondaryTone {
 
   /// تركوازي فاتح بحدود تركوازية (مثل «إنشاء حساب» في بوابة الدخول).
   teal,
+
+  /// بنفسجي فاتح بنص أساسي (مثل «إرسال طلب آخر» في الدعم).
+  purple,
 }
 
 /// الزر الثانوي: بعرض كامل ونص داكن، وأيقونة اختيارية بعد النص.
@@ -33,16 +36,29 @@ class AppSecondaryButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
-    final isTeal = tone == AppSecondaryTone.teal;
-    final style = OutlinedButton.styleFrom(
-      backgroundColor: isTeal
-          ? context.extraColors.turquoiseSoft
-          : colors.surfaceContainerLowest,
-      foregroundColor: colors.onSurface,
-      iconSize: AppSizes.iconSm,
-      side: BorderSide(
-        color: isTeal ? colors.secondary : colors.surfaceContainerHigh,
+    final extra = context.extraColors;
+    final (background, foreground, border) = switch (tone) {
+      AppSecondaryTone.neutral => (
+        colors.surfaceContainerLowest,
+        colors.onSurface,
+        colors.surfaceContainerHigh,
       ),
+      AppSecondaryTone.teal => (
+        extra.turquoiseSoft,
+        colors.onSurface,
+        colors.secondary,
+      ),
+      AppSecondaryTone.purple => (
+        extra.purpleSoft,
+        colors.primary,
+        colors.surfaceContainerHighest,
+      ),
+    };
+    final style = OutlinedButton.styleFrom(
+      backgroundColor: background,
+      foregroundColor: foreground,
+      iconSize: AppSizes.iconSm,
+      side: BorderSide(color: border),
     );
     final text = Text(label, textAlign: TextAlign.center);
     return SizedBox(

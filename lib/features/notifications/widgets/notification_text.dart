@@ -68,26 +68,8 @@ extension NotificationText on NotificationModel {
   }
 
   /// «منذ 10 دقائق»، «أمس • 4:15 م»، «قبل 3 أيام»، «قبل أسبوعين».
-  String timeAgo(BuildContext context, DateTime now) {
-    final l10n = context.l10n;
-    final today = DateTime(now.year, now.month, now.day);
-    final day = DateTime(createdAt.year, createdAt.month, createdAt.day);
-    // فرق الأيام بالتقويم (بالساعات بعد التقريب حتى لا يربكه التوقيت الصيفي).
-    final days = (today.difference(day).inHours / 24).round();
-    final elapsed = now.difference(createdAt);
-    if (days <= 0) {
-      if (elapsed.inMinutes < 1) return l10n.notificationJustNow;
-      if (elapsed.inHours < 1) {
-        return l10n.notificationMinutesAgo(elapsed.inMinutes);
-      }
-      return l10n.notificationHoursAgo(elapsed.inHours);
-    }
-    if (days == 1) {
-      return l10n.notificationYesterdayAt(context.timeOfDay(createdAt));
-    }
-    if (days < 7) return l10n.notificationDaysAgo(days);
-    return l10n.notificationWeeksAgo(days ~/ 7);
-  }
+  String timeAgo(BuildContext context, DateTime now) =>
+      context.timeAgo(createdAt, now);
 
   IconData get icon => switch (type) {
     NotificationType.fullMatch => Icons.groups,

@@ -7,6 +7,7 @@ import '../../../core/utils/l10n_extension.dart';
 import '../../../shared/widgets/app_scroll_page.dart';
 import '../../../shared/widgets/app_snack_bar.dart';
 import '../../auth/model/legal_document.dart';
+import '../../moderation/view/open_help.dart';
 import '../../profile/model/student_account_model.dart';
 import '../viewmodel/account_settings_cubit.dart';
 import 'account_data_card.dart';
@@ -33,7 +34,7 @@ class AccountSettingsContent extends StatelessWidget {
     final state = context.watch<AccountSettingsCubit>().state;
     final prefs = state.preferences;
     // TODO(settings): تعديل الملف، وتغيير وسيلة التواصل، والتفضيلات
-    // التعليمية، ومركز المساعدة.
+    // التعليمية.
     return AppScrollPage(
       children: [
         SettingsProfileCard(
@@ -64,7 +65,7 @@ class AccountSettingsContent extends StatelessWidget {
           onDocuments: () => showLegalDocumentsSheet(context),
           onTerms: () =>
               context.push(AppRoutes.legalDocument(LegalDocument.terms)),
-          onHelp: () => _comingSoon(context),
+          onHelp: context.openHelp,
         ),
         SignOutButton(isLoading: state.isSigningOut, onPressed: cubit.signOut),
       ],

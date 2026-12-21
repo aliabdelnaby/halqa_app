@@ -8,9 +8,9 @@ import '../../../core/utils/load_status.dart';
 import '../../../shared/widgets/app_error_view.dart';
 import '../../../shared/widgets/app_icon_circle_button.dart';
 import '../../../shared/widgets/app_loading_view.dart';
-import '../../../shared/widgets/app_snack_bar.dart';
 import '../../../shared/widgets/app_top_bar.dart';
 import '../../auth/data/auth_repository.dart';
+import '../../moderation/view/open_help.dart';
 import '../../profile/viewmodel/account_cubit.dart';
 import '../data/account_preferences_repository.dart';
 import '../viewmodel/account_settings_cubit.dart';
@@ -66,7 +66,7 @@ class _AccountSettingsView extends StatelessWidget {
                 icon: Icons.help_outline,
                 tooltip: l10n.settingsHelpTooltip,
                 iconColor: Theme.of(context).colorScheme.primary,
-                onPressed: () => showAppSnackBar(context, l10n.comingSoon),
+                onPressed: context.openHelp,
               ),
             ),
             Expanded(

@@ -6,6 +6,7 @@ import 'app/app_providers.dart';
 import 'features/achievements/data/mock_achievements_repository.dart';
 import 'features/auth/data/mock_auth_repository.dart';
 import 'features/matching/data/mock_matching_repository.dart';
+import 'features/moderation/data/mock_help_repository.dart';
 import 'features/moderation/data/mock_moderation_repository.dart';
 import 'features/moderation/data/mock_moderation_store.dart';
 import 'features/onboarding/data/local_onboarding_repository.dart';
@@ -56,6 +57,7 @@ Future<void> main() async {
       moderationRepository: MockModerationRepository(store: moderationStore),
       achievementsRepository: MockAchievementsRepository(),
       notificationsRepository: MockNotificationsRepository(),
+      helpRepository: MockHelpRepository(),
       child: const MyApp(),
     ),
   );

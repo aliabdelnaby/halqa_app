@@ -574,7 +574,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get legalDraftWord => 'مسودة';
 
   @override
-  String get legalLastUpdated => 'آخر تحديث: يحدد قبل الإطلاق الرسمي';
+  String get legalLastUpdated => 'آخر تحديث: يناير 2026';
 
   @override
   String get legalGuidanceCopy => 'نسخة استرشادية';
@@ -2914,4 +2914,288 @@ class AppLocalizationsAr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get helpTitle => 'المساعدة والأمان';
+
+  @override
+  String get helpSafetyBadge => 'أمانك أولاً';
+
+  @override
+  String get helpTabCenter => 'مركز المساعدة';
+
+  @override
+  String get helpTabSupport => 'الإبلاغ والدعم';
+
+  @override
+  String get helpTabCharter => 'الميثاق والسياسة';
+
+  @override
+  String get helpSearchHint => 'ابحث في الأسئلة...';
+
+  @override
+  String get helpFaqTitle => 'الأسئلة الشائعة في حلقة';
+
+  @override
+  String get helpFaqNoResults => 'لا توجد أسئلة مطابقة لبحثك';
+
+  @override
+  String get helpLoadFailed => 'تعذّر التحميل';
+
+  @override
+  String get helpFaqSessionLengthQ => 'كم مدة جلسة التبادل وما عدد المشاركين؟';
+
+  @override
+  String helpFaqSessionLengthA(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'مدة كل جلسة 60 دقيقة بالضبط، ويكون التبادل ثنائيًا بين طالبتين فقط عبر الإنترنت داخل منصة حلقة.',
+      'other': 'مدة كل جلسة 60 دقيقة بالضبط، ويكون التبادل ثنائيًا بين طالبين فقط عبر الإنترنت داخل منصة حلقة.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get helpFaqWhoStartsQ => 'من يبدأ الشرح في الجلسة؟';
+
+  @override
+  String helpFaqWhoStartsA(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'تبدأ مرسلة طلب التبادل بتعليم المهارة التي عرضتها، ثم تعلّمها زميلتها المهارة التي طلبت تعلّمها.',
+      'other': 'يبدأ مرسل طلب التبادل بتعليم المهارة التي عرضها، ثم يعلّمه زميله المهارة التي طلب تعلّمها.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get helpFaqCompletionQ => 'متى تحتسب الجلسة مكتملة وتظهر التقييمات؟';
+
+  @override
+  String helpFaqCompletionA(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'بعد انتهاء الجلسة تقيّم كل طالبة زميلتها، والتقييم إلزامي للطرفين. ولا تظهر التقييمات إلا بعد أن ترسلها الطالبتان معًا.',
+      'other': 'بعد انتهاء الجلسة يقيّم كل طالب زميله، والتقييم إلزامي للطرفين. ولا تظهر التقييمات إلا بعد أن يرسلها الطالبان معًا.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get helpFaqPublicProfileQ => 'ما الذي يراه الآخرون عني؟';
+
+  @override
+  String helpFaqPublicProfileA(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'ترى زميلاتكِ اسم المستخدم والنبذة ومهاراتكِ وتقييمكِ ونشاطكِ في المنصة. ولا يظهر أبدًا تاريخ ميلادكِ أو عمركِ أو جنسكِ أو رقم جوالكِ أو بريدكِ.',
+      'other': 'يرى زملاؤك اسم المستخدم والنبذة ومهاراتك وتقييمك ونشاطك في المنصة. ولا يظهر أبدًا تاريخ ميلادك أو عمرك أو جنسك أو رقم جوالك أو بريدك.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get helpFaqPersonalInfoQ =>
+      'ماذا أفعل إذا طلب مني أحد معلوماتي الشخصية؟';
+
+  @override
+  String helpFaqPersonalInfoA(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'لا تشاركي رقمكِ أو بريدكِ أو حساباتكِ أو عنوانكِ مع أي أحد. أبلغي عن الطالبة من قائمة ⋮ في ملفها أو من تبويب «الإبلاغ والدعم»، ويمكنكِ حظرها، وأخبري وليّ أمركِ.',
+      'other': 'لا تشارك رقمك أو بريدك أو حساباتك أو عنوانك مع أي أحد. أبلغ عن الطالب من قائمة ⋮ في ملفه أو من تبويب «الإبلاغ والدعم»، ويمكنك حظره، وأخبر وليّ أمرك.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String helpFaqHowToReportQ(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'كيف أبلغ عن طالبة أو محتوى؟',
+      'other': 'كيف أبلغ عن طالب أو محتوى؟',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String helpFaqHowToReportA(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'من قائمة ⋮ في ملف الطالبة أو في تفاصيل التطابق، أو بإرسال طلب من تبويب «الإبلاغ والدعم». يراجع فريق الإشراف البلاغ ويُعلمكِ بالنتيجة في الإشعارات.',
+      'other': 'من قائمة ⋮ في ملف الطالب أو في تفاصيل التطابق، أو بإرسال طلب من تبويب «الإبلاغ والدعم». يراجع فريق الإشراف البلاغ ويُعلمك بالنتيجة في الإشعارات.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String helpUrgentTitle(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'تحتاجين مساعدة عاجلة؟',
+      'other': 'تحتاج مساعدة عاجلة؟',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String helpUrgentBody(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'إذا شعرتِ بخطر أو بإيذاء، أخبري وليّ أمركِ أو شخصاً بالغاً تثقين به فوراً. «حلقة» ليست خدمة طوارئ.',
+      'other': 'إذا شعرت بخطر أو بإيذاء، أخبر وليّ أمرك أو شخصاً بالغاً تثق به فوراً. «حلقة» ليست خدمة طوارئ.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String helpCallHelpline(String gender, String number) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'اتصلي بخط مساندة الطفل $number',
+      'other': 'اتصل بخط مساندة الطفل $number',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get helpHelplineNote => 'مجاني وسري';
+
+  @override
+  String helpCallFailed(String gender, String number) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'تعذّر فتح الاتصال، اتصلي بالرقم $number من هاتفكِ.',
+      'other': 'تعذّر فتح الاتصال، اتصل بالرقم $number من هاتفك.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String helpSupportTitle(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'تواصلي مع فريق الدعم',
+      'other': 'تواصل مع فريق الدعم',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String helpSupportBody(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'تصل رسالتكِ مباشرة إلى فريق الدعم والإشراف في حلقة للمراجعة.',
+      'other': 'تصل رسالتك مباشرة إلى فريق الدعم والإشراف في حلقة للمراجعة.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get helpRequestType => 'نوع الطلب';
+
+  @override
+  String helpTypeReportStudent(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'إبلاغ عن طالبة',
+      'other': 'إبلاغ عن طالب',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get helpTypeReportContent => 'إبلاغ عن محتوى';
+
+  @override
+  String get helpTypeTechnical => 'مشكلة تقنية';
+
+  @override
+  String get helpTypeInquiry => 'استفسار';
+
+  @override
+  String get helpSubjectLabel => 'موضوع الاستفسار';
+
+  @override
+  String helpSubjectHint(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'اكتبي عنواناً مختصراً...',
+      'other': 'اكتب عنواناً مختصراً...',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get helpDetailsLabel => 'التفاصيل';
+
+  @override
+  String helpDetailsHint(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'اشرحي التفاصيل باختصار...',
+      'other': 'اشرح التفاصيل باختصار...',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String helpDetailsCounter(int count, int max) {
+    return '$count / $max';
+  }
+
+  @override
+  String helpPrivacyNote(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'لا تكتبي أرقام تواصل أو معلومات شخصية',
+      'other': 'لا تكتب أرقام تواصل أو معلومات شخصية',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get helpSend => 'إرسال';
+
+  @override
+  String helpSendNote(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'سنراجع طلبكِ ونُعلمكِ بالنتيجة في الإشعارات.',
+      'other': 'سنراجع طلبك ونُعلمك بالنتيجة في الإشعارات.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String helpSendFailed(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'تعذّر إرسال الطلب، حاولي مرة أخرى.',
+      'other': 'تعذّر إرسال الطلب، حاول مرة أخرى.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String helpSentTitle(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'تم إرسال طلبكِ، وسنُعلمكِ بالنتيجة.',
+      'other': 'تم إرسال طلبك، وسنُعلمك بالنتيجة.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String helpSentBody(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'وصل طلبكِ إلى فريق الدعم والإشراف في حلقة، ويمكنكِ متابعة حالته من قائمة بلاغاتكِ أدناه.',
+      'other': 'وصل طلبك إلى فريق الدعم والإشراف في حلقة، ويمكنك متابعة حالته من قائمة بلاغاتك أدناه.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get helpSendAnother => 'إرسال طلب آخر';
+
+  @override
+  String get helpMyReports => 'بلاغاتي';
+
+  @override
+  String get helpReportsEmpty => 'لا توجد بلاغات بعد';
+
+  @override
+  String get helpReportsLoadFailed => 'تعذّر تحميل البلاغات';
+
+  @override
+  String helpReportTitle(String type, String subject) {
+    return '$type — $subject';
+  }
+
+  @override
+  String get helpStatusInReview => 'قيد المراجعة';
+
+  @override
+  String get helpStatusResolved => 'تم الحل';
 }

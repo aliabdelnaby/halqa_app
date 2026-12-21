@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../features/achievements/data/achievements_repository.dart';
 import '../features/auth/data/auth_repository.dart';
 import '../features/matching/data/matching_repository.dart';
+import '../features/moderation/data/help_repository.dart';
 import '../features/moderation/data/moderation_repository.dart';
 import '../features/notifications/data/notifications_repository.dart';
 import '../features/onboarding/data/onboarding_repository.dart';
@@ -33,6 +34,7 @@ class AppProviders extends StatelessWidget {
     required this.moderationRepository,
     required this.achievementsRepository,
     required this.notificationsRepository,
+    required this.helpRepository,
     required this.child,
   });
 
@@ -49,6 +51,7 @@ class AppProviders extends StatelessWidget {
   final ModerationRepository moderationRepository;
   final AchievementsRepository achievementsRepository;
   final NotificationsRepository notificationsRepository;
+  final HelpRepository helpRepository;
   final Widget child;
 
   @override
@@ -82,6 +85,7 @@ class AppProviders extends StatelessWidget {
         RepositoryProvider<NotificationsRepository>.value(
           value: notificationsRepository,
         ),
+        RepositoryProvider<HelpRepository>.value(value: helpRepository),
       ],
       child: BlocProvider(
         create: (context) => SettingsCubit(context.read<SettingsRepository>()),

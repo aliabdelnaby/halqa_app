@@ -4,6 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:halqa_app/features/achievements/data/mock_achievements_repository.dart';
 import 'package:halqa_app/features/notifications/data/mock_notifications_repository.dart';
+import 'package:halqa_app/features/moderation/data/mock_help_repository.dart';
 import 'package:halqa_app/features/moderation/data/mock_moderation_repository.dart';
 import 'package:halqa_app/features/moderation/data/mock_moderation_store.dart';
 import 'package:halqa_app/app/app.dart';
@@ -47,6 +48,7 @@ Future<SharedPreferences> _startApp(
       notificationsRepository: MockNotificationsRepository(
         delay: Duration.zero,
       ),
+      helpRepository: MockHelpRepository(delay: Duration.zero),
       achievementsRepository: MockAchievementsRepository(delay: Duration.zero),
       moderationRepository: MockModerationRepository(
         store: MockModerationStore(),

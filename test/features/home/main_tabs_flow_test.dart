@@ -4,6 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:halqa_app/features/achievements/data/mock_achievements_repository.dart';
 import 'package:halqa_app/features/notifications/data/mock_notifications_repository.dart';
+import 'package:halqa_app/features/moderation/data/mock_help_repository.dart';
 import 'package:halqa_app/features/moderation/data/mock_moderation_repository.dart';
 import 'package:halqa_app/features/moderation/data/mock_moderation_store.dart';
 import 'package:halqa_app/app/app.dart';
@@ -76,6 +77,7 @@ void main() {
         notificationsRepository: MockNotificationsRepository(
           delay: Duration.zero,
         ),
+        helpRepository: MockHelpRepository(delay: Duration.zero),
         achievementsRepository: MockAchievementsRepository(
           delay: Duration.zero,
         ),
@@ -313,6 +315,28 @@ void main() {
       findsOneWidget,
     );
     await _tap(tester, find.byIcon(Icons.arrow_back));
+    expect(find.text('وسيلة التواصل الموثقة'), findsOneWidget);
+
+    // زر ؟ يفتح المساعدة والأمان فوق الشريط: السؤال الأول مفتوح، ثم إرسال
+    // طلب يظهر أول «بلاغاتي»، ثم وثيقة من «الميثاق والسياسة».
+    await _tap(tester, find.byTooltip('المساعدة'));
+    expect(find.text('المساعدة والأمان'), findsOneWidget);
+    expect(find.byType(AppBottomNavBar), findsNothing);
+    expect(find.textContaining('مدة كل جلسة 60 دقيقة'), findsOneWidget);
+    await _tap(tester, find.text('الإبلاغ والدعم'));
+    final fields = find.byType(EditableText);
+    await tester.enterText(fields.at(0), 'سؤال');
+    await tester.enterText(fields.at(1), 'تفاصيل السؤال');
+    await tester.pump();
+    await tester.ensureVisible(find.text('إرسال'));
+    await _tap(tester, find.text('إرسال'));
+    expect(find.text('تم إرسال طلبك، وسنُعلمك بالنتيجة.'), findsOneWidget);
+    expect(find.text('إبلاغ عن طالب — سؤال'), findsOneWidget);
+    await _tap(tester, find.text('الميثاق والسياسة'));
+    await _tap(tester, find.text('شروط وأحكام الاستخدام'));
+    expect(find.text('آخر تحديث: يناير 2026'), findsOneWidget);
+    await _tap(tester, find.byIcon(Icons.arrow_back));
+    await _tap(tester, find.byType(AppBackButton));
     expect(find.text('وسيلة التواصل الموثقة'), findsOneWidget);
 
     // المحظورون: إلغاء حظر فهد يعيده للتطابقات.

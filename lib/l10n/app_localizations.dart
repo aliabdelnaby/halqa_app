@@ -1142,7 +1142,7 @@ abstract class AppLocalizations {
   /// تاريخ آخر تحديث في رأس الوثيقة
   ///
   /// In ar, this message translates to:
-  /// **'آخر تحديث: يحدد قبل الإطلاق الرسمي'**
+  /// **'آخر تحديث: يناير 2026'**
   String get legalLastUpdated;
 
   /// وصف النسخة في رأس الوثيقة
@@ -4170,6 +4170,312 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'{count, plural, =1{قبل أسبوع} =2{قبل أسبوعين} few{قبل {count} أسابيع} many{قبل {count} أسبوعاً} other{قبل {count} أسبوع}}'**
   String notificationWeeksAgo(int count);
+
+  /// عنوان صفحة المساعدة والأمان
+  ///
+  /// In ar, this message translates to:
+  /// **'المساعدة والأمان'**
+  String get helpTitle;
+
+  /// وسم أخضر في رأس المساعدة
+  ///
+  /// In ar, this message translates to:
+  /// **'أمانك أولاً'**
+  String get helpSafetyBadge;
+
+  /// تبويب الأسئلة الشائعة
+  ///
+  /// In ar, this message translates to:
+  /// **'مركز المساعدة'**
+  String get helpTabCenter;
+
+  /// تبويب الإبلاغ والدعم
+  ///
+  /// In ar, this message translates to:
+  /// **'الإبلاغ والدعم'**
+  String get helpTabSupport;
+
+  /// تبويب الوثائق
+  ///
+  /// In ar, this message translates to:
+  /// **'الميثاق والسياسة'**
+  String get helpTabCharter;
+
+  /// حقل البحث في الأسئلة الشائعة
+  ///
+  /// In ar, this message translates to:
+  /// **'ابحث في الأسئلة...'**
+  String get helpSearchHint;
+
+  /// عنوان بطاقة الأسئلة
+  ///
+  /// In ar, this message translates to:
+  /// **'الأسئلة الشائعة في حلقة'**
+  String get helpFaqTitle;
+
+  /// البحث بلا نتائج
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد أسئلة مطابقة لبحثك'**
+  String get helpFaqNoResults;
+
+  /// خطأ تحميل مركز المساعدة
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر التحميل'**
+  String get helpLoadFailed;
+
+  /// سؤال شائع
+  ///
+  /// In ar, this message translates to:
+  /// **'كم مدة جلسة التبادل وما عدد المشاركين؟'**
+  String get helpFaqSessionLengthQ;
+
+  /// إجابة (مسودة)
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{مدة كل جلسة 60 دقيقة بالضبط، ويكون التبادل ثنائيًا بين طالبتين فقط عبر الإنترنت داخل منصة حلقة.} other{مدة كل جلسة 60 دقيقة بالضبط، ويكون التبادل ثنائيًا بين طالبين فقط عبر الإنترنت داخل منصة حلقة.}}'**
+  String helpFaqSessionLengthA(String gender);
+
+  /// سؤال شائع
+  ///
+  /// In ar, this message translates to:
+  /// **'من يبدأ الشرح في الجلسة؟'**
+  String get helpFaqWhoStartsQ;
+
+  /// إجابة (مسودة)
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{تبدأ مرسلة طلب التبادل بتعليم المهارة التي عرضتها، ثم تعلّمها زميلتها المهارة التي طلبت تعلّمها.} other{يبدأ مرسل طلب التبادل بتعليم المهارة التي عرضها، ثم يعلّمه زميله المهارة التي طلب تعلّمها.}}'**
+  String helpFaqWhoStartsA(String gender);
+
+  /// سؤال شائع
+  ///
+  /// In ar, this message translates to:
+  /// **'متى تحتسب الجلسة مكتملة وتظهر التقييمات؟'**
+  String get helpFaqCompletionQ;
+
+  /// إجابة (مسودة)
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{بعد انتهاء الجلسة تقيّم كل طالبة زميلتها، والتقييم إلزامي للطرفين. ولا تظهر التقييمات إلا بعد أن ترسلها الطالبتان معًا.} other{بعد انتهاء الجلسة يقيّم كل طالب زميله، والتقييم إلزامي للطرفين. ولا تظهر التقييمات إلا بعد أن يرسلها الطالبان معًا.}}'**
+  String helpFaqCompletionA(String gender);
+
+  /// سؤال شائع
+  ///
+  /// In ar, this message translates to:
+  /// **'ما الذي يراه الآخرون عني؟'**
+  String get helpFaqPublicProfileQ;
+
+  /// إجابة (مسودة)
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{ترى زميلاتكِ اسم المستخدم والنبذة ومهاراتكِ وتقييمكِ ونشاطكِ في المنصة. ولا يظهر أبدًا تاريخ ميلادكِ أو عمركِ أو جنسكِ أو رقم جوالكِ أو بريدكِ.} other{يرى زملاؤك اسم المستخدم والنبذة ومهاراتك وتقييمك ونشاطك في المنصة. ولا يظهر أبدًا تاريخ ميلادك أو عمرك أو جنسك أو رقم جوالك أو بريدك.}}'**
+  String helpFaqPublicProfileA(String gender);
+
+  /// سؤال شائع
+  ///
+  /// In ar, this message translates to:
+  /// **'ماذا أفعل إذا طلب مني أحد معلوماتي الشخصية؟'**
+  String get helpFaqPersonalInfoQ;
+
+  /// إجابة (مسودة)
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{لا تشاركي رقمكِ أو بريدكِ أو حساباتكِ أو عنوانكِ مع أي أحد. أبلغي عن الطالبة من قائمة ⋮ في ملفها أو من تبويب «الإبلاغ والدعم»، ويمكنكِ حظرها، وأخبري وليّ أمركِ.} other{لا تشارك رقمك أو بريدك أو حساباتك أو عنوانك مع أي أحد. أبلغ عن الطالب من قائمة ⋮ في ملفه أو من تبويب «الإبلاغ والدعم»، ويمكنك حظره، وأخبر وليّ أمرك.}}'**
+  String helpFaqPersonalInfoA(String gender);
+
+  /// سؤال شائع
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{كيف أبلغ عن طالبة أو محتوى؟} other{كيف أبلغ عن طالب أو محتوى؟}}'**
+  String helpFaqHowToReportQ(String gender);
+
+  /// إجابة (مسودة)
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{من قائمة ⋮ في ملف الطالبة أو في تفاصيل التطابق، أو بإرسال طلب من تبويب «الإبلاغ والدعم». يراجع فريق الإشراف البلاغ ويُعلمكِ بالنتيجة في الإشعارات.} other{من قائمة ⋮ في ملف الطالب أو في تفاصيل التطابق، أو بإرسال طلب من تبويب «الإبلاغ والدعم». يراجع فريق الإشراف البلاغ ويُعلمك بالنتيجة في الإشعارات.}}'**
+  String helpFaqHowToReportA(String gender);
+
+  /// بطاقة المساعدة العاجلة
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{تحتاجين مساعدة عاجلة؟} other{تحتاج مساعدة عاجلة؟}}'**
+  String helpUrgentTitle(String gender);
+
+  /// بطاقة المساعدة العاجلة
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{إذا شعرتِ بخطر أو بإيذاء، أخبري وليّ أمركِ أو شخصاً بالغاً تثقين به فوراً. «حلقة» ليست خدمة طوارئ.} other{إذا شعرت بخطر أو بإيذاء، أخبر وليّ أمرك أو شخصاً بالغاً تثق به فوراً. «حلقة» ليست خدمة طوارئ.}}'**
+  String helpUrgentBody(String gender);
+
+  /// زر الاتصال
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{اتصلي بخط مساندة الطفل {number}} other{اتصل بخط مساندة الطفل {number}}}'**
+  String helpCallHelpline(String gender, String number);
+
+  /// تحت زر الاتصال
+  ///
+  /// In ar, this message translates to:
+  /// **'مجاني وسري'**
+  String get helpHelplineNote;
+
+  /// فشل فتح تطبيق الاتصال
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{تعذّر فتح الاتصال، اتصلي بالرقم {number} من هاتفكِ.} other{تعذّر فتح الاتصال، اتصل بالرقم {number} من هاتفك.}}'**
+  String helpCallFailed(String gender, String number);
+
+  /// عنوان نموذج الدعم
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{تواصلي مع فريق الدعم} other{تواصل مع فريق الدعم}}'**
+  String helpSupportTitle(String gender);
+
+  /// وصف نموذج الدعم
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{تصل رسالتكِ مباشرة إلى فريق الدعم والإشراف في حلقة للمراجعة.} other{تصل رسالتك مباشرة إلى فريق الدعم والإشراف في حلقة للمراجعة.}}'**
+  String helpSupportBody(String gender);
+
+  /// عنوان قائمة نوع الطلب
+  ///
+  /// In ar, this message translates to:
+  /// **'نوع الطلب'**
+  String get helpRequestType;
+
+  /// نوع طلب
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{إبلاغ عن طالبة} other{إبلاغ عن طالب}}'**
+  String helpTypeReportStudent(String gender);
+
+  /// نوع طلب
+  ///
+  /// In ar, this message translates to:
+  /// **'إبلاغ عن محتوى'**
+  String get helpTypeReportContent;
+
+  /// نوع طلب
+  ///
+  /// In ar, this message translates to:
+  /// **'مشكلة تقنية'**
+  String get helpTypeTechnical;
+
+  /// نوع طلب
+  ///
+  /// In ar, this message translates to:
+  /// **'استفسار'**
+  String get helpTypeInquiry;
+
+  /// حقل الموضوع
+  ///
+  /// In ar, this message translates to:
+  /// **'موضوع الاستفسار'**
+  String get helpSubjectLabel;
+
+  /// تلميح الموضوع
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{اكتبي عنواناً مختصراً...} other{اكتب عنواناً مختصراً...}}'**
+  String helpSubjectHint(String gender);
+
+  /// حقل التفاصيل
+  ///
+  /// In ar, this message translates to:
+  /// **'التفاصيل'**
+  String get helpDetailsLabel;
+
+  /// تلميح التفاصيل
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{اشرحي التفاصيل باختصار...} other{اشرح التفاصيل باختصار...}}'**
+  String helpDetailsHint(String gender);
+
+  /// No description provided for @helpDetailsCounter.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count} / {max}'**
+  String helpDetailsCounter(int count, int max);
+
+  /// تنبيه الخصوصية في النموذج
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{لا تكتبي أرقام تواصل أو معلومات شخصية} other{لا تكتب أرقام تواصل أو معلومات شخصية}}'**
+  String helpPrivacyNote(String gender);
+
+  /// زر إرسال الطلب
+  ///
+  /// In ar, this message translates to:
+  /// **'إرسال'**
+  String get helpSend;
+
+  /// تحت زر الإرسال
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{سنراجع طلبكِ ونُعلمكِ بالنتيجة في الإشعارات.} other{سنراجع طلبك ونُعلمك بالنتيجة في الإشعارات.}}'**
+  String helpSendNote(String gender);
+
+  /// فشل الإرسال
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{تعذّر إرسال الطلب، حاولي مرة أخرى.} other{تعذّر إرسال الطلب، حاول مرة أخرى.}}'**
+  String helpSendFailed(String gender);
+
+  /// بطاقة النجاح
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{تم إرسال طلبكِ، وسنُعلمكِ بالنتيجة.} other{تم إرسال طلبك، وسنُعلمك بالنتيجة.}}'**
+  String helpSentTitle(String gender);
+
+  /// بطاقة النجاح
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{وصل طلبكِ إلى فريق الدعم والإشراف في حلقة، ويمكنكِ متابعة حالته من قائمة بلاغاتكِ أدناه.} other{وصل طلبك إلى فريق الدعم والإشراف في حلقة، ويمكنك متابعة حالته من قائمة بلاغاتك أدناه.}}'**
+  String helpSentBody(String gender);
+
+  /// زر بطاقة النجاح
+  ///
+  /// In ar, this message translates to:
+  /// **'إرسال طلب آخر'**
+  String get helpSendAnother;
+
+  /// عنوان قائمة البلاغات
+  ///
+  /// In ar, this message translates to:
+  /// **'بلاغاتي'**
+  String get helpMyReports;
+
+  /// قائمة البلاغات فارغة
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد بلاغات بعد'**
+  String get helpReportsEmpty;
+
+  /// خطأ تحميل البلاغات
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر تحميل البلاغات'**
+  String get helpReportsLoadFailed;
+
+  /// No description provided for @helpReportTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'{type} — {subject}'**
+  String helpReportTitle(String type, String subject);
+
+  /// حالة بلاغ
+  ///
+  /// In ar, this message translates to:
+  /// **'قيد المراجعة'**
+  String get helpStatusInReview;
+
+  /// حالة بلاغ
+  ///
+  /// In ar, this message translates to:
+  /// **'تم الحل'**
+  String get helpStatusResolved;
 }
 
 class _AppLocalizationsDelegate

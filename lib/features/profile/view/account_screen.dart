@@ -15,6 +15,7 @@ import '../../../core/utils/load_status.dart';
 import '../viewmodel/account_cubit.dart';
 import '../widgets/account_menu.dart';
 import '../widgets/account_profile_card.dart';
+import '../../moderation/view/open_help.dart';
 import '../../notifications/view/open_notifications.dart';
 
 /// حسابي: بطاقة الطالب وإحصائياته، وروابط الملف والطلبات والإعدادات.
@@ -55,6 +56,7 @@ class AccountScreen extends StatelessWidget {
                     onSettings: () => context.push(AppRoutes.accountSettings),
                     onRequests: () => context.push(AppRoutes.accountRequests),
                     onSessions: () => context.push(AppRoutes.accountSessions),
+                    onHelp: context.openHelp,
                     onComingSoon: () => _comingSoon(context),
                   ),
                   AppNoteCard(

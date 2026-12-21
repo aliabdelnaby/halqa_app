@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/theme/app_extra_colors.dart';
 import '../../core/theme/app_radius.dart';
+import '../../core/theme/app_shadows.dart';
 import '../../core/theme/app_sizes.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_text_styles.dart';
@@ -9,6 +10,7 @@ import '../../core/theme/app_text_styles.dart';
 /// تبويبات متجاورة داخل كبسولة بنفسجية فاتحة، والمختار ممتلئ بالأساسي.
 /// مع [counts] تظهر بعد كل اسم دائرة بالعدد (مثل الطلبات الواردة والمرسلة).
 /// ومع [teal] يمتلئ المختار بالتركوازي (مثل مهاراتي).
+/// ومع [outlined] تصبح الكبسولة بيضاء بحدود فاتحة (مثل المساعدة والأمان).
 class AppSegmentedTabs extends StatelessWidget {
   const AppSegmentedTabs({
     super.key,
@@ -17,6 +19,7 @@ class AppSegmentedTabs extends StatelessWidget {
     required this.onChanged,
     this.counts,
     this.teal = false,
+    this.outlined = false,
   });
 
   final List<String> labels;
@@ -26,6 +29,7 @@ class AppSegmentedTabs extends StatelessWidget {
   /// بنفس ترتيب [labels].
   final List<int>? counts;
   final bool teal;
+  final bool outlined;
 
   @override
   Widget build(BuildContext context) {
@@ -34,8 +38,14 @@ class AppSegmentedTabs extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(AppSpacing.xs),
       decoration: BoxDecoration(
-        color: context.extraColors.purpleSoft,
+        color: outlined
+            ? colors.surfaceContainerLowest
+            : context.extraColors.purpleSoft,
         borderRadius: AppRadius.pillAll,
+        border: outlined
+            ? Border.all(color: colors.surfaceContainerHigh)
+            : null,
+        boxShadow: outlined ? AppShadows.sm(colors.shadow) : null,
       ),
       // IntrinsicHeight حتى تتساوى التبويبات إن التفّ نص أحدها.
       child: IntrinsicHeight(

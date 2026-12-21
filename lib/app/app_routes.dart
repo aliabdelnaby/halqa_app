@@ -72,6 +72,9 @@ abstract final class AppRoutes {
   /// الإشعارات فوق شريط التنقل، تُفتح من جرس أي تبويب.
   static const String notifications = '/notifications';
 
+  /// المساعدة والأمان فوق شريط التنقل، تُفتح من حسابي والإعدادات.
+  static const String help = '/help';
+
   /// صفحة وثيقة قانونية، والجزء الأخير اسم الوثيقة (terms، privacy...).
   static const String legalDocumentPattern = '/legal/:document';
   static String legalDocument(LegalDocument document) =>
