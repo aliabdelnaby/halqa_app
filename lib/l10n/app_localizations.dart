@@ -3640,6 +3640,306 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'تم إلغاء حظر {username}'**
   String unblockDone(String username);
+
+  /// No description provided for @achievementsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'إنجازاتي والتقدم'**
+  String get achievementsTitle;
+
+  /// No description provided for @achievementsPoints.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count} نقطة إنجاز'**
+  String achievementsPoints(int count);
+
+  /// No description provided for @achievementsRating.
+  ///
+  /// In ar, this message translates to:
+  /// **'تقييمك: {rating}'**
+  String achievementsRating(String rating);
+
+  /// No description provided for @achievementsExchangesStat.
+  ///
+  /// In ar, this message translates to:
+  /// **'تبادلات مكتملة'**
+  String get achievementsExchangesStat;
+
+  /// No description provided for @achievementsLearnedStat.
+  ///
+  /// In ar, this message translates to:
+  /// **'مهارات تعلّمتها'**
+  String get achievementsLearnedStat;
+
+  /// No description provided for @achievementsTaughtStat.
+  ///
+  /// In ar, this message translates to:
+  /// **'مهارات علّمتها'**
+  String get achievementsTaughtStat;
+
+  /// No description provided for @achievementsGoalLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'هدفك الشهري (اختياري)'**
+  String get achievementsGoalLabel;
+
+  /// No description provided for @achievementsGoalProgress.
+  ///
+  /// In ar, this message translates to:
+  /// **'{done} من {goal} ({percent}%)'**
+  String achievementsGoalProgress(int done, int goal, int percent);
+
+  /// No description provided for @achievementsGoalNone.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{لم تحددي هدفاً} other{لم تحدد هدفاً}}'**
+  String achievementsGoalNone(String gender);
+
+  /// No description provided for @achievementsGoalEdit.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعديل الهدف الشهري'**
+  String get achievementsGoalEdit;
+
+  /// No description provided for @achievementsBadgesTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأوسمة المكتسبة'**
+  String get achievementsBadgesTitle;
+
+  /// No description provided for @achievementsBadgesEmptyTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأوسمة'**
+  String get achievementsBadgesEmptyTitle;
+
+  /// No description provided for @achievementsViewAllBadges.
+  ///
+  /// In ar, this message translates to:
+  /// **'عرض كل الأوسمة'**
+  String get achievementsViewAllBadges;
+
+  /// No description provided for @achievementsLogTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجل التبادلات المكتملة'**
+  String get achievementsLogTitle;
+
+  /// No description provided for @achievementsExchangeTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'{taught} ↔ {learned}'**
+  String achievementsExchangeTitle(String taught, String learned);
+
+  /// No description provided for @achievementsExchangeMeta.
+  ///
+  /// In ar, this message translates to:
+  /// **'{username} • {date}'**
+  String achievementsExchangeMeta(String username, String date);
+
+  /// No description provided for @achievementsCompleted.
+  ///
+  /// In ar, this message translates to:
+  /// **'مكتمل'**
+  String get achievementsCompleted;
+
+  /// No description provided for @achievementsEmptyTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{لم تكملي أي تبادل بعد} other{لم تكمل أي تبادل بعد}}'**
+  String achievementsEmptyTitle(String gender);
+
+  /// No description provided for @achievementsEmptyBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{ابدئي أول تبادل لتظهر إنجازاتكِ هنا.} other{ابدأ أول تبادل لتظهر إنجازاتك هنا.}}'**
+  String achievementsEmptyBody(String gender);
+
+  /// No description provided for @achievementsEmptyAction.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{اذهبي إلى التطابقات} other{اذهب إلى التطابقات}}'**
+  String achievementsEmptyAction(String gender);
+
+  /// No description provided for @achievementsLoadFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر تحميل الإنجازات'**
+  String get achievementsLoadFailed;
+
+  /// No description provided for @badgeFirstExchangeTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'أول تبادل'**
+  String get badgeFirstExchangeTitle;
+
+  /// No description provided for @badgeFirstExchangeBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{أتممتِ أول تبادل لكِ.} other{أتممت أول تبادل لك.}}'**
+  String badgeFirstExchangeBody(String gender);
+
+  /// No description provided for @badgeInspiringTeacherTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{معلمة ملهمة} other{معلم ملهم}}'**
+  String badgeInspiringTeacherTitle(String gender);
+
+  /// No description provided for @badgeInspiringTeacherBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{أكملتِ 3 جلسات تعليم ناجحة.} other{أكملت 3 جلسات تعليم ناجحة.}}'**
+  String badgeInspiringTeacherBody(String gender);
+
+  /// No description provided for @badgeWeeklyStreakTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'سلسلة 4 أسابيع'**
+  String get badgeWeeklyStreakTitle;
+
+  /// No description provided for @badgeWeeklyStreakBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'تبادل واحد على الأقل كل أسبوع لمدة 4 أسابيع.'**
+  String get badgeWeeklyStreakBody;
+
+  /// No description provided for @badgeAmbassadorTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{سفيرة المعرفة} other{سفير المعرفة}}'**
+  String badgeAmbassadorTitle(String gender);
+
+  /// No description provided for @badgeAmbassadorBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{أكملي {target} تبادلات لفتح هذا الوسام.} other{أكمل {target} تبادلات لفتح هذا الوسام.}}'**
+  String badgeAmbassadorBody(String gender, int target);
+
+  /// No description provided for @badgeProgress.
+  ///
+  /// In ar, this message translates to:
+  /// **'{done} من {target}'**
+  String badgeProgress(int done, int target);
+
+  /// No description provided for @badgeEarned.
+  ///
+  /// In ar, this message translates to:
+  /// **'مكتسب'**
+  String get badgeEarned;
+
+  /// No description provided for @badgeLocked.
+  ///
+  /// In ar, this message translates to:
+  /// **'مقفول'**
+  String get badgeLocked;
+
+  /// No description provided for @badgesPageTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأوسمة وسجل النقاط'**
+  String get badgesPageTitle;
+
+  /// No description provided for @badgesTab.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأوسمة'**
+  String get badgesTab;
+
+  /// No description provided for @pointsTab.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجل النقاط'**
+  String get pointsTab;
+
+  /// No description provided for @pointsChip.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count} نقطة'**
+  String pointsChip(int count);
+
+  /// No description provided for @pointsEntryTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'إتمام تبادل {taught} ↔ {learned}'**
+  String pointsEntryTitle(String taught, String learned);
+
+  /// No description provided for @pointsAmount.
+  ///
+  /// In ar, this message translates to:
+  /// **'+{points}'**
+  String pointsAmount(int points);
+
+  /// No description provided for @pointsNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'تُمنح النقاط بعد إتمام الجلسة وتقييم الطرفين.'**
+  String get pointsNote;
+
+  /// No description provided for @pointsEmptyTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد نقاط بعد'**
+  String get pointsEmptyTitle;
+
+  /// No description provided for @monthlyGoalSheetTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'هدفك الشهري'**
+  String get monthlyGoalSheetTitle;
+
+  /// No description provided for @monthlyGoalSheetBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{كم تبادلاً تريدين أن تكملي هذا الشهر؟} other{كم تبادلاً تريد أن تكمل هذا الشهر؟}}'**
+  String monthlyGoalSheetBody(String gender);
+
+  /// No description provided for @monthlyGoalCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =1{تبادل واحد} =2{تبادلان} few{{count} تبادلات} many{{count} تبادلاً} other{{count} تبادل}}'**
+  String monthlyGoalCount(int count);
+
+  /// No description provided for @monthlyGoalDecrease.
+  ///
+  /// In ar, this message translates to:
+  /// **'إنقاص الهدف'**
+  String get monthlyGoalDecrease;
+
+  /// No description provided for @monthlyGoalIncrease.
+  ///
+  /// In ar, this message translates to:
+  /// **'زيادة الهدف'**
+  String get monthlyGoalIncrease;
+
+  /// No description provided for @monthlyGoalSave.
+  ///
+  /// In ar, this message translates to:
+  /// **'حفظ الهدف'**
+  String get monthlyGoalSave;
+
+  /// No description provided for @monthlyGoalRemove.
+  ///
+  /// In ar, this message translates to:
+  /// **'إزالة الهدف'**
+  String get monthlyGoalRemove;
+
+  /// No description provided for @monthlyGoalSaved.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم حفظ هدفك الشهري'**
+  String get monthlyGoalSaved;
+
+  /// No description provided for @monthlyGoalRemoved.
+  ///
+  /// In ar, this message translates to:
+  /// **'تمت إزالة الهدف الشهري'**
+  String get monthlyGoalRemoved;
+
+  /// No description provided for @monthlyGoalFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر حفظ الهدف، حاول مرة أخرى.'**
+  String get monthlyGoalFailed;
 }
 
 class _AppLocalizationsDelegate

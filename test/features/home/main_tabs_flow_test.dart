@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'package:halqa_app/features/achievements/data/mock_achievements_repository.dart';
 import 'package:halqa_app/features/moderation/data/mock_moderation_repository.dart';
 import 'package:halqa_app/features/moderation/data/mock_moderation_store.dart';
 import 'package:halqa_app/app/app.dart';
@@ -70,6 +71,9 @@ void main() {
         sessionsRepository: MockSessionsRepository(
           delay: Duration.zero,
           store: store,
+        ),
+        achievementsRepository: MockAchievementsRepository(
+          delay: Duration.zero,
         ),
         moderationRepository: MockModerationRepository(
           store: moderationStore,
@@ -201,13 +205,35 @@ void main() {
     await tester.pump(const Duration(seconds: 10));
     await tester.pumpAndSettle();
 
-    // تبويب لم يُبنَ بعد يعرض «قيد الإنشاء».
+    // إنجازاتي: النقاط = مجموع السجل، والأوسمة والسجل.
     await _tap(tester, find.text('إنجازاتي'));
-    expect(find.text('هذه الصفحة قيد الإنشاء'), findsOneWidget);
+    expect(find.text('إنجازاتي والتقدم'), findsOneWidget);
+    expect(find.text('400 نقطة إنجاز'), findsOneWidget);
+    expect(find.text('تقييمك: 4.9'), findsOneWidget);
+    expect(find.text('الفيزياء ↔ التصميم الجرافيكي'), findsOneWidget);
+    // تعديل الهدف الشهري من اللوحة.
+    await _tap(tester, find.byTooltip('تعديل الهدف الشهري'));
+    expect(find.text('5 تبادلات'), findsOneWidget);
+    await _tap(tester, find.byTooltip('زيادة الهدف'));
+    expect(find.text('6 تبادلات'), findsOneWidget);
+    await _tap(tester, find.text('حفظ الهدف'));
+    expect(find.text('تم حفظ هدفك الشهري'), findsOneWidget);
+    expect(find.textContaining('من 6 ('), findsOneWidget);
+    await tester.pump(const Duration(seconds: 10));
+    await tester.pumpAndSettle();
+    // «عرض كل الأوسمة» ثم سجل النقاط.
+    await _tap(tester, find.text('عرض كل الأوسمة'));
+    expect(find.text('الأوسمة وسجل النقاط'), findsOneWidget);
+    expect(find.text('400 نقطة'), findsOneWidget);
+    expect(find.text('مكتسب'), findsNWidgets(3));
+    await _tap(tester, find.text('سجل النقاط'));
+    expect(find.text('+100'), findsNWidgets(4));
+    await _tap(tester, find.byType(AppBackButton));
+    expect(find.text('إنجازاتي والتقدم'), findsOneWidget);
 
     // حسابي ← الإعدادات.
     await _tap(tester, find.text('حسابي'));
-    expect(find.text('420'), findsOneWidget);
+    expect(find.text('400'), findsOneWidget);
 
     // حسابي ← طلبات التبادل: قبول طلب، ورفض آخر بسبب من اللوحة.
     await _tap(tester, find.text('طلبات التبادل (2 واردة)'));
@@ -245,7 +271,7 @@ void main() {
     await _tap(tester, find.text('السابقة'));
     expect(find.text('مكتملة'), findsNWidgets(2));
     await _tap(tester, find.byIcon(Icons.arrow_back));
-    expect(find.text('420'), findsOneWidget);
+    expect(find.text('400'), findsOneWidget);
     // عدّاد الواردة في حسابي نقص بعد الرد على الطلبين.
     expect(find.text('طلبات التبادل (0 واردة)'), findsOneWidget);
     await _tap(tester, find.text('الإعدادات والخصوصية'));

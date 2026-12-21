@@ -32,7 +32,8 @@ class MockProfileRepository implements ProfileRepository {
     ),
     isVerified: true,
     exchangesCount: 4,
-    achievementPoints: 420,
+    // مجموع سجل النقاط في إنجازاتي (4 تبادلات × 100).
+    achievementPoints: 400,
     rating: 4.9,
     incomingRequestsCount: 2,
   );

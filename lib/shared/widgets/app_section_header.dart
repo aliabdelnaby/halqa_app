@@ -35,14 +35,17 @@ class AppSectionHeader extends StatelessWidget {
                 style: text.titleLarge?.copyWith(color: colors.onSurface),
               ),
             ),
+            // Flexible حتى يلتف الرابط بدل التجاوز مع الخط المكبّر.
             if (actionLabel case final label?)
-              TextButton(
-                onPressed: onAction,
-                style: TextButton.styleFrom(
-                  foregroundColor: colors.secondary,
-                  textStyle: text.labelLarge,
+              Flexible(
+                child: TextButton(
+                  onPressed: onAction,
+                  style: TextButton.styleFrom(
+                    foregroundColor: colors.secondary,
+                    textStyle: text.labelLarge,
+                  ),
+                  child: Text(label, textAlign: TextAlign.end),
                 ),
-                child: Text(label),
               ),
           ],
         ),

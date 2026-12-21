@@ -2,6 +2,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../features/achievements/view/achievements_screen.dart';
+import '../features/achievements/view/badges_points_screen.dart';
 import '../features/home/view/home_screen.dart';
 import '../features/matching/view/match_details_screen.dart';
 import '../features/matching/view/matches_screen.dart';
@@ -18,7 +20,6 @@ import '../features/skills/view/skill_form_screen.dart';
 import '../features/auth/model/registration_model.dart';
 import '../features/skills/model/my_skill_model.dart';
 import '../features/settings/view/account_settings_screen.dart';
-import '../shared/widgets/app_coming_soon_view.dart';
 import 'app_routes.dart';
 import 'main_shell.dart';
 
@@ -76,7 +77,6 @@ abstract final class MainTabsRoute {
               ),
             ],
           ),
-          // TODO(tabs): إنجازاتي لم تُبنَ بعد.
           _tab(
             AppRoutes.matches,
             const MatchesScreen(),
@@ -102,7 +102,18 @@ abstract final class MainTabsRoute {
               ),
             ],
           ),
-          _tab(AppRoutes.achievements, const AppComingSoonView()),
+          _tab(
+            AppRoutes.achievements,
+            const AchievementsScreen(),
+            routes: [
+              GoRoute(
+                path: AppRoutes.achievementsBadgesPattern,
+                builder: (context, state) => BadgesPointsScreen(
+                  initialPoints: state.uri.queryParameters['tab'] == 'points',
+                ),
+              ),
+            ],
+          ),
           StatefulShellBranch(
             routes: [
               GoRoute(

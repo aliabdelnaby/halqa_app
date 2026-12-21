@@ -49,6 +49,12 @@ abstract final class AppRoutes {
   static String exchangeRequest(String id) => '${studentProfile(id)}/request';
 
   static const String achievements = '/achievements';
+
+  /// «الأوسمة وسجل النقاط» داخل تبويب إنجازاتي، ومع [points] يُفتح على السجل.
+  static const String achievementsBadgesPattern = 'badges';
+  static String achievementsBadges({bool points = false}) =>
+      '$achievements/badges${points ? '?tab=points' : ''}';
+
   static const String account = '/account';
   static const String accountSettings = '/account/settings';
 

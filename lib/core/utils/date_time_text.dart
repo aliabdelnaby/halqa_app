@@ -8,6 +8,9 @@ extension DateTimeTextX on BuildContext {
   /// «20 ديسمبر 2026».
   String longDate(DateTime date) => DateFormat.yMMMMd(_locale).format(date);
 
+  /// «10 ديسمبر» (سجل الإنجازات).
+  String dayMonth(DateTime date) => DateFormat.MMMMd(_locale).format(date);
+
   /// «الأربعاء».
   String weekday(DateTime date) => DateFormat.EEEE(_locale).format(date);
 

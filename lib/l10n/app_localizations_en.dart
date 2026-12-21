@@ -2389,4 +2389,244 @@ class AppLocalizationsEn extends AppLocalizations {
   String unblockDone(String username) {
     return '$username was unblocked';
   }
+
+  @override
+  String get achievementsTitle => 'My achievements & progress';
+
+  @override
+  String achievementsPoints(int count) {
+    return '$count achievement points';
+  }
+
+  @override
+  String achievementsRating(String rating) {
+    return 'Your rating: $rating';
+  }
+
+  @override
+  String get achievementsExchangesStat => 'Completed exchanges';
+
+  @override
+  String get achievementsLearnedStat => 'Skills learned';
+
+  @override
+  String get achievementsTaughtStat => 'Skills taught';
+
+  @override
+  String get achievementsGoalLabel => 'Monthly goal (optional)';
+
+  @override
+  String achievementsGoalProgress(int done, int goal, int percent) {
+    return '$done of $goal ($percent%)';
+  }
+
+  @override
+  String achievementsGoalNone(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'No goal set',
+      'other': 'No goal set',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get achievementsGoalEdit => 'Edit monthly goal';
+
+  @override
+  String get achievementsBadgesTitle => 'Earned badges';
+
+  @override
+  String get achievementsBadgesEmptyTitle => 'Badges';
+
+  @override
+  String get achievementsViewAllBadges => 'View all badges';
+
+  @override
+  String get achievementsLogTitle => 'Completed exchanges log';
+
+  @override
+  String achievementsExchangeTitle(String taught, String learned) {
+    return '$taught ↔ $learned';
+  }
+
+  @override
+  String achievementsExchangeMeta(String username, String date) {
+    return '$username • $date';
+  }
+
+  @override
+  String get achievementsCompleted => 'Completed';
+
+  @override
+  String achievementsEmptyTitle(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'You haven\'t completed any exchange yet',
+      'other': 'You haven\'t completed any exchange yet',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String achievementsEmptyBody(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female':
+          'Start your first exchange and your achievements will show here.',
+      'other':
+          'Start your first exchange and your achievements will show here.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String achievementsEmptyAction(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'Go to matches',
+      'other': 'Go to matches',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get achievementsLoadFailed => 'Couldn\'t load achievements';
+
+  @override
+  String get badgeFirstExchangeTitle => 'First exchange';
+
+  @override
+  String badgeFirstExchangeBody(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'You completed your first exchange.',
+      'other': 'You completed your first exchange.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String badgeInspiringTeacherTitle(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'Inspiring teacher',
+      'other': 'Inspiring teacher',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String badgeInspiringTeacherBody(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'You completed 3 successful teaching sessions.',
+      'other': 'You completed 3 successful teaching sessions.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get badgeWeeklyStreakTitle => '4-week streak';
+
+  @override
+  String get badgeWeeklyStreakBody =>
+      'At least one exchange every week for 4 weeks.';
+
+  @override
+  String badgeAmbassadorTitle(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'Knowledge ambassador',
+      'other': 'Knowledge ambassador',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String badgeAmbassadorBody(String gender, int target) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'Complete $target exchanges to unlock this badge.',
+      'other': 'Complete $target exchanges to unlock this badge.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String badgeProgress(int done, int target) {
+    return '$done of $target';
+  }
+
+  @override
+  String get badgeEarned => 'Earned';
+
+  @override
+  String get badgeLocked => 'Locked';
+
+  @override
+  String get badgesPageTitle => 'Badges & points log';
+
+  @override
+  String get badgesTab => 'Badges';
+
+  @override
+  String get pointsTab => 'Points log';
+
+  @override
+  String pointsChip(int count) {
+    return '$count pts';
+  }
+
+  @override
+  String pointsEntryTitle(String taught, String learned) {
+    return 'Completed exchange $taught ↔ $learned';
+  }
+
+  @override
+  String pointsAmount(int points) {
+    return '+$points';
+  }
+
+  @override
+  String get pointsNote =>
+      'Points are awarded after the session is completed and both sides have rated it.';
+
+  @override
+  String get pointsEmptyTitle => 'No points yet';
+
+  @override
+  String get monthlyGoalSheetTitle => 'Your monthly goal';
+
+  @override
+  String monthlyGoalSheetBody(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'How many exchanges do you want to complete this month?',
+      'other': 'How many exchanges do you want to complete this month?',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String monthlyGoalCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count exchanges',
+      one: '1 exchange',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get monthlyGoalDecrease => 'Decrease goal';
+
+  @override
+  String get monthlyGoalIncrease => 'Increase goal';
+
+  @override
+  String get monthlyGoalSave => 'Save goal';
+
+  @override
+  String get monthlyGoalRemove => 'Remove goal';
+
+  @override
+  String get monthlyGoalSaved => 'Monthly goal saved';
+
+  @override
+  String get monthlyGoalRemoved => 'Monthly goal removed';
+
+  @override
+  String get monthlyGoalFailed => 'Couldn\'t save the goal, please try again.';
 }

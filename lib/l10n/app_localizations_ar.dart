@@ -2455,4 +2455,244 @@ class AppLocalizationsAr extends AppLocalizations {
   String unblockDone(String username) {
     return 'تم إلغاء حظر $username';
   }
+
+  @override
+  String get achievementsTitle => 'إنجازاتي والتقدم';
+
+  @override
+  String achievementsPoints(int count) {
+    return '$count نقطة إنجاز';
+  }
+
+  @override
+  String achievementsRating(String rating) {
+    return 'تقييمك: $rating';
+  }
+
+  @override
+  String get achievementsExchangesStat => 'تبادلات مكتملة';
+
+  @override
+  String get achievementsLearnedStat => 'مهارات تعلّمتها';
+
+  @override
+  String get achievementsTaughtStat => 'مهارات علّمتها';
+
+  @override
+  String get achievementsGoalLabel => 'هدفك الشهري (اختياري)';
+
+  @override
+  String achievementsGoalProgress(int done, int goal, int percent) {
+    return '$done من $goal ($percent%)';
+  }
+
+  @override
+  String achievementsGoalNone(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'لم تحددي هدفاً',
+      'other': 'لم تحدد هدفاً',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get achievementsGoalEdit => 'تعديل الهدف الشهري';
+
+  @override
+  String get achievementsBadgesTitle => 'الأوسمة المكتسبة';
+
+  @override
+  String get achievementsBadgesEmptyTitle => 'الأوسمة';
+
+  @override
+  String get achievementsViewAllBadges => 'عرض كل الأوسمة';
+
+  @override
+  String get achievementsLogTitle => 'سجل التبادلات المكتملة';
+
+  @override
+  String achievementsExchangeTitle(String taught, String learned) {
+    return '$taught ↔ $learned';
+  }
+
+  @override
+  String achievementsExchangeMeta(String username, String date) {
+    return '$username • $date';
+  }
+
+  @override
+  String get achievementsCompleted => 'مكتمل';
+
+  @override
+  String achievementsEmptyTitle(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'لم تكملي أي تبادل بعد',
+      'other': 'لم تكمل أي تبادل بعد',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String achievementsEmptyBody(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'ابدئي أول تبادل لتظهر إنجازاتكِ هنا.',
+      'other': 'ابدأ أول تبادل لتظهر إنجازاتك هنا.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String achievementsEmptyAction(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'اذهبي إلى التطابقات',
+      'other': 'اذهب إلى التطابقات',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get achievementsLoadFailed => 'تعذّر تحميل الإنجازات';
+
+  @override
+  String get badgeFirstExchangeTitle => 'أول تبادل';
+
+  @override
+  String badgeFirstExchangeBody(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'أتممتِ أول تبادل لكِ.',
+      'other': 'أتممت أول تبادل لك.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String badgeInspiringTeacherTitle(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'معلمة ملهمة',
+      'other': 'معلم ملهم',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String badgeInspiringTeacherBody(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'أكملتِ 3 جلسات تعليم ناجحة.',
+      'other': 'أكملت 3 جلسات تعليم ناجحة.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get badgeWeeklyStreakTitle => 'سلسلة 4 أسابيع';
+
+  @override
+  String get badgeWeeklyStreakBody =>
+      'تبادل واحد على الأقل كل أسبوع لمدة 4 أسابيع.';
+
+  @override
+  String badgeAmbassadorTitle(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'سفيرة المعرفة',
+      'other': 'سفير المعرفة',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String badgeAmbassadorBody(String gender, int target) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'أكملي $target تبادلات لفتح هذا الوسام.',
+      'other': 'أكمل $target تبادلات لفتح هذا الوسام.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String badgeProgress(int done, int target) {
+    return '$done من $target';
+  }
+
+  @override
+  String get badgeEarned => 'مكتسب';
+
+  @override
+  String get badgeLocked => 'مقفول';
+
+  @override
+  String get badgesPageTitle => 'الأوسمة وسجل النقاط';
+
+  @override
+  String get badgesTab => 'الأوسمة';
+
+  @override
+  String get pointsTab => 'سجل النقاط';
+
+  @override
+  String pointsChip(int count) {
+    return '$count نقطة';
+  }
+
+  @override
+  String pointsEntryTitle(String taught, String learned) {
+    return 'إتمام تبادل $taught ↔ $learned';
+  }
+
+  @override
+  String pointsAmount(int points) {
+    return '+$points';
+  }
+
+  @override
+  String get pointsNote => 'تُمنح النقاط بعد إتمام الجلسة وتقييم الطرفين.';
+
+  @override
+  String get pointsEmptyTitle => 'لا توجد نقاط بعد';
+
+  @override
+  String get monthlyGoalSheetTitle => 'هدفك الشهري';
+
+  @override
+  String monthlyGoalSheetBody(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'كم تبادلاً تريدين أن تكملي هذا الشهر؟',
+      'other': 'كم تبادلاً تريد أن تكمل هذا الشهر؟',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String monthlyGoalCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count تبادل',
+      many: '$count تبادلاً',
+      few: '$count تبادلات',
+      two: 'تبادلان',
+      one: 'تبادل واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get monthlyGoalDecrease => 'إنقاص الهدف';
+
+  @override
+  String get monthlyGoalIncrease => 'زيادة الهدف';
+
+  @override
+  String get monthlyGoalSave => 'حفظ الهدف';
+
+  @override
+  String get monthlyGoalRemove => 'إزالة الهدف';
+
+  @override
+  String get monthlyGoalSaved => 'تم حفظ هدفك الشهري';
+
+  @override
+  String get monthlyGoalRemoved => 'تمت إزالة الهدف الشهري';
+
+  @override
+  String get monthlyGoalFailed => 'تعذّر حفظ الهدف، حاول مرة أخرى.';
 }

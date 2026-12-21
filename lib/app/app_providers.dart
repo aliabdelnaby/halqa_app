@@ -1,6 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../features/achievements/data/achievements_repository.dart';
 import '../features/auth/data/auth_repository.dart';
 import '../features/matching/data/matching_repository.dart';
 import '../features/moderation/data/moderation_repository.dart';
@@ -29,6 +30,7 @@ class AppProviders extends StatelessWidget {
     required this.sessionsRepository,
     required this.mySkillsRepository,
     required this.moderationRepository,
+    required this.achievementsRepository,
     required this.child,
   });
 
@@ -43,6 +45,7 @@ class AppProviders extends StatelessWidget {
   final SessionsRepository sessionsRepository;
   final MySkillsRepository mySkillsRepository;
   final ModerationRepository moderationRepository;
+  final AchievementsRepository achievementsRepository;
   final Widget child;
 
   @override
@@ -69,6 +72,9 @@ class AppProviders extends StatelessWidget {
         RepositoryProvider<MySkillsRepository>.value(value: mySkillsRepository),
         RepositoryProvider<ModerationRepository>.value(
           value: moderationRepository,
+        ),
+        RepositoryProvider<AchievementsRepository>.value(
+          value: achievementsRepository,
         ),
       ],
       child: BlocProvider(
