@@ -3,6 +3,10 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'package:halqa_app/features/sessions/data/mock_session_room_repository.dart';
+
+import 'fake_chat_media.dart';
+
 import 'package:halqa_app/features/achievements/data/mock_achievements_repository.dart';
 import 'package:halqa_app/features/notifications/data/mock_notifications_repository.dart';
 import 'package:halqa_app/features/moderation/data/mock_help_repository.dart';
@@ -84,6 +88,10 @@ void testResponsive(
                 exchangeRequestsRepository: MockExchangeRequestsRepository(
                   delay: Duration.zero,
                 ),
+                sessionRoomRepository: MockSessionRoomRepository(
+                  delay: Duration.zero,
+                ),
+                chatMedia: const FakeChatMedia(),
                 sessionsRepository: MockSessionsRepository(
                   delay: Duration.zero,
                 ),

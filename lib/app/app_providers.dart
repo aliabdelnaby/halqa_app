@@ -10,6 +10,9 @@ import '../features/notifications/data/notifications_repository.dart';
 import '../features/onboarding/data/onboarding_repository.dart';
 import '../features/profile/data/profile_repository.dart';
 import '../features/requests/data/exchange_requests_repository.dart';
+import '../features/sessions/data/chat_media.dart';
+import '../features/sessions/data/device_chat_media.dart';
+import '../features/sessions/data/session_room_repository.dart';
 import '../features/sessions/data/sessions_repository.dart';
 import '../features/settings/data/account_preferences_repository.dart';
 import '../features/skills/data/my_skills_repository.dart';
@@ -30,6 +33,8 @@ class AppProviders extends StatelessWidget {
     required this.skillsCatalogRepository,
     required this.exchangeRequestsRepository,
     required this.sessionsRepository,
+    required this.sessionRoomRepository,
+    this.chatMedia = const DeviceChatMedia(),
     required this.mySkillsRepository,
     required this.moderationRepository,
     required this.achievementsRepository,
@@ -47,6 +52,10 @@ class AppProviders extends StatelessWidget {
   final SkillsCatalogRepository skillsCatalogRepository;
   final ExchangeRequestsRepository exchangeRequestsRepository;
   final SessionsRepository sessionsRepository;
+  final SessionRoomRepository sessionRoomRepository;
+
+  /// الميكروفون والمعرض والملفات، ويُستبدل في الاختبارات.
+  final ChatMedia chatMedia;
   final MySkillsRepository mySkillsRepository;
   final ModerationRepository moderationRepository;
   final AchievementsRepository achievementsRepository;
@@ -75,6 +84,10 @@ class AppProviders extends StatelessWidget {
           value: exchangeRequestsRepository,
         ),
         RepositoryProvider<SessionsRepository>.value(value: sessionsRepository),
+        RepositoryProvider<SessionRoomRepository>.value(
+          value: sessionRoomRepository,
+        ),
+        RepositoryProvider<ChatMedia>.value(value: chatMedia),
         RepositoryProvider<MySkillsRepository>.value(value: mySkillsRepository),
         RepositoryProvider<ModerationRepository>.value(
           value: moderationRepository,

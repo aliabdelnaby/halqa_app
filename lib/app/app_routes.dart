@@ -78,6 +78,12 @@ abstract final class AppRoutes {
       '$accountRequests${sent ? '?tab=sent' : ''}';
   static const String accountSessions = '/account/sessions';
 
+  /// شات الجلسة وتقييمها فوق شريط التنقل (من جلساتي).
+  static const String sessionChatPattern = ':sessionId/chat';
+  static const String sessionRatingPattern = ':sessionId/rate';
+  static String sessionChat(String id) => '$accountSessions/$id/chat';
+  static String sessionRating(String id) => '$accountSessions/$id/rate';
+
   /// الإشعارات فوق شريط التنقل، تُفتح من جرس أي تبويب.
   static const String notifications = '/notifications';
 

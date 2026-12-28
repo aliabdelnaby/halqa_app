@@ -2,6 +2,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'package:halqa_app/features/sessions/data/mock_session_room_repository.dart';
+
+import '../../helpers/fake_chat_media.dart';
+
 import 'package:halqa_app/features/achievements/data/mock_achievements_repository.dart';
 import 'package:halqa_app/features/notifications/data/mock_notifications_repository.dart';
 import 'package:halqa_app/features/moderation/data/mock_help_repository.dart';
@@ -70,6 +74,11 @@ void main() {
           store: store,
           skillsStore: skillsStore,
         ),
+        sessionRoomRepository: MockSessionRoomRepository(
+          delay: Duration.zero,
+          store: store,
+        ),
+        chatMedia: const FakeChatMedia(),
         sessionsRepository: MockSessionsRepository(
           delay: Duration.zero,
           store: store,
@@ -285,14 +294,11 @@ void main() {
     await _tap(tester, find.text('عرض في جلساتي'));
     expect(find.text('جلساتي'), findsOneWidget);
     expect(find.text('الفيزياء ↔ التصميم'), findsOneWidget);
-    // الطلب الوارد المقبول صار جلسة قادمة، وهو الأقرب موعداً فصار المفصّل
-    // بأهداف المرسل نفسها.
+    // الطلب الوارد المقبول صار جلسة قادمة مختصرة، والمفصّلة الأولى هي
+    // الجارية الآن بأهدافها.
     expect(find.text('التصميم الجرافيكي ↔ برمجة Python'), findsOneWidget);
     expect(find.text('دخول الغرفة الأونلاين'), findsOneWidget);
-    expect(
-      find.text('• مبادئ اختيار الألوان والخطوط في التصميم'),
-      findsOneWidget,
-    );
+    expect(find.text('• المتغيرات والأنواع'), findsOneWidget);
     await _tap(tester, find.text('السابقة'));
     expect(find.text('مكتملة'), findsNWidgets(2));
     await _tap(tester, find.byIcon(Icons.arrow_back));

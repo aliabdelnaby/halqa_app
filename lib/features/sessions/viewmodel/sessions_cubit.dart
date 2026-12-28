@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../core/utils/load_status.dart';
@@ -7,9 +9,19 @@ import 'sessions_state.dart';
 
 /// جلساتي: تقسيم الجلسات إلى قادمة وسابقة وترتيبها.
 class SessionsCubit extends Cubit<SessionsState> {
-  SessionsCubit(this._repository) : super(const SessionsState());
+  SessionsCubit(this._repository) : super(const SessionsState()) {
+    // الشات والتقييم يُفتحان فوق التبويبات، فتصل نتيجتهما من هنا.
+    _changes = _repository.changes.listen((_) => load());
+  }
 
   final SessionsRepository _repository;
+  late final StreamSubscription<void> _changes;
+
+  @override
+  Future<void> close() async {
+    await _changes.cancel();
+    return super.close();
+  }
 
   Future<void> load() async {
     emit(state.copyWith(status: LoadStatus.loading));

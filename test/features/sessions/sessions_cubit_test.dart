@@ -18,8 +18,13 @@ void main() {
 
     final state = cubit.state;
     expect(state.status, LoadStatus.success);
-    expect(state.upcoming.map((s) => s.id), ['session-1', 'session-2']);
-    expect(state.upcoming.first.startsAt, DateTime(2026, 12, 23, 16));
+    // الجلسة الجارية الآن أولاً (بدأت قبل ربع ساعة).
+    expect(state.upcoming.map((s) => s.id), [
+      'session-live',
+      'session-1',
+      'session-2',
+    ]);
+    expect(state.upcoming[1].startsAt, DateTime(2026, 12, 23, 16));
     expect(state.past.map((s) => s.id), ['session-3', 'session-4']);
     expect(state.visible, state.upcoming);
 

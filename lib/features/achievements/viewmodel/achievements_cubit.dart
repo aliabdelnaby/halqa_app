@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../core/utils/load_status.dart';
@@ -6,9 +8,19 @@ import 'achievements_state.dart';
 
 /// إنجازاتي وصفحة الأوسمة وسجل النقاط، وتعديل الهدف الشهري.
 class AchievementsCubit extends Cubit<AchievementsState> {
-  AchievementsCubit(this._repository) : super(const AchievementsState());
+  AchievementsCubit(this._repository) : super(const AchievementsState()) {
+    // التبويب يبقى في الذاكرة، فيتحدث بعد اكتمال تبادل من الشات.
+    _changes = _repository.changes.listen((_) => load());
+  }
 
   final AchievementsRepository _repository;
+  late final StreamSubscription<void> _changes;
+
+  @override
+  Future<void> close() async {
+    await _changes.cancel();
+    return super.close();
+  }
 
   Future<void> load() async {
     emit(state.copyWith(status: LoadStatus.loading));

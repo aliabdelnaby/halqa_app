@@ -3,6 +3,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'app/app.dart';
 import 'app/app_providers.dart';
+import 'features/sessions/data/mock_session_room_repository.dart';
 import 'features/achievements/data/mock_achievements_repository.dart';
 import 'features/auth/data/mock_auth_repository.dart';
 import 'features/matching/data/mock_matching_repository.dart';
@@ -53,9 +54,10 @@ Future<void> main() async {
         skillsStore: skillsStore,
       ),
       sessionsRepository: MockSessionsRepository(store: exchangeStore),
+      sessionRoomRepository: MockSessionRoomRepository(store: exchangeStore),
       mySkillsRepository: MockMySkillsRepository(store: skillsStore),
       moderationRepository: MockModerationRepository(store: moderationStore),
-      achievementsRepository: MockAchievementsRepository(),
+      achievementsRepository: MockAchievementsRepository(store: exchangeStore),
       notificationsRepository: MockNotificationsRepository(),
       helpRepository: MockHelpRepository(),
       child: const MyApp(),

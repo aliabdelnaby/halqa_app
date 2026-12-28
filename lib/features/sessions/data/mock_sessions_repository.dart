@@ -13,6 +13,9 @@ class MockSessionsRepository implements SessionsRepository {
   final MockExchangeStore _store;
 
   @override
+  Stream<void> get changes => _store.changes;
+
+  @override
   Future<List<SessionModel>> fetchSessions() async {
     await Future<void>.delayed(delay);
     return _store.sessions;

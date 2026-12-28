@@ -1,0 +1,152 @@
+import 'dart:async';
+
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+import '../../../core/utils/load_status.dart';
+import '../data/chat_media.dart';
+import '../data/session_room_repository.dart';
+import '../model/chat_message_model.dart';
+import 'session_chat_state.dart';
+
+/// شات الجلسة: التحميل، وإرسال النص والمرفقات والصوت. التسجيل يقف ويُرسل
+/// وحده عند دقيقتين.
+class SessionChatCubit extends Cubit<SessionChatState> {
+  SessionChatCubit(
+    this.sessionId,
+    this._repository,
+    this._media, {
+    required Stream<void> sessionChanges,
+  }) : super(const SessionChatState()) {
+    // التقييم من صفحته يغيّر مرحلة الجلسة (يختفي «إنهاء الجلسة»).
+    _changes = sessionChanges.listen((_) => _refreshSession());
+  }
+
+  final String sessionId;
+  final SessionRoomRepository _repository;
+  final ChatMedia _media;
+  late final StreamSubscription<void> _changes;
+  VoiceRecorder? _recorder;
+  Timer? _recordLimit;
+
+  Future<void> load() async {
+    emit(state.copyWith(status: LoadStatus.loading));
+    try {
+      final (session, messages) = await (
+        _repository.fetchSession(sessionId),
+        _repository.fetchMessages(sessionId),
+      ).wait;
+      if (isClosed) return;
+      emit(
+        state.copyWith(
+          status: LoadStatus.success,
+          session: session,
+          messages: messages,
+        ),
+      );
+    } catch (_) {
+      if (!isClosed) emit(state.copyWith(status: LoadStatus.failure));
+    }
+  }
+
+  Future<void> sendText(String text) {
+    final trimmed = text.trim();
+    if (trimmed.isEmpty) return Future.value();
+    return _send(ChatMessageKind.text, text: trimmed);
+  }
+
+  Future<void> sendAttachment(AttachmentSource source) async {
+    final attachment = await _media.pick(source);
+    if (attachment == null || isClosed) return;
+    if (attachment.isTooLarge) {
+      emit(state.withNotice(ChatNotice.fileTooLarge));
+      return;
+    }
+    final kind = source == AttachmentSource.document
+        ? ChatMessageKind.file
+        : ChatMessageKind.image;
+    await _send(kind, attachment: attachment);
+  }
+
+  Future<void> startRecording() async {
+    if (state.isRecording) return;
+    final recorder = _recorder ??= _media.createRecorder();
+    try {
+      if (!await recorder.start()) {
+        if (!isClosed) emit(state.withNotice(ChatNotice.micDenied));
+        return;
+      }
+    } catch (_) {
+      if (!isClosed) emit(state.withNotice(ChatNotice.sendFailed));
+      return;
+    }
+    if (isClosed) return;
+    emit(state.copyWith(recordingSince: DateTime.now));
+    _recordLimit = Timer(ChatAttachmentModel.maxVoice, finishRecording);
+  }
+
+  Future<void> cancelRecording() async {
+    _recordLimit?.cancel();
+    if (!state.isRecording) return;
+    emit(state.copyWith(recordingSince: () => null));
+    await _recorder?.cancel();
+  }
+
+  Future<void> finishRecording() async {
+    _recordLimit?.cancel();
+    final since = state.recordingSince;
+    if (since == null) return;
+    emit(state.copyWith(recordingSince: () => null));
+    final elapsed = DateTime.now().difference(since);
+    final duration = elapsed > ChatAttachmentModel.maxVoice
+        ? ChatAttachmentModel.maxVoice
+        : elapsed;
+    try {
+      final voice = await _recorder?.stop(duration);
+      if (voice != null) await _send(ChatMessageKind.voice, attachment: voice);
+    } catch (_) {
+      if (!isClosed) emit(state.withNotice(ChatNotice.sendFailed));
+    }
+  }
+
+  Future<void> _send(
+    ChatMessageKind kind, {
+    String text = '',
+    ChatAttachmentModel? attachment,
+  }) async {
+    emit(state.copyWith(isSending: true));
+    try {
+      final message = await _repository.sendMessage(
+        sessionId,
+        kind: kind,
+        text: text,
+        attachment: attachment,
+      );
+      if (isClosed) return;
+      emit(
+        state.copyWith(
+          isSending: false,
+          messages: [...state.messages, message],
+        ),
+      );
+    } catch (_) {
+      if (!isClosed) emit(state.withNotice(ChatNotice.sendFailed));
+    }
+  }
+
+  Future<void> _refreshSession() async {
+    try {
+      final session = await _repository.fetchSession(sessionId);
+      if (!isClosed) emit(state.copyWith(session: session));
+    } catch (_) {
+      // تبقى الحالة السابقة حتى إعادة الفتح.
+    }
+  }
+
+  @override
+  Future<void> close() async {
+    _recordLimit?.cancel();
+    await _changes.cancel();
+    await _recorder?.dispose();
+    return super.close();
+  }
+}

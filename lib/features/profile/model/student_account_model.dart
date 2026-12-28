@@ -74,6 +74,8 @@ class StudentAccountModel extends Equatable {
 
   /// نسخة بعدد طلبات واردة أو مهارات محدّثة (بعد الرد على طلب أو تعديل مهاراتي).
   StudentAccountModel copyWith({
+    int? exchangesCount,
+    int? achievementPoints,
     int? incomingRequestsCount,
     List<String>? teachSkills,
     List<String>? learnSkills,
@@ -87,8 +89,8 @@ class StudentAccountModel extends Equatable {
     schoolName: schoolName,
     bio: bio,
     isVerified: isVerified,
-    exchangesCount: exchangesCount,
-    achievementPoints: achievementPoints,
+    exchangesCount: exchangesCount ?? this.exchangesCount,
+    achievementPoints: achievementPoints ?? this.achievementPoints,
     rating: rating,
     incomingRequestsCount: incomingRequestsCount ?? this.incomingRequestsCount,
     teachSkills: teachSkills ?? this.teachSkills,

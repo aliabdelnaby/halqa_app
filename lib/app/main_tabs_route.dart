@@ -17,6 +17,8 @@ import '../features/profile/viewmodel/account_cubit.dart';
 import '../features/requests/view/exchange_request_screen.dart';
 import '../features/requests/view/exchange_requests_screen.dart';
 import '../features/requests/viewmodel/exchange_requests_state.dart';
+import '../features/sessions/view/session_chat_screen.dart';
+import '../features/sessions/view/session_rating_screen.dart';
 import '../features/sessions/view/sessions_screen.dart';
 import '../features/skills/view/my_skills_screen.dart';
 import '../features/skills/view/skill_form_screen.dart';
@@ -157,6 +159,24 @@ abstract final class MainTabsRoute {
                   GoRoute(
                     path: 'sessions',
                     builder: (context, state) => const SessionsScreen(),
+                    routes: [
+                      GoRoute(
+                        path: AppRoutes.sessionChatPattern,
+                        parentNavigatorKey: rootKey,
+                        builder: (context, state) => SessionChatScreen(
+                          sessionId: state.pathParameters['sessionId']!,
+                          gender: _gender(state),
+                        ),
+                      ),
+                      GoRoute(
+                        path: AppRoutes.sessionRatingPattern,
+                        parentNavigatorKey: rootKey,
+                        builder: (context, state) => SessionRatingScreen(
+                          sessionId: state.pathParameters['sessionId']!,
+                          gender: _gender(state),
+                        ),
+                      ),
+                    ],
                   ),
                 ],
               ),

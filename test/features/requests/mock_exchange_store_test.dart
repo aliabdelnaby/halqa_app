@@ -69,7 +69,7 @@ void main() {
     final rejected = (await requests.fetchIncoming()).last;
     expect(rejected.status, RequestStatus.rejected);
     expect(rejected.rejection, reason);
-    expect(await sessions.fetchSessions(), hasLength(4));
+    expect(await sessions.fetchSessions(), hasLength(5));
     expect(() => requests.acceptRequest('in-2'), throwsStateError);
   });
 }

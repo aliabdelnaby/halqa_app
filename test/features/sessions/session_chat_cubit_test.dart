@@ -1,0 +1,115 @@
+import 'package:flutter_test/flutter_test.dart';
+
+import 'package:halqa_app/core/utils/load_status.dart';
+import 'package:halqa_app/features/requests/data/mock_exchange_store.dart';
+import 'package:halqa_app/features/sessions/data/chat_media.dart';
+import 'package:halqa_app/features/sessions/data/mock_session_room_repository.dart';
+import 'package:halqa_app/features/sessions/data/mock_sessions.dart';
+import 'package:halqa_app/features/sessions/model/chat_message_model.dart';
+import 'package:halqa_app/features/sessions/viewmodel/session_chat_cubit.dart';
+import 'package:halqa_app/features/sessions/viewmodel/session_chat_state.dart';
+
+import '../../helpers/fake_chat_media.dart';
+
+void main() {
+  late MockExchangeStore store;
+
+  SessionChatCubit cubit({
+    String id = mockLiveSessionId,
+    ChatMedia media = const FakeChatMedia(),
+  }) => SessionChatCubit(
+    id,
+    MockSessionRoomRepository(delay: Duration.zero, store: store),
+    media,
+    sessionChanges: store.changes,
+  );
+
+  setUp(() => store = MockExchangeStore());
+
+  test('يحمّل الجلسة ورسائلها', () async {
+    final chat = cubit();
+    await chat.load();
+    expect(chat.state.status, LoadStatus.success);
+    expect(chat.state.session?.id, mockLiveSessionId);
+    expect(chat.state.messages, isNotEmpty);
+    await chat.close();
+  });
+
+  test('النص يُرسل مقصوصاً، والفارغ يُتجاهل', () async {
+    final chat = cubit();
+    await chat.load();
+    final before = chat.state.messages.length;
+    await chat.sendText('   ');
+    expect(chat.state.messages, hasLength(before));
+    await chat.sendText('  مرحبا  ');
+    expect(chat.state.messages, hasLength(before + 1));
+    expect(chat.state.messages.last.text, 'مرحبا');
+    expect(chat.state.messages.last.isMine, isTrue);
+    await chat.close();
+  });
+
+  test('الملف الأكبر من 10 ميجا يُرفض بتنبيه', () async {
+    final chat = cubit(
+      media: const FakeChatMedia(
+        pickSizeBytes: ChatAttachmentModel.maxBytes + 1,
+      ),
+    );
+    await chat.load();
+    final before = chat.state.messages.length;
+    await chat.sendAttachment(AttachmentSource.document);
+    expect(chat.state.messages, hasLength(before));
+    expect(chat.state.notice, ChatNotice.fileTooLarge);
+    await chat.close();
+  });
+
+  test('الصورة والملف يُرسلان بنوعهما', () async {
+    final chat = cubit();
+    await chat.load();
+    await chat.sendAttachment(AttachmentSource.gallery);
+    expect(chat.state.messages.last.kind, ChatMessageKind.image);
+    await chat.sendAttachment(AttachmentSource.document);
+    expect(chat.state.messages.last.kind, ChatMessageKind.file);
+    await chat.close();
+  });
+
+  test('التسجيل ثم الإنهاء يرسل رسالة صوتية', () async {
+    final chat = cubit();
+    await chat.load();
+    await chat.startRecording();
+    expect(chat.state.isRecording, isTrue);
+    await chat.finishRecording();
+    expect(chat.state.isRecording, isFalse);
+    expect(chat.state.messages.last.kind, ChatMessageKind.voice);
+    await chat.close();
+  });
+
+  test('إلغاء التسجيل لا يرسل شيئاً', () async {
+    final chat = cubit();
+    await chat.load();
+    final before = chat.state.messages.length;
+    await chat.startRecording();
+    await chat.cancelRecording();
+    expect(chat.state.isRecording, isFalse);
+    expect(chat.state.messages, hasLength(before));
+    await chat.close();
+  });
+
+  test('رفض المايك يظهر تنبيهاً بلا تسجيل', () async {
+    final chat = cubit(media: const FakeChatMedia(micAllowed: false));
+    await chat.load();
+    await chat.startRecording();
+    expect(chat.state.isRecording, isFalse);
+    expect(chat.state.notice, ChatNotice.micDenied);
+    await chat.close();
+  });
+
+  test('الشات المغلق يرفض الإرسال', () async {
+    final chat = cubit(id: 'session-3');
+    await chat.load();
+    final before = chat.state.messages.length;
+    await chat.sendText('مرحبا');
+    expect(chat.state.messages, hasLength(before));
+    expect(chat.state.notice, ChatNotice.sendFailed);
+    await chat.close();
+  });
+}

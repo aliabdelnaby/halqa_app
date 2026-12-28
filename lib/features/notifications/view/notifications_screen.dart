@@ -45,11 +45,12 @@ class _NotificationsView extends StatelessWidget {
     NotificationType.newRequest => AppRoutes.exchangeRequests(),
     NotificationType.requestRejected => AppRoutes.exchangeRequests(sent: true),
     NotificationType.sessionReminder ||
+    NotificationType.ratingRequired ||
     NotificationType.requestAccepted => AppRoutes.accountSessions,
     NotificationType.pointsEarned => AppRoutes.achievementsBadges(points: true),
     NotificationType.skillApproved => AppRoutes.skills,
-    // TODO(notifications): التقييم مؤجل، ولا صفحة للبلاغات بعد.
-    NotificationType.ratingRequired || NotificationType.reportUpdate => null,
+    // TODO(notifications): لا صفحة للبلاغات بعد.
+    NotificationType.reportUpdate => null,
   };
 
   void _open(BuildContext context, NotificationModel n) {

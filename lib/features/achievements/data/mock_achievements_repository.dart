@@ -1,3 +1,4 @@
+import '../../requests/data/mock_exchange_store.dart';
 import '../model/achievements_model.dart';
 import '../model/completed_exchange_model.dart';
 import 'achievements_repository.dart';
@@ -11,6 +12,7 @@ class MockAchievementsRepository implements AchievementsRepository {
     this.exchanges,
     this.rating = 4.9,
     this.monthlyGoal = 5,
+    this.store,
   });
 
   final Duration delay;
@@ -24,10 +26,20 @@ class MockAchievementsRepository implements AchievementsRepository {
   /// يتغير بعد الحفظ من اللوحة.
   int? monthlyGoal;
 
+  /// المخزن المشترك: الجلسات المكتملة بالتقييم تُضاف للسجل.
+  final MockExchangeStore? store;
+
+  @override
+  Stream<void> get changes => store?.changes ?? const Stream.empty();
+
   @override
   Future<AchievementsModel> fetchAchievements() async {
     await Future<void>.delayed(delay);
-    final list = exchanges ?? mockCompletedExchanges(DateTime.now());
+    // ما اكتمل أثناء التشغيل أولاً، ثم السجل الوهمي.
+    final list = [
+      ...?store?.completedExchanges,
+      ...exchanges ?? mockCompletedExchanges(DateTime.now()),
+    ];
     return AchievementsModel(
       exchanges: list,
       badges: mockBadges(completedCount: list.length),

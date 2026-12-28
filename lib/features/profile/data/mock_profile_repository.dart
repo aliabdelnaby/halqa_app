@@ -24,6 +24,8 @@ class MockProfileRepository implements ProfileRepository {
   }) {
     // تعديل «مهاراتي» يغيّر مهارات الحساب، فيُطلق تغييراً مثل تعديل الملف.
     skillsStore?.changes.listen((_) => _changes.add(null));
+    // واكتمال جلسة يزيد التبادلات والنقاط.
+    store?.changes.listen((_) => _changes.add(null));
   }
 
   final Duration delay;
@@ -74,9 +76,15 @@ class MockProfileRepository implements ProfileRepository {
     await Future<void>.delayed(delay);
     // بلا مخزن مشترك نأخذ المهارات الأولى نفسها من مخزن جديد.
     final skills = skillsStore ?? MockMySkillsStore();
+    final completed = store?.completedExchanges ?? const [];
     return _account
         .withProfile(_profile)
         .copyWith(
+          // كل تبادل يكتمل بالتقييم يضيف تبادلاً و100 نقطة كسجل الإنجازات.
+          exchangesCount: _account.exchangesCount + completed.length,
+          achievementPoints:
+              _account.achievementPoints +
+              completed.fold(0, (sum, e) => sum + e.points),
           incomingRequestsCount: store?.pendingIncomingCount,
           teachSkills: skills.titlesOf(SkillKind.teach),
           learnSkills: skills.titlesOf(SkillKind.learn),

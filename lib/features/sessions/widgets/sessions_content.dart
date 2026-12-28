@@ -5,6 +5,7 @@ import '../../../shared/widgets/app_no_results.dart';
 import '../../../shared/widgets/app_scroll_page.dart';
 import '../../../shared/widgets/app_segmented_tabs.dart';
 import '../viewmodel/sessions_state.dart';
+import '../model/session_model.dart';
 import 'session_card.dart';
 
 /// تبويبا القادمة والسابقة، ثم بطاقات التبويب المختار.
@@ -14,15 +15,17 @@ class SessionsContent extends StatelessWidget {
     required this.state,
     required this.myName,
     required this.onTabChanged,
-    required this.onComingSoon,
+    required this.onOpenChat,
+    required this.onFinish,
   });
 
   final SessionsState state;
   final String myName;
   final ValueChanged<SessionsTab> onTabChanged;
 
-  /// غرفة الجلسة والتقييم مؤجلان.
-  final VoidCallback onComingSoon;
+  /// شات الجلسة (القادمة والسابقة)، وإنهاؤها ثم التقييم.
+  final ValueChanged<SessionModel> onOpenChat;
+  final ValueChanged<SessionModel> onFinish;
 
   @override
   Widget build(BuildContext context) {
@@ -50,8 +53,8 @@ class SessionsContent extends StatelessWidget {
             myName: myName,
             // الأقرب موعداً هي المفصّلة.
             detailed: upcoming && i == 0,
-            onJoin: onComingSoon,
-            onFinish: onComingSoon,
+            onJoin: () => onOpenChat(session),
+            onFinish: () => onFinish(session),
           ),
       ],
     );

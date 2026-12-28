@@ -4824,6 +4824,444 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'تعذّر حفظ الأوقات، حاول مرة أخرى'**
   String get availabilitySaveFailed;
+
+  /// No description provided for @sessionChatLive.
+  ///
+  /// In ar, this message translates to:
+  /// **'الجلسة جارية • متبقٍ {time}'**
+  String sessionChatLive(String time);
+
+  /// حالة الشات بعد نهاية الوقت قبل التقييم
+  ///
+  /// In ar, this message translates to:
+  /// **'انتهى وقت الجلسة'**
+  String get sessionChatTimeUp;
+
+  /// حالة الشات بعد التقييم
+  ///
+  /// In ar, this message translates to:
+  /// **'جلسة مكتملة'**
+  String get sessionChatCompleted;
+
+  /// زر في رأس الشات
+  ///
+  /// In ar, this message translates to:
+  /// **'إنهاء الجلسة'**
+  String get sessionChatEnd;
+
+  /// في قائمة الشات
+  ///
+  /// In ar, this message translates to:
+  /// **'عرض الملف العام'**
+  String get sessionChatViewProfile;
+
+  /// في قائمة الشات
+  ///
+  /// In ar, this message translates to:
+  /// **'إبلاغ'**
+  String get sessionChatReport;
+
+  /// No description provided for @sessionChatUpcomingBanner.
+  ///
+  /// In ar, this message translates to:
+  /// **'الجلسة يوم {day} {time}. يمكنكما تجهيز الأهداف ومشاركة الملفات قبلها.'**
+  String sessionChatUpcomingBanner(String day, String time);
+
+  /// بطاقة الأهداف المثبتة
+  ///
+  /// In ar, this message translates to:
+  /// **'أهداف الجلسة'**
+  String get sessionChatGoals;
+
+  /// No description provided for @sessionChatYouTeachFirst.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{أنتِ تعلّمين أولًا: {skill}} other{أنت تعلّم أولًا: {skill}}}'**
+  String sessionChatYouTeachFirst(String gender, String skill);
+
+  /// No description provided for @sessionChatThenYouLearn.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{ثم تتعلّمين: {skill}} other{ثم تتعلّم: {skill}}}'**
+  String sessionChatThenYouLearn(String gender, String skill);
+
+  /// No description provided for @sessionChatPeerTeachesFirst.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{زميلتكِ تعلّم أولًا: {skill}} other{زميلك يعلّم أولًا: {skill}}}'**
+  String sessionChatPeerTeachesFirst(String gender, String skill);
+
+  /// No description provided for @sessionChatThenYouTeach.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{ثم تعلّمين: {skill}} other{ثم تعلّم: {skill}}}'**
+  String sessionChatThenYouTeach(String gender, String skill);
+
+  /// فاصل التاريخ
+  ///
+  /// In ar, this message translates to:
+  /// **'اليوم'**
+  String get sessionChatToday;
+
+  /// فاصل التاريخ
+  ///
+  /// In ar, this message translates to:
+  /// **'أمس'**
+  String get sessionChatYesterday;
+
+  /// No description provided for @sessionChatAccepted.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم قبول التبادل • الجلسة {day} {time} لمدة {minutes} دقيقة'**
+  String sessionChatAccepted(String day, String time, int minutes);
+
+  /// حقل الرسالة
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب رسالة…'**
+  String get sessionChatInputHint;
+
+  /// زر المرفق وعنوان لوحته
+  ///
+  /// In ar, this message translates to:
+  /// **'إرسال مرفق'**
+  String get sessionChatAttach;
+
+  /// زر الميكروفون
+  ///
+  /// In ar, this message translates to:
+  /// **'تسجيل رسالة صوتية'**
+  String get sessionChatRecord;
+
+  /// زر الإرسال
+  ///
+  /// In ar, this message translates to:
+  /// **'إرسال'**
+  String get sessionChatSend;
+
+  /// زر الحذف أثناء التسجيل
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاء التسجيل'**
+  String get sessionChatCancelRecording;
+
+  /// شريط التسجيل
+  ///
+  /// In ar, this message translates to:
+  /// **'جارٍ التسجيل…'**
+  String get sessionChatRecording;
+
+  /// No description provided for @sessionChatRecordingTime.
+  ///
+  /// In ar, this message translates to:
+  /// **'{elapsed} / {max}'**
+  String sessionChatRecordingTime(String elapsed, String max);
+
+  /// شريط الشات المغلق
+  ///
+  /// In ar, this message translates to:
+  /// **'انتهت المحادثة بعد 24 ساعة من الجلسة، وهي متاحة للقراءة فقط.'**
+  String get sessionChatClosed;
+
+  /// خيار مرفق
+  ///
+  /// In ar, this message translates to:
+  /// **'صورة من المعرض'**
+  String get sessionChatAttachGallery;
+
+  /// خيار مرفق
+  ///
+  /// In ar, this message translates to:
+  /// **'التقاط صورة'**
+  String get sessionChatAttachCamera;
+
+  /// خيار مرفق
+  ///
+  /// In ar, this message translates to:
+  /// **'ملف (PDF أو Office)'**
+  String get sessionChatAttachDocument;
+
+  /// No description provided for @sessionChatAttachNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{الحد الأقصى 10 ميجابايت للملف. لا تشاركي معلومات شخصية مثل رقم الجوال أو العنوان.} other{الحد الأقصى 10 ميجابايت للملف. لا تشارك معلومات شخصية مثل رقم الجوال أو العنوان.}}'**
+  String sessionChatAttachNote(String gender);
+
+  /// إجراء على رسالة
+  ///
+  /// In ar, this message translates to:
+  /// **'نسخ'**
+  String get sessionChatCopy;
+
+  /// بعد النسخ
+  ///
+  /// In ar, this message translates to:
+  /// **'تم نسخ الرسالة'**
+  String get sessionChatCopied;
+
+  /// إجراء على رسالة
+  ///
+  /// In ar, this message translates to:
+  /// **'إبلاغ عن الرسالة'**
+  String get sessionChatReportMessage;
+
+  /// نافذة تأكيد الإنهاء
+  ///
+  /// In ar, this message translates to:
+  /// **'إنهاء الجلسة؟'**
+  String get sessionEndTitle;
+
+  /// No description provided for @sessionEndBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{بعد الإنهاء سيُطلب منكِ تقييم الجلسة، ويبقى بإمكانكِ قراءة المحادثة.} other{بعد الإنهاء سيُطلب منك تقييم الجلسة، ويبقى بإمكانك قراءة المحادثة.}}'**
+  String sessionEndBody(String gender);
+
+  /// زر تأكيد الإنهاء
+  ///
+  /// In ar, this message translates to:
+  /// **'إنهاء وتقييم'**
+  String get sessionEndConfirm;
+
+  /// زر البقاء
+  ///
+  /// In ar, this message translates to:
+  /// **'متابعة الجلسة'**
+  String get sessionEndContinue;
+
+  /// عند محاولة الإنهاء قبل الموعد
+  ///
+  /// In ar, this message translates to:
+  /// **'يمكن إنهاء الجلسة بعد بدء موعدها'**
+  String get sessionNotStarted;
+
+  /// رفض مرفق كبير
+  ///
+  /// In ar, this message translates to:
+  /// **'الملف أكبر من 10 ميجابايت'**
+  String get sessionChatFileTooLarge;
+
+  /// No description provided for @sessionChatMicDenied.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{اسمحي للتطبيق باستخدام الميكروفون لتسجيل رسالة صوتية} other{اسمح للتطبيق باستخدام الميكروفون لتسجيل رسالة صوتية}}'**
+  String sessionChatMicDenied(String gender);
+
+  /// فشل إرسال رسالة
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر الإرسال، حاول مرة أخرى'**
+  String get sessionChatSendFailed;
+
+  /// No description provided for @sessionChatSizeMb.
+  ///
+  /// In ar, this message translates to:
+  /// **'{size} ميجابايت'**
+  String sessionChatSizeMb(String size);
+
+  /// No description provided for @sessionChatSizeKb.
+  ///
+  /// In ar, this message translates to:
+  /// **'{size} كيلوبايت'**
+  String sessionChatSizeKb(int size);
+
+  /// No description provided for @sessionChatVoice.
+  ///
+  /// In ar, this message translates to:
+  /// **'رسالة صوتية {duration}'**
+  String sessionChatVoice(String duration);
+
+  /// وصف صورة لقارئ الشاشة
+  ///
+  /// In ar, this message translates to:
+  /// **'صورة'**
+  String get sessionChatImage;
+
+  /// زر الرسالة الصوتية
+  ///
+  /// In ar, this message translates to:
+  /// **'تشغيل'**
+  String get sessionChatPlay;
+
+  /// زر الرسالة الصوتية
+  ///
+  /// In ar, this message translates to:
+  /// **'إيقاف مؤقت'**
+  String get sessionChatPause;
+
+  /// إغلاق اللوحة أو الصورة
+  ///
+  /// In ar, this message translates to:
+  /// **'إغلاق'**
+  String get sessionChatClose;
+
+  /// عنوان صفحة التقييم
+  ///
+  /// In ar, this message translates to:
+  /// **'تقييم الجلسة'**
+  String get ratingTitle;
+
+  /// No description provided for @ratingQuestion.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{كيف كانت جلستكِ مع {peer}؟} other{كيف كانت جلستك مع {peer}؟}}'**
+  String ratingQuestion(String gender, String peer);
+
+  /// No description provided for @ratingStars1.
+  ///
+  /// In ar, this message translates to:
+  /// **'ضعيفة'**
+  String get ratingStars1;
+
+  /// No description provided for @ratingStars2.
+  ///
+  /// In ar, this message translates to:
+  /// **'مقبولة'**
+  String get ratingStars2;
+
+  /// No description provided for @ratingStars3.
+  ///
+  /// In ar, this message translates to:
+  /// **'جيدة'**
+  String get ratingStars3;
+
+  /// No description provided for @ratingStars4.
+  ///
+  /// In ar, this message translates to:
+  /// **'جيدة جدًا'**
+  String get ratingStars4;
+
+  /// وصف النجوم من 1 إلى 5
+  ///
+  /// In ar, this message translates to:
+  /// **'ممتازة'**
+  String get ratingStars5;
+
+  /// No description provided for @ratingStarSemantics.
+  ///
+  /// In ar, this message translates to:
+  /// **'{stars} من 5'**
+  String ratingStarSemantics(int stars);
+
+  /// No description provided for @ratingLikedTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{ما الذي أعجبكِ؟} other{ما الذي أعجبك؟}}'**
+  String ratingLikedTitle(String gender);
+
+  /// عنوان الملاحظات لأقل من 4 نجوم
+  ///
+  /// In ar, this message translates to:
+  /// **'ما الذي يمكن تحسينه؟'**
+  String get ratingImproveTitle;
+
+  /// ملاحظة جاهزة
+  ///
+  /// In ar, this message translates to:
+  /// **'شرح واضح'**
+  String get ratingTagClear;
+
+  /// No description provided for @ratingTagPunctual.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{ملتزمة بالوقت} other{ملتزم بالوقت}}'**
+  String ratingTagPunctual(String gender);
+
+  /// No description provided for @ratingTagPatient.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{صبورة ومتعاونة} other{صبور ومتعاون}}'**
+  String ratingTagPatient(String gender);
+
+  /// ملاحظة جاهزة
+  ///
+  /// In ar, this message translates to:
+  /// **'حققنا الأهداف'**
+  String get ratingTagGoalsMet;
+
+  /// ملاحظة جاهزة
+  ///
+  /// In ar, this message translates to:
+  /// **'مواد مفيدة'**
+  String get ratingTagUseful;
+
+  /// No description provided for @ratingTagLate.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{تأخرت عن الموعد} other{تأخر عن الموعد}}'**
+  String ratingTagLate(String gender);
+
+  /// ملاحظة جاهزة
+  ///
+  /// In ar, this message translates to:
+  /// **'الشرح غير واضح'**
+  String get ratingTagUnclear;
+
+  /// ملاحظة جاهزة
+  ///
+  /// In ar, this message translates to:
+  /// **'لم نحقق الأهداف'**
+  String get ratingTagGoalsMissed;
+
+  /// ملاحظة جاهزة
+  ///
+  /// In ar, this message translates to:
+  /// **'مشكلة في الاتصال'**
+  String get ratingTagConnection;
+
+  /// ملاحظة بنص حر
+  ///
+  /// In ar, this message translates to:
+  /// **'أخرى'**
+  String get ratingTagOther;
+
+  /// No description provided for @ratingNoteHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{اكتبي ملاحظتكِ…} other{اكتب ملاحظتك…}}'**
+  String ratingNoteHint(String gender);
+
+  /// No description provided for @ratingPrivacyNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{لن يظهر تقييمكِ لزميلتكِ إلا بعد أن ترسل تقييمها أيضًا.} other{لن يظهر تقييمك لزميلك إلا بعد أن يرسل تقييمه أيضًا.}}'**
+  String ratingPrivacyNote(String gender);
+
+  /// زر الإرسال
+  ///
+  /// In ar, this message translates to:
+  /// **'إرسال التقييم'**
+  String get ratingSubmit;
+
+  /// فشل الإرسال
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر إرسال التقييم، حاول مرة أخرى'**
+  String get ratingFailed;
+
+  /// No description provided for @ratingSentTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{تم إرسال تقييمكِ} other{تم إرسال تقييمك}}'**
+  String ratingSentTitle(String gender);
+
+  /// No description provided for @ratingSentPoints.
+  ///
+  /// In ar, this message translates to:
+  /// **'+{points} نقطة'**
+  String ratingSentPoints(int points);
+
+  /// No description provided for @ratingSentBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{ستظهر نتيجة التقييم عندما ترسل زميلتكِ تقييمها.} other{ستظهر نتيجة التقييم عندما يرسل زميلك تقييمه.}}'**
+  String ratingSentBody(String gender);
+
+  /// زر بعد الإرسال
+  ///
+  /// In ar, this message translates to:
+  /// **'العودة إلى جلساتي'**
+  String get ratingBackToSessions;
 }
 
 class _AppLocalizationsDelegate

@@ -1,0 +1,65 @@
+import '../../requests/data/mock_exchange_store.dart';
+import '../model/chat_message_model.dart';
+import '../model/session_model.dart';
+import '../model/session_rating_model.dart';
+import 'mock_session_messages.dart';
+import 'session_room_repository.dart';
+
+/// شات وهمي في الذاكرة من المخزن المشترك. الزميل لا يرد، فتظهر الرسائل
+/// الأولى وما يرسله الطالب فقط حتى يُغلق التطبيق. يُستبدل بـ Supabase
+/// (Realtime للرسائل وStorage للمرفقات).
+class MockSessionRoomRepository implements SessionRoomRepository {
+  MockSessionRoomRepository({
+    this.delay = const Duration(milliseconds: 500),
+    MockExchangeStore? store,
+  }) : _store = store ?? MockExchangeStore();
+
+  final Duration delay;
+  final MockExchangeStore _store;
+  final _messages = <String, List<ChatMessageModel>>{};
+  var _nextId = 1;
+
+  List<ChatMessageModel> _of(SessionModel session) =>
+      _messages.putIfAbsent(session.id, () => mockSessionMessages(session));
+
+  @override
+  Future<SessionModel> fetchSession(String sessionId) async {
+    await Future<void>.delayed(delay);
+    return _store.session(sessionId);
+  }
+
+  @override
+  Future<List<ChatMessageModel>> fetchMessages(String sessionId) async {
+    await Future<void>.delayed(delay);
+    return List.unmodifiable(_of(_store.session(sessionId)));
+  }
+
+  @override
+  Future<ChatMessageModel> sendMessage(
+    String sessionId, {
+    required ChatMessageKind kind,
+    String text = '',
+    ChatAttachmentModel? attachment,
+  }) async {
+    final session = _store.session(sessionId);
+    if (session.phaseAt(DateTime.now()) == SessionRoomPhase.closed) {
+      throw StateError('Chat $sessionId is closed');
+    }
+    final message = ChatMessageModel(
+      id: '$sessionId-new-${_nextId++}',
+      sender: ChatSender.me,
+      kind: kind,
+      sentAt: DateTime.now(),
+      text: text,
+      attachment: attachment,
+    );
+    _of(session).add(message);
+    return message;
+  }
+
+  @override
+  Future<void> rateSession(String sessionId, SessionRatingModel rating) async {
+    await Future<void>.delayed(delay);
+    _store.completeSession(sessionId, DateTime.now());
+  }
+}

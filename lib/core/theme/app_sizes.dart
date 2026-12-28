@@ -61,6 +61,18 @@ abstract final class AppSizes {
   // خانة الجدول الأسبوعي للأوقات المتاحة (أيقونة فقط بلا نص).
   static const double availabilityCell = 40;
 
+  // شات الجلسة: الأزرار الدائرية حول حقل الرسالة، وأقصى عرض للفقاعة من
+  // عرض الشاشة، وعرض صورة المرفق، وموجة الرسالة الصوتية (ارتفاعها وعرض العمود).
+  static const double chatRoundButton = 44;
+  static const double chatBubbleWidthFactor = 0.78;
+  static const double chatImageWidth = 240;
+  static const double voiceWaveHeight = 24;
+  static const double voiceWaveBar = 3;
+
+  // نجمة التقييم الكبيرة، ودائرة نجاح إرسال التقييم.
+  static const double ratingStar = 40;
+  static const double successCircle = 80;
+
   // ارتفاع شريط نسبة العامل في «كيف نحسب؟».
   static const double progressBar = 8;
 

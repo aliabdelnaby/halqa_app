@@ -2,6 +2,12 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>يستخدم حلقة الميكروفون لتسجيل الرسائل الصوتية في محادثة الجلسة.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>يستخدم حلقة الكاميرا لالتقاط صورة وإرسالها في محادثة الجلسة.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>يستخدم حلقة معرض الصور لإرسال صورة في محادثة الجلسة.</string>
 	<key>CADisableMinimumFrameDurationOnPhone</key>
 	<true/>
 	<key>CFBundleDevelopmentRegion</key>

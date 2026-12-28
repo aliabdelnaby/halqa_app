@@ -3359,4 +3359,338 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get availabilitySaveFailed => 'Couldn\'t save your times, try again';
+
+  @override
+  String sessionChatLive(String time) {
+    return 'Session live • $time left';
+  }
+
+  @override
+  String get sessionChatTimeUp => 'Session time is up';
+
+  @override
+  String get sessionChatCompleted => 'Completed session';
+
+  @override
+  String get sessionChatEnd => 'End session';
+
+  @override
+  String get sessionChatViewProfile => 'View public profile';
+
+  @override
+  String get sessionChatReport => 'Report';
+
+  @override
+  String sessionChatUpcomingBanner(String day, String time) {
+    return 'The session is on $day at $time. You can both prepare the goals and share files before it.';
+  }
+
+  @override
+  String get sessionChatGoals => 'Session goals';
+
+  @override
+  String sessionChatYouTeachFirst(String gender, String skill) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'You teach first: $skill',
+      'other': 'You teach first: $skill',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String sessionChatThenYouLearn(String gender, String skill) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'Then you learn: $skill',
+      'other': 'Then you learn: $skill',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String sessionChatPeerTeachesFirst(String gender, String skill) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'Your peer teaches first: $skill',
+      'other': 'Your peer teaches first: $skill',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String sessionChatThenYouTeach(String gender, String skill) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'Then you teach: $skill',
+      'other': 'Then you teach: $skill',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get sessionChatToday => 'Today';
+
+  @override
+  String get sessionChatYesterday => 'Yesterday';
+
+  @override
+  String sessionChatAccepted(String day, String time, int minutes) {
+    return 'Exchange accepted • Session on $day at $time for $minutes minutes';
+  }
+
+  @override
+  String get sessionChatInputHint => 'Write a message…';
+
+  @override
+  String get sessionChatAttach => 'Send an attachment';
+
+  @override
+  String get sessionChatRecord => 'Record a voice message';
+
+  @override
+  String get sessionChatSend => 'Send';
+
+  @override
+  String get sessionChatCancelRecording => 'Cancel recording';
+
+  @override
+  String get sessionChatRecording => 'Recording…';
+
+  @override
+  String sessionChatRecordingTime(String elapsed, String max) {
+    return '$elapsed / $max';
+  }
+
+  @override
+  String get sessionChatClosed =>
+      'The chat closed 24 hours after the session and is now read-only.';
+
+  @override
+  String get sessionChatAttachGallery => 'Photo from gallery';
+
+  @override
+  String get sessionChatAttachCamera => 'Take a photo';
+
+  @override
+  String get sessionChatAttachDocument => 'File (PDF or Office)';
+
+  @override
+  String sessionChatAttachNote(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'Max 10 MB per file. Don\'t share personal details like your phone number or address.',
+      'other': 'Max 10 MB per file. Don\'t share personal details like your phone number or address.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get sessionChatCopy => 'Copy';
+
+  @override
+  String get sessionChatCopied => 'Message copied';
+
+  @override
+  String get sessionChatReportMessage => 'Report message';
+
+  @override
+  String get sessionEndTitle => 'End session?';
+
+  @override
+  String sessionEndBody(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'After ending you\'ll be asked to rate the session, and you can still read the chat.',
+      'other': 'After ending you\'ll be asked to rate the session, and you can still read the chat.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get sessionEndConfirm => 'End and rate';
+
+  @override
+  String get sessionEndContinue => 'Continue session';
+
+  @override
+  String get sessionNotStarted => 'You can end the session once it has started';
+
+  @override
+  String get sessionChatFileTooLarge => 'The file is larger than 10 MB';
+
+  @override
+  String sessionChatMicDenied(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'Allow microphone access to record a voice message',
+      'other': 'Allow microphone access to record a voice message',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get sessionChatSendFailed => 'Couldn\'t send, try again';
+
+  @override
+  String sessionChatSizeMb(String size) {
+    return '$size MB';
+  }
+
+  @override
+  String sessionChatSizeKb(int size) {
+    return '$size KB';
+  }
+
+  @override
+  String sessionChatVoice(String duration) {
+    return 'Voice message $duration';
+  }
+
+  @override
+  String get sessionChatImage => 'Photo';
+
+  @override
+  String get sessionChatPlay => 'Play';
+
+  @override
+  String get sessionChatPause => 'Pause';
+
+  @override
+  String get sessionChatClose => 'Close';
+
+  @override
+  String get ratingTitle => 'Rate the session';
+
+  @override
+  String ratingQuestion(String gender, String peer) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'How was your session with $peer?',
+      'other': 'How was your session with $peer?',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get ratingStars1 => 'Poor';
+
+  @override
+  String get ratingStars2 => 'Fair';
+
+  @override
+  String get ratingStars3 => 'Good';
+
+  @override
+  String get ratingStars4 => 'Very good';
+
+  @override
+  String get ratingStars5 => 'Excellent';
+
+  @override
+  String ratingStarSemantics(int stars) {
+    return '$stars of 5';
+  }
+
+  @override
+  String ratingLikedTitle(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'What did you like?',
+      'other': 'What did you like?',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get ratingImproveTitle => 'What could be better?';
+
+  @override
+  String get ratingTagClear => 'Clear explanation';
+
+  @override
+  String ratingTagPunctual(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'On time',
+      'other': 'On time',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String ratingTagPatient(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'Patient and helpful',
+      'other': 'Patient and helpful',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get ratingTagGoalsMet => 'We met the goals';
+
+  @override
+  String get ratingTagUseful => 'Useful materials';
+
+  @override
+  String ratingTagLate(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'Was late',
+      'other': 'Was late',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get ratingTagUnclear => 'Unclear explanation';
+
+  @override
+  String get ratingTagGoalsMissed => 'We didn\'t meet the goals';
+
+  @override
+  String get ratingTagConnection => 'Connection problem';
+
+  @override
+  String get ratingTagOther => 'Other';
+
+  @override
+  String ratingNoteHint(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'Write your note…',
+      'other': 'Write your note…',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String ratingPrivacyNote(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'Your rating won\'t be shown to your peer until they send theirs too.',
+      'other': 'Your rating won\'t be shown to your peer until they send theirs too.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get ratingSubmit => 'Send rating';
+
+  @override
+  String get ratingFailed => 'Couldn\'t send your rating, try again';
+
+  @override
+  String ratingSentTitle(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'Your rating was sent',
+      'other': 'Your rating was sent',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String ratingSentPoints(int points) {
+    return '+$points points';
+  }
+
+  @override
+  String ratingSentBody(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'The result will appear once your peer sends their rating.',
+      'other': 'The result will appear once your peer sends their rating.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get ratingBackToSessions => 'Back to my sessions';
 }

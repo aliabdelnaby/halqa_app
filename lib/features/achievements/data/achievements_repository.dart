@@ -6,4 +6,7 @@ abstract interface class AchievementsRepository {
 
   /// null يزيل الهدف.
   Future<void> updateMonthlyGoal(int? goal);
+
+  /// يُطلق بعد اكتمال تبادل جديد فيعيد تبويب إنجازاتي التحميل.
+  Stream<void> get changes;
 }

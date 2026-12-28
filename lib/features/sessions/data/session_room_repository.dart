@@ -1,0 +1,22 @@
+import '../model/chat_message_model.dart';
+import '../model/session_model.dart';
+import '../model/session_rating_model.dart';
+
+/// شات الجلسة وتقييمها. الرسائل والمرفقات بين طرفي التبادل فقط.
+abstract interface class SessionRoomRepository {
+  Future<SessionModel> fetchSession(String sessionId);
+
+  /// الأقدم أولاً.
+  Future<List<ChatMessageModel>> fetchMessages(String sessionId);
+
+  /// يرسل نصاً أو مرفقاً ويرجع الرسالة كما حُفظت.
+  Future<ChatMessageModel> sendMessage(
+    String sessionId, {
+    required ChatMessageKind kind,
+    String text = '',
+    ChatAttachmentModel? attachment,
+  });
+
+  /// تقييم الطالب يُنهي الجلسة من جهته ويحسب التبادل.
+  Future<void> rateSession(String sessionId, SessionRatingModel rating);
+}

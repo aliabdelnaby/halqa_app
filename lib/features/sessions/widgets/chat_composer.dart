@@ -1,0 +1,103 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../../../core/theme/app_extra_colors.dart';
+import '../../../core/theme/app_radius.dart';
+import '../../../core/theme/app_spacing.dart';
+import '../../../core/utils/l10n_extension.dart';
+import 'chat_round_button.dart';
+
+/// حقل الرسالة: زر المرفق، والنص، وزر الميكروفون الذي يصبح «إرسال» حين
+/// يُكتب نص.
+class ChatComposer extends StatefulWidget {
+  const ChatComposer({
+    super.key,
+    required this.enabled,
+    required this.onSendText,
+    required this.onAttach,
+    required this.onRecord,
+  });
+
+  /// معطّل أثناء إرسال رسالة سابقة.
+  final bool enabled;
+  final ValueChanged<String> onSendText;
+  final VoidCallback onAttach;
+  final VoidCallback onRecord;
+
+  @override
+  State<ChatComposer> createState() => _ChatComposerState();
+}
+
+class _ChatComposerState extends State<ChatComposer> {
+  final _controller = TextEditingController();
+
+  @override
+  void initState() {
+    super.initState();
+    // يتبدّل زر الميكروفون والإرسال مع الكتابة.
+    _controller.addListener(() => setState(() {}));
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  void _send() {
+    widget.onSendText(_controller.text);
+    _controller.clear();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final colors = Theme.of(context).colorScheme;
+    final hasText = _controller.text.trim().isNotEmpty;
+    final on = widget.enabled;
+    return Row(
+      spacing: AppSpacing.sm,
+      crossAxisAlignment: CrossAxisAlignment.end,
+      children: [
+        ChatRoundButton(
+          icon: Icons.attach_file,
+          tooltip: l10n.sessionChatAttach,
+          background: context.extraColors.purpleSoft,
+          foreground: colors.primary,
+          onPressed: on ? widget.onAttach : null,
+        ),
+        Expanded(
+          child: TextField(
+            controller: _controller,
+            minLines: 1,
+            maxLines: 4,
+            textInputAction: TextInputAction.newline,
+            decoration: InputDecoration(
+              hintText: l10n.sessionChatInputHint,
+              filled: true,
+              fillColor: colors.surfaceContainerLowest,
+              contentPadding: const EdgeInsets.symmetric(
+                horizontal: AppSpacing.lg,
+                vertical: AppSpacing.md,
+              ),
+              border: OutlineInputBorder(
+                borderRadius: AppRadius.cardAll,
+                borderSide: BorderSide(color: colors.outlineVariant),
+              ),
+              enabledBorder: OutlineInputBorder(
+                borderRadius: AppRadius.cardAll,
+                borderSide: BorderSide(color: colors.outlineVariant),
+              ),
+            ),
+          ),
+        ),
+        ChatRoundButton(
+          icon: hasText ? Icons.send : Icons.mic,
+          tooltip: hasText ? l10n.sessionChatSend : l10n.sessionChatRecord,
+          background: colors.secondary,
+          foreground: colors.onSecondary,
+          onPressed: !on ? null : (hasText ? _send : widget.onRecord),
+        ),
+      ],
+    );
+  }
+}

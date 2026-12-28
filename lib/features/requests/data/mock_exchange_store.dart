@@ -1,3 +1,6 @@
+import 'dart:async';
+
+import '../../achievements/model/completed_exchange_model.dart';
 import '../../sessions/data/mock_sessions.dart';
 import '../../sessions/model/session_model.dart';
 import '../model/exchange_request_item_model.dart';
@@ -23,6 +26,38 @@ class MockExchangeStore {
   List<ExchangeRequestItemModel> get sent => List.unmodifiable(_sent);
   List<SessionModel> get sessions => List.unmodifiable(_sessions);
 
+  /// التبادلات التي اكتملت أثناء التشغيل (بعد التقييم)، الأحدث أولاً، فتُضاف
+  /// لسجل الإنجازات ونقاط الحساب.
+  List<CompletedExchangeModel> get completedExchanges =>
+      List.unmodifiable(_completed);
+  final _completed = <CompletedExchangeModel>[];
+
+  /// يُطلق بعد اكتمال جلسة، فتتحدث جلساتي والحساب والإنجازات.
+  Stream<void> get changes => _changes.stream;
+  final _changes = StreamController<void>.broadcast();
+
+  SessionModel session(String id) => _sessions.firstWhere((s) => s.id == id);
+
+  /// تقييم الطالب يُكمل الجلسة ويحسب التبادل في الإنجازات.
+  void completeSession(String id, DateTime at) {
+    final index = _sessions.indexWhere((s) => s.id == id);
+    if (index < 0) throw StateError('No session $id');
+    final session = _sessions[index];
+    if (session.status == SessionStatus.completed) return;
+    _sessions[index] = session.copyWith(status: SessionStatus.completed);
+    _completed.insert(
+      0,
+      CompletedExchangeModel(
+        id: 'done-${session.id}',
+        peerUsername: session.peerUsername,
+        taughtSkill: session.myTeachSkill,
+        learnedSkill: session.myLearnSkill,
+        completedAt: at,
+      ),
+    );
+    _changes.add(null);
+  }
+
   int get pendingIncomingCount =>
       _incoming.where((r) => r.status == RequestStatus.pending).length;
 
@@ -43,6 +78,8 @@ class MockExchangeStore {
       SessionModel(
         id: newId('session'),
         peerName: request.peerName,
+        // الزميل مرسل الطلب فيعلّم أولاً.
+        iTeachFirst: false,
         firstSkill: request.myLearnSkill,
         secondSkill: request.myTeachSkill,
         startsAt: request.startsAt,

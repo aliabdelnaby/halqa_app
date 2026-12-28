@@ -35,7 +35,8 @@ class SessionCard extends StatelessWidget {
     final colors = Theme.of(context).colorScheme;
     final text = Theme.of(context).textTheme;
     final upcoming = session.status == SessionStatus.upcoming;
-    return AppCard(
+    // السابقة بلا أزرار، فالضغط عليها يفتح محادثتها للقراءة.
+    final card = AppCard(
       padding: const EdgeInsets.all(AppSpacing.lg),
       elevated: detailed,
       borderColor: detailed ? colors.secondary : null,
@@ -96,6 +97,11 @@ class SessionCard extends StatelessWidget {
             ),
         ],
       ),
+    );
+    if (upcoming) return card;
+    return Semantics(
+      button: true,
+      child: GestureDetector(onTap: onJoin, child: card),
     );
   }
 }

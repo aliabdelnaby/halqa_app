@@ -25,6 +25,9 @@ class _FailingAchievements implements AchievementsRepository {
 
   @override
   Future<void> updateMonthlyGoal(int? goal) async => throw Exception();
+
+  @override
+  Stream<void> get changes => const Stream.empty();
 }
 
 /// صفحة داخل إطار التبويبات مع حساب محمّل، ومستودع إنجازات بديل اختياري.

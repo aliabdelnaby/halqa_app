@@ -6,15 +6,31 @@ const mockPhysicsDesignGoals = [
   'تصميم ملصق علمي باستخدام مبادئ التباين والألوان',
 ];
 
-/// الجلسات الوهمية الأولى، ومواعيدها من اليوم فتبقى القادمة قادمة دائماً.
-/// الأولى هي الطلب المقبول «الفيزياء ↔ التصميم» في الطلبات المرسلة.
-List<SessionModel> mockSessions(DateTime today) {
+/// معرّف الجلسة الجارية الآن، ولها رسائل الشات الوهمية.
+const mockLiveSessionId = 'session-live';
+
+/// الجلسات الوهمية الأولى، ومواعيدها من [now] فتبقى القادمة قادمة دائماً.
+/// الأولى جارية منذ ربع ساعة حتى يُجرَّب الشات والتقييم، والثانية هي الطلب
+/// المقبول «الفيزياء ↔ التصميم» في الطلبات المرسلة.
+List<SessionModel> mockSessions(DateTime now) {
   DateTime at(int days, int hour) =>
-      DateTime(today.year, today.month, today.day + days, hour);
+      DateTime(now.year, now.month, now.day + days, hour);
   return [
     SessionModel(
-      id: 'session-1',
+      id: mockLiveSessionId,
+      peerId: 'mock-1',
       peerName: 'فهد العتيبي',
+      peerUsername: 'fahad_design',
+      firstSkill: 'Python',
+      secondSkill: 'التصميم الجرافيكي',
+      startsAt: now.subtract(const Duration(minutes: 15)),
+      goals: const ['المتغيرات والأنواع', 'الشروط والحلقات', 'أساسيات الألوان'],
+    ),
+    SessionModel(
+      id: 'session-1',
+      peerId: 'mock-1',
+      peerName: 'فهد العتيبي',
+      peerUsername: 'fahad_design',
       firstSkill: 'الفيزياء',
       secondSkill: 'التصميم',
       startsAt: at(3, 16),
@@ -22,7 +38,9 @@ List<SessionModel> mockSessions(DateTime today) {
     ),
     SessionModel(
       id: 'session-2',
+      peerId: 'peer-majed',
       peerName: 'ماجد السبيعي',
+      peerUsername: 'majed_lang',
       firstSkill: 'برمجة Python',
       secondSkill: 'المحادثة الإنجليزية',
       startsAt: at(4, 17),
@@ -33,7 +51,9 @@ List<SessionModel> mockSessions(DateTime today) {
     ),
     SessionModel(
       id: 'session-3',
+      peerId: 'peer-turki',
       peerName: 'تركي المطيري',
+      peerUsername: 'turki_science',
       firstSkill: 'العلوم',
       secondSkill: 'اللغات',
       startsAt: at(-6, 16),
@@ -41,7 +61,9 @@ List<SessionModel> mockSessions(DateTime today) {
     ),
     SessionModel(
       id: 'session-4',
+      peerId: 'peer-majed',
       peerName: 'ماجد السبيعي',
+      peerUsername: 'majed_lang',
       firstSkill: 'برمجة Python',
       secondSkill: 'التصميم',
       startsAt: at(-12, 18),
