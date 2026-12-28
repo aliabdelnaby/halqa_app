@@ -1,6 +1,7 @@
 // حذف الحساب نهائياً فوراً: يحذف مستخدم Auth، فتُحذف بياناته بالتتابع
 // (cascade)، وتبقى جلساته ورسائله عند الطرف الآخر بلا صاحبها (set null).
-// يتطلب JWT الطالب نفسه (الإعداد الافتراضي للنشر).
+// تُنشر بلا «Verify JWT with legacy secret» (قد يرفض مفاتيح التوقيع الجديدة)،
+// والتحقق من هوية الطالب هنا في الكود عبر getUser.
 import { createClient } from "npm:@supabase/supabase-js@2";
 
 const json = (body: unknown, status = 200) =>

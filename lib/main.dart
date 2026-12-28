@@ -1,8 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'app/app.dart';
 import 'app/app_providers.dart';
+import 'core/config/app_config.dart';
+import 'features/auth/data/supabase_auth_repository.dart';
 import 'features/sessions/data/mock_session_room_repository.dart';
 import 'features/achievements/data/mock_achievements_repository.dart';
 import 'features/auth/data/mock_auth_repository.dart';
@@ -25,6 +28,13 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   // نحمّل الإعدادات قبل أول إطار حتى يظهر التطبيق بالثيم واللغة المحفوظين.
   final prefs = await SharedPreferences.getInstance();
+  // Supabase يعمل فقط حين تُمرَّر مفاتيحه، وإلا تبقى البيانات الوهمية.
+  if (AppConfig.hasSupabase) {
+    await Supabase.initialize(
+      url: AppConfig.supabaseUrl,
+      publishableKey: AppConfig.supabasePublishableKey,
+    );
+  }
   // مخزن وهمي واحد يربط الطلبات والجلسات وعدّاد حسابي ببعضها.
   final exchangeStore = MockExchangeStore();
   // ومخزن مهاراتي يقرؤه الحساب وصفحة الطلب فتظهر الإضافة والتعديل فيهما.
@@ -36,8 +46,9 @@ Future<void> main() async {
     AppProviders(
       settingsRepository: LocalSettingsRepository(prefs),
       onboardingRepository: LocalOnboardingRepository(prefs),
-      // TODO(auth): يُستبدل بتنفيذ Supabase بعد حسم آلية الدخول.
-      authRepository: const MockAuthRepository(),
+      authRepository: AppConfig.hasSupabase
+          ? SupabaseAuthRepository(Supabase.instance.client)
+          : const MockAuthRepository(),
       // TODO(supabase): بيانات وهمية حتى يُربط الحساب والتطابق بـ Supabase.
       profileRepository: MockProfileRepository(
         store: exchangeStore,

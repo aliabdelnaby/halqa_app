@@ -1,8 +1,14 @@
 /// إعدادات البيئة. القيم تُمرَّر عند التشغيل عبر --dart-define
-/// ولا تُكتب في أي ملف.
+/// (أو --dart-define-from-file=.env.json) ولا تُكتب في أي ملف مرفوع.
 abstract final class AppConfig {
   static const String supabaseUrl = String.fromEnvironment('SUPABASE_URL');
-  static const String supabaseAnonKey = String.fromEnvironment(
-    'SUPABASE_ANON_KEY',
+
+  /// المفتاح العام (publishable) وحده. المفتاح السري لا يدخل التطبيق أبداً.
+  static const String supabasePublishableKey = String.fromEnvironment(
+    'SUPABASE_PUBLISHABLE_KEY',
   );
+
+  /// بلا مفاتيح يعمل التطبيق بالبيانات الوهمية (التطوير والاختبارات).
+  static bool get hasSupabase =>
+      supabaseUrl.isNotEmpty && supabasePublishableKey.isNotEmpty;
 }
