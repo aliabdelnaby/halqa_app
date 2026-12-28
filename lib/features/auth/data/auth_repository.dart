@@ -35,6 +35,10 @@ abstract interface class AuthRepository {
 
   /// ينهي جلسة الطالب على هذا الجهاز.
   Future<void> signOut();
+
+  /// يحذف حساب الطالب وبياناته نهائياً ثم ينهي جلسته.
+  // TODO(supabase): مدة الاحتفاظ بعد الحذف (إن وُجدت) قرار مؤجل.
+  Future<void> deleteAccount();
 }
 
 /// اسم المستخدم أو كلمة المرور غير صحيحة.

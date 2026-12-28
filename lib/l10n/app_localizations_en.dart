@@ -1112,6 +1112,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String get signOut => 'Sign out';
 
   @override
+  String get deleteAccount => 'Delete account';
+
+  @override
+  String get deleteAccountConfirmTitle => 'Delete your account permanently?';
+
+  @override
+  String get deleteAccountConfirmBody =>
+      'Your account, profile, skills, requests, sessions and messages will be deleted. This can\'t be undone.';
+
+  @override
+  String get deleteAccountCancel => 'Cancel';
+
+  @override
+  String get deleteAccountConfirm => 'Delete permanently';
+
+  @override
+  String get deleteAccountFailed => 'Couldn\'t delete the account, try again';
+
+  @override
   String get exploreNoResults => 'No results match your search';
 
   @override

@@ -23,7 +23,7 @@ import 'package:halqa_app/features/profile/view/account_screen.dart';
 import 'package:halqa_app/features/profile/viewmodel/account_cubit.dart';
 import 'package:halqa_app/features/settings/view/account_settings_screen.dart';
 import 'package:halqa_app/features/settings/widgets/settings_check_row.dart';
-import 'package:halqa_app/features/settings/widgets/sign_out_button.dart';
+import 'package:halqa_app/features/settings/widgets/delete_account_button.dart';
 import 'package:halqa_app/shared/widgets/app_bottom_nav_bar.dart';
 import 'package:halqa_app/shared/widgets/app_primary_button.dart';
 
@@ -159,13 +159,16 @@ void main() {
     'account settings',
     () => const _TabFrame(index: 4, child: AccountSettingsScreen()),
     interact: (tester) async {
-      // إيقاف خيار ثم النزول لآخر الصفحة.
+      // إيقاف خيار أولاً.
       final row = find.byType(SettingsCheckRow).first;
       await _scrollTo(tester, row);
       await tester.tap(row);
       // الحفظ الوهمي يمرّ بمؤقت، فننتظره حتى لا يبقى معلّقاً بعد الاختبار.
       await tester.pump(const Duration(milliseconds: 100));
-      await _scrollTo(tester, find.byType(SignOutButton));
+      // النزول لآخر الصفحة ثم فتح تأكيد الحذف للتحقق من تجاوبه.
+      await _scrollTo(tester, find.byType(DeleteAccountButton));
+      await tester.tap(find.byType(DeleteAccountButton));
+      await tester.pumpAndSettle();
     },
   );
 }

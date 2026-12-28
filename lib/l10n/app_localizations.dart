@@ -2033,6 +2033,42 @@ abstract class AppLocalizations {
   /// **'تسجيل الخروج'**
   String get signOut;
 
+  /// No description provided for @deleteAccount.
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف الحساب'**
+  String get deleteAccount;
+
+  /// No description provided for @deleteAccountConfirmTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف الحساب نهائيًا؟'**
+  String get deleteAccountConfirmTitle;
+
+  /// No description provided for @deleteAccountConfirmBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'سيُحذف حسابك وملفك ومهاراتك وطلباتك وجلساتك ورسائلك، ولا يمكن التراجع عن ذلك.'**
+  String get deleteAccountConfirmBody;
+
+  /// No description provided for @deleteAccountCancel.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاء'**
+  String get deleteAccountCancel;
+
+  /// No description provided for @deleteAccountConfirm.
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف نهائيًا'**
+  String get deleteAccountConfirm;
+
+  /// No description provided for @deleteAccountFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر حذف الحساب، حاول مرة أخرى'**
+  String get deleteAccountFailed;
+
   /// رسالة عند عدم وجود نتائج للبحث
   ///
   /// In ar, this message translates to:

@@ -6,7 +6,7 @@ import '../data/account_preferences_repository.dart';
 import '../model/account_preferences_model.dart';
 import 'account_settings_state.dart';
 
-/// يدير تفضيلات الإشعارات والخصوصية وتسجيل الخروج.
+/// يدير تفضيلات الإشعارات والخصوصية وتسجيل الخروج وحذف الحساب.
 class AccountSettingsCubit extends Cubit<AccountSettingsState> {
   AccountSettingsCubit(this._preferences, this._auth)
     : super(const AccountSettingsState());
@@ -47,6 +47,20 @@ class AccountSettingsCubit extends Cubit<AccountSettingsState> {
       if (!isClosed) emit(state.copyWith(isSignedOut: true));
     } catch (_) {
       if (!isClosed) emit(state.copyWith(isSigningOut: false));
+    }
+  }
+
+  /// يُستدعى بعد تأكيد الطالب. عند الفشل يبقى في الصفحة ويُبلَّغ.
+  Future<void> deleteAccount() async {
+    if (state.isDeletingAccount) return;
+    emit(state.copyWith(isDeletingAccount: true, deleteFailed: false));
+    try {
+      await _auth.deleteAccount();
+      if (!isClosed) emit(state.copyWith(isSignedOut: true));
+    } catch (_) {
+      if (!isClosed) {
+        emit(state.copyWith(isDeletingAccount: false, deleteFailed: true));
+      }
     }
   }
 }

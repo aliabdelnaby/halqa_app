@@ -10,6 +10,8 @@ import '../../profile/model/student_account_model.dart';
 import '../../profile/view/open_profile_edit.dart';
 import '../viewmodel/account_settings_cubit.dart';
 import 'account_data_card.dart';
+import 'delete_account_button.dart';
+import 'delete_account_dialog.dart';
 import 'legal_documents_sheet.dart';
 import 'notification_settings_card.dart';
 import 'privacy_settings_card.dart';
@@ -18,7 +20,7 @@ import 'settings_profile_card.dart';
 import 'sign_out_button.dart';
 import 'verified_contact_card.dart';
 
-/// محتوى الإعدادات والخصوصية بعد التحميل، من الأعلى إلى زر الخروج.
+/// محتوى الإعدادات والخصوصية بعد التحميل، من الأعلى إلى الخروج وحذف الحساب.
 class AccountSettingsContent extends StatelessWidget {
   const AccountSettingsContent({super.key, required this.account});
 
@@ -59,6 +61,12 @@ class AccountSettingsContent extends StatelessWidget {
           onHelp: context.openHelp,
         ),
         SignOutButton(isLoading: state.isSigningOut, onPressed: cubit.signOut),
+        DeleteAccountButton(
+          isLoading: state.isDeletingAccount,
+          onPressed: () async {
+            if (await showDeleteAccountDialog(context)) cubit.deleteAccount();
+          },
+        ),
       ],
     );
   }

@@ -44,4 +44,7 @@ class MockAuthRepository implements AuthRepository {
 
   @override
   Future<void> signOut() => _wait();
+
+  @override
+  Future<void> deleteAccount() => _wait();
 }

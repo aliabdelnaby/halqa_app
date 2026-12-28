@@ -1107,6 +1107,25 @@ class AppLocalizationsAr extends AppLocalizations {
   String get signOut => 'تسجيل الخروج';
 
   @override
+  String get deleteAccount => 'حذف الحساب';
+
+  @override
+  String get deleteAccountConfirmTitle => 'حذف الحساب نهائيًا؟';
+
+  @override
+  String get deleteAccountConfirmBody =>
+      'سيُحذف حسابك وملفك ومهاراتك وطلباتك وجلساتك ورسائلك، ولا يمكن التراجع عن ذلك.';
+
+  @override
+  String get deleteAccountCancel => 'إلغاء';
+
+  @override
+  String get deleteAccountConfirm => 'حذف نهائيًا';
+
+  @override
+  String get deleteAccountFailed => 'تعذّر حذف الحساب، حاول مرة أخرى';
+
+  @override
   String get exploreNoResults => 'لا توجد نتائج مطابقة لبحثك';
 
   @override

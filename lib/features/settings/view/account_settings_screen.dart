@@ -8,6 +8,7 @@ import '../../../core/utils/load_status.dart';
 import '../../../shared/widgets/app_error_view.dart';
 import '../../../shared/widgets/app_icon_circle_button.dart';
 import '../../../shared/widgets/app_loading_view.dart';
+import '../../../shared/widgets/app_snack_bar.dart';
 import '../../../shared/widgets/app_top_bar.dart';
 import '../../auth/data/auth_repository.dart';
 import '../../moderation/view/open_help.dart';
@@ -18,7 +19,7 @@ import '../viewmodel/account_settings_state.dart';
 import '../widgets/account_settings_content.dart';
 
 /// الإعدادات والخصوصية: وسيلة التواصل، والإشعارات، والخصوصية، والوثائق،
-/// وتسجيل الخروج.
+/// وتسجيل الخروج وحذف الحساب.
 class AccountSettingsScreen extends StatelessWidget {
   const AccountSettingsScreen({super.key});
 
@@ -51,9 +52,18 @@ class _AccountSettingsView extends StatelessWidget {
         account.status == LoadStatus.failure ||
         settings.status == LoadStatus.failure;
     final ready = settings.status == LoadStatus.success;
-    return BlocListener<AccountSettingsCubit, AccountSettingsState>(
-      listenWhen: (a, b) => !a.isSignedOut && b.isSignedOut,
-      listener: (context, _) => context.go(AppRoutes.authGateway),
+    return MultiBlocListener(
+      listeners: [
+        BlocListener<AccountSettingsCubit, AccountSettingsState>(
+          listenWhen: (a, b) => !a.isSignedOut && b.isSignedOut,
+          listener: (context, _) => context.go(AppRoutes.authGateway),
+        ),
+        BlocListener<AccountSettingsCubit, AccountSettingsState>(
+          listenWhen: (a, b) => !a.deleteFailed && b.deleteFailed,
+          listener: (context, _) =>
+              showAppSnackBar(context, l10n.deleteAccountFailed),
+        ),
+      ],
       child: Scaffold(
         body: Column(
           children: [
