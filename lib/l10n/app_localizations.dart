@@ -4644,6 +4644,186 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'متابعة التعديل'**
   String get profileDiscardKeepEditing;
+
+  /// عنوان صفحة إكمال الملف
+  ///
+  /// In ar, this message translates to:
+  /// **'إكمال الملف'**
+  String get profileCompletionTitle;
+
+  /// No description provided for @profileCompletionPercent.
+  ///
+  /// In ar, this message translates to:
+  /// **'{percent}%'**
+  String profileCompletionPercent(int percent);
+
+  /// No description provided for @profileCompletionPercentTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملفك مكتمل بنسبة {percent}%'**
+  String profileCompletionPercentTitle(int percent);
+
+  /// شرح البطاقة قبل الاكتمال
+  ///
+  /// In ar, this message translates to:
+  /// **'الملف المكتمل يساعدنا على اقتراح تطابقات أدق لك'**
+  String get profileCompletionPercentBody;
+
+  /// عنوان البطاقة عند الاكتمال
+  ///
+  /// In ar, this message translates to:
+  /// **'ملفك مكتمل 100%'**
+  String get profileCompletionDoneTitle;
+
+  /// No description provided for @profileCompletionDoneBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{أنتِ جاهزة الآن للحصول على أدق التطابقات في حلقة} other{أنت جاهز الآن للحصول على أدق التطابقات في حلقة}}'**
+  String profileCompletionDoneBody(String gender);
+
+  /// عنوان بطاقة الخطوات
+  ///
+  /// In ar, this message translates to:
+  /// **'خطوات إكمال الملف'**
+  String get profileCompletionStepsTitle;
+
+  /// خطوة
+  ///
+  /// In ar, this message translates to:
+  /// **'البيانات الأساسية'**
+  String get profileCompletionStepBasic;
+
+  /// شرح خطوة البيانات الأساسية
+  ///
+  /// In ar, this message translates to:
+  /// **'الاسم واسم المستخدم'**
+  String get profileCompletionStepBasicHint;
+
+  /// خطوة
+  ///
+  /// In ar, this message translates to:
+  /// **'نبذة عني'**
+  String get profileCompletionStepBio;
+
+  /// No description provided for @profileCompletionStepBioHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{أضيفي نبذة قصيرة عنكِ} other{أضف نبذة قصيرة عنك}}'**
+  String profileCompletionStepBioHint(String gender);
+
+  /// خطوة
+  ///
+  /// In ar, this message translates to:
+  /// **'مهارات أستطيع تعليمها'**
+  String get profileCompletionStepTeach;
+
+  /// خطوة
+  ///
+  /// In ar, this message translates to:
+  /// **'مهارات أريد تعلمها'**
+  String get profileCompletionStepLearn;
+
+  /// No description provided for @profileCompletionSkillsHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{أضيفي مهارة واحدة على الأقل} other{أضف مهارة واحدة على الأقل}}'**
+  String profileCompletionSkillsHint(String gender);
+
+  /// No description provided for @profileCompletionSkillsCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =1{مهارة واحدة} =2{مهارتان} few{{count} مهارات} other{{count} مهارة}}'**
+  String profileCompletionSkillsCount(int count);
+
+  /// خطوة وعنوان بطاقة الجدول
+  ///
+  /// In ar, this message translates to:
+  /// **'الأوقات المتاحة'**
+  String get profileCompletionStepTimes;
+
+  /// No description provided for @profileCompletionTimesHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{حددي متى يناسبكِ التبادل} other{حدد متى يناسبك التبادل}}'**
+  String profileCompletionTimesHint(String gender);
+
+  /// No description provided for @profileCompletionWeeklyPeriods.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =1{فترة واحدة أسبوعيًا} =2{فترتان أسبوعيًا} few{{count} فترات أسبوعيًا} other{{count} فترة أسبوعيًا}}'**
+  String profileCompletionWeeklyPeriods(int count);
+
+  /// No description provided for @availabilityBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{اختاري الأيام والفترات التي تناسبكِ للجلسات. مدة الجلسة 60 دقيقة دائمًا.} other{اختر الأيام والفترات التي تناسبك للجلسات. مدة الجلسة 60 دقيقة دائمًا.}}'**
+  String availabilityBody(String gender);
+
+  /// رأس عمود الأيام
+  ///
+  /// In ar, this message translates to:
+  /// **'اليوم'**
+  String get availabilityDayHeader;
+
+  /// فترة 2–4
+  ///
+  /// In ar, this message translates to:
+  /// **'بعد الظهر'**
+  String get availabilityAfternoon;
+
+  /// فترة 4–6
+  ///
+  /// In ar, this message translates to:
+  /// **'العصر'**
+  String get availabilityLateAfternoon;
+
+  /// فترة 6–8
+  ///
+  /// In ar, this message translates to:
+  /// **'المساء'**
+  String get availabilityEvening;
+
+  /// No description provided for @availabilityHours.
+  ///
+  /// In ar, this message translates to:
+  /// **'{start}–{end} م'**
+  String availabilityHours(int start, int end);
+
+  /// No description provided for @availabilitySelected.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{اخترتِ {periods}} other{اخترت {periods}}}'**
+  String availabilitySelected(String gender, String periods);
+
+  /// No description provided for @availabilityNone.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{لم تحددي أي وقت بعد} other{لم تحدد أي وقت بعد}}'**
+  String availabilityNone(String gender);
+
+  /// زر مسح الأوقات
+  ///
+  /// In ar, this message translates to:
+  /// **'مسح الكل'**
+  String get availabilityClearAll;
+
+  /// تنبيه الخصوصية أسفل الجدول
+  ///
+  /// In ar, this message translates to:
+  /// **'أوقاتك تظهر لزملائك عند إرسال طلب تبادل لتسهيل اختيار الموعد، ولا تظهر في ملفك العام.'**
+  String get availabilityPrivacyNote;
+
+  /// No description provided for @availabilitySlotSemantics.
+  ///
+  /// In ar, this message translates to:
+  /// **'{day}، {period} {hours}'**
+  String availabilitySlotSemantics(String day, String period, String hours);
+
+  /// رسالة فشل حفظ الأوقات
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر حفظ الأوقات، حاول مرة أخرى'**
+  String get availabilitySaveFailed;
 }
 
 class _AppLocalizationsDelegate

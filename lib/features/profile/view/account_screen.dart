@@ -14,7 +14,7 @@ import '../../../core/utils/load_status.dart';
 import '../viewmodel/account_cubit.dart';
 import '../widgets/account_menu.dart';
 import '../widgets/account_profile_card.dart';
-import 'open_profile_edit.dart';
+import 'open_profile_completion.dart';
 import '../../moderation/view/open_help.dart';
 import '../../notifications/view/open_notifications.dart';
 
@@ -54,7 +54,7 @@ class AccountScreen extends StatelessWidget {
                     onRequests: () => context.push(AppRoutes.accountRequests),
                     onSessions: () => context.push(AppRoutes.accountSessions),
                     onHelp: context.openHelp,
-                    onCompleteProfile: context.openProfileEdit,
+                    onCompleteProfile: context.openProfileCompletion,
                   ),
                   AppNoteCard(
                     icon: Icons.lock_person,

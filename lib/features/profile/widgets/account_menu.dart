@@ -23,7 +23,7 @@ class AccountMenu extends StatelessWidget {
   final VoidCallback onSessions;
   final VoidCallback onHelp;
 
-  /// مؤقتاً يفتح تعديل الملف حتى تُصمَّم صفحة إكمال الملف والأوقات.
+  /// يفتح إكمال الملف والأوقات المتاحة.
   final VoidCallback onCompleteProfile;
 
   @override
@@ -35,7 +35,6 @@ class AccountMenu extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: AppSpacing.md,
       children: [
-        // TODO(profile): صفحة إكمال الملف والأوقات المتاحة.
         AppMenuTile(
           icon: Icons.schedule,
           title: l10n.accountCompleteProfile,

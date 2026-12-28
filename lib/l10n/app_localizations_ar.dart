@@ -3305,4 +3305,166 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get profileDiscardKeepEditing => 'متابعة التعديل';
+
+  @override
+  String get profileCompletionTitle => 'إكمال الملف';
+
+  @override
+  String profileCompletionPercent(int percent) {
+    return '$percent%';
+  }
+
+  @override
+  String profileCompletionPercentTitle(int percent) {
+    return 'ملفك مكتمل بنسبة $percent%';
+  }
+
+  @override
+  String get profileCompletionPercentBody =>
+      'الملف المكتمل يساعدنا على اقتراح تطابقات أدق لك';
+
+  @override
+  String get profileCompletionDoneTitle => 'ملفك مكتمل 100%';
+
+  @override
+  String profileCompletionDoneBody(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'أنتِ جاهزة الآن للحصول على أدق التطابقات في حلقة',
+      'other': 'أنت جاهز الآن للحصول على أدق التطابقات في حلقة',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get profileCompletionStepsTitle => 'خطوات إكمال الملف';
+
+  @override
+  String get profileCompletionStepBasic => 'البيانات الأساسية';
+
+  @override
+  String get profileCompletionStepBasicHint => 'الاسم واسم المستخدم';
+
+  @override
+  String get profileCompletionStepBio => 'نبذة عني';
+
+  @override
+  String profileCompletionStepBioHint(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'أضيفي نبذة قصيرة عنكِ',
+      'other': 'أضف نبذة قصيرة عنك',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get profileCompletionStepTeach => 'مهارات أستطيع تعليمها';
+
+  @override
+  String get profileCompletionStepLearn => 'مهارات أريد تعلمها';
+
+  @override
+  String profileCompletionSkillsHint(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'أضيفي مهارة واحدة على الأقل',
+      'other': 'أضف مهارة واحدة على الأقل',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String profileCompletionSkillsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count مهارة',
+      few: '$count مهارات',
+      two: 'مهارتان',
+      one: 'مهارة واحدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get profileCompletionStepTimes => 'الأوقات المتاحة';
+
+  @override
+  String profileCompletionTimesHint(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'حددي متى يناسبكِ التبادل',
+      'other': 'حدد متى يناسبك التبادل',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String profileCompletionWeeklyPeriods(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count فترة أسبوعيًا',
+      few: '$count فترات أسبوعيًا',
+      two: 'فترتان أسبوعيًا',
+      one: 'فترة واحدة أسبوعيًا',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String availabilityBody(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'اختاري الأيام والفترات التي تناسبكِ للجلسات. مدة الجلسة 60 دقيقة دائمًا.',
+      'other': 'اختر الأيام والفترات التي تناسبك للجلسات. مدة الجلسة 60 دقيقة دائمًا.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get availabilityDayHeader => 'اليوم';
+
+  @override
+  String get availabilityAfternoon => 'بعد الظهر';
+
+  @override
+  String get availabilityLateAfternoon => 'العصر';
+
+  @override
+  String get availabilityEvening => 'المساء';
+
+  @override
+  String availabilityHours(int start, int end) {
+    return '$start–$end م';
+  }
+
+  @override
+  String availabilitySelected(String gender, String periods) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'اخترتِ $periods',
+      'other': 'اخترت $periods',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String availabilityNone(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'لم تحددي أي وقت بعد',
+      'other': 'لم تحدد أي وقت بعد',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get availabilityClearAll => 'مسح الكل';
+
+  @override
+  String get availabilityPrivacyNote =>
+      'أوقاتك تظهر لزملائك عند إرسال طلب تبادل لتسهيل اختيار الموعد، ولا تظهر في ملفك العام.';
+
+  @override
+  String availabilitySlotSemantics(String day, String period, String hours) {
+    return '$day، $period $hours';
+  }
+
+  @override
+  String get availabilitySaveFailed => 'تعذّر حفظ الأوقات، حاول مرة أخرى';
 }

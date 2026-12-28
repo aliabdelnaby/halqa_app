@@ -11,6 +11,7 @@ import '../features/moderation/view/blocked_students_screen.dart';
 import '../features/matching/view/student_public_profile_screen.dart';
 import '../features/profile/data/profile_repository.dart';
 import '../features/profile/view/account_screen.dart';
+import '../features/profile/view/profile_completion_screen.dart';
 import '../features/profile/view/profile_edit_screen.dart';
 import '../features/profile/viewmodel/account_cubit.dart';
 import '../features/requests/view/exchange_request_screen.dart';
@@ -127,6 +128,12 @@ abstract final class MainTabsRoute {
                     parentNavigatorKey: rootKey,
                     builder: (context, state) =>
                         ProfileEditScreen(gender: _gender(state)),
+                  ),
+                  GoRoute(
+                    path: AppRoutes.profileCompletionPattern,
+                    parentNavigatorKey: rootKey,
+                    builder: (context, state) =>
+                        const ProfileCompletionScreen(),
                   ),
                   GoRoute(
                     path: 'settings',

@@ -63,6 +63,10 @@ abstract final class AppRoutes {
   static const String profileEditPattern = 'edit';
   static const String profileEdit = '/account/edit';
 
+  /// إكمال الملف والأوقات المتاحة فوق شريط التنقل (من حسابي).
+  static const String profileCompletionPattern = 'complete';
+  static const String profileCompletion = '/account/complete';
+
   /// الطلاب المحظورون وإلغاء الحظر (من الإعدادات).
   static const String blockedStudents = '/account/settings/blocked';
 

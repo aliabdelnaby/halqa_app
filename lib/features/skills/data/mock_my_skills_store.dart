@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import '../model/my_skill_model.dart';
 import '../model/skill_title.dart';
 import 'mock_skill_subjects.dart';
@@ -10,6 +12,10 @@ class MockMySkillsStore {
     : _skills = [...initial ?? mockMySkills()];
 
   final List<MySkillModel> _skills;
+  final _changes = StreamController<void>.broadcast();
+
+  /// يُطلق بعد كل إضافة أو تعديل أو حذف، فيتحدث الحساب أينما فُتح النموذج.
+  Stream<void> get changes => _changes.stream;
 
   List<MySkillModel> get skills => List.unmodifiable(_skills);
 
@@ -36,9 +42,11 @@ class MockMySkillsStore {
     } else {
       _skills[index] = skill;
     }
+    _changes.add(null);
   }
 
   void delete(MySkillModel skill) {
     if (!_skills.remove(skill)) throw StateError('Skill not found');
+    _changes.add(null);
   }
 }

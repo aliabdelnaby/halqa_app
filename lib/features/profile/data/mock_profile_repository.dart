@@ -9,6 +9,7 @@ import '../../skills/data/mock_my_skills_store.dart';
 import '../../skills/model/my_skill_model.dart';
 import '../model/profile_edit_model.dart';
 import '../model/student_account_model.dart';
+import '../model/weekly_availability_model.dart';
 import 'profile_repository.dart';
 
 /// حساب وهمي بنفس بيانات التصميم، حتى يُربط Supabase. مع [store] يُحسب عدد
@@ -20,7 +21,10 @@ class MockProfileRepository implements ProfileRepository {
     this.delay = const Duration(milliseconds: 600),
     this.store,
     this.skillsStore,
-  });
+  }) {
+    // تعديل «مهاراتي» يغيّر مهارات الحساب، فيُطلق تغييراً مثل تعديل الملف.
+    skillsStore?.changes.listen((_) => _changes.add(null));
+  }
 
   final Duration delay;
   final MockExchangeStore? store;
@@ -57,6 +61,9 @@ class MockProfileRepository implements ProfileRepository {
   );
 
   ProfileEditModel _profile = ProfileEditModel.fromAccount(_account);
+
+  /// بلا أوقات في البداية، فتظهر خطوة الأوقات ناقصة كما في التصميم.
+  WeeklyAvailabilityModel _availability = const WeeklyAvailabilityModel();
   final _changes = StreamController<void>.broadcast();
 
   @override
@@ -84,5 +91,18 @@ class MockProfileRepository implements ProfileRepository {
     }
     _profile = profile;
     _changes.add(null);
+  }
+
+  @override
+  Future<WeeklyAvailabilityModel> fetchAvailability() async {
+    await Future<void>.delayed(delay);
+    return _availability;
+  }
+
+  /// بلا تأخير حتى يبقى الاختيار سريعاً، ولا يُطلق تغييراً لأن الحساب لا
+  /// يعرض الأوقات.
+  @override
+  Future<void> updateAvailability(WeeklyAvailabilityModel availability) async {
+    _availability = availability;
   }
 }

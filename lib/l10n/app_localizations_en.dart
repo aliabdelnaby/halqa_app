@@ -3201,4 +3201,162 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get profileDiscardKeepEditing => 'Keep editing';
+
+  @override
+  String get profileCompletionTitle => 'Complete profile';
+
+  @override
+  String profileCompletionPercent(int percent) {
+    return '$percent%';
+  }
+
+  @override
+  String profileCompletionPercentTitle(int percent) {
+    return 'Your profile is $percent% complete';
+  }
+
+  @override
+  String get profileCompletionPercentBody =>
+      'A complete profile helps us suggest more accurate matches for you';
+
+  @override
+  String get profileCompletionDoneTitle => 'Your profile is 100% complete';
+
+  @override
+  String profileCompletionDoneBody(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'You\'re now ready for the most accurate matches on Halqa',
+      'other': 'You\'re now ready for the most accurate matches on Halqa',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get profileCompletionStepsTitle => 'Profile completion steps';
+
+  @override
+  String get profileCompletionStepBasic => 'Basic info';
+
+  @override
+  String get profileCompletionStepBasicHint => 'Name and username';
+
+  @override
+  String get profileCompletionStepBio => 'About me';
+
+  @override
+  String profileCompletionStepBioHint(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'Add a short bio',
+      'other': 'Add a short bio',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get profileCompletionStepTeach => 'Skills I can teach';
+
+  @override
+  String get profileCompletionStepLearn => 'Skills I want to learn';
+
+  @override
+  String profileCompletionSkillsHint(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'Add at least one skill',
+      'other': 'Add at least one skill',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String profileCompletionSkillsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count skills',
+      one: '1 skill',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get profileCompletionStepTimes => 'Available times';
+
+  @override
+  String profileCompletionTimesHint(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'Choose when exchanges suit you',
+      'other': 'Choose when exchanges suit you',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String profileCompletionWeeklyPeriods(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count slots a week',
+      one: '1 slot a week',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String availabilityBody(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'Pick the days and times that suit you for sessions. A session is always 60 minutes.',
+      'other': 'Pick the days and times that suit you for sessions. A session is always 60 minutes.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get availabilityDayHeader => 'Day';
+
+  @override
+  String get availabilityAfternoon => 'Afternoon';
+
+  @override
+  String get availabilityLateAfternoon => 'Late afternoon';
+
+  @override
+  String get availabilityEvening => 'Evening';
+
+  @override
+  String availabilityHours(int start, int end) {
+    return '$start–$end PM';
+  }
+
+  @override
+  String availabilitySelected(String gender, String periods) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'You picked $periods',
+      'other': 'You picked $periods',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String availabilityNone(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'No times picked yet',
+      'other': 'No times picked yet',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get availabilityClearAll => 'Clear all';
+
+  @override
+  String get availabilityPrivacyNote =>
+      'Your times are shown to peers when an exchange request is sent, to make scheduling easier. They don\'t appear on your public profile.';
+
+  @override
+  String availabilitySlotSemantics(String day, String period, String hours) {
+    return '$day, $period $hours';
+  }
+
+  @override
+  String get availabilitySaveFailed => 'Couldn\'t save your times, try again';
 }

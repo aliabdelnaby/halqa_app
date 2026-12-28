@@ -54,6 +54,13 @@ abstract final class AppSizes {
   // مربع أيقونة رسائل الحالة (لا توجد تطابقات، أضف مهاراتك، الخطأ).
   static const double messageIconBox = 64;
 
+  // دائرة نسبة إكمال الملف (أو الوسام عند الاكتمال)، وسُمك حلقتها.
+  static const double completionRing = 56;
+  static const double completionRingStroke = 4;
+
+  // خانة الجدول الأسبوعي للأوقات المتاحة (أيقونة فقط بلا نص).
+  static const double availabilityCell = 40;
+
   // ارتفاع شريط نسبة العامل في «كيف نحسب؟».
   static const double progressBar = 8;
 
