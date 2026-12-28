@@ -6,7 +6,7 @@ import '../../auth/data/auth_repository.dart';
 import '../../auth/model/contact_target_model.dart';
 import '../../auth/model/registration_model.dart';
 import '../../auth/model/student_profile_model.dart';
-import '../../skills/data/mock_skill_subjects.dart';
+import '../../skills/data/supabase_my_skills_repository.dart';
 import '../model/profile_edit_model.dart';
 import '../model/student_account_model.dart';
 import '../model/weekly_availability_model.dart';
@@ -16,7 +16,10 @@ import 'profile_repository.dart';
 /// `student_private`، والمهارات من `skills`، والأرقام من `account_stats()`.
 /// البريد من جلسة الطالب نفسه (لا يراه غيره).
 class SupabaseProfileRepository implements ProfileRepository {
-  SupabaseProfileRepository(this._client);
+  /// [skillChanges] من «مهاراتي»: تعديل المهارات يغيّر مهارات الحساب.
+  SupabaseProfileRepository(this._client, {Stream<void>? skillChanges}) {
+    skillChanges?.listen((_) => _changes.add(null));
+  }
 
   final SupabaseClient _client;
   final _changes = StreamController<void>.broadcast();
@@ -42,7 +45,7 @@ class SupabaseProfileRepository implements ProfileRepository {
     final numbers = stats.first as Map<String, dynamic>;
     List<String> titles(String kind) => [
       for (final s in skills)
-        if (s['kind'] == kind) _skillTitle(s),
+        if (s['kind'] == kind) SupabaseMySkillsRepository.subjectOf(s).title,
     ];
     return StudentAccountModel(
       // الحساب المكتمل له اسم دائماً (البداية توجّه الناقص لإكمال الملف).
@@ -67,15 +70,6 @@ class SupabaseProfileRepository implements ProfileRepository {
       teachSkills: titles('teach'),
       learnSkills: titles('learn'),
     );
-  }
-
-  // المادة من القائمة باسمها، والمكتوبة بـ«أخرى» بنصها.
-  // TODO(supabase): ينتقل مع ربط «مهاراتي».
-  static String _skillTitle(Map<String, dynamic> skill) {
-    final custom = skill['custom_title'] as String?;
-    if (custom != null) return custom;
-    final id = skill['subject_id'] as String;
-    return mockSkillSubjects.where((s) => s.id == id).firstOrNull?.title ?? id;
   }
 
   @override

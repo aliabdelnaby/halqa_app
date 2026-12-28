@@ -7,6 +7,7 @@ import 'app/app_providers.dart';
 import 'core/config/app_config.dart';
 import 'features/auth/data/supabase_auth_repository.dart';
 import 'features/profile/data/supabase_profile_repository.dart';
+import 'features/skills/data/supabase_my_skills_repository.dart';
 import 'features/sessions/data/mock_session_room_repository.dart';
 import 'features/achievements/data/mock_achievements_repository.dart';
 import 'features/auth/data/mock_auth_repository.dart';
@@ -42,21 +43,28 @@ Future<void> main() async {
   final skillsStore = MockMySkillsStore();
   // ومخزن الحظر يخفي المحظورين من التطابقات والرئيسية.
   final moderationStore = MockModerationStore();
+  final supabase = AppConfig.hasSupabase ? Supabase.instance.client : null;
+  final supabaseSkills = supabase == null
+      ? null
+      : SupabaseMySkillsRepository(supabase);
 
   runApp(
     AppProviders(
       settingsRepository: LocalSettingsRepository(prefs),
       onboardingRepository: LocalOnboardingRepository(prefs),
-      authRepository: AppConfig.hasSupabase
-          ? SupabaseAuthRepository(Supabase.instance.client)
-          : const MockAuthRepository(),
-      profileRepository: AppConfig.hasSupabase
-          ? SupabaseProfileRepository(Supabase.instance.client)
-          : MockProfileRepository(
+      authRepository: supabase == null
+          ? const MockAuthRepository()
+          : SupabaseAuthRepository(supabase),
+      profileRepository: supabase == null
+          ? MockProfileRepository(
               store: exchangeStore,
               skillsStore: skillsStore,
+            )
+          : SupabaseProfileRepository(
+              supabase,
+              skillChanges: supabaseSkills!.changes,
             ),
-      // TODO(supabase): بيانات وهمية حتى يُربط التطابق والمهارات والتبادل.
+      // TODO(supabase): بيانات وهمية حتى يُربط التطابق والتبادل.
       matchingRepository: MockMatchingRepository(
         moderationStore: moderationStore,
       ),
@@ -67,7 +75,8 @@ Future<void> main() async {
       ),
       sessionsRepository: MockSessionsRepository(store: exchangeStore),
       sessionRoomRepository: MockSessionRoomRepository(store: exchangeStore),
-      mySkillsRepository: MockMySkillsRepository(store: skillsStore),
+      mySkillsRepository:
+          supabaseSkills ?? MockMySkillsRepository(store: skillsStore),
       moderationRepository: MockModerationRepository(store: moderationStore),
       achievementsRepository: MockAchievementsRepository(store: exchangeStore),
       notificationsRepository: MockNotificationsRepository(),
