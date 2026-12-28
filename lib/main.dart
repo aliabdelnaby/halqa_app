@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-
 import 'app/app.dart';
 import 'app/app_providers.dart';
 import 'core/config/app_config.dart';
@@ -9,6 +8,7 @@ import 'features/auth/data/supabase_auth_repository.dart';
 import 'features/matching/data/supabase_matching_repository.dart';
 import 'features/profile/data/supabase_profile_repository.dart';
 import 'features/requests/data/supabase_exchange_requests_repository.dart';
+import 'features/sessions/data/supabase_sessions_repository.dart';
 import 'features/skills/data/supabase_my_skills_repository.dart';
 import 'features/sessions/data/mock_session_room_repository.dart';
 import 'features/achievements/data/mock_achievements_repository.dart';
@@ -79,9 +79,11 @@ Future<void> main() async {
               skillsStore: skillsStore,
             )
           : SupabaseExchangeRequestsRepository(supabase!, supabaseMatching),
-      // TODO(supabase): بيانات وهمية حتى تُربط الجلسات والإنجازات والحظر
+      // TODO(supabase): بيانات وهمية حتى تُربط الشات والتقييم والإنجازات والحظر
       // والإشعارات والمساعدة.
-      sessionsRepository: MockSessionsRepository(store: exchangeStore),
+      sessionsRepository: supabase == null
+          ? MockSessionsRepository(store: exchangeStore)
+          : SupabaseSessionsRepository(supabase),
       sessionRoomRepository: MockSessionRoomRepository(store: exchangeStore),
       mySkillsRepository:
           supabaseSkills ?? MockMySkillsRepository(store: skillsStore),
