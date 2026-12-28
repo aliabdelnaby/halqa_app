@@ -16,7 +16,6 @@ import '../features/sessions/data/session_room_repository.dart';
 import '../features/sessions/data/sessions_repository.dart';
 import '../features/settings/data/account_preferences_repository.dart';
 import '../features/skills/data/my_skills_repository.dart';
-import '../features/skills/data/skills_catalog_repository.dart';
 import '../features/settings/data/settings_repository.dart';
 import '../features/settings/viewmodel/settings_cubit.dart';
 
@@ -30,7 +29,6 @@ class AppProviders extends StatelessWidget {
     required this.profileRepository,
     required this.matchingRepository,
     required this.accountPreferencesRepository,
-    required this.skillsCatalogRepository,
     required this.exchangeRequestsRepository,
     required this.sessionsRepository,
     required this.sessionRoomRepository,
@@ -49,7 +47,6 @@ class AppProviders extends StatelessWidget {
   final ProfileRepository profileRepository;
   final MatchingRepository matchingRepository;
   final AccountPreferencesRepository accountPreferencesRepository;
-  final SkillsCatalogRepository skillsCatalogRepository;
   final ExchangeRequestsRepository exchangeRequestsRepository;
   final SessionsRepository sessionsRepository;
   final SessionRoomRepository sessionRoomRepository;
@@ -76,9 +73,6 @@ class AppProviders extends StatelessWidget {
         RepositoryProvider<MatchingRepository>.value(value: matchingRepository),
         RepositoryProvider<AccountPreferencesRepository>.value(
           value: accountPreferencesRepository,
-        ),
-        RepositoryProvider<SkillsCatalogRepository>.value(
-          value: skillsCatalogRepository,
         ),
         RepositoryProvider<ExchangeRequestsRepository>.value(
           value: exchangeRequestsRepository,

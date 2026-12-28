@@ -20,7 +20,6 @@ import 'package:halqa_app/features/onboarding/data/local_onboarding_repository.d
 import 'package:halqa_app/features/profile/data/mock_profile_repository.dart';
 import 'package:halqa_app/features/settings/data/local_settings_repository.dart';
 import 'package:halqa_app/features/settings/data/mock_account_preferences_repository.dart';
-import 'package:halqa_app/features/skills/data/mock_skills_catalog_repository.dart';
 import 'package:halqa_app/features/requests/data/mock_exchange_requests_repository.dart';
 import 'package:halqa_app/features/requests/data/mock_exchange_store.dart';
 import 'package:halqa_app/features/sessions/data/mock_sessions_repository.dart';
@@ -64,9 +63,6 @@ void main() {
           moderationStore: moderationStore,
         ),
         accountPreferencesRepository: MockAccountPreferencesRepository(
-          delay: Duration.zero,
-        ),
-        skillsCatalogRepository: const MockSkillsCatalogRepository(
           delay: Duration.zero,
         ),
         exchangeRequestsRepository: MockExchangeRequestsRepository(

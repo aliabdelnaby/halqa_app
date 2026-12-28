@@ -23,7 +23,6 @@ import 'package:halqa_app/features/settings/data/local_settings_repository.dart'
 import 'package:halqa_app/features/settings/data/mock_account_preferences_repository.dart';
 import 'package:halqa_app/features/skills/data/mock_my_skills_repository.dart';
 import 'package:halqa_app/features/skills/data/mock_my_skills_store.dart';
-import 'package:halqa_app/features/skills/data/mock_skills_catalog_repository.dart';
 import 'package:halqa_app/features/skills/widgets/skill_custom_title_field.dart';
 import 'package:halqa_app/features/skills/widgets/skill_lessons_field.dart';
 import 'package:halqa_app/features/skills/widgets/skill_subject_field.dart';
@@ -65,9 +64,6 @@ void main() {
         ),
         matchingRepository: const MockMatchingRepository(delay: Duration.zero),
         accountPreferencesRepository: MockAccountPreferencesRepository(
-          delay: Duration.zero,
-        ),
-        skillsCatalogRepository: const MockSkillsCatalogRepository(
           delay: Duration.zero,
         ),
         exchangeRequestsRepository: MockExchangeRequestsRepository(
