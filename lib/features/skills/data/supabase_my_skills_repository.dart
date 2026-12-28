@@ -44,7 +44,7 @@ class SupabaseMySkillsRepository implements MySkillsRepository {
         .from('skills')
         .select('id, kind, subject_id, custom_title, level, lessons')
         .eq('owner_id', _userId)
-        .order('created_at');
+        .order('created_at', ascending: true);
     return [
       for (final row in rows)
         MySkillModel(

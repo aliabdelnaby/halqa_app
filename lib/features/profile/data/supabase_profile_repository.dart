@@ -45,7 +45,7 @@ class SupabaseProfileRepository implements ProfileRepository {
           .from('skills')
           .select('kind, subject_id, custom_title')
           .eq('owner_id', id)
-          .order('created_at'),
+          .order('created_at', ascending: true),
       _client.rpc<List<dynamic>>('account_stats'),
     ).wait;
     final numbers = stats.first as Map<String, dynamic>;

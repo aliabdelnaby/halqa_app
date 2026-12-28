@@ -46,7 +46,8 @@ class SupabaseSessionRoomRepository implements SessionRoomRepository {
         .from('session_messages')
         .select()
         .eq('session_id', sessionId)
-        .order('created_at');
+        // ترتيب Supabase الافتراضي تنازلي، والشات يحتاج الأقدم أولاً.
+        .order('created_at', ascending: true);
     return Future.wait([for (final row in rows) _message(row)]);
   }
 

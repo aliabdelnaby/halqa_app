@@ -32,7 +32,7 @@ class SupabaseExchangeRequestsRepository implements ExchangeRequestsRepository {
           .select('id, subject_id, custom_title, lessons')
           .eq('owner_id', _userId)
           .eq('kind', 'teach')
-          .order('created_at'),
+          .order('created_at', ascending: true),
     ).wait;
     return ExchangeRequestOptionsModel(
       peer: peer,
