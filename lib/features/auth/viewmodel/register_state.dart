@@ -7,7 +7,7 @@ import 'auth_request_status.dart';
 /// حالة إنشاء الحساب. [AuthRequestStatus.invalid] تعني اسم مستخدم محجوزاً.
 class RegisterState extends Equatable {
   const RegisterState({
-    this.channel = ContactChannel.phone,
+    this.channel = ContactChannel.email,
     this.gender,
     this.isPasswordVisible = false,
     this.isConfirmVisible = false,

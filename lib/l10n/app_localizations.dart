@@ -2717,6 +2717,12 @@ abstract class AppLocalizations {
   /// **'مكتملة'**
   String get sessionCompleted;
 
+  /// No description provided for @sessionAwaitingRating.
+  ///
+  /// In ar, this message translates to:
+  /// **'بانتظار تقييمك'**
+  String get sessionAwaitingRating;
+
   /// No description provided for @sessionCancelled.
   ///
   /// In ar, this message translates to:

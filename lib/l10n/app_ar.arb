@@ -806,6 +806,7 @@
   "sessionFinishAndRate": "إنهاء وتقييم الجلسة",
   "sessionJoin": "دخول الجلسة الأونلاين",
   "sessionCompleted": "مكتملة",
+  "sessionAwaitingRating": "بانتظار تقييمك",
   "sessionCancelled": "ملغاة",
   "sessionCancel": "إلغاء الجلسة",
   "sessionCancelSheetTitle": "سبب إلغاء الجلسة",

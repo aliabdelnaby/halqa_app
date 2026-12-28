@@ -12,7 +12,6 @@ import 'package:halqa_app/features/auth/view/student_profile_screen.dart';
 import 'package:halqa_app/features/auth/view/terms_consents_screen.dart';
 import 'package:halqa_app/features/auth/widgets/consent_tile.dart';
 import 'package:halqa_app/shared/widgets/app_primary_button.dart';
-import 'package:halqa_app/shared/widgets/app_segmented_tabs.dart';
 
 import '../../helpers/responsive_test_helper.dart';
 
@@ -29,17 +28,7 @@ void main() {
     'register',
     () => const RegisterScreen(),
     interact: (tester) async {
-      await _submitEmpty(tester);
-      // تبويب البريد ثم الأخطاء مرة أخرى.
-      final emailTab = find
-          .descendant(
-            of: find.byType(AppSegmentedTabs),
-            matching: find.byType(InkWell),
-          )
-          .last;
-      await tester.ensureVisible(emailTab);
-      await tester.tap(emailTab);
-      await tester.pump();
+      // البريد وحده مفعّل: أخطاء الحقول الفارغة.
       await _submitEmpty(tester);
     },
   );

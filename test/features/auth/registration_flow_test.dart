@@ -123,13 +123,13 @@ void main() {
       await tester.enterText(fields.at(0), 'khaled_learn');
       await tester.enterText(fields.at(1), 'abcd1234');
       await tester.enterText(fields.at(2), 'abcd1234');
-      await tester.enterText(fields.at(3), '512345890');
+      await tester.enterText(fields.at(3), 'khaled@example.com');
       await _tap(tester, find.text('أنثى'));
       await _tapPrimary(tester);
 
       // الرمز: الوجهة مخفية، والخانات الست تتحقق تلقائياً.
       expect(find.text('تحقق من حسابك'), findsOneWidget);
-      expect(find.text('+966 ••••••890'), findsOneWidget);
+      expect(find.text('k•••@example.com'), findsOneWidget);
       await tester.enterText(find.byType(TextField), '482916');
       await tester.pumpAndSettle();
 

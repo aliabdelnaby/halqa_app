@@ -5,6 +5,11 @@ import 'country_dial_code_model.dart';
 /// وسيلة التواصل الموثقة بالحساب: وسيلة واحدة، جوال أو بريد.
 enum ContactChannel { phone, email }
 
+/// الوسائل المفعّلة للتحقق والاستعادة. البريد وحده الآن (رمز OTP من Supabase
+/// Auth بلا مزود رسائل)، والجوال يعود بإضافته هنا بعد اختيار مزود SMS.
+/// مع وسيلة واحدة تُخفى تبويبات الاختيار.
+const appContactChannels = [ContactChannel.email];
+
 /// وجهة رمز التحقق (في التسجيل والاستعادة): الوسيلة، والرقم الكامل بمفتاح
 /// الدولة أو البريد.
 class ContactTargetModel extends Equatable {

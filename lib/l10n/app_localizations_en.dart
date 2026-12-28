@@ -1647,6 +1647,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sessionCompleted => 'Completed';
 
   @override
+  String get sessionAwaitingRating => 'Awaiting your rating';
+
+  @override
   String get sessionCancelled => 'Cancelled';
 
   @override

@@ -6,7 +6,7 @@ import 'auth_request_status.dart';
 /// حالة شاشة استعادة الحساب: الوسيلة المختارة وحالة الإرسال.
 class RecoverAccountState extends Equatable {
   const RecoverAccountState({
-    this.channel = ContactChannel.phone,
+    this.channel = ContactChannel.email,
     this.status = AuthRequestStatus.idle,
     this.target,
   });

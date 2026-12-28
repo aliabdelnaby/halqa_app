@@ -80,6 +80,11 @@ class SessionCard extends StatelessWidget {
               ),
               Flexible(
                 child: switch (session.status) {
+                  _ when session.awaitsRatingAt(DateTime.now()) =>
+                    AppStatusChip(
+                      label: l10n.sessionAwaitingRating,
+                      tone: AppChipTone.warning,
+                    ),
                   SessionStatus.upcoming => AppStatusChip(
                     label: l10n.sessionDayTime(
                       context.weekday(session.startsAt),

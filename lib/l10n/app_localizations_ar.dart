@@ -1645,6 +1645,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get sessionCompleted => 'مكتملة';
 
   @override
+  String get sessionAwaitingRating => 'بانتظار تقييمك';
+
+  @override
   String get sessionCancelled => 'ملغاة';
 
   @override

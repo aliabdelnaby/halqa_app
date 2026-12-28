@@ -291,10 +291,11 @@ void main() {
     expect(find.text('جلساتي'), findsOneWidget);
     expect(find.text('الفيزياء ↔ التصميم'), findsOneWidget);
     // الطلب الوارد المقبول صار جلسة قادمة مختصرة، والمفصّلة الأولى هي
-    // الجارية الآن بأهدافها.
+    // المنتهية بلا تقييم بأهدافها.
     expect(find.text('التصميم الجرافيكي ↔ برمجة Python'), findsOneWidget);
     expect(find.text('دخول الغرفة الأونلاين'), findsOneWidget);
-    expect(find.text('• المتغيرات والأنواع'), findsOneWidget);
+    expect(find.text('بانتظار تقييمك'), findsOneWidget);
+    expect(find.text('• تنظيم أفكار العرض'), findsOneWidget);
     await _tap(tester, find.text('السابقة'));
     expect(find.text('مكتملة'), findsNWidgets(2));
     await _tap(tester, find.byIcon(Icons.arrow_back));
@@ -302,7 +303,7 @@ void main() {
     // عدّاد الواردة في حسابي نقص بعد الرد على الطلبين.
     expect(find.text('طلبات التبادل (0 واردة)'), findsOneWidget);
     await _tap(tester, find.text('الإعدادات والخصوصية'));
-    expect(find.text('+966 ••••••890'), findsOneWidget);
+    expect(find.text('k•••@example.com'), findsOneWidget);
 
     // إيقاف خيار إشعار.
     expect(find.byIcon(Icons.radio_button_unchecked), findsNothing);

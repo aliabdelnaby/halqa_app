@@ -20,18 +20,42 @@ void main() {
 
     final state = cubit.state;
     expect(state.status, LoadStatus.success);
-    // الجلسة الجارية الآن أولاً (بدأت قبل ربع ساعة).
+    // المنتهية بلا تقييم أولاً، ثم الجارية الآن (بدأت قبل ربع ساعة).
     expect(state.upcoming.map((s) => s.id), [
+      'session-unrated',
       'session-live',
       'session-1',
       'session-2',
     ]);
-    expect(state.upcoming[1].startsAt, DateTime(2026, 12, 23, 16));
+    expect(state.upcoming[2].startsAt, DateTime(2026, 12, 23, 16));
     expect(state.past.map((s) => s.id), ['session-3', 'session-4']);
     expect(state.visible, state.upcoming);
 
     cubit.selectTab(SessionsTab.past);
     expect(cubit.state.visible, state.past);
+  });
+
+  test('المنتهية بلا تقييم تنتظر التقييم، والجارية والقادمة لا', () {
+    final now = DateTime(2026, 12, 20, 15);
+    SessionModel at(DateTime start) => SessionModel(
+      id: 'x',
+      peerName: 'p',
+      firstSkill: 'a',
+      secondSkill: 'b',
+      startsAt: start,
+    );
+    expect(at(DateTime(2026, 12, 19, 17)).awaitsRatingAt(now), isTrue);
+    expect(
+      at(now.subtract(const Duration(minutes: 15))).awaitsRatingAt(now),
+      isFalse,
+    );
+    expect(at(DateTime(2026, 12, 21, 17)).awaitsRatingAt(now), isFalse);
+    expect(
+      at(DateTime(2026, 12, 19, 17))
+          .copyWith(status: SessionStatus.completed)
+          .awaitsRatingAt(now),
+      isFalse,
+    );
   });
 
   group('إلغاء الجلسة', () {

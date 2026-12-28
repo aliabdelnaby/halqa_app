@@ -26,6 +26,17 @@ List<SessionModel> mockSessions(DateTime now) {
       startsAt: now.subtract(const Duration(minutes: 15)),
       goals: const ['المتغيرات والأنواع', 'الشروط والحلقات', 'أساسيات الألوان'],
     ),
+    // انتهت أمس ولم تُقيَّم: تبقى في القادمة بشارة «بانتظار تقييمك».
+    SessionModel(
+      id: 'session-unrated',
+      peerId: 'peer-turki',
+      peerName: 'تركي المطيري',
+      peerUsername: 'turki_science',
+      firstSkill: 'مهارات الإلقاء',
+      secondSkill: 'العلوم',
+      startsAt: at(-1, 17),
+      goals: const ['تنظيم أفكار العرض', 'تجارب علمية بسيطة'],
+    ),
     SessionModel(
       id: 'session-1',
       peerId: 'mock-1',

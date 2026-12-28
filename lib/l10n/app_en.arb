@@ -476,6 +476,7 @@
   "sessionFinishAndRate": "Finish & rate session",
   "sessionJoin": "Join online session",
   "sessionCompleted": "Completed",
+  "sessionAwaitingRating": "Awaiting your rating",
   "sessionCancelled": "Cancelled",
   "sessionCancel": "Cancel session",
   "sessionCancelSheetTitle": "Why are you cancelling?",

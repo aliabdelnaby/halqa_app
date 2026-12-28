@@ -9,7 +9,8 @@ import '../model/contact_target_model.dart';
 import '../viewmodel/register_cubit.dart';
 import 'contact_field.dart';
 
-/// قسم وسيلة التحقق: تبويبا الجوال والبريد، والحقل، وملاحظة الاستخدام.
+/// قسم وسيلة التحقق: تبويبا الجوال والبريد (حين تُفعَّل الوسيلتان)، والحقل،
+/// وملاحظة الاستخدام.
 class RegisterContactSection extends StatelessWidget {
   const RegisterContactSection({
     super.key,
@@ -33,13 +34,14 @@ class RegisterContactSection extends StatelessWidget {
           text: l10n.registerVerificationSection,
           color: colors.secondary,
         ),
-        AppSegmentedTabs(
-          labels: [l10n.contactByPhone, l10n.contactByEmail],
-          selectedIndex: state.channel.index,
-          onChanged: state.isSubmitting
-              ? (_) {}
-              : (i) => onChannelChanged(ContactChannel.values[i]),
-        ),
+        if (appContactChannels.length > 1)
+          AppSegmentedTabs(
+            labels: [l10n.contactByPhone, l10n.contactByEmail],
+            selectedIndex: state.channel.index,
+            onChanged: state.isSubmitting
+                ? (_) {}
+                : (i) => onChannelChanged(ContactChannel.values[i]),
+          ),
         ContactField(
           channel: state.channel,
           controller: controller,

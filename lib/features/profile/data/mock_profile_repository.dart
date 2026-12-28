@@ -49,8 +49,8 @@ class MockProfileRepository implements ProfileRepository {
     stage: EducationStage.secondary,
     grade: 2,
     contact: ContactTargetModel(
-      channel: ContactChannel.phone,
-      destination: '+966501234890',
+      channel: ContactChannel.email,
+      destination: 'khaled.sh@example.com',
     ),
     schoolName: 'ثانوية النخبة',
     bio: 'أحب البرمجة وتبسيط الرياضيات، وأسعى لتبادل المعرفة ومساعدة زملائي.',

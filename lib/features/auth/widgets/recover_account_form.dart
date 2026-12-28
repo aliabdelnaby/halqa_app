@@ -56,11 +56,12 @@ class _RecoverAccountFormState extends State<RecoverAccountForm> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           spacing: AppSpacing.lg,
           children: [
-            AppSegmentedTabs(
-              labels: [l10n.recoveryByPhone, l10n.recoveryByEmail],
-              selectedIndex: state.channel.index,
-              onChanged: state.isSubmitting ? (_) {} : _changeChannel,
-            ),
+            if (appContactChannels.length > 1)
+              AppSegmentedTabs(
+                labels: [l10n.recoveryByPhone, l10n.recoveryByEmail],
+                selectedIndex: state.channel.index,
+                onChanged: state.isSubmitting ? (_) {} : _changeChannel,
+              ),
             ContactField(
               channel: state.channel,
               controller: _contact,

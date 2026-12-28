@@ -93,6 +93,11 @@ class SessionModel extends Equatable {
   bool canCancelAt(DateTime now) =>
       status == SessionStatus.upcoming && now.isBefore(startsAt);
 
+  /// انتهى وقتها ولم يقيّمها الطالب: تبقى في القادمة بزر «إنهاء الجلسة»
+  /// حتى يقيّم، لأن التقييم إلزامي ولا تكتمل الجلسة دونه.
+  bool awaitsRatingAt(DateTime now) =>
+      status == SessionStatus.upcoming && !now.isBefore(endsAt);
+
   SessionRoomPhase phaseAt(DateTime now) {
     // الملغاة شاتها للقراءة فقط.
     if (status == SessionStatus.cancelled) return SessionRoomPhase.closed;

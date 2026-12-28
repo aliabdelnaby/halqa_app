@@ -84,11 +84,11 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('استعادة الحساب'), findsOneWidget);
 
-      // رقم بصيغة خاطئة يُرفض، والصحيح يرسل الرمز.
-      await tester.enterText(find.byType(TextFormField), '412345678');
+      // بريد بصيغة خاطئة يُرفض، والصحيح يرسل الرمز.
+      await tester.enterText(find.byType(TextFormField), 'khaled@mail');
       await _tapPrimary(tester);
-      expect(find.text('أدخل رقم جوال صحيحًا'), findsOneWidget);
-      await tester.enterText(find.byType(TextFormField), '512345678');
+      expect(find.text('أدخل بريدًا إلكترونيًا صحيحًا'), findsOneWidget);
+      await tester.enterText(find.byType(TextFormField), 'khaled@example.com');
       await _tapPrimary(tester);
       expect(find.text('أدخل رمز الاستعادة'), findsOneWidget);
 

@@ -7,7 +7,6 @@ import 'package:halqa_app/features/auth/view/recovery_otp_screen.dart';
 import 'package:halqa_app/features/auth/view/recovery_success_screen.dart';
 import 'package:halqa_app/features/auth/view/reset_password_screen.dart';
 import 'package:halqa_app/shared/widgets/app_primary_button.dart';
-import 'package:halqa_app/shared/widgets/app_segmented_tabs.dart';
 
 import '../../helpers/responsive_test_helper.dart';
 
@@ -24,17 +23,7 @@ void main() {
     'recover account',
     () => const RecoverAccountScreen(),
     interact: (tester) async {
-      await _submitEmpty(tester);
-      // التبديل لتبويب البريد ثم الخطأ في حقله.
-      await tester.tap(
-        find
-            .descendant(
-              of: find.byType(AppSegmentedTabs),
-              matching: find.byType(InkWell),
-            )
-            .last,
-      );
-      await tester.pump();
+      // البريد وحده مفعّل: الخطأ في حقله.
       await _submitEmpty(tester);
     },
   );
