@@ -1066,5 +1066,6 @@
   "@ratingSentPoints": { "placeholders": {"points":{"type":"int"}} },
   "ratingSentBody": "{gender, select, female{The result will appear once your peer sends their rating.} other{The result will appear once your peer sends their rating.}}",
   "@ratingSentBody": { "placeholders": {"gender":{"type":"String"}} },
-  "ratingBackToSessions": "Back to my sessions"
+  "ratingBackToSessions": "Back to my sessions",
+  "refreshFailed": "Couldn't refresh. Try again."
 }

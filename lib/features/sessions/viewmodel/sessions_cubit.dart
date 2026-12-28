@@ -24,12 +24,15 @@ class SessionsCubit extends Cubit<SessionsState> {
     return super.close();
   }
 
-  Future<void> load() async {
-    emit(state.copyWith(status: LoadStatus.loading));
+  /// [quiet] للسحب للتحديث: تبقى البيانات الظاهرة، وعند الفشل لا تُستبدل بصفحة
+  /// الخطأ بل يرجع false لتعرض الشاشة رسالة.
+  Future<bool> load({bool quiet = false}) async {
+    final keep = quiet && state.status == LoadStatus.success;
+    if (!keep) emit(state.copyWith(status: LoadStatus.loading));
     try {
       final sessions = await _repository.fetchSessions();
       // قد يُغلق الطالب الصفحة قبل وصول البيانات.
-      if (isClosed) return;
+      if (isClosed) return false;
       final upcoming = [
         for (final s in sessions)
           if (s.status == SessionStatus.upcoming) s,
@@ -45,8 +48,10 @@ class SessionsCubit extends Cubit<SessionsState> {
           past: past,
         ),
       );
+      return true;
     } catch (_) {
-      if (!isClosed) emit(state.copyWith(status: LoadStatus.failure));
+      if (!isClosed && !keep) emit(state.copyWith(status: LoadStatus.failure));
+      return false;
     }
   }
 

@@ -3803,4 +3803,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get ratingBackToSessions => 'العودة إلى جلساتي';
+
+  @override
+  String get refreshFailed => 'تعذّر التحديث، حاول مرة أخرى.';
 }

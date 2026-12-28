@@ -12,7 +12,10 @@ class MySkillsCubit extends Cubit<MySkillsState> {
   final MySkillsRepository _repository;
 
   /// عند إعادة التحميل بعد الحفظ تبقى القائمة الحالية ظاهرة حتى تصل الجديدة.
-  Future<void> load() async {
+  /// [quiet] للسحب للتحديث: تبقى البيانات الظاهرة، وعند الفشل لا تُستبدل بصفحة
+  /// الخطأ بل يرجع false لتعرض الشاشة رسالة.
+  Future<bool> load({bool quiet = false}) async {
+    final keep = quiet && state.status == LoadStatus.success;
     if (state.status != LoadStatus.success) {
       emit(state.copyWith(status: LoadStatus.loading));
     }
@@ -21,8 +24,10 @@ class MySkillsCubit extends Cubit<MySkillsState> {
       if (!isClosed) {
         emit(state.copyWith(status: LoadStatus.success, skills: skills));
       }
+      return true;
     } catch (_) {
-      if (!isClosed) emit(state.copyWith(status: LoadStatus.failure));
+      if (!isClosed && !keep) emit(state.copyWith(status: LoadStatus.failure));
+      return false;
     }
   }
 

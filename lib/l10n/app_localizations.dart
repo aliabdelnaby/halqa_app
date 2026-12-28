@@ -5292,6 +5292,12 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'العودة إلى جلساتي'**
   String get ratingBackToSessions;
+
+  /// فشل السحب للتحديث، والبيانات السابقة باقية
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر التحديث، حاول مرة أخرى.'**
+  String get refreshFailed;
 }
 
 class _AppLocalizationsDelegate

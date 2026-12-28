@@ -17,15 +17,22 @@ class AccountCubit extends Cubit<AccountState> {
   final ProfileRepository _repository;
   late final StreamSubscription<void> _changes;
 
-  Future<void> load() async {
-    emit(AccountState(account: state.account));
+  /// [quiet] للسحب للتحديث: تبقى البيانات الظاهرة، وعند الفشل لا تُستبدل بصفحة
+  /// الخطأ بل يرجع false لتعرض الشاشة رسالة.
+  Future<bool> load({bool quiet = false}) async {
+    final keep = quiet && state.status == LoadStatus.success;
+    if (!keep) emit(AccountState(account: state.account));
     try {
       final account = await _repository.fetchCurrentAccount();
       if (!isClosed) {
         emit(AccountState(status: LoadStatus.success, account: account));
       }
+      return true;
     } catch (_) {
-      if (!isClosed) emit(const AccountState(status: LoadStatus.failure));
+      if (!isClosed && !keep) {
+        emit(const AccountState(status: LoadStatus.failure));
+      }
+      return false;
     }
   }
 

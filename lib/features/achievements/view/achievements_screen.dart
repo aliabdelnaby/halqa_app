@@ -2,6 +2,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../shared/widgets/app_refresh_view.dart';
 import '../../../app/app_routes.dart';
 import '../../../core/utils/l10n_extension.dart';
 import '../../../shared/widgets/app_icon_circle_button.dart';
@@ -77,16 +78,20 @@ class _AchievementsView extends StatelessWidget {
             onNotifications: context.openNotifications,
             onAccount: () => context.go(AppRoutes.account),
           ),
+
           Expanded(
-            child: AchievementsContent(
-              state: state,
-              gender: gender,
-              onRetry: cubit.load,
-              onPoints: () =>
-                  context.push(AppRoutes.achievementsBadges(points: true)),
-              onEditGoal: () => _editGoal(context, gender),
-              onAllBadges: () => context.push(AppRoutes.achievementsBadges()),
-              onGoToMatches: () => context.go(AppRoutes.matches),
+            child: AppRefreshView(
+              onRefresh: () => cubit.load(quiet: true),
+              child: AchievementsContent(
+                state: state,
+                gender: gender,
+                onRetry: cubit.load,
+                onPoints: () =>
+                    context.push(AppRoutes.achievementsBadges(points: true)),
+                onEditGoal: () => _editGoal(context, gender),
+                onAllBadges: () => context.push(AppRoutes.achievementsBadges()),
+                onGoToMatches: () => context.go(AppRoutes.matches),
+              ),
             ),
           ),
         ],

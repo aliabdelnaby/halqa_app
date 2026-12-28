@@ -21,6 +21,8 @@ class AppScrollPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final margin = context.pageMargin;
     return SingleChildScrollView(
+      // قابل للسحب دائماً حتى لو قصر المحتوى، ليعمل السحب للتحديث.
+      physics: const AlwaysScrollableScrollPhysics(),
       padding: EdgeInsetsDirectional.fromSTEB(
         margin,
         AppSpacing.xl,

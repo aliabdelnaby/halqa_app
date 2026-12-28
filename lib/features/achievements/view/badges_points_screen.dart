@@ -2,6 +2,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../shared/widgets/app_refresh_view.dart';
 import '../../../core/utils/l10n_extension.dart';
 import '../../../shared/widgets/app_status_chip.dart';
 import '../../../shared/widgets/app_top_bar.dart';
@@ -49,13 +50,18 @@ class _BadgesPointsScreenState extends State<BadgesPointsScreen> {
                           tone: AppChipTone.teal,
                         ),
                 ),
+
                 Expanded(
-                  child: BadgesPointsContent(
-                    state: state,
-                    gender: gender,
-                    showPoints: _showPoints,
-                    onTabChanged: (v) => setState(() => _showPoints = v),
-                    onRetry: context.read<AchievementsCubit>().load,
+                  child: AppRefreshView(
+                    onRefresh: () =>
+                        context.read<AchievementsCubit>().load(quiet: true),
+                    child: BadgesPointsContent(
+                      state: state,
+                      gender: gender,
+                      showPoints: _showPoints,
+                      onTabChanged: (v) => setState(() => _showPoints = v),
+                      onRetry: context.read<AchievementsCubit>().load,
+                    ),
                   ),
                 ),
               ],

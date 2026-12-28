@@ -22,16 +22,21 @@ class HomeCubit extends Cubit<HomeState> {
     return super.close();
   }
 
-  Future<void> load() async {
-    emit(
-      HomeState(
-        overview: state.overview,
-        selectedSuggestionId: state.selectedSuggestionId,
-      ),
-    );
+  /// [quiet] للسحب للتحديث: تبقى البيانات الظاهرة، وعند الفشل لا تُستبدل بصفحة
+  /// الخطأ بل يرجع false لتعرض الشاشة رسالة.
+  Future<bool> load({bool quiet = false}) async {
+    final keep = quiet && state.status == LoadStatus.success;
+    if (!keep) {
+      emit(
+        HomeState(
+          overview: state.overview,
+          selectedSuggestionId: state.selectedSuggestionId,
+        ),
+      );
+    }
     try {
       final overview = await _repository.fetchOverview();
-      if (isClosed) return;
+      if (isClosed) return false;
       final ids = overview.suggestions.map((s) => s.id);
       // يبقى التحديد السابق إن كان ما زال في القائمة، وإلا يُحدد الأول.
       final selected = ids.contains(state.selectedSuggestionId)
@@ -44,8 +49,10 @@ class HomeCubit extends Cubit<HomeState> {
           selectedSuggestionId: selected,
         ),
       );
+      return true;
     } catch (_) {
-      if (!isClosed) emit(const HomeState(status: LoadStatus.failure));
+      if (!isClosed && !keep) emit(const HomeState(status: LoadStatus.failure));
+      return false;
     }
   }
 

@@ -2,6 +2,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../shared/widgets/app_refresh_view.dart';
 import '../../../app/app_routes.dart';
 import '../../../core/utils/l10n_extension.dart';
 import '../../../shared/widgets/app_snack_bar.dart';
@@ -90,12 +91,17 @@ class _NotificationsView extends StatelessWidget {
                 onSettings: () => context.go(AppRoutes.accountSettings),
               ),
             ),
+
             Expanded(
-              child: NotificationsContent(
-                state: state,
-                gender: gender,
-                onOpen: (n) => _open(context, n),
-                onRetry: cubit.load,
+              child: AppRefreshView(
+                onRefresh: () =>
+                    context.read<NotificationsCubit>().load(quiet: true),
+                child: NotificationsContent(
+                  state: state,
+                  gender: gender,
+                  onOpen: (n) => _open(context, n),
+                  onRetry: cubit.load,
+                ),
               ),
             ),
           ],

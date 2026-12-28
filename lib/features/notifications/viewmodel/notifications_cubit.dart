@@ -14,8 +14,11 @@ class NotificationsCubit extends Cubit<NotificationsState> {
   final NotificationsRepository _repository;
   final DateTime Function() _clock;
 
-  Future<void> load() async {
-    emit(state.copyWith(status: LoadStatus.loading));
+  /// [quiet] للسحب للتحديث: تبقى البيانات الظاهرة، وعند الفشل لا تُستبدل بصفحة
+  /// الخطأ بل يرجع false لتعرض الشاشة رسالة.
+  Future<bool> load({bool quiet = false}) async {
+    final keep = quiet && state.status == LoadStatus.success;
+    if (!keep) emit(state.copyWith(status: LoadStatus.loading));
     try {
       final items = await _repository.fetchNotifications();
       if (!isClosed) {
@@ -27,8 +30,10 @@ class NotificationsCubit extends Cubit<NotificationsState> {
           ),
         );
       }
+      return true;
     } catch (_) {
-      if (!isClosed) emit(state.copyWith(status: LoadStatus.failure));
+      if (!isClosed && !keep) emit(state.copyWith(status: LoadStatus.failure));
+      return false;
     }
   }
 

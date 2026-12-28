@@ -2,6 +2,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../shared/widgets/app_refresh_view.dart';
 import '../../../app/app_routes.dart';
 import '../../../core/utils/l10n_extension.dart';
 import '../../../core/utils/load_status.dart';
@@ -116,19 +117,24 @@ class _ExchangeRequestsView extends StatelessWidget {
                 onChanged: (i) => cubit.selectTab(RequestsTab.values[i]),
               ),
             ),
+
             Expanded(
-              child: switch (state.status) {
-                LoadStatus.success => ExchangeRequestsContent(
-                  state: state,
-                  gender: gender,
-                  onAccept: cubit.accept,
-                  onReject: (id) => _reject(context, id, gender),
-                  onCancel: (id) => _cancel(context, id),
-                  onViewSessions: () => context.go(AppRoutes.accountSessions),
-                ),
-                LoadStatus.failure => AppErrorView(onRetry: cubit.load),
-                LoadStatus.loading => const AppLoadingView(),
-              },
+              child: AppRefreshView(
+                onRefresh: () =>
+                    context.read<ExchangeRequestsCubit>().load(quiet: true),
+                child: switch (state.status) {
+                  LoadStatus.success => ExchangeRequestsContent(
+                    state: state,
+                    gender: gender,
+                    onAccept: cubit.accept,
+                    onReject: (id) => _reject(context, id, gender),
+                    onCancel: (id) => _cancel(context, id),
+                    onViewSessions: () => context.go(AppRoutes.accountSessions),
+                  ),
+                  LoadStatus.failure => AppErrorView(onRetry: cubit.load),
+                  LoadStatus.loading => const AppLoadingView(),
+                },
+              ),
             ),
           ],
         ),

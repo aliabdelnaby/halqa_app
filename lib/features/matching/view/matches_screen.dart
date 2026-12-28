@@ -2,6 +2,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../shared/widgets/app_refresh_view.dart';
 import '../../../app/app_routes.dart';
 import '../../../core/utils/l10n_extension.dart';
 import '../../../core/utils/load_status.dart';
@@ -80,21 +81,26 @@ class _MatchesView extends StatelessWidget {
               onNotifications: context.openNotifications,
               onAccount: () => context.go(AppRoutes.account),
             ),
+
             Expanded(
-              child: MatchesContent(
-                state: state,
-                gender: gender,
-                onRetry: cubit.load,
-                onHowItWorks: () => showMatchHowSheet(context, gender: gender),
-                onGoToSkills: () => context.go(AppRoutes.skills),
-                onSelectType: cubit.selectType,
-                onFilter: () => _openFilter(context, gender),
-                onResetFilter: cubit.resetFilter,
-                onSelect: cubit.select,
-                onViewDetails: (id) {
-                  cubit.select(id);
-                  context.push(AppRoutes.matchDetails(id));
-                },
+              child: AppRefreshView(
+                onRefresh: () => cubit.load(quiet: true),
+                child: MatchesContent(
+                  state: state,
+                  gender: gender,
+                  onRetry: cubit.load,
+                  onHowItWorks: () =>
+                      showMatchHowSheet(context, gender: gender),
+                  onGoToSkills: () => context.go(AppRoutes.skills),
+                  onSelectType: cubit.selectType,
+                  onFilter: () => _openFilter(context, gender),
+                  onResetFilter: cubit.resetFilter,
+                  onSelect: cubit.select,
+                  onViewDetails: (id) {
+                    cubit.select(id);
+                    context.push(AppRoutes.matchDetails(id));
+                  },
+                ),
               ),
             ),
           ],

@@ -2,6 +2,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../shared/widgets/app_refresh_view.dart';
 import '../../../app/app_routes.dart';
 import '../../../core/utils/l10n_extension.dart';
 import '../../../core/utils/load_status.dart';
@@ -100,20 +101,25 @@ class _StudentProfileView extends StatelessWidget {
               ],
             ),
           ),
+
           Expanded(
-            child: switch (state.profile) {
-              _ when state.status == LoadStatus.failure => AppErrorView(
-                onRetry: context.read<PublicProfileCubit>().load,
-              ),
-              final profile? when state.status == LoadStatus.success =>
-                PublicProfileContent(
-                  profile: profile,
-                  viewerGender: gender,
-                  onRequestExchange: () =>
-                      context.push(AppRoutes.exchangeRequest(profile.id)),
+            child: AppRefreshView(
+              onRefresh: () =>
+                  context.read<PublicProfileCubit>().load(quiet: true),
+              child: switch (state.profile) {
+                _ when state.status == LoadStatus.failure => AppErrorView(
+                  onRetry: context.read<PublicProfileCubit>().load,
                 ),
-              _ => const AppLoadingView(),
-            },
+                final profile? when state.status == LoadStatus.success =>
+                  PublicProfileContent(
+                    profile: profile,
+                    viewerGender: gender,
+                    onRequestExchange: () =>
+                        context.push(AppRoutes.exchangeRequest(profile.id)),
+                  ),
+                _ => const AppLoadingView(),
+              },
+            ),
           ),
         ],
       ),

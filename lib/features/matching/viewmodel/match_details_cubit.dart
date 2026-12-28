@@ -12,18 +12,23 @@ class MatchDetailsCubit extends Cubit<MatchDetailsState> {
   final MatchingRepository _matching;
   final String studentId;
 
-  Future<void> load() async {
-    emit(const MatchDetailsState());
+  /// [quiet] للسحب للتحديث: تبقى البيانات الظاهرة، وعند الفشل لا تُستبدل بصفحة
+  /// الخطأ بل يرجع false لتعرض الشاشة رسالة.
+  Future<bool> load({bool quiet = false}) async {
+    final keep = quiet && state.status == LoadStatus.success;
+    if (!keep) emit(const MatchDetailsState());
     try {
       final details = await _matching.fetchMatchDetails(studentId);
       if (!isClosed) {
         emit(MatchDetailsState(status: LoadStatus.success, details: details));
       }
+      return true;
     } catch (_) {
       // طالب غير متاح أو خطأ اتصال: رسالة الخطأ مع إعادة المحاولة.
-      if (!isClosed) {
+      if (!isClosed && !keep) {
         emit(const MatchDetailsState(status: LoadStatus.failure));
       }
+      return false;
     }
   }
 }

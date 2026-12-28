@@ -2,6 +2,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../shared/widgets/app_refresh_view.dart';
 import '../../../app/app_routes.dart';
 import '../../../core/utils/l10n_extension.dart';
 import '../../../shared/widgets/app_brand_top_bar.dart';
@@ -40,31 +41,35 @@ class AccountScreen extends StatelessWidget {
               ),
             ],
           ),
+
           Expanded(
-            child: switch (account) {
-              _ when state.status == LoadStatus.failure => AppErrorView(
-                onRetry: context.read<AccountCubit>().load,
-              ),
-              final a? => AppScrollPage(
-                children: [
-                  AccountProfileCard(account: a),
-                  AccountMenu(
-                    incomingRequestsCount: a.incomingRequestsCount,
-                    onSettings: () => context.push(AppRoutes.accountSettings),
-                    onRequests: () => context.push(AppRoutes.accountRequests),
-                    onSessions: () => context.push(AppRoutes.accountSessions),
-                    onHelp: context.openHelp,
-                    onCompleteProfile: context.openProfileCompletion,
-                  ),
-                  AppNoteCard(
-                    icon: Icons.lock_person,
-                    text: l10n.accountProtectedNote,
-                    tone: AppNoteTone.success,
-                  ),
-                ],
-              ),
-              _ => const AppLoadingView(),
-            },
+            child: AppRefreshView(
+              onRefresh: () => context.read<AccountCubit>().load(quiet: true),
+              child: switch (account) {
+                _ when state.status == LoadStatus.failure => AppErrorView(
+                  onRetry: context.read<AccountCubit>().load,
+                ),
+                final a? => AppScrollPage(
+                  children: [
+                    AccountProfileCard(account: a),
+                    AccountMenu(
+                      incomingRequestsCount: a.incomingRequestsCount,
+                      onSettings: () => context.push(AppRoutes.accountSettings),
+                      onRequests: () => context.push(AppRoutes.accountRequests),
+                      onSessions: () => context.push(AppRoutes.accountSessions),
+                      onHelp: context.openHelp,
+                      onCompleteProfile: context.openProfileCompletion,
+                    ),
+                    AppNoteCard(
+                      icon: Icons.lock_person,
+                      text: l10n.accountProtectedNote,
+                      tone: AppNoteTone.success,
+                    ),
+                  ],
+                ),
+                _ => const AppLoadingView(),
+              },
+            ),
           ),
         ],
       ),

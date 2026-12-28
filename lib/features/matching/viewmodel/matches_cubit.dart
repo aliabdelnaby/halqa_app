@@ -25,14 +25,17 @@ class MatchesCubit extends Cubit<MatchesState> {
     return super.close();
   }
 
-  Future<void> load() async {
-    emit(state.copyWith(status: LoadStatus.loading));
+  /// [quiet] للسحب للتحديث: تبقى البيانات الظاهرة، وعند الفشل لا تُستبدل بصفحة
+  /// الخطأ بل يرجع false لتعرض الشاشة رسالة.
+  Future<bool> load({bool quiet = false}) async {
+    final keep = quiet && state.status == LoadStatus.success;
+    if (!keep) emit(state.copyWith(status: LoadStatus.loading));
     try {
       final (overview, skills) = await (
         _matching.fetchOverview(),
         _skills.fetchMySkills(),
       ).wait;
-      if (isClosed) return;
+      if (isClosed) return false;
       // الأعلى نسبة أولاً.
       final matches = [...overview.suggestions]
         ..sort((a, b) => b.score.compareTo(a.score));
@@ -48,8 +51,10 @@ class MatchesCubit extends Cubit<MatchesState> {
               : ids.firstOrNull,
         ),
       );
+      return true;
     } catch (_) {
-      if (!isClosed) emit(state.copyWith(status: LoadStatus.failure));
+      if (!isClosed && !keep) emit(state.copyWith(status: LoadStatus.failure));
+      return false;
     }
   }
 

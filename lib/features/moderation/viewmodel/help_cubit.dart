@@ -19,8 +19,11 @@ class HelpCubit extends Cubit<HelpState> {
   final HelpRepository _repository;
   final DateTime Function() _clock;
 
-  Future<void> load() async {
-    emit(state.copyWith(status: LoadStatus.loading));
+  /// [quiet] للسحب للتحديث: تبقى البيانات الظاهرة، وعند الفشل لا تُستبدل بصفحة
+  /// الخطأ بل يرجع false لتعرض الشاشة رسالة.
+  Future<bool> load({bool quiet = false}) async {
+    final keep = quiet && state.status == LoadStatus.success;
+    if (!keep) emit(state.copyWith(status: LoadStatus.loading));
     try {
       final (faqs, reports) = await (
         _repository.fetchFaqs(),
@@ -36,8 +39,10 @@ class HelpCubit extends Cubit<HelpState> {
           ),
         );
       }
+      return true;
     } catch (_) {
-      if (!isClosed) emit(state.copyWith(status: LoadStatus.failure));
+      if (!isClosed && !keep) emit(state.copyWith(status: LoadStatus.failure));
+      return false;
     }
   }
 

@@ -2,6 +2,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../shared/widgets/app_refresh_view.dart';
 import '../../../app/app_routes.dart';
 import '../../../core/utils/l10n_extension.dart';
 import '../../../shared/widgets/app_status_chip.dart';
@@ -49,7 +50,12 @@ class HelpSafetyScreen extends StatelessWidget {
                 ),
               ),
             ),
-            Expanded(child: HelpContent(gender: gender)),
+            Expanded(
+              child: AppRefreshView(
+                onRefresh: () => context.read<HelpCubit>().load(quiet: true),
+                child: HelpContent(gender: gender),
+              ),
+            ),
           ],
         ),
       ),

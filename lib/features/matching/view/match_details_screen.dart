@@ -2,6 +2,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../shared/widgets/app_refresh_view.dart';
 import '../../../app/app_routes.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/utils/l10n_extension.dart';
@@ -91,14 +92,20 @@ class _MatchDetailsView extends StatelessWidget {
                       ],
                     ),
             ),
+
             Expanded(
-              child: MatchDetailsContent(
-                state: state,
-                gender: gender,
-                youName: account?.displayName ?? '',
-                onRetry: cubit.load,
-                onRequest: () => context.push(AppRoutes.exchangeRequest(id)),
-                onViewProfile: () => context.push(AppRoutes.studentProfile(id)),
+              child: AppRefreshView(
+                onRefresh: () =>
+                    context.read<MatchDetailsCubit>().load(quiet: true),
+                child: MatchDetailsContent(
+                  state: state,
+                  gender: gender,
+                  youName: account?.displayName ?? '',
+                  onRetry: cubit.load,
+                  onRequest: () => context.push(AppRoutes.exchangeRequest(id)),
+                  onViewProfile: () =>
+                      context.push(AppRoutes.studentProfile(id)),
+                ),
               ),
             ),
           ],

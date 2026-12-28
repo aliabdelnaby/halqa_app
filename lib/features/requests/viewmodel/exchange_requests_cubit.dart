@@ -13,15 +13,18 @@ class ExchangeRequestsCubit extends Cubit<ExchangeRequestsState> {
 
   final ExchangeRequestsRepository _repository;
 
-  Future<void> load() async {
-    emit(state.copyWith(status: LoadStatus.loading));
+  /// [quiet] للسحب للتحديث: تبقى البيانات الظاهرة، وعند الفشل لا تُستبدل بصفحة
+  /// الخطأ بل يرجع false لتعرض الشاشة رسالة.
+  Future<bool> load({bool quiet = false}) async {
+    final keep = quiet && state.status == LoadStatus.success;
+    if (!keep) emit(state.copyWith(status: LoadStatus.loading));
     try {
       final (incoming, sent) = await (
         _repository.fetchIncoming(),
         _repository.fetchSent(),
       ).wait;
       // قد يُغلق الطالب الصفحة قبل وصول البيانات.
-      if (isClosed) return;
+      if (isClosed) return false;
       emit(
         state.copyWith(
           status: LoadStatus.success,
@@ -29,8 +32,10 @@ class ExchangeRequestsCubit extends Cubit<ExchangeRequestsState> {
           sent: sent,
         ),
       );
+      return true;
     } catch (_) {
-      if (!isClosed) emit(state.copyWith(status: LoadStatus.failure));
+      if (!isClosed && !keep) emit(state.copyWith(status: LoadStatus.failure));
+      return false;
     }
   }
 

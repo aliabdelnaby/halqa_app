@@ -1512,5 +1512,7 @@
   "ratingSentBody": "{gender, select, female{ستظهر نتيجة التقييم عندما ترسل زميلتكِ تقييمها.} other{ستظهر نتيجة التقييم عندما يرسل زميلك تقييمه.}}",
   "@ratingSentBody": { "placeholders": {"gender":{"type":"String"}} },
   "ratingBackToSessions": "العودة إلى جلساتي",
-  "@ratingBackToSessions": { "description": "زر بعد الإرسال" }
+  "@ratingBackToSessions": { "description": "زر بعد الإرسال" },
+  "refreshFailed": "تعذّر التحديث، حاول مرة أخرى.",
+  "@refreshFailed": { "description": "فشل السحب للتحديث، والبيانات السابقة باقية" }
 }

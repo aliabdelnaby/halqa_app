@@ -2,6 +2,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../shared/widgets/app_refresh_view.dart';
 import '../../../app/app_routes.dart';
 import '../../../core/utils/l10n_extension.dart';
 import '../../../core/utils/load_status.dart';
@@ -68,23 +69,27 @@ class _MySkillsView extends StatelessWidget {
             onNotifications: context.openNotifications,
             onAccount: () => context.go(AppRoutes.account),
           ),
+
           Expanded(
-            child: switch (state.status) {
-              LoadStatus.success => MySkillsContent(
-                state: state,
-                gender: gender,
-                onTabChanged: cubit.selectTab,
-                onAdd: () =>
-                    _openForm(context, AppRoutes.skillAdd(state.tab), gender),
-                onEdit: (MySkillModel skill) => _openForm(
-                  context,
-                  AppRoutes.skillEdit(skill.subject.id),
-                  gender,
+            child: AppRefreshView(
+              onRefresh: () => cubit.load(quiet: true),
+              child: switch (state.status) {
+                LoadStatus.success => MySkillsContent(
+                  state: state,
+                  gender: gender,
+                  onTabChanged: cubit.selectTab,
+                  onAdd: () =>
+                      _openForm(context, AppRoutes.skillAdd(state.tab), gender),
+                  onEdit: (MySkillModel skill) => _openForm(
+                    context,
+                    AppRoutes.skillEdit(skill.subject.id),
+                    gender,
+                  ),
                 ),
-              ),
-              LoadStatus.failure => AppErrorView(onRetry: cubit.load),
-              LoadStatus.loading => const AppLoadingView(),
-            },
+                LoadStatus.failure => AppErrorView(onRetry: cubit.load),
+                LoadStatus.loading => const AppLoadingView(),
+              },
+            ),
           ),
         ],
       ),

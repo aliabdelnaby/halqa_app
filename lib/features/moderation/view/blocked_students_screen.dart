@@ -2,6 +2,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../shared/widgets/app_refresh_view.dart';
 import '../../../app/app_routes.dart';
 import '../../../core/utils/l10n_extension.dart';
 import '../../../core/utils/load_status.dart';
@@ -58,16 +59,21 @@ class _BlockedStudentsView extends StatelessWidget {
                 ? context.pop()
                 : context.go(AppRoutes.accountSettings),
           ),
+
           Expanded(
-            child: switch (state.status) {
-              LoadStatus.failure => AppErrorView(onRetry: cubit.load),
-              LoadStatus.success => BlockedStudentsContent(
-                state: state,
-                gender: gender,
-                onUnblock: (s) => _unblock(context, s),
-              ),
-              _ => const AppLoadingView(),
-            },
+            child: AppRefreshView(
+              onRefresh: () =>
+                  context.read<BlockedStudentsCubit>().load(quiet: true),
+              child: switch (state.status) {
+                LoadStatus.failure => AppErrorView(onRetry: cubit.load),
+                LoadStatus.success => BlockedStudentsContent(
+                  state: state,
+                  gender: gender,
+                  onUnblock: (s) => _unblock(context, s),
+                ),
+                _ => const AppLoadingView(),
+              },
+            ),
           ),
         ],
       ),

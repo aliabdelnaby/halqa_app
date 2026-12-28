@@ -3700,4 +3700,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ratingBackToSessions => 'Back to my sessions';
+
+  @override
+  String get refreshFailed => 'Couldn\'t refresh. Try again.';
 }
