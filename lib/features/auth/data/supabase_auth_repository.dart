@@ -1,5 +1,6 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../model/auth_session_status.dart';
 import '../model/contact_target_model.dart';
 import '../model/registration_model.dart';
 import '../model/student_profile_model.dart';
@@ -18,6 +19,33 @@ class SupabaseAuthRepository implements AuthRepository {
   // البريد بحروف صغيرة حتى لا يتكرر الحساب بسبب حالة الحروف.
   String _email(ContactTargetModel target) =>
       target.destination.trim().toLowerCase();
+
+  @override
+  Future<AuthSessionStatus> sessionStatus() async {
+    // Supabase.initialize يستعيد الجلسة المحفوظة ويجددها قبل هذه اللحظة.
+    final user = _auth.currentUser;
+    if (user == null) return AuthSessionStatus.signedOut;
+    try {
+      final row = await _client
+          .from('profiles')
+          .select('stage, consents_accepted_at')
+          .eq('id', user.id)
+          .maybeSingle();
+      // الحساب حُذف من الخادم: ننهي الجلسة المحلية ونعود للبوابة.
+      if (row == null) {
+        await _auth.signOut(scope: SignOutScope.local);
+        return AuthSessionStatus.signedOut;
+      }
+      if (row['stage'] == null) return AuthSessionStatus.needsProfile;
+      if (row['consents_accepted_at'] == null) {
+        return AuthSessionStatus.needsConsents;
+      }
+      return AuthSessionStatus.signedIn;
+    } catch (_) {
+      // بلا إنترنت لا نطرد الطالب: التبويبات تعرض حالات الخطأ بنفسها.
+      return AuthSessionStatus.signedIn;
+    }
+  }
 
   @override
   Future<void> signIn({

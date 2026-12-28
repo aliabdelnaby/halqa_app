@@ -1,6 +1,15 @@
 import 'package:equatable/equatable.dart';
 
-enum LoginStatus { idle, submitting, success, invalidCredentials, failure }
+/// needsProfile وneedsConsents: الحساب سجّل ولم يكمل التسجيل، فيكمله من حيث توقف.
+enum LoginStatus {
+  idle,
+  submitting,
+  success,
+  needsProfile,
+  needsConsents,
+  invalidCredentials,
+  failure,
+}
 
 /// حالة شاشة الدخول: حالة الإرسال، وهل كلمة المرور ظاهرة.
 class LoginState extends Equatable {

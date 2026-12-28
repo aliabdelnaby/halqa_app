@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../app/app_routes.dart';
 import '../../../core/theme/app_spacing.dart';
+import '../../auth/data/auth_repository.dart';
 import '../data/onboarding_repository.dart';
 import '../viewmodel/splash_cubit.dart';
 import '../viewmodel/splash_state.dart';
@@ -12,7 +13,7 @@ import '../widgets/splash_dots.dart';
 import '../widgets/splash_logo.dart';
 
 /// شاشة البداية (ST-00): الشعار والنصوص في المنتصف، والنقاط في الأسفل.
-/// بعد انتهاء المدة تنتقل للترحيب أول مرة، ثم لبوابة الدخول في كل فتح بعدها.
+/// بعد انتهاء المدة تنتقل للترحيب أول مرة، ثم لبوابة الدخول، أو للرئيسية مباشرة إن وُجدت جلسة محفوظة.
 class SplashScreen extends StatelessWidget {
   // مسافة النقاط من أسفل الشاشة في Figma (خاصة بهذه الشاشة).
   static const double _dotsBottom = 40;
@@ -22,8 +23,10 @@ class SplashScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) =>
-          SplashCubit(context.read<OnboardingRepository>())..start(),
+      create: (context) => SplashCubit(
+        context.read<OnboardingRepository>(),
+        context.read<AuthRepository>(),
+      )..start(),
       child: BlocListener<SplashCubit, SplashDestination?>(
         listener: (context, destination) {
           // go يستبدل المكدّس، فلا يرجع زر الرجوع لشاشة البداية.
@@ -32,6 +35,12 @@ class SplashScreen extends StatelessWidget {
               context.go(AppRoutes.onboarding);
             case SplashDestination.authGateway:
               context.go(AppRoutes.authGateway);
+            case SplashDestination.home:
+              context.go(AppRoutes.home);
+            case SplashDestination.registerProfile:
+              context.go(AppRoutes.registerProfile);
+            case SplashDestination.registerConsents:
+              context.go(AppRoutes.registerConsents);
             case null:
               break;
           }

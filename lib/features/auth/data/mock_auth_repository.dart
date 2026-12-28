@@ -1,3 +1,4 @@
+import '../model/auth_session_status.dart';
 import '../model/contact_target_model.dart';
 import '../model/registration_model.dart';
 import '../model/student_profile_model.dart';
@@ -11,6 +12,11 @@ class MockAuthRepository implements AuthRepository {
   final Duration delay;
 
   Future<void> _wait() => Future<void>.delayed(delay);
+
+  // الوهمي لا يحفظ جلسة، فكل فتح يبدأ من البوابة.
+  @override
+  Future<AuthSessionStatus> sessionStatus() async =>
+      AuthSessionStatus.signedOut;
 
   @override
   Future<void> signIn({required String username, required String password}) =>

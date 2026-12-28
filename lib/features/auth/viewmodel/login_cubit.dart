@@ -1,6 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../data/auth_repository.dart';
+import '../model/auth_session_status.dart';
 import 'login_state.dart';
 
 /// يدير تسجيل الدخول. التحقق من الحقول الفارغة يتم في النموذج قبل الاستدعاء.
@@ -20,7 +21,18 @@ class LoginCubit extends Cubit<LoginState> {
     emit(state.copyWith(status: LoginStatus.submitting));
     try {
       await _repository.signIn(username: username.trim(), password: password);
-      if (!isClosed) emit(state.copyWith(status: LoginStatus.success));
+      final session = await _repository.sessionStatus();
+      if (isClosed) return;
+      emit(
+        state.copyWith(
+          status: switch (session) {
+            AuthSessionStatus.needsProfile => LoginStatus.needsProfile,
+            AuthSessionStatus.needsConsents => LoginStatus.needsConsents,
+            // الوهمي لا يحفظ جلسة (signedOut)، فيدخل كالمكتمل.
+            _ => LoginStatus.success,
+          },
+        ),
+      );
     } on InvalidCredentialsException {
       if (!isClosed) {
         emit(state.copyWith(status: LoginStatus.invalidCredentials));

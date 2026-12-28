@@ -1,3 +1,4 @@
+import '../model/auth_session_status.dart';
 import '../model/contact_target_model.dart';
 import '../model/registration_model.dart';
 import '../model/student_profile_model.dart';
@@ -5,6 +6,9 @@ import '../model/student_profile_model.dart';
 /// واجهة المصادقة. التنفيذ الحالي وهمي (Mock)، وربط Supabase Auth ومزود OTP
 /// مؤجلان حتى يُحسم قرار الدخول باسم المستخدم.
 abstract interface class AuthRepository {
+  /// الجلسة المحفوظة من فتح سابق، وأين توقف الطالب في التسجيل.
+  Future<AuthSessionStatus> sessionStatus();
+
   /// يرمي [InvalidCredentialsException] إن كانت البيانات غير صحيحة.
   Future<void> signIn({required String username, required String password});
 
