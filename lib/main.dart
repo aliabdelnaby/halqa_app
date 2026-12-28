@@ -6,6 +6,7 @@ import 'app/app.dart';
 import 'app/app_providers.dart';
 import 'core/config/app_config.dart';
 import 'features/auth/data/supabase_auth_repository.dart';
+import 'features/matching/data/supabase_matching_repository.dart';
 import 'features/profile/data/supabase_profile_repository.dart';
 import 'features/skills/data/supabase_my_skills_repository.dart';
 import 'features/sessions/data/mock_session_room_repository.dart';
@@ -64,10 +65,10 @@ Future<void> main() async {
               supabase,
               skillChanges: supabaseSkills!.changes,
             ),
-      // TODO(supabase): بيانات وهمية حتى يُربط التطابق والتبادل.
-      matchingRepository: MockMatchingRepository(
-        moderationStore: moderationStore,
-      ),
+      // TODO(supabase): بيانات وهمية حتى يُربط التبادل والحظر.
+      matchingRepository: supabase == null
+          ? MockMatchingRepository(moderationStore: moderationStore)
+          : SupabaseMatchingRepository(supabase),
       accountPreferencesRepository: MockAccountPreferencesRepository(),
       exchangeRequestsRepository: MockExchangeRequestsRepository(
         store: exchangeStore,

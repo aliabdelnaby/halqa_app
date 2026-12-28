@@ -33,12 +33,14 @@ class ProfileSkillCard extends StatelessWidget {
                   skill.title,
                   style: text.titleLarge?.copyWith(color: colors.onSurface),
                 ),
-                Text(
-                  skill.description,
-                  style: text.bodyMedium?.copyWith(
-                    color: colors.onSurfaceVariant,
+                // الوصف من «الدروس أو الوحدات» الاختياري، فقد يكون فارغاً.
+                if (skill.description.isNotEmpty)
+                  Text(
+                    skill.description,
+                    style: text.bodyMedium?.copyWith(
+                      color: colors.onSurfaceVariant,
+                    ),
                   ),
-                ),
               ],
             ),
           ),
