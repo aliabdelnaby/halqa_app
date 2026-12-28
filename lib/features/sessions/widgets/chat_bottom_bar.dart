@@ -9,10 +9,13 @@ import '../../../shared/widgets/app_constrained_content.dart';
 /// الشريط السفلي للشات بخلفيته البيضاء وحدّه العلوي: يحمل [child] (حقل
 /// الرسالة أو شريط التسجيل)، أو سطر القفل حين تُغلق المحادثة.
 class ChatBottomBar extends StatelessWidget {
-  const ChatBottomBar({super.key, this.child});
+  const ChatBottomBar({super.key, this.child, this.cancelled = false});
 
   /// بلا قيمة: المحادثة مغلقة للقراءة فقط.
   final Widget? child;
+
+  /// الجلسة أُلغيت، فيشرح سطر القفل ذلك بدل انتهاء المدة.
+  final bool cancelled;
 
   @override
   Widget build(BuildContext context) {
@@ -34,7 +37,7 @@ class ChatBottomBar extends StatelessWidget {
           ),
           child: AppConstrainedContent(
             maxWidth: AppBreakpoints.wideContent,
-            child: child ?? const _ClosedLine(),
+            child: child ?? _ClosedLine(cancelled: cancelled),
           ),
         ),
       ),
@@ -43,7 +46,9 @@ class ChatBottomBar extends StatelessWidget {
 }
 
 class _ClosedLine extends StatelessWidget {
-  const _ClosedLine();
+  const _ClosedLine({required this.cancelled});
+
+  final bool cancelled;
 
   @override
   Widget build(BuildContext context) {
@@ -59,7 +64,9 @@ class _ClosedLine extends StatelessWidget {
         ),
         Flexible(
           child: Text(
-            context.l10n.sessionChatClosed,
+            cancelled
+                ? context.l10n.sessionChatCancelledNote
+                : context.l10n.sessionChatClosed,
             style: Theme.of(context).textTheme.bodyMedium
                 ?.copyWith(color: colors.onSurfaceVariant),
           ),

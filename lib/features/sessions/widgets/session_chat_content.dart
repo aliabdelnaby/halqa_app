@@ -98,6 +98,7 @@ class SessionChatContent extends StatelessWidget {
           ),
         ),
         ChatBottomBar(
+          cancelled: session.status == SessionStatus.cancelled,
           child: switch ((phase, state.recordingSince)) {
             (SessionRoomPhase.closed, _) => null,
             (_, final since?) => ChatRecordingBar(

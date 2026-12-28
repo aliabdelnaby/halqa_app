@@ -1,7 +1,9 @@
 import 'package:equatable/equatable.dart';
 
-/// حالة الجلسة: قادمة، أو مكتملة بعد أن يقيّمها الطالب.
-enum SessionStatus { upcoming, completed }
+import 'session_cancellation_model.dart';
+
+/// حالة الجلسة: قادمة، أو مكتملة بعد أن يقيّمها الطالب، أو ملغاة قبل موعدها.
+enum SessionStatus { upcoming, completed, cancelled }
 
 /// مرحلة شات الجلسة في وقت معيّن.
 enum SessionRoomPhase {
@@ -32,6 +34,7 @@ class SessionModel extends Equatable {
     this.durationMinutes = 60,
     this.goals = const [],
     this.status = SessionStatus.upcoming,
+    this.cancellation,
   });
 
   factory SessionModel.fromMap(Map<String, dynamic> map) => SessionModel(
@@ -46,6 +49,10 @@ class SessionModel extends Equatable {
     durationMinutes: map['duration_minutes'] as int? ?? 60,
     goals: [for (final g in map['goals'] as List? ?? const []) g as String],
     status: SessionStatus.values.byName(map['status'] as String),
+    cancellation: switch (map['cancellation']) {
+      final Map<String, dynamic> c => SessionCancellationModel.fromMap(c),
+      _ => null,
+    },
   );
 
   /// المدة التي يبقى فيها الشات مفتوحاً للكتابة بعد نهاية الجلسة.
@@ -71,6 +78,9 @@ class SessionModel extends Equatable {
   final List<String> goals;
   final SessionStatus status;
 
+  /// سبب الإلغاء، موجود فقط مع [SessionStatus.cancelled].
+  final SessionCancellationModel? cancellation;
+
   DateTime get endsAt => startsAt.add(Duration(minutes: durationMinutes));
 
   String get peerHandle => peerUsername.isEmpty ? peerName : '@$peerUsername';
@@ -79,7 +89,13 @@ class SessionModel extends Equatable {
   String get myTeachSkill => iTeachFirst ? firstSkill : secondSkill;
   String get myLearnSkill => iTeachFirst ? secondSkill : firstSkill;
 
+  /// الإلغاء مسموح للقادمة قبل بدايتها فقط؛ بعد البدء تُنهى وتُقيَّم.
+  bool canCancelAt(DateTime now) =>
+      status == SessionStatus.upcoming && now.isBefore(startsAt);
+
   SessionRoomPhase phaseAt(DateTime now) {
+    // الملغاة شاتها للقراءة فقط.
+    if (status == SessionStatus.cancelled) return SessionRoomPhase.closed;
     if (status == SessionStatus.completed) {
       return now.isAfter(endsAt.add(openAfterEnd))
           ? SessionRoomPhase.closed
@@ -90,7 +106,10 @@ class SessionModel extends Equatable {
         : SessionRoomPhase.live;
   }
 
-  SessionModel copyWith({SessionStatus? status}) => SessionModel(
+  SessionModel copyWith({
+    SessionStatus? status,
+    SessionCancellationModel? cancellation,
+  }) => SessionModel(
     id: id,
     peerId: peerId,
     peerName: peerName,
@@ -102,6 +121,7 @@ class SessionModel extends Equatable {
     durationMinutes: durationMinutes,
     goals: goals,
     status: status ?? this.status,
+    cancellation: cancellation ?? this.cancellation,
   );
 
   Map<String, dynamic> toMap() => {
@@ -116,6 +136,7 @@ class SessionModel extends Equatable {
     'duration_minutes': durationMinutes,
     'goals': goals,
     'status': status.name,
+    'cancellation': cancellation?.toMap(),
   };
 
   @override
@@ -131,5 +152,6 @@ class SessionModel extends Equatable {
     durationMinutes,
     goals,
     status,
+    cancellation,
   ];
 }

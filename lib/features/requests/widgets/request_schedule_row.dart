@@ -10,7 +10,7 @@ import '../model/exchange_request_item_model.dart';
 import '../model/exchange_request_model.dart';
 
 /// الموعد في سطر واحد: مقترح (بنفسجي)، أو مؤكد بعد القبول (تركوازي)،
-/// أو ملغى بعد الرفض.
+/// أو ملغى بعد الرفض أو الإلغاء أو انتهاء الموعد.
 class RequestScheduleRow extends StatelessWidget {
   const RequestScheduleRow({super.key, required this.request});
 
@@ -28,7 +28,9 @@ class RequestScheduleRow extends StatelessWidget {
     final icon = switch (request.status) {
       RequestStatus.pending => Icons.event,
       RequestStatus.accepted => Icons.event_available,
-      RequestStatus.rejected => Icons.event_busy,
+      RequestStatus.rejected ||
+      RequestStatus.cancelled ||
+      RequestStatus.expired => Icons.event_busy,
     };
     return Container(
       padding: const EdgeInsets.symmetric(

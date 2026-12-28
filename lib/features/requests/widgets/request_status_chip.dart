@@ -4,7 +4,8 @@ import '../../../core/utils/l10n_extension.dart';
 import '../../../shared/widgets/app_status_chip.dart';
 import '../model/exchange_request_item_model.dart';
 
-/// شارة حالة الطلب: بانتظار الرد (برتقالي)، مقبول (أخضر)، مرفوض (أحمر).
+/// شارة حالة الطلب: بانتظار الرد (برتقالي)، مقبول (أخضر)، مرفوض (أحمر)،
+/// وملغى أو منتهٍ (محايد).
 class RequestStatusChip extends StatelessWidget {
   const RequestStatusChip({super.key, required this.request});
 
@@ -27,6 +28,11 @@ class RequestStatusChip extends StatelessWidget {
         AppChipTone.success,
       ),
       RequestStatus.rejected => (l10n.requestStatusRejected, AppChipTone.error),
+      RequestStatus.cancelled => (
+        l10n.requestStatusCancelled,
+        AppChipTone.outline,
+      ),
+      RequestStatus.expired => (l10n.requestStatusExpired, AppChipTone.outline),
     };
     return AppStatusChip(label: label, tone: tone);
   }

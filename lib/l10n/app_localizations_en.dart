@@ -1470,6 +1470,28 @@ class AppLocalizationsEn extends AppLocalizations {
   String get requestStatusRejected => 'Request declined';
 
   @override
+  String get requestStatusCancelled => 'Cancelled';
+
+  @override
+  String get requestStatusExpired => 'Expired';
+
+  @override
+  String get requestCancel => 'Cancel request';
+
+  @override
+  String get requestCancelConfirmTitle => 'Cancel this request?';
+
+  @override
+  String get requestCancelConfirmBody =>
+      'Your peer won\'t receive it after you cancel. You can send a new request later.';
+
+  @override
+  String get requestCancelKeep => 'Keep it';
+
+  @override
+  String get requestCancelledMessage => 'Request cancelled';
+
+  @override
   String get requestProposedTime => 'Proposed time';
 
   @override
@@ -1623,6 +1645,55 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sessionCompleted => 'Completed';
+
+  @override
+  String get sessionCancelled => 'Cancelled';
+
+  @override
+  String get sessionCancel => 'Cancel session';
+
+  @override
+  String get sessionCancelSheetTitle => 'Why are you cancelling?';
+
+  @override
+  String sessionCancelSheetSubtitle(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'Choose a reason. Your peer will see it.',
+      'other': 'Choose a reason. Your peer will see it.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get sessionCancelReasonScheduleConflict =>
+      'The time no longer works for me';
+
+  @override
+  String get sessionCancelReasonEmergency => 'Something urgent came up';
+
+  @override
+  String get sessionCancelReasonOther => 'Other reason';
+
+  @override
+  String sessionCancelNoteHint(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'Write the reason',
+      'other': 'Write the reason',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get sessionCancelledMessage => 'Session cancelled';
+
+  @override
+  String sessionCancelFailed(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'Couldn\'t cancel the session. Try again.',
+      'other': 'Couldn\'t cancel the session. Try again.',
+    });
+    return '$_temp0';
+  }
 
   @override
   String get sessionsEmptyUpcoming => 'No upcoming sessions';
@@ -3289,6 +3360,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sessionChatCompleted => 'Completed session';
+
+  @override
+  String get sessionChatCancelled => 'Cancelled session';
+
+  @override
+  String get sessionChatCancelledNote =>
+      'This session was cancelled. The chat is read-only.';
 
   @override
   String get sessionChatEnd => 'End session';

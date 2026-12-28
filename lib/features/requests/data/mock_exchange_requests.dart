@@ -39,7 +39,7 @@ List<ExchangeRequestItemModel> mockIncomingRequests(DateTime now) => [
   ),
 ];
 
-/// الطلبات المرسلة الوهمية بحالاتها الثلاث. المقبول هو جلسة «الفيزياء ↔
+/// الطلبات المرسلة الوهمية: منتظر ومقبول ومرفوض ومنتهٍ. المقبول هو جلسة «الفيزياء ↔
 /// التصميم» نفسها في جلساتي.
 List<ExchangeRequestItemModel> mockSentRequests(DateTime now) => [
   ExchangeRequestItemModel(
@@ -82,5 +82,20 @@ List<ExchangeRequestItemModel> mockSentRequests(DateTime now) => [
     rejection: const RejectionReasonModel(
       reason: RejectionReason.scheduleNotSuitable,
     ),
+  ),
+  // فات موعده بلا رد، فيظهر «انتهى موعده».
+  ExchangeRequestItemModel(
+    id: 'out-4',
+    direction: RequestDirection.sent,
+    peerName: 'نواف السبيعي',
+    peerStage: EducationStage.secondary,
+    peerGrade: 1,
+    myTeachSkill: 'مهارات الإلقاء',
+    myLearnSkill: 'الروبوتات',
+    startsAt: _at(now, -2, 18),
+    goals: const [
+      'تقنيات بداية العرض وجذب الانتباه',
+      'مكونات الروبوت الأساسية',
+    ],
   ),
 ];

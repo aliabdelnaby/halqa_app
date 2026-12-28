@@ -1,4 +1,5 @@
 import '../../requests/data/mock_exchange_store.dart';
+import '../model/session_cancellation_model.dart';
 import '../model/session_model.dart';
 import 'sessions_repository.dart';
 
@@ -19,5 +20,14 @@ class MockSessionsRepository implements SessionsRepository {
   Future<List<SessionModel>> fetchSessions() async {
     await Future<void>.delayed(delay);
     return _store.sessions;
+  }
+
+  @override
+  Future<void> cancelSession(
+    String sessionId,
+    SessionCancellationModel reason,
+  ) async {
+    await Future<void>.delayed(delay);
+    _store.cancelSession(sessionId, reason);
   }
 }

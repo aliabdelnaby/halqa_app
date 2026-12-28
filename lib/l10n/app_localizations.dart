@@ -2453,6 +2453,48 @@ abstract class AppLocalizations {
   /// **'تم رفض الطلب'**
   String get requestStatusRejected;
 
+  /// No description provided for @requestStatusCancelled.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملغى'**
+  String get requestStatusCancelled;
+
+  /// No description provided for @requestStatusExpired.
+  ///
+  /// In ar, this message translates to:
+  /// **'انتهى موعده'**
+  String get requestStatusExpired;
+
+  /// No description provided for @requestCancel.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاء الطلب'**
+  String get requestCancel;
+
+  /// No description provided for @requestCancelConfirmTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاء الطلب؟'**
+  String get requestCancelConfirmTitle;
+
+  /// No description provided for @requestCancelConfirmBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'لن يصل الطلب لزميلك بعد الإلغاء، ويمكنك إرسال طلب جديد لاحقًا.'**
+  String get requestCancelConfirmBody;
+
+  /// No description provided for @requestCancelKeep.
+  ///
+  /// In ar, this message translates to:
+  /// **'تراجع'**
+  String get requestCancelKeep;
+
+  /// No description provided for @requestCancelledMessage.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم إلغاء الطلب'**
+  String get requestCancelledMessage;
+
   /// No description provided for @requestProposedTime.
   ///
   /// In ar, this message translates to:
@@ -2674,6 +2716,66 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'مكتملة'**
   String get sessionCompleted;
+
+  /// No description provided for @sessionCancelled.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملغاة'**
+  String get sessionCancelled;
+
+  /// No description provided for @sessionCancel.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاء الجلسة'**
+  String get sessionCancel;
+
+  /// No description provided for @sessionCancelSheetTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'سبب إلغاء الجلسة'**
+  String get sessionCancelSheetTitle;
+
+  /// No description provided for @sessionCancelSheetSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{اختاري السبب، وسيصل لزميلتك حتى تعرف أن الجلسة أُلغيت.} other{اختر السبب، وسيصل لزميلك حتى يعرف أن الجلسة أُلغيت.}}'**
+  String sessionCancelSheetSubtitle(String gender);
+
+  /// No description provided for @sessionCancelReasonScheduleConflict.
+  ///
+  /// In ar, this message translates to:
+  /// **'الموعد لم يعد يناسبني'**
+  String get sessionCancelReasonScheduleConflict;
+
+  /// No description provided for @sessionCancelReasonEmergency.
+  ///
+  /// In ar, this message translates to:
+  /// **'ظرف طارئ'**
+  String get sessionCancelReasonEmergency;
+
+  /// No description provided for @sessionCancelReasonOther.
+  ///
+  /// In ar, this message translates to:
+  /// **'سبب آخر'**
+  String get sessionCancelReasonOther;
+
+  /// No description provided for @sessionCancelNoteHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{اكتبي سبب الإلغاء} other{اكتب سبب الإلغاء}}'**
+  String sessionCancelNoteHint(String gender);
+
+  /// No description provided for @sessionCancelledMessage.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم إلغاء الجلسة'**
+  String get sessionCancelledMessage;
+
+  /// No description provided for @sessionCancelFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{تعذّر إلغاء الجلسة، حاولي مرة أخرى} other{تعذّر إلغاء الجلسة، حاول مرة أخرى}}'**
+  String sessionCancelFailed(String gender);
 
   /// No description provided for @sessionsEmptyUpcoming.
   ///
@@ -4740,6 +4842,18 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'جلسة مكتملة'**
   String get sessionChatCompleted;
+
+  /// No description provided for @sessionChatCancelled.
+  ///
+  /// In ar, this message translates to:
+  /// **'جلسة ملغاة'**
+  String get sessionChatCancelled;
+
+  /// No description provided for @sessionChatCancelledNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'أُلغيت هذه الجلسة، والمحادثة متاحة للقراءة فقط.'**
+  String get sessionChatCancelledNote;
 
   /// زر في رأس الشات
   ///

@@ -19,4 +19,7 @@ abstract interface class ExchangeRequestsRepository {
 
   /// رفض الطلب كاملاً بسبب إجباري.
   Future<void> rejectRequest(String requestId, RejectionReasonModel reason);
+
+  /// إلغاء طلب مرسل ما دام ينتظر الرد. يرمي خطأً إن سبق الرد عليه.
+  Future<void> cancelRequest(String requestId);
 }

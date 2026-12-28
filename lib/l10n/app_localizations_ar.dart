@@ -1469,6 +1469,28 @@ class AppLocalizationsAr extends AppLocalizations {
   String get requestStatusRejected => 'تم رفض الطلب';
 
   @override
+  String get requestStatusCancelled => 'ملغى';
+
+  @override
+  String get requestStatusExpired => 'انتهى موعده';
+
+  @override
+  String get requestCancel => 'إلغاء الطلب';
+
+  @override
+  String get requestCancelConfirmTitle => 'إلغاء الطلب؟';
+
+  @override
+  String get requestCancelConfirmBody =>
+      'لن يصل الطلب لزميلك بعد الإلغاء، ويمكنك إرسال طلب جديد لاحقًا.';
+
+  @override
+  String get requestCancelKeep => 'تراجع';
+
+  @override
+  String get requestCancelledMessage => 'تم إلغاء الطلب';
+
+  @override
   String get requestProposedTime => 'الموعد المقترح';
 
   @override
@@ -1621,6 +1643,54 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get sessionCompleted => 'مكتملة';
+
+  @override
+  String get sessionCancelled => 'ملغاة';
+
+  @override
+  String get sessionCancel => 'إلغاء الجلسة';
+
+  @override
+  String get sessionCancelSheetTitle => 'سبب إلغاء الجلسة';
+
+  @override
+  String sessionCancelSheetSubtitle(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'اختاري السبب، وسيصل لزميلتك حتى تعرف أن الجلسة أُلغيت.',
+      'other': 'اختر السبب، وسيصل لزميلك حتى يعرف أن الجلسة أُلغيت.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get sessionCancelReasonScheduleConflict => 'الموعد لم يعد يناسبني';
+
+  @override
+  String get sessionCancelReasonEmergency => 'ظرف طارئ';
+
+  @override
+  String get sessionCancelReasonOther => 'سبب آخر';
+
+  @override
+  String sessionCancelNoteHint(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'اكتبي سبب الإلغاء',
+      'other': 'اكتب سبب الإلغاء',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get sessionCancelledMessage => 'تم إلغاء الجلسة';
+
+  @override
+  String sessionCancelFailed(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'تعذّر إلغاء الجلسة، حاولي مرة أخرى',
+      'other': 'تعذّر إلغاء الجلسة، حاول مرة أخرى',
+    });
+    return '$_temp0';
+  }
 
   @override
   String get sessionsEmptyUpcoming => 'لا توجد جلسات قادمة';
@@ -3393,6 +3463,13 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get sessionChatCompleted => 'جلسة مكتملة';
+
+  @override
+  String get sessionChatCancelled => 'جلسة ملغاة';
+
+  @override
+  String get sessionChatCancelledNote =>
+      'أُلغيت هذه الجلسة، والمحادثة متاحة للقراءة فقط.';
 
   @override
   String get sessionChatEnd => 'إنهاء الجلسة';

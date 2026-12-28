@@ -19,6 +19,7 @@ class ExchangeRequestsContent extends StatelessWidget {
     required this.gender,
     required this.onAccept,
     required this.onReject,
+    required this.onCancel,
     required this.onViewSessions,
   });
 
@@ -26,6 +27,7 @@ class ExchangeRequestsContent extends StatelessWidget {
   final StudentGender gender;
   final ValueChanged<String> onAccept;
   final ValueChanged<String> onReject;
+  final ValueChanged<String> onCancel;
   final VoidCallback onViewSessions;
 
   /// في الواردة يبرز الأحدث، وفي المرسلة يبرز المقبول.
@@ -66,6 +68,7 @@ class ExchangeRequestsContent extends StatelessWidget {
             isBusy: state.busyRequestId == request.id,
             onAccept: () => onAccept(request.id),
             onReject: () => onReject(request.id),
+            onCancel: () => onCancel(request.id),
             onViewSessions: onViewSessions,
           ),
       ],

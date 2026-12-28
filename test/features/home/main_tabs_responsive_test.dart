@@ -24,6 +24,8 @@ import 'package:halqa_app/features/profile/viewmodel/account_cubit.dart';
 import 'package:halqa_app/features/settings/view/account_settings_screen.dart';
 import 'package:halqa_app/features/settings/widgets/settings_check_row.dart';
 import 'package:halqa_app/features/settings/widgets/delete_account_button.dart';
+import 'package:halqa_app/features/sessions/model/session_cancellation_model.dart';
+import 'package:halqa_app/shared/widgets/app_danger_text_button.dart';
 import 'package:halqa_app/shared/widgets/app_bottom_nav_bar.dart';
 import 'package:halqa_app/shared/widgets/app_primary_button.dart';
 
@@ -135,9 +137,35 @@ void main() {
   );
 
   testResponsive(
+    'exchange requests cancel dialog',
+    () => const _TabFrame(index: 4, child: ExchangeRequestsScreen()),
+    interact: (tester) async {
+      await _tapTab(tester, 1);
+      final cancel = find.byType(AppDangerTextButton).first;
+      await _scrollTo(tester, cancel);
+      await tester.tap(cancel);
+      await tester.pumpAndSettle();
+    },
+  );
+
+  testResponsive(
     'sessions upcoming',
     () => const _TabFrame(index: 4, child: SessionsScreen()),
     interact: (tester) => _scrollTo(tester, find.byType(SessionCard).last),
+  );
+
+  testResponsive(
+    'sessions cancel sheet',
+    () => const _TabFrame(index: 4, child: SessionsScreen()),
+    interact: (tester) async {
+      final cancel = find.byType(AppDangerTextButton).first;
+      await _scrollTo(tester, cancel);
+      await tester.tap(cancel);
+      await tester.pumpAndSettle();
+      // «سبب آخر» يُظهر حقل النص.
+      await tester.tap(find.byType(RadioListTile<SessionCancelReason>).last);
+      await tester.pumpAndSettle();
+    },
   );
 
   testResponsive(

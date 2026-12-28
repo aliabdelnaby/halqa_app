@@ -2,6 +2,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:halqa_app/core/utils/load_status.dart';
 import 'package:halqa_app/features/requests/data/mock_exchange_store.dart';
 import 'package:halqa_app/features/sessions/data/mock_sessions_repository.dart';
+import 'package:halqa_app/features/sessions/model/session_cancellation_model.dart';
+import 'package:halqa_app/features/sessions/model/session_model.dart';
 import 'package:halqa_app/features/sessions/viewmodel/sessions_cubit.dart';
 import 'package:halqa_app/features/sessions/viewmodel/sessions_state.dart';
 
@@ -30,5 +32,59 @@ void main() {
 
     cubit.selectTab(SessionsTab.past);
     expect(cubit.state.visible, state.past);
+  });
+
+  group('إلغاء الجلسة', () {
+    late SessionsCubit cubit;
+
+    setUp(() async {
+      cubit = SessionsCubit(
+        MockSessionsRepository(
+          delay: Duration.zero,
+          store: MockExchangeStore(now: () => DateTime(2026, 12, 20, 15)),
+        ),
+      );
+      await cubit.load();
+    });
+
+    tearDown(() => cubit.close());
+
+    test('القادمة تُلغى وتنتقل للسابقة بشارة ملغاة', () async {
+      await cubit.cancel(
+        'session-1',
+        const SessionCancellationModel(
+          reason: SessionCancelReason.other,
+          note: '  عندي اختبار  ',
+        ),
+      );
+      expect(cubit.state.cancelResult, SessionCancelResult.cancelled);
+      expect(cubit.state.busySessionId, isNull);
+      // إعادة التحميل تصل من changes.
+      await pumpEventQueue();
+      expect(
+        cubit.state.upcoming.map((s) => s.id),
+        isNot(contains('session-1')),
+      );
+      final cancelled = cubit.state.past.firstWhere((s) => s.id == 'session-1');
+      expect(cancelled.status, SessionStatus.cancelled);
+      expect(cancelled.cancellation?.note, 'عندي اختبار');
+    });
+
+    test('«سبب آخر» بلا نص لا يُرسل', () async {
+      await cubit.cancel(
+        'session-1',
+        const SessionCancellationModel(reason: SessionCancelReason.other),
+      );
+      expect(cubit.state.cancelResult, SessionCancelResult.none);
+      expect(cubit.state.upcoming.map((s) => s.id), contains('session-1'));
+    });
+
+    test('الجارية لا تُلغى فتظهر رسالة فشل', () async {
+      await cubit.cancel(
+        'session-live',
+        const SessionCancellationModel(reason: SessionCancelReason.emergency),
+      );
+      expect(cubit.state.cancelResult, SessionCancelResult.failed);
+    });
   });
 }

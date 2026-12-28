@@ -90,4 +90,10 @@ class MockExchangeRequestsRepository implements ExchangeRequestsRepository {
     await Future<void>.delayed(delay);
     _store.rejectIncoming(requestId, reason);
   }
+
+  @override
+  Future<void> cancelRequest(String requestId) async {
+    await Future<void>.delayed(delay);
+    _store.cancelSent(requestId);
+  }
 }

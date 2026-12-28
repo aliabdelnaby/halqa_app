@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../app/app_routes.dart';
 import '../../../core/utils/l10n_extension.dart';
 import '../../../core/utils/load_status.dart';
+import '../../../shared/widgets/app_confirm_dialog.dart';
 import '../../../shared/widgets/app_error_view.dart';
 import '../../../shared/widgets/app_gradient_logo_mark.dart';
 import '../../../shared/widgets/app_loading_view.dart';
@@ -57,11 +58,25 @@ class _ExchangeRequestsView extends StatelessWidget {
     if (reason != null) await cubit.reject(requestId, reason);
   }
 
+  Future<void> _cancel(BuildContext context, String requestId) async {
+    final cubit = context.read<ExchangeRequestsCubit>();
+    final l10n = context.l10n;
+    final confirmed = await showAppConfirmDialog(
+      context,
+      title: l10n.requestCancelConfirmTitle,
+      body: l10n.requestCancelConfirmBody,
+      cancelLabel: l10n.requestCancelKeep,
+      confirmLabel: l10n.requestCancel,
+    );
+    if (confirmed) await cubit.cancel(requestId);
+  }
+
   void _onReply(BuildContext context, ExchangeRequestsState state, String g) {
     final l10n = context.l10n;
     final message = switch (state.replyResult) {
       RequestReplyResult.accepted => l10n.requestAcceptedMessage,
       RequestReplyResult.rejected => l10n.requestRejectedMessage,
+      RequestReplyResult.cancelled => l10n.requestCancelledMessage,
       RequestReplyResult.failed => l10n.requestReplyFailed(g),
       RequestReplyResult.none => null,
     };
@@ -108,6 +123,7 @@ class _ExchangeRequestsView extends StatelessWidget {
                   gender: gender,
                   onAccept: cubit.accept,
                   onReject: (id) => _reject(context, id, gender),
+                  onCancel: (id) => _cancel(context, id),
                   onViewSessions: () => context.go(AppRoutes.accountSessions),
                 ),
                 LoadStatus.failure => AppErrorView(onRetry: cubit.load),

@@ -6,7 +6,7 @@ import '../model/exchange_request_item_model.dart';
 import '../model/rejection_reason_model.dart';
 import 'exchange_requests_state.dart';
 
-/// طلبات التبادل الواردة والمرسلة، والرد على الوارد منها.
+/// طلبات التبادل الواردة والمرسلة، والرد على الوارد وإلغاء المرسل.
 class ExchangeRequestsCubit extends Cubit<ExchangeRequestsState> {
   ExchangeRequestsCubit(this._repository)
     : super(const ExchangeRequestsState());
@@ -58,18 +58,27 @@ class ExchangeRequestsCubit extends Cubit<ExchangeRequestsState> {
     );
   }
 
-  /// يرسل الرد على طلب وارد ينتظر، ثم يحدّث بطاقته في القائمة.
+  /// المرسل يلغي طلبه ما دام ينتظر الرد.
+  Future<void> cancel(String requestId) => _reply(
+    requestId,
+    () => _repository.cancelRequest(requestId),
+    (r) => r.copyWith(status: RequestStatus.cancelled),
+    RequestReplyResult.cancelled,
+    sent: true,
+  );
+
+  /// يرسل الرد على طلب ينتظر (وارد، أو مرسل عند الإلغاء)، ثم يحدّث بطاقته.
   Future<void> _reply(
     String requestId,
     Future<void> Function() send,
     ExchangeRequestItemModel Function(ExchangeRequestItemModel) update,
-    RequestReplyResult result,
-  ) async {
+    RequestReplyResult result, {
+    bool sent = false,
+  }) async {
+    final list = sent ? state.sent : state.incoming;
     final canReply =
         state.busyRequestId == null &&
-        state.incoming.any(
-          (r) => r.id == requestId && r.status == RequestStatus.pending,
-        );
+        list.any((r) => r.id == requestId && r.status == RequestStatus.pending);
     if (!canReply) return;
     emit(
       state.copyWith(
@@ -82,9 +91,8 @@ class ExchangeRequestsCubit extends Cubit<ExchangeRequestsState> {
       if (isClosed) return;
       emit(
         state.copyWith(
-          incoming: [
-            for (final r in state.incoming) r.id == requestId ? update(r) : r,
-          ],
+          incoming: sent ? null : _updated(state.incoming, requestId, update),
+          sent: sent ? _updated(state.sent, requestId, update) : null,
           busyRequestId: () => null,
           replyResult: result,
         ),
@@ -100,3 +108,9 @@ class ExchangeRequestsCubit extends Cubit<ExchangeRequestsState> {
     }
   }
 }
+
+List<ExchangeRequestItemModel> _updated(
+  List<ExchangeRequestItemModel> list,
+  String id,
+  ExchangeRequestItemModel Function(ExchangeRequestItemModel) update,
+) => [for (final r in list) r.id == id ? update(r) : r];

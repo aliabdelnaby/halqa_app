@@ -4,6 +4,7 @@ import '../../../core/theme/app_spacing.dart';
 import '../../../core/utils/date_time_text.dart';
 import '../../../core/utils/l10n_extension.dart';
 import '../../../shared/widgets/app_card.dart';
+import '../../../shared/widgets/app_danger_text_button.dart';
 import '../../../shared/widgets/app_status_chip.dart';
 import '../model/session_model.dart';
 import 'session_actions.dart';
@@ -12,7 +13,8 @@ import 'session_info_row.dart';
 import 'session_people_avatars.dart';
 
 /// بطاقة جلسة. الأقرب موعداً مفصّلة (حدود تركوازية وأهداف وزرّان)،
-/// وغيرها مختصرة، والسابقة بلا أزرار وبشارة «مكتملة».
+/// وغيرها مختصرة، و«إلغاء الجلسة» تحت أزرار القادمة قبل بدايتها،
+/// والسابقة بلا أزرار وبشارة «مكتملة» أو «ملغاة».
 class SessionCard extends StatelessWidget {
   const SessionCard({
     super.key,
@@ -21,6 +23,8 @@ class SessionCard extends StatelessWidget {
     required this.detailed,
     required this.onJoin,
     required this.onFinish,
+    this.onCancel,
+    this.isCancelling = false,
   });
 
   final SessionModel session;
@@ -28,6 +32,10 @@ class SessionCard extends StatelessWidget {
   final bool detailed;
   final VoidCallback onJoin;
   final VoidCallback onFinish;
+
+  /// إلغاء الجلسة، ويُمرَّر فقط قبل بدايتها (وإلا يُخفى الزر).
+  final VoidCallback? onCancel;
+  final bool isCancelling;
 
   @override
   Widget build(BuildContext context) {
@@ -71,18 +79,23 @@ class SessionCard extends StatelessWidget {
                 ),
               ),
               Flexible(
-                child: upcoming
-                    ? AppStatusChip(
-                        label: l10n.sessionDayTime(
-                          context.weekday(session.startsAt),
-                          context.timeOfDay(session.startsAt),
-                        ),
-                        tone: detailed ? AppChipTone.teal : AppChipTone.purple,
-                      )
-                    : AppStatusChip(
-                        label: l10n.sessionCompleted,
-                        tone: AppChipTone.success,
-                      ),
+                child: switch (session.status) {
+                  SessionStatus.upcoming => AppStatusChip(
+                    label: l10n.sessionDayTime(
+                      context.weekday(session.startsAt),
+                      context.timeOfDay(session.startsAt),
+                    ),
+                    tone: detailed ? AppChipTone.teal : AppChipTone.purple,
+                  ),
+                  SessionStatus.completed => AppStatusChip(
+                    label: l10n.sessionCompleted,
+                    tone: AppChipTone.success,
+                  ),
+                  SessionStatus.cancelled => AppStatusChip(
+                    label: l10n.sessionCancelled,
+                    tone: AppChipTone.outline,
+                  ),
+                },
               ),
             ],
           ),
@@ -94,6 +107,13 @@ class SessionCard extends StatelessWidget {
               detailed: detailed,
               onJoin: onJoin,
               onFinish: onFinish,
+            ),
+          if (onCancel case final cancel?)
+            AppDangerTextButton(
+              label: l10n.sessionCancel,
+              icon: Icons.event_busy,
+              isLoading: isCancelling,
+              onPressed: cancel,
             ),
         ],
       ),

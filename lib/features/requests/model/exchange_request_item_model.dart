@@ -6,8 +6,9 @@ import 'rejection_reason_model.dart';
 /// اتجاه الطلب بالنسبة للطالب الحالي.
 enum RequestDirection { incoming, sent }
 
-/// حالة الطلب: المستلم يقبل التبادل والموعد معاً أو يرفض الطلب كاملاً.
-enum RequestStatus { pending, accepted, rejected }
+/// حالة الطلب: المستلم يقبل التبادل والموعد معاً أو يرفض الطلب كاملاً،
+/// والمرسل يلغيه ما دام ينتظر، وينتهي وحده إن جاء موعده بلا رد.
+enum RequestStatus { pending, accepted, rejected, cancelled, expired }
 
 /// طلب تبادل في قائمة «طلبات التبادل»، والمهارتان من وجهة نظر الطالب الحالي.
 class ExchangeRequestItemModel extends Equatable {
@@ -64,6 +65,13 @@ class ExchangeRequestItemModel extends Equatable {
   final RejectionReasonModel? rejection;
 
   bool get isIncoming => direction == RequestDirection.incoming;
+
+  /// الحالة الظاهرة في وقت معيّن: المنتظر الذي جاء موعده يصبح منتهياً.
+  /// في Supabase يحددها الخادم، والوهمي يحسبها عند القراءة.
+  ExchangeRequestItemModel resolvedAt(DateTime now) =>
+      status == RequestStatus.pending && !startsAt.isAfter(now)
+      ? copyWith(status: RequestStatus.expired)
+      : this;
 
   ExchangeRequestItemModel copyWith({
     RequestStatus? status,

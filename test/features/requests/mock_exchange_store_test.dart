@@ -6,6 +6,8 @@ import 'package:halqa_app/features/requests/model/exchange_request_item_model.da
 import 'package:halqa_app/features/requests/model/exchange_request_model.dart';
 import 'package:halqa_app/features/requests/model/rejection_reason_model.dart';
 import 'package:halqa_app/features/sessions/data/mock_sessions_repository.dart';
+import 'package:halqa_app/features/sessions/model/session_cancellation_model.dart';
+import 'package:halqa_app/features/sessions/model/session_model.dart';
 
 /// المخزن المشترك يربط الطلبات والجلسات وعدّاد الحساب.
 void main() {
@@ -36,7 +38,7 @@ void main() {
       ),
     );
     final sent = await requests.fetchSent();
-    expect(sent, hasLength(4));
+    expect(sent, hasLength(5));
     expect(sent.first.peerName, 'عمر الزهراني');
     expect(sent.first.status, RequestStatus.pending);
     expect(sent.first.myLearnSkill, 'الرياضيات والجبر');
@@ -72,4 +74,48 @@ void main() {
     expect(await sessions.fetchSessions(), hasLength(5));
     expect(() => requests.acceptRequest('in-2'), throwsStateError);
   });
+
+  test('المنتظر الذي فات موعده يظهر منتهياً، ولا يُقبل ولا يُلغى', () async {
+    final sent = await requests.fetchSent();
+    expect(
+      sent.firstWhere((r) => r.id == 'out-4').status,
+      RequestStatus.expired,
+    );
+    expect(() => store.cancelSent('out-4'), throwsStateError);
+  });
+
+  test('إلغاء طلب مرسل منتظر يحفظ حالته', () async {
+    await requests.cancelRequest('out-1');
+    final sent = await requests.fetchSent();
+    expect(
+      sent.firstWhere((r) => r.id == 'out-1').status,
+      RequestStatus.cancelled,
+    );
+    // لا إلغاء ثانٍ.
+    expect(() => store.cancelSent('out-1'), throwsStateError);
+  });
+
+  test(
+    'إلغاء جلسة قادمة ينقلها للملغاة ويطلق التغيير، والجارية لا تُلغى',
+    () async {
+      final changed = expectLater(sessions.changes, emits(null));
+      const reason = SessionCancellationModel(
+        reason: SessionCancelReason.emergency,
+      );
+      await sessions.cancelSession('session-1', reason);
+      await changed;
+      final cancelled = store.session('session-1');
+      expect(cancelled.status, SessionStatus.cancelled);
+      expect(cancelled.cancellation, reason);
+      expect(
+        cancelled.phaseAt(DateTime(2026, 12, 20, 15)),
+        SessionRoomPhase.closed,
+      );
+      // الجارية بدأت قبل ربع ساعة.
+      expect(
+        () => store.cancelSession('session-live', reason),
+        throwsStateError,
+      );
+    },
+  );
 }

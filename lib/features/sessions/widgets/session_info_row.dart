@@ -44,7 +44,7 @@ class SessionInfoRow extends StatelessWidget {
             item(l10n.sessionOnline, Icons.videocam_outlined, colors.secondary),
           ]
         : [
-            if (session.status == SessionStatus.completed)
+            if (session.status != SessionStatus.upcoming)
               item(context.longDate(session.startsAt)),
             item(l10n.sessionDurationLabel(session.durationMinutes)),
             item(l10n.sessionOnline),

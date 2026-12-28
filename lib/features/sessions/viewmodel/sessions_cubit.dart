@@ -4,10 +4,11 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../core/utils/load_status.dart';
 import '../data/sessions_repository.dart';
+import '../model/session_cancellation_model.dart';
 import '../model/session_model.dart';
 import 'sessions_state.dart';
 
-/// جلساتي: تقسيم الجلسات إلى قادمة وسابقة وترتيبها.
+/// جلساتي: تقسيم الجلسات إلى قادمة وسابقة وترتيبها، وإلغاء القادمة.
 class SessionsCubit extends Cubit<SessionsState> {
   SessionsCubit(this._repository) : super(const SessionsState()) {
     // الشات والتقييم يُفتحان فوق التبويبات، فتصل نتيجتهما من هنا.
@@ -35,7 +36,7 @@ class SessionsCubit extends Cubit<SessionsState> {
       ]..sort((a, b) => a.startsAt.compareTo(b.startsAt));
       final past = [
         for (final s in sessions)
-          if (s.status == SessionStatus.completed) s,
+          if (s.status != SessionStatus.upcoming) s,
       ]..sort((a, b) => b.startsAt.compareTo(a.startsAt));
       emit(
         state.copyWith(
@@ -50,4 +51,41 @@ class SessionsCubit extends Cubit<SessionsState> {
   }
 
   void selectTab(SessionsTab tab) => emit(state.copyWith(tab: tab));
+
+  /// يلغي جلسة قادمة بسبب إجباري؛ تنتقل للسابقة بعد إعادة التحميل من
+  /// [SessionsRepository.changes].
+  Future<void> cancel(String sessionId, SessionCancellationModel reason) async {
+    if (state.busySessionId != null || !reason.isValid) return;
+    final other = reason.reason == SessionCancelReason.other;
+    final trimmed = SessionCancellationModel(
+      reason: reason.reason,
+      note: other ? reason.note!.trim() : null,
+    );
+    emit(
+      state.copyWith(
+        busySessionId: () => sessionId,
+        cancelResult: SessionCancelResult.none,
+      ),
+    );
+    try {
+      await _repository.cancelSession(sessionId, trimmed);
+      if (!isClosed) {
+        emit(
+          state.copyWith(
+            busySessionId: () => null,
+            cancelResult: SessionCancelResult.cancelled,
+          ),
+        );
+      }
+    } catch (_) {
+      if (!isClosed) {
+        emit(
+          state.copyWith(
+            busySessionId: () => null,
+            cancelResult: SessionCancelResult.failed,
+          ),
+        );
+      }
+    }
+  }
 }

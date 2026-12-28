@@ -17,6 +17,7 @@ class SessionsContent extends StatelessWidget {
     required this.onTabChanged,
     required this.onOpenChat,
     required this.onFinish,
+    required this.onCancel,
   });
 
   final SessionsState state;
@@ -26,12 +27,14 @@ class SessionsContent extends StatelessWidget {
   /// شات الجلسة (القادمة والسابقة)، وإنهاؤها ثم التقييم.
   final ValueChanged<SessionModel> onOpenChat;
   final ValueChanged<SessionModel> onFinish;
+  final ValueChanged<SessionModel> onCancel;
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final upcoming = state.tab == SessionsTab.upcoming;
     final sessions = state.visible;
+    final now = DateTime.now();
     return AppScrollPage(
       children: [
         AppSegmentedTabs(
@@ -55,6 +58,8 @@ class SessionsContent extends StatelessWidget {
             detailed: upcoming && i == 0,
             onJoin: () => onOpenChat(session),
             onFinish: () => onFinish(session),
+            onCancel: session.canCancelAt(now) ? () => onCancel(session) : null,
+            isCancelling: state.busySessionId == session.id,
           ),
       ],
     );

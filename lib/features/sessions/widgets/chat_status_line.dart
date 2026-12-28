@@ -43,6 +43,10 @@ class _ChatStatusLineState extends State<ChatStatusLine> {
     final now = DateTime.now();
     final remaining = session.endsAt.difference(now);
     final (label, live) = switch (session.phaseAt(now)) {
+      _ when session.status == SessionStatus.cancelled => (
+        l10n.sessionChatCancelled,
+        false,
+      ),
       SessionRoomPhase.upcoming => (
         l10n.sessionDayTime(
           context.weekday(session.startsAt),

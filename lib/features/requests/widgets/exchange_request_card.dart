@@ -2,6 +2,8 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/theme/app_spacing.dart';
 import '../../../shared/widgets/app_card.dart';
+import '../../../core/utils/l10n_extension.dart';
+import '../../../shared/widgets/app_danger_text_button.dart';
 import '../../auth/model/registration_model.dart';
 import '../../sessions/widgets/session_goals_list.dart';
 import '../model/exchange_request_item_model.dart';
@@ -14,7 +16,8 @@ import 'request_schedule_row.dart';
 import 'request_skills_box.dart';
 
 /// بطاقة طلب تبادل وارد أو مرسل، وأسفلها يتغير حسب الحالة:
-/// أزرار الرد (وارد ينتظر)، أو زر جلساتي (مقبول)، أو سبب الرفض (مرفوض).
+/// أزرار الرد (وارد ينتظر)، أو «إلغاء الطلب» (مرسل ينتظر)، أو زر جلساتي
+/// (مقبول)، أو سبب الرفض (مرفوض).
 class ExchangeRequestCard extends StatelessWidget {
   const ExchangeRequestCard({
     super.key,
@@ -24,6 +27,7 @@ class ExchangeRequestCard extends StatelessWidget {
     required this.isBusy,
     required this.onAccept,
     required this.onReject,
+    required this.onCancel,
     required this.onViewSessions,
   });
 
@@ -35,6 +39,9 @@ class ExchangeRequestCard extends StatelessWidget {
   final bool isBusy;
   final VoidCallback onAccept;
   final VoidCallback onReject;
+
+  /// إلغاء طلب مرسل ما زال ينتظر.
+  final VoidCallback onCancel;
   final VoidCallback onViewSessions;
 
   @override
@@ -65,6 +72,15 @@ class ExchangeRequestCard extends StatelessWidget {
                 isBusy: isBusy,
                 onAccept: onAccept,
                 onReject: onReject,
+              ),
+            ],
+            RequestStatus.pending => [
+              Divider(height: 1, color: colors.surfaceContainerHigh),
+              AppDangerTextButton(
+                label: context.l10n.requestCancel,
+                icon: Icons.close,
+                isLoading: isBusy,
+                onPressed: onCancel,
               ),
             ],
             RequestStatus.accepted => [

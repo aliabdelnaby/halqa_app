@@ -28,6 +28,14 @@ class _RecordingRepository extends MockExchangeRequestsRepository {
     if (fail) throw StateError('offline');
     rejected[requestId] = reason;
   }
+
+  final cancelled = <String>[];
+
+  @override
+  Future<void> cancelRequest(String requestId) async {
+    if (fail) throw StateError('offline');
+    cancelled.add(requestId);
+  }
 }
 
 void main() {
@@ -52,6 +60,7 @@ void main() {
       RequestStatus.pending,
       RequestStatus.accepted,
       RequestStatus.rejected,
+      RequestStatus.expired,
     ]);
     expect(cubit.state.pendingIncomingCount, 2);
     expect(cubit.state.visible, cubit.state.incoming);
@@ -109,6 +118,33 @@ void main() {
     expect(statusOf('in-1'), RequestStatus.pending);
     expect(cubit.state.replyResult, RequestReplyResult.failed);
     expect(cubit.state.busyRequestId, isNull);
+  });
+
+  group('إلغاء الطلب المرسل', () {
+    RequestStatus sentStatus(String id) =>
+        cubit.state.sent.firstWhere((r) => r.id == id).status;
+
+    test('المنتظر يُلغى ولا يتغير عدّاد الواردة', () async {
+      await cubit.cancel('out-1');
+      expect(repository.cancelled, ['out-1']);
+      expect(sentStatus('out-1'), RequestStatus.cancelled);
+      expect(cubit.state.replyResult, RequestReplyResult.cancelled);
+      expect(cubit.state.pendingIncomingCount, 2);
+    });
+
+    test('المقبول والمنتهي لا يُلغيان', () async {
+      await cubit.cancel('out-2');
+      await cubit.cancel('out-4');
+      expect(repository.cancelled, isEmpty);
+      expect(sentStatus('out-2'), RequestStatus.accepted);
+    });
+
+    test('فشل الإلغاء يبقيه منتظراً', () async {
+      repository.fail = true;
+      await cubit.cancel('out-1');
+      expect(sentStatus('out-1'), RequestStatus.pending);
+      expect(cubit.state.replyResult, RequestReplyResult.failed);
+    });
   });
 
   test('إغلاق الصفحة أثناء الرد لا يرمي خطأً', () async {
