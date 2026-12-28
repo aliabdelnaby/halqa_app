@@ -18,7 +18,7 @@ class ProfileEditContent extends StatelessWidget {
     required this.account,
     required this.initial,
     required this.onContactSupport,
-    required this.onChangePassword,
+    this.onChangePassword,
   });
 
   final StudentAccountModel account;
@@ -26,7 +26,7 @@ class ProfileEditContent extends StatelessWidget {
   /// القيم الأولى للحقول، والتعديل بعدها في الـ Cubit.
   final ProfileEditModel initial;
   final VoidCallback onContactSupport;
-  final VoidCallback onChangePassword;
+  final VoidCallback? onChangePassword;
 
   @override
   Widget build(BuildContext context) {

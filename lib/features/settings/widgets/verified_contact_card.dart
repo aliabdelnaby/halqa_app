@@ -16,12 +16,14 @@ class VerifiedContactCard extends StatelessWidget {
     super.key,
     required this.contact,
     required this.isVerified,
-    required this.onChange,
+    this.onChange,
   });
 
   final ContactTargetModel contact;
   final bool isVerified;
-  final VoidCallback onChange;
+
+  /// بلا قيمة يختفي الزر (التغيير يحتاج تحققاً جديداً لم يُبنَ بعد).
+  final VoidCallback? onChange;
 
   @override
   Widget build(BuildContext context) {
@@ -71,14 +73,18 @@ class VerifiedContactCard extends StatelessWidget {
             ],
           ),
         ),
-        OutlinedButton(
-          onPressed: onChange,
-          style: OutlinedButton.styleFrom(
-            foregroundColor: colors.secondary,
-            side: BorderSide(color: colors.secondary),
+        if (onChange != null)
+          OutlinedButton(
+            onPressed: onChange,
+            style: OutlinedButton.styleFrom(
+              foregroundColor: colors.secondary,
+              side: BorderSide(color: colors.secondary),
+            ),
+            child: Text(
+              l10n.settingsChangeContact,
+              textAlign: TextAlign.center,
+            ),
           ),
-          child: Text(l10n.settingsChangeContact, textAlign: TextAlign.center),
-        ),
         Text(
           l10n.settingsContactNote,
           style: text.bodySmall?.copyWith(color: colors.onSurfaceVariant),

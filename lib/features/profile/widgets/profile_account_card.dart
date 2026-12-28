@@ -13,11 +13,13 @@ class ProfileAccountCard extends StatelessWidget {
   const ProfileAccountCard({
     super.key,
     required this.account,
-    required this.onChangePassword,
+    this.onChangePassword,
   });
 
   final StudentAccountModel account;
-  final VoidCallback onChangePassword;
+
+  /// بلا قيمة يختفي الرابط حتى تُبنى صفحته.
+  final VoidCallback? onChangePassword;
 
   @override
   Widget build(BuildContext context) {
@@ -38,16 +40,17 @@ class ProfileAccountCard extends StatelessWidget {
                 )
               : const SizedBox.shrink(),
         ),
-        ProfileInfoRow(
-          value: l10n.profileEditChangePassword,
-          onTap: onChangePassword,
-          // السهم يشير للأمام وينعكس مع اتجاه اللغة.
-          trailing: Icon(
-            Icons.chevron_right,
-            size: AppSizes.iconLg,
-            color: colors.onSurfaceVariant,
+        if (onChangePassword case final onTap?)
+          ProfileInfoRow(
+            value: l10n.profileEditChangePassword,
+            onTap: onTap,
+            // السهم يشير للأمام وينعكس مع اتجاه اللغة.
+            trailing: Icon(
+              Icons.chevron_right,
+              size: AppSizes.iconLg,
+              color: colors.onSurfaceVariant,
+            ),
           ),
-        ),
       ],
     );
   }

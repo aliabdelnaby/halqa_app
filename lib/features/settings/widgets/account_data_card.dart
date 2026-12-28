@@ -9,11 +9,12 @@ import 'settings_section_card.dart';
 class AccountDataCard extends StatelessWidget {
   const AccountDataCard({
     super.key,
-    required this.onEducationPrefs,
+    this.onEducationPrefs,
     required this.onRecovery,
   });
 
-  final VoidCallback onEducationPrefs;
+  /// بلا قيمة يختفي البند.
+  final VoidCallback? onEducationPrefs;
   final VoidCallback onRecovery;
 
   @override
@@ -27,14 +28,15 @@ class AccountDataCard extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           spacing: AppSpacing.md,
           children: [
-            AppMenuTile(
-              icon: Icons.school,
-              title: l10n.settingsEducationPrefs,
-              subtitle: l10n.settingsEducationPrefsHint,
-              iconColor: colors.secondary,
-              soft: true,
-              onTap: onEducationPrefs,
-            ),
+            if (onEducationPrefs case final onTap?)
+              AppMenuTile(
+                icon: Icons.school,
+                title: l10n.settingsEducationPrefs,
+                subtitle: l10n.settingsEducationPrefsHint,
+                iconColor: colors.secondary,
+                soft: true,
+                onTap: onTap,
+              ),
             AppMenuTile(
               icon: Icons.lock_reset,
               title: l10n.settingsRecovery,

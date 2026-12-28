@@ -7,6 +7,7 @@ import '../../../core/utils/l10n_extension.dart';
 import '../../../shared/widgets/app_snack_bar.dart';
 import '../../../shared/widgets/app_top_bar.dart';
 import '../../auth/model/registration_model.dart';
+import '../../moderation/model/help_faq.dart';
 import '../data/notifications_repository.dart';
 import '../model/notification_model.dart';
 import '../viewmodel/notifications_cubit.dart';
@@ -37,7 +38,7 @@ class _NotificationsView extends StatelessWidget {
   final StudentGender gender;
 
   /// الصفحة التي يفتحها الإشعار، أو null لما لم يُبنَ بعد.
-  static String? _destination(NotificationModel n) => switch (n.type) {
+  static String _destination(NotificationModel n) => switch (n.type) {
     NotificationType.fullMatch => switch (n.targetId) {
       final id? => AppRoutes.matchDetails(id),
       null => AppRoutes.matches,
@@ -49,17 +50,18 @@ class _NotificationsView extends StatelessWidget {
     NotificationType.requestAccepted => AppRoutes.accountSessions,
     NotificationType.pointsEarned => AppRoutes.achievementsBadges(points: true),
     NotificationType.skillApproved => AppRoutes.skills,
-    // TODO(notifications): لا صفحة للبلاغات بعد.
-    NotificationType.reportUpdate => null,
+    // «بلاغاتي» في تبويب «الإبلاغ والدعم».
+    NotificationType.reportUpdate => AppRoutes.helpTab(HelpTab.support),
   };
 
   void _open(BuildContext context, NotificationModel n) {
     context.read<NotificationsCubit>().markRead(n.id);
     final destination = _destination(n);
-    // go لا push: الوجهات داخل التبويبات، وهذه الصفحة فوقها.
-    if (destination == null) {
-      showAppSnackBar(context, context.l10n.comingSoon);
+    if (n.type == NotificationType.reportUpdate) {
+      // المساعدة خارج التبويبات مثل هذه الصفحة: تُفتح فوقها والرجوع يعود هنا.
+      context.push(destination, extra: gender);
     } else {
+      // go لا push: الوجهات داخل التبويبات، وهذه الصفحة فوقها.
       context.go(destination);
     }
   }

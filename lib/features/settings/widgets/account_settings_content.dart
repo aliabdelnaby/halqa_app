@@ -3,9 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/app_routes.dart';
-import '../../../core/utils/l10n_extension.dart';
 import '../../../shared/widgets/app_scroll_page.dart';
-import '../../../shared/widgets/app_snack_bar.dart';
 import '../../auth/model/legal_document.dart';
 import '../../moderation/view/open_help.dart';
 import '../../profile/model/student_account_model.dart';
@@ -26,26 +24,21 @@ class AccountSettingsContent extends StatelessWidget {
 
   final StudentAccountModel account;
 
-  void _comingSoon(BuildContext context) =>
-      showAppSnackBar(context, context.l10n.comingSoon);
-
   @override
   Widget build(BuildContext context) {
     final cubit = context.read<AccountSettingsCubit>();
     final state = context.watch<AccountSettingsCubit>().state;
     final prefs = state.preferences;
-    // TODO(settings): تغيير وسيلة التواصل، والتفضيلات
-    // التعليمية.
+    // TODO(settings): زر «تغيير وسيلة التواصل» وبند «التفضيلات التعليمية»
+    // مخفيان حتى تُبنى صفحتاهما (تمرير الدالة يُظهرهما).
     return AppScrollPage(
       children: [
         SettingsProfileCard(account: account, onEdit: context.openProfileEdit),
         VerifiedContactCard(
           contact: account.contact,
           isVerified: account.isVerified,
-          onChange: () => _comingSoon(context),
         ),
         AccountDataCard(
-          onEducationPrefs: () => _comingSoon(context),
           onRecovery: () => context.push(AppRoutes.recoverAccount),
         ),
         NotificationSettingsCard(
