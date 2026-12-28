@@ -34,6 +34,11 @@ class MockSessionRoomRepository implements SessionRoomRepository {
     return List.unmodifiable(_of(_store.session(sessionId)));
   }
 
+  // الزميل لا يرد في الوهمي.
+  @override
+  Stream<ChatMessageModel> watchMessages(String sessionId) =>
+      const Stream.empty();
+
   @override
   Future<ChatMessageModel> sendMessage(
     String sessionId, {

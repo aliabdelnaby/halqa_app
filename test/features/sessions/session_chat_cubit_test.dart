@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:halqa_app/core/utils/load_status.dart';
@@ -10,6 +12,17 @@ import 'package:halqa_app/features/sessions/viewmodel/session_chat_cubit.dart';
 import 'package:halqa_app/features/sessions/viewmodel/session_chat_state.dart';
 
 import '../../helpers/fake_chat_media.dart';
+
+/// مستودع تصل فيه رسائل الزميل من [peer] كما تصل من Realtime.
+class _LiveRoom extends MockSessionRoomRepository {
+  _LiveRoom(MockExchangeStore store)
+    : super(delay: Duration.zero, store: store);
+
+  final peer = StreamController<ChatMessageModel>.broadcast();
+
+  @override
+  Stream<ChatMessageModel> watchMessages(String sessionId) => peer.stream;
+}
 
 void main() {
   late MockExchangeStore store;
@@ -25,6 +38,33 @@ void main() {
   );
 
   setUp(() => store = MockExchangeStore());
+
+  test('رسالة الزميل تصل لحظياً بلا تكرار', () async {
+    final room = _LiveRoom(store);
+    final chat = SessionChatCubit(
+      mockLiveSessionId,
+      room,
+      const FakeChatMedia(),
+      sessionChanges: store.changes,
+    );
+    await chat.load();
+    final before = chat.state.messages.length;
+    final message = ChatMessageModel(
+      id: 'peer-1',
+      sender: ChatSender.peer,
+      kind: ChatMessageKind.text,
+      sentAt: DateTime.now(),
+      text: 'أهلاً',
+    );
+    room.peer
+      ..add(message)
+      ..add(message);
+    await Future<void>.delayed(Duration.zero);
+    expect(chat.state.messages, hasLength(before + 1));
+    expect(chat.state.messages.last.isMine, isFalse);
+    await chat.close();
+    await room.peer.close();
+  });
 
   test('يحمّل الجلسة ورسائلها', () async {
     final chat = cubit();

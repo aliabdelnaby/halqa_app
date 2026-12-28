@@ -9,6 +9,10 @@ abstract interface class SessionRoomRepository {
   /// الأقدم أولاً.
   Future<List<ChatMessageModel>> fetchMessages(String sessionId);
 
+  /// الرسائل الجديدة لحظة وصولها (من الزميل، وقد تصل رسائلي أيضاً فتُتجاهل
+  /// المكررة بمعرّفها).
+  Stream<ChatMessageModel> watchMessages(String sessionId);
+
   /// يرسل نصاً أو مرفقاً ويرجع الرسالة كما حُفظت.
   Future<ChatMessageModel> sendMessage(
     String sessionId, {

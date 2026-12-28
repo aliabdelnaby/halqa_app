@@ -17,8 +17,14 @@ import 'profile_repository.dart';
 /// البريد من جلسة الطالب نفسه (لا يراه غيره).
 class SupabaseProfileRepository implements ProfileRepository {
   /// [skillChanges] من «مهاراتي»: تعديل المهارات يغيّر مهارات الحساب.
-  SupabaseProfileRepository(this._client, {Stream<void>? skillChanges}) {
+  /// [sessionChanges] من «جلساتي»: الإلغاء والتقييم يغيّران أرقامه.
+  SupabaseProfileRepository(
+    this._client, {
+    Stream<void>? skillChanges,
+    Stream<void>? sessionChanges,
+  }) {
     skillChanges?.listen((_) => _changes.add(null));
+    sessionChanges?.listen((_) => _changes.add(null));
   }
 
   final SupabaseClient _client;

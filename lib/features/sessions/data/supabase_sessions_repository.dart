@@ -15,9 +15,11 @@ class SupabaseSessionsRepository implements SessionsRepository {
   final SupabaseClient _client;
   final _changes = StreamController<void>.broadcast();
 
-  // TODO(supabase): يُطلق أيضاً بعد التقييم حين يُربط الشات والتقييم.
   @override
   Stream<void> get changes => _changes.stream;
+
+  /// بعد التقييم من الشات (في مستودعه) تعيد جلساتي التحميل.
+  void notifyChanged() => _changes.add(null);
 
   @override
   Future<List<SessionModel>> fetchSessions() async {

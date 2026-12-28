@@ -25,6 +25,7 @@ class SessionChatCubit extends Cubit<SessionChatState> {
   final SessionRoomRepository _repository;
   final ChatMedia _media;
   late final StreamSubscription<void> _changes;
+  StreamSubscription<ChatMessageModel>? _incoming;
   VoiceRecorder? _recorder;
   Timer? _recordLimit;
 
@@ -43,6 +44,8 @@ class SessionChatCubit extends Cubit<SessionChatState> {
           messages: messages,
         ),
       );
+      // رسائل الزميل تصل لحظياً بعد التحميل الأول.
+      _incoming ??= _repository.watchMessages(sessionId).listen(_receive);
     } catch (_) {
       if (!isClosed) emit(state.copyWith(status: LoadStatus.failure));
     }
@@ -148,12 +151,20 @@ class SessionChatCubit extends Cubit<SessionChatState> {
       emit(
         state.copyWith(
           isSending: false,
-          messages: [...state.messages, message],
+          messages: state.messages.any((m) => m.id == message.id)
+              ? state.messages
+              : [...state.messages, message],
         ),
       );
     } catch (_) {
       if (!isClosed) emit(state.withNotice(ChatNotice.sendFailed));
     }
+  }
+
+  /// رسالة وصلت لحظياً؛ رسالتي التي أُضيفت عند الإرسال لا تتكرر.
+  void _receive(ChatMessageModel message) {
+    if (isClosed || state.messages.any((m) => m.id == message.id)) return;
+    emit(state.copyWith(messages: [...state.messages, message]));
   }
 
   Future<void> _refreshSession() async {
@@ -169,6 +180,7 @@ class SessionChatCubit extends Cubit<SessionChatState> {
   Future<void> close() async {
     _recordLimit?.cancel();
     await _changes.cancel();
+    await _incoming?.cancel();
     await _recorder?.dispose();
     return super.close();
   }
