@@ -103,6 +103,39 @@ void main() {
     await chat.close();
   });
 
+  group('فتح الملف', () {
+    const onDevice = ChatAttachmentModel(
+      name: 'notes.pdf',
+      sizeBytes: 2048,
+      path: '/tmp/notes.pdf',
+    );
+
+    test('يُفتح بلا تنبيه', () async {
+      final chat = cubit();
+      await chat.openFile(onDevice);
+      expect(chat.state.notice, isNull);
+      await chat.close();
+    });
+
+    test('بلا تطبيق قارئ يظهر تنبيه', () async {
+      final chat = cubit(
+        media: const FakeChatMedia(openResult: FileOpenResult.noApp),
+      );
+      await chat.openFile(onDevice);
+      expect(chat.state.notice, ChatNotice.noAppToOpen);
+      await chat.close();
+    });
+
+    test('الملف التجريبي بلا مسار يظهر «تعذّر فتح الملف»', () async {
+      final chat = cubit();
+      await chat.openFile(
+        const ChatAttachmentModel(name: 'mock.pdf', sizeBytes: 10),
+      );
+      expect(chat.state.notice, ChatNotice.fileUnavailable);
+      await chat.close();
+    });
+  });
+
   test('الشات المغلق يرفض الإرسال', () async {
     final chat = cubit(id: 'session-3');
     await chat.load();

@@ -70,6 +70,8 @@ class _SessionChatView extends StatelessWidget {
     showAppSnackBar(context, switch (state.notice) {
       ChatNotice.fileTooLarge => l10n.sessionChatFileTooLarge,
       ChatNotice.micDenied => l10n.sessionChatMicDenied(gender.name),
+      ChatNotice.fileUnavailable => l10n.sessionChatFileUnavailable,
+      ChatNotice.noAppToOpen => l10n.sessionChatNoAppToOpen,
       ChatNotice.sendFailed || null => l10n.sessionChatSendFailed,
     });
   }

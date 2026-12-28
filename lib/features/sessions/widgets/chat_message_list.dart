@@ -28,7 +28,7 @@ class ChatMessageList extends StatelessWidget {
   final List<ChatMessageModel> messages;
   final StudentGender gender;
   final void Function(ChatMessageModel message) onLongPress;
-  final VoidCallback onOpenFile;
+  final ValueChanged<ChatAttachmentModel> onOpenFile;
 
   String _day(BuildContext context, DateTime at) {
     final now = DateTime.now();

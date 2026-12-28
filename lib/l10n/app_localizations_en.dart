@@ -3414,6 +3414,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sessionChatFileTooLarge => 'The file is larger than 10 MB';
 
   @override
+  String get sessionChatFileUnavailable => 'Couldn\'t open the file';
+
+  @override
+  String get sessionChatNoAppToOpen =>
+      'No app on your device can open this file';
+
+  @override
   String sessionChatMicDenied(String gender) {
     String _temp0 = intl.Intl.selectLogic(gender, {
       'female': 'Allow microphone access to record a voice message',

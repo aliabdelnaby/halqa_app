@@ -67,6 +67,29 @@ class SessionChatCubit extends Cubit<SessionChatState> {
     await _send(kind, attachment: attachment);
   }
 
+  /// يفتح الملف في تطبيق قارئ على الجهاز. الملفات التجريبية بلا مسار
+  /// (لا تخزين بعد) فتظهر رسالة بدل الفتح.
+  Future<void> openFile(ChatAttachmentModel attachment) async {
+    if (attachment.path.isEmpty) {
+      emit(state.withNotice(ChatNotice.fileUnavailable));
+      return;
+    }
+    try {
+      final result = await _media.open(attachment.path);
+      if (isClosed) return;
+      switch (result) {
+        case FileOpenResult.opened:
+          break;
+        case FileOpenResult.noApp:
+          emit(state.withNotice(ChatNotice.noAppToOpen));
+        case FileOpenResult.failed:
+          emit(state.withNotice(ChatNotice.fileUnavailable));
+      }
+    } catch (_) {
+      if (!isClosed) emit(state.withNotice(ChatNotice.fileUnavailable));
+    }
+  }
+
   Future<void> startRecording() async {
     if (state.isRecording) return;
     final recorder = _recorder ??= _media.createRecorder();

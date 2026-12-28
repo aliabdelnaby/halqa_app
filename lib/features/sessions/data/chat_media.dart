@@ -3,6 +3,9 @@ import '../model/chat_message_model.dart';
 /// مصدر المرفق في لوحة «إرسال مرفق».
 enum AttachmentSource { gallery, camera, document }
 
+/// نتيجة فتح ملف مرفق في تطبيق على الجهاز.
+enum FileOpenResult { opened, noApp, failed }
+
 /// تسجيل رسالة صوتية واحدة.
 abstract interface class VoiceRecorder {
   /// يبدأ التسجيل، ويرجع false إن رُفض إذن الميكروفون.
@@ -40,4 +43,7 @@ abstract interface class ChatMedia {
 
   /// يرجع المرفق المختار، أو null إن أُلغي الاختيار.
   Future<ChatAttachmentModel?> pick(AttachmentSource source);
+
+  /// يفتح الملف في تطبيق قارئ على الجهاز (PDF أو Office).
+  Future<FileOpenResult> open(String path);
 }

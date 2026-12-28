@@ -22,7 +22,7 @@ class ChatMessageBubble extends StatelessWidget {
 
   final ChatMessageModel message;
   final VoidCallback? onLongPress;
-  final VoidCallback onOpenFile;
+  final ValueChanged<ChatAttachmentModel> onOpenFile;
 
   @override
   Widget build(BuildContext context) {
@@ -98,7 +98,7 @@ class ChatMessageBubble extends StatelessWidget {
       ChatMessageKind.file => ChatFileContent(
         attachment: message.attachment!,
         mine: mine,
-        onOpen: onOpenFile,
+        onOpen: () => onOpenFile(message.attachment!),
       ),
     };
   }

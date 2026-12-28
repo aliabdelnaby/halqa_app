@@ -4903,6 +4903,18 @@ abstract class AppLocalizations {
   /// **'الملف أكبر من 10 ميجابايت'**
   String get sessionChatFileTooLarge;
 
+  /// ملف تجريبي بلا نسخة على الجهاز أو فشل الفتح
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر فتح الملف'**
+  String get sessionChatFileUnavailable;
+
+  /// لا تطبيق قارئ لنوع الملف
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يوجد تطبيق على جهازك يفتح هذا الملف'**
+  String get sessionChatNoAppToOpen;
+
   /// No description provided for @sessionChatMicDenied.
   ///
   /// In ar, this message translates to:

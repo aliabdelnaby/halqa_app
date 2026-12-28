@@ -5,7 +5,13 @@ import '../model/chat_message_model.dart';
 import '../model/session_model.dart';
 
 /// تنبيه يظهر برسالة سفلية بعد محاولة فاشلة.
-enum ChatNotice { fileTooLarge, micDenied, sendFailed }
+enum ChatNotice {
+  fileTooLarge,
+  micDenied,
+  sendFailed,
+  fileUnavailable,
+  noAppToOpen,
+}
 
 /// حالة شات الجلسة: الجلسة ورسائلها، والتسجيل الجاري، وآخر تنبيه.
 class SessionChatState extends Equatable {

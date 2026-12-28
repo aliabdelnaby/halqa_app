@@ -94,8 +94,7 @@ class SessionChatContent extends StatelessWidget {
             messages: state.messages,
             gender: gender,
             onLongPress: (m) => _onLongPress(context, m),
-            // TODO(sessions): فتح الملفات بعد ربط التخزين.
-            onOpenFile: () => showAppSnackBar(context, context.l10n.comingSoon),
+            onOpenFile: cubit.openFile,
           ),
         ),
         ChatBottomBar(

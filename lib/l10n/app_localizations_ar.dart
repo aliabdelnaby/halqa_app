@@ -3519,6 +3519,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get sessionChatFileTooLarge => 'الملف أكبر من 10 ميجابايت';
 
   @override
+  String get sessionChatFileUnavailable => 'تعذّر فتح الملف';
+
+  @override
+  String get sessionChatNoAppToOpen => 'لا يوجد تطبيق على جهازك يفتح هذا الملف';
+
+  @override
   String sessionChatMicDenied(String gender) {
     String _temp0 = intl.Intl.selectLogic(gender, {
       'female': 'اسمحي للتطبيق باستخدام الميكروفون لتسجيل رسالة صوتية',

@@ -4,13 +4,14 @@ import 'dart:io';
 import 'package:file_picker/file_picker.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:just_audio/just_audio.dart';
+import 'package:open_filex/open_filex.dart';
 import 'package:record/record.dart';
 
 import '../model/chat_message_model.dart';
 import 'chat_media.dart';
 
 /// أدوات الجهاز الحقيقية: record للتسجيل، وjust_audio للتشغيل، وimage_picker
-/// للصور، وfile_picker لملفات PDF وOffice.
+/// للصور، وfile_picker لملفات PDF وOffice، وopen_filex لفتحها.
 class DeviceChatMedia implements ChatMedia {
   const DeviceChatMedia();
 
@@ -46,6 +47,16 @@ class DeviceChatMedia implements ChatMedia {
       sizeBytes: await image.length(),
       path: image.path,
     );
+  }
+
+  @override
+  Future<FileOpenResult> open(String path) async {
+    final result = await OpenFilex.open(path);
+    return switch (result.type) {
+      ResultType.done => FileOpenResult.opened,
+      ResultType.noAppToOpen => FileOpenResult.noApp,
+      _ => FileOpenResult.failed,
+    };
   }
 }
 

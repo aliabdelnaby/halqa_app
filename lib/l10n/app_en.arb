@@ -984,6 +984,8 @@
   "sessionEndContinue": "Continue session",
   "sessionNotStarted": "You can end the session once it has started",
   "sessionChatFileTooLarge": "The file is larger than 10 MB",
+  "sessionChatFileUnavailable": "Couldn't open the file",
+  "sessionChatNoAppToOpen": "No app on your device can open this file",
   "sessionChatMicDenied": "{gender, select, female{Allow microphone access to record a voice message} other{Allow microphone access to record a voice message}}",
   "@sessionChatMicDenied": { "placeholders": {"gender":{"type":"String"}} },
   "sessionChatSendFailed": "Couldn't send, try again",
