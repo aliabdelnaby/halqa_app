@@ -9,9 +9,12 @@ import 'help_state.dart';
 /// صفحة المساعدة والأمان: التبويب المختار، والبحث في الأسئلة، وإرسال طلب
 /// دعم يُضاف أول «بلاغاتي».
 class HelpCubit extends Cubit<HelpState> {
-  HelpCubit(this._repository, {DateTime Function()? clock})
-    : _clock = clock ?? DateTime.now,
-      super(HelpState());
+  HelpCubit(
+    this._repository, {
+    DateTime Function()? clock,
+    HelpTab initialTab = HelpTab.center,
+  }) : _clock = clock ?? DateTime.now,
+       super(HelpState(tab: initialTab));
 
   final HelpRepository _repository;
   final DateTime Function() _clock;

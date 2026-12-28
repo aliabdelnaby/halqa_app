@@ -3091,4 +3091,114 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get helpStatusResolved => 'Resolved';
+
+  @override
+  String get profileEditTitle => 'Edit profile';
+
+  @override
+  String get profileEditAvatarNote =>
+      'Your initials appear instead of a photo to protect your privacy';
+
+  @override
+  String get profileEditPublicTitle => 'Public info';
+
+  @override
+  String get profileEditPublicSubtitle =>
+      'Visible to your peers on your public profile';
+
+  @override
+  String get profileEditFirstName => 'First name';
+
+  @override
+  String get profileEditLastName => 'Family name';
+
+  @override
+  String get profileEditFieldRequired => 'This field is required';
+
+  @override
+  String get profileEditUsernameTaken => 'This username is already taken';
+
+  @override
+  String get profileEditBio => 'About me';
+
+  @override
+  String profileEditBioHint(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'Write a short bio about your interests',
+      'other': 'Write a short bio about your interests',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String profileEditCounter(int count, int max) {
+    return '$count / $max';
+  }
+
+  @override
+  String get profileEditSchool => 'School name (optional)';
+
+  @override
+  String get profileEditSchoolHint => 'e.g. Al Nukhba Secondary School';
+
+  @override
+  String get profileEditStudyTitle => 'Study info';
+
+  @override
+  String get profileEditStudySubtitle =>
+      'Used to match you with suitable peers and never shown to others';
+
+  @override
+  String get profileEditStudyNote => 'To change your stage or grade,';
+
+  @override
+  String profileEditContactSupport(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'contact the support team',
+      'other': 'contact the support team',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get profileEditAccountTitle => 'Account info';
+
+  @override
+  String get profileEditContactLabel => 'Verification method';
+
+  @override
+  String get profileEditChangePassword => 'Change password';
+
+  @override
+  String get profileEditSave => 'Save changes';
+
+  @override
+  String get profileEditCancel => 'Cancel';
+
+  @override
+  String get profileEditSaved => 'Changes saved';
+
+  @override
+  String get profileEditSaveFailed =>
+      'Couldn\'t save your changes, please try again';
+
+  @override
+  String get profileDiscardTitle => 'Discard changes?';
+
+  @override
+  String profileDiscardBody(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female':
+          'You have unsaved changes to your profile. Discard them and go back?',
+      'other':
+          'You have unsaved changes to your profile. Discard them and go back?',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get profileDiscardConfirm => 'Discard';
+
+  @override
+  String get profileDiscardKeepEditing => 'Keep editing';
 }

@@ -10,20 +10,17 @@ import '../../../shared/widgets/app_icon_circle_button.dart';
 import '../../../shared/widgets/app_loading_view.dart';
 import '../../../shared/widgets/app_note_card.dart';
 import '../../../shared/widgets/app_scroll_page.dart';
-import '../../../shared/widgets/app_snack_bar.dart';
 import '../../../core/utils/load_status.dart';
 import '../viewmodel/account_cubit.dart';
 import '../widgets/account_menu.dart';
 import '../widgets/account_profile_card.dart';
+import 'open_profile_edit.dart';
 import '../../moderation/view/open_help.dart';
 import '../../notifications/view/open_notifications.dart';
 
 /// حسابي: بطاقة الطالب وإحصائياته، وروابط الملف والطلبات والإعدادات.
 class AccountScreen extends StatelessWidget {
   const AccountScreen({super.key});
-
-  void _comingSoon(BuildContext context) =>
-      showAppSnackBar(context, context.l10n.comingSoon);
 
   @override
   Widget build(BuildContext context) {
@@ -57,7 +54,7 @@ class AccountScreen extends StatelessWidget {
                     onRequests: () => context.push(AppRoutes.accountRequests),
                     onSessions: () => context.push(AppRoutes.accountSessions),
                     onHelp: context.openHelp,
-                    onComingSoon: () => _comingSoon(context),
+                    onCompleteProfile: context.openProfileEdit,
                   ),
                   AppNoteCard(
                     icon: Icons.lock_person,

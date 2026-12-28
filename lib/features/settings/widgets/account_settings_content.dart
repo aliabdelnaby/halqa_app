@@ -9,6 +9,7 @@ import '../../../shared/widgets/app_snack_bar.dart';
 import '../../auth/model/legal_document.dart';
 import '../../moderation/view/open_help.dart';
 import '../../profile/model/student_account_model.dart';
+import '../../profile/view/open_profile_edit.dart';
 import '../viewmodel/account_settings_cubit.dart';
 import 'account_data_card.dart';
 import 'legal_documents_sheet.dart';
@@ -33,14 +34,11 @@ class AccountSettingsContent extends StatelessWidget {
     final cubit = context.read<AccountSettingsCubit>();
     final state = context.watch<AccountSettingsCubit>().state;
     final prefs = state.preferences;
-    // TODO(settings): تعديل الملف، وتغيير وسيلة التواصل، والتفضيلات
+    // TODO(settings): تغيير وسيلة التواصل، والتفضيلات
     // التعليمية.
     return AppScrollPage(
       children: [
-        SettingsProfileCard(
-          account: account,
-          onEdit: () => _comingSoon(context),
-        ),
+        SettingsProfileCard(account: account, onEdit: context.openProfileEdit),
         VerifiedContactCard(
           contact: account.contact,
           isVerified: account.isVerified,

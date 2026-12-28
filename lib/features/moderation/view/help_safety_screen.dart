@@ -8,13 +8,21 @@ import '../../../shared/widgets/app_status_chip.dart';
 import '../../../shared/widgets/app_top_bar.dart';
 import '../../auth/model/registration_model.dart';
 import '../data/help_repository.dart';
+import '../model/help_faq.dart';
 import '../viewmodel/help_cubit.dart';
 import '../widgets/help_content.dart';
 
 /// المساعدة والأمان: مركز المساعدة (الأسئلة الشائعة)، والإبلاغ والدعم،
 /// والميثاق والسياسة. فوق شريط التنقل كما في التصميم.
 class HelpSafetyScreen extends StatelessWidget {
-  const HelpSafetyScreen({super.key, required this.gender});
+  const HelpSafetyScreen({
+    super.key,
+    required this.gender,
+    this.initialTab = HelpTab.center,
+  });
+
+  /// التبويب المفتوح أولاً (مثل «الإبلاغ والدعم» من تعديل الملف).
+  final HelpTab initialTab;
 
   final StudentGender gender;
 
@@ -22,7 +30,9 @@ class HelpSafetyScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     return BlocProvider(
-      create: (context) => HelpCubit(context.read<HelpRepository>())..load(),
+      create: (context) =>
+          HelpCubit(context.read<HelpRepository>(), initialTab: initialTab)
+            ..load(),
       child: Scaffold(
         body: Column(
           children: [

@@ -1,4 +1,5 @@
 import '../features/auth/model/legal_document.dart';
+import '../features/moderation/model/help_faq.dart';
 import '../features/skills/model/my_skill_model.dart';
 
 /// أسماء المسارات في مكان واحد.
@@ -58,6 +59,10 @@ abstract final class AppRoutes {
   static const String account = '/account';
   static const String accountSettings = '/account/settings';
 
+  /// تعديل الملف الشخصي فوق شريط التنقل (من حسابي والإعدادات).
+  static const String profileEditPattern = 'edit';
+  static const String profileEdit = '/account/edit';
+
   /// الطلاب المحظورون وإلغاء الحظر (من الإعدادات).
   static const String blockedStudents = '/account/settings/blocked';
 
@@ -74,6 +79,9 @@ abstract final class AppRoutes {
 
   /// المساعدة والأمان فوق شريط التنقل، تُفتح من حسابي والإعدادات.
   static const String help = '/help';
+
+  /// المساعدة مفتوحة على تبويب محدد (مثل «الإبلاغ والدعم» من تعديل الملف).
+  static String helpTab(HelpTab tab) => '$help?tab=${tab.name}';
 
   /// صفحة وثيقة قانونية، والجزء الأخير اسم الوثيقة (terms، privacy...).
   static const String legalDocumentPattern = '/legal/:document';

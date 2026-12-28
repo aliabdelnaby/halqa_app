@@ -71,9 +71,7 @@ void testResponsive(
                 settingsRepository: LocalSettingsRepository(prefs),
                 onboardingRepository: LocalOnboardingRepository(prefs),
                 authRepository: const MockAuthRepository(delay: Duration.zero),
-                profileRepository: const MockProfileRepository(
-                  delay: Duration.zero,
-                ),
+                profileRepository: MockProfileRepository(delay: Duration.zero),
                 matchingRepository: const MockMatchingRepository(
                   delay: Duration.zero,
                 ),

@@ -29,6 +29,9 @@ abstract final class AppSizes {
   static const double avatarXl = 96;
   static const double avatarRing = 2;
 
+  /// الحلقة البيضاء العريضة حول الصورة الكبيرة في تعديل الملف.
+  static const double avatarRingWide = 4;
+
   /// دائرة «التطابقات» في وسط شريط التنقل: قطرها، وارتفاعها فوق الشريط،
   /// وسماكة الحلقة بلون الخلفية حولها.
   static const double navCenterButton = 48;

@@ -4476,6 +4476,174 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'تم الحل'**
   String get helpStatusResolved;
+
+  /// عنوان صفحة تعديل الملف
+  ///
+  /// In ar, this message translates to:
+  /// **'تعديل الملف الشخصي'**
+  String get profileEditTitle;
+
+  /// شرح تحت الصورة الشخصية
+  ///
+  /// In ar, this message translates to:
+  /// **'تظهر الأحرف الأولى من اسمك بدل الصورة حفاظًا على خصوصيتك'**
+  String get profileEditAvatarNote;
+
+  /// عنوان بطاقة البيانات العامة
+  ///
+  /// In ar, this message translates to:
+  /// **'البيانات العامة'**
+  String get profileEditPublicTitle;
+
+  /// شرح بطاقة البيانات العامة
+  ///
+  /// In ar, this message translates to:
+  /// **'تظهر لزملائك في ملفك العام'**
+  String get profileEditPublicSubtitle;
+
+  /// حقل الاسم الأول
+  ///
+  /// In ar, this message translates to:
+  /// **'الاسم الأول'**
+  String get profileEditFirstName;
+
+  /// حقل اسم العائلة
+  ///
+  /// In ar, this message translates to:
+  /// **'اسم العائلة'**
+  String get profileEditLastName;
+
+  /// خطأ حقل فارغ
+  ///
+  /// In ar, this message translates to:
+  /// **'هذا الحقل مطلوب'**
+  String get profileEditFieldRequired;
+
+  /// خطأ اسم مستخدم لطالب آخر
+  ///
+  /// In ar, this message translates to:
+  /// **'اسم المستخدم مستخدم مسبقًا'**
+  String get profileEditUsernameTaken;
+
+  /// حقل النبذة
+  ///
+  /// In ar, this message translates to:
+  /// **'نبذة عني'**
+  String get profileEditBio;
+
+  /// No description provided for @profileEditBioHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{اكتبي نبذة قصيرة عن اهتماماتكِ} other{اكتب نبذة قصيرة عن اهتماماتك}}'**
+  String profileEditBioHint(String gender);
+
+  /// No description provided for @profileEditCounter.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count} / {max}'**
+  String profileEditCounter(int count, int max);
+
+  /// حقل المدرسة
+  ///
+  /// In ar, this message translates to:
+  /// **'اسم المدرسة (اختياري)'**
+  String get profileEditSchool;
+
+  /// تلميح حقل المدرسة
+  ///
+  /// In ar, this message translates to:
+  /// **'مثال: ثانوية النخبة'**
+  String get profileEditSchoolHint;
+
+  /// عنوان بطاقة البيانات الدراسية
+  ///
+  /// In ar, this message translates to:
+  /// **'البيانات الدراسية'**
+  String get profileEditStudyTitle;
+
+  /// شرح بطاقة البيانات الدراسية
+  ///
+  /// In ar, this message translates to:
+  /// **'تُستخدم لمطابقتك مع زملاء مناسبين ولا تظهر للآخرين'**
+  String get profileEditStudySubtitle;
+
+  /// بداية سطر التواصل مع الدعم
+  ///
+  /// In ar, this message translates to:
+  /// **'لتغيير المرحلة أو الصف'**
+  String get profileEditStudyNote;
+
+  /// No description provided for @profileEditContactSupport.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{تواصلي مع فريق الدعم} other{تواصل مع فريق الدعم}}'**
+  String profileEditContactSupport(String gender);
+
+  /// عنوان بطاقة بيانات الحساب
+  ///
+  /// In ar, this message translates to:
+  /// **'بيانات الحساب'**
+  String get profileEditAccountTitle;
+
+  /// وسيلة التحقق الموثقة
+  ///
+  /// In ar, this message translates to:
+  /// **'وسيلة التحقق'**
+  String get profileEditContactLabel;
+
+  /// رابط تغيير كلمة المرور
+  ///
+  /// In ar, this message translates to:
+  /// **'تغيير كلمة المرور'**
+  String get profileEditChangePassword;
+
+  /// زر الحفظ
+  ///
+  /// In ar, this message translates to:
+  /// **'حفظ التغييرات'**
+  String get profileEditSave;
+
+  /// زر الإلغاء
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاء'**
+  String get profileEditCancel;
+
+  /// رسالة نجاح الحفظ
+  ///
+  /// In ar, this message translates to:
+  /// **'تم حفظ التغييرات'**
+  String get profileEditSaved;
+
+  /// رسالة فشل الحفظ
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر حفظ التغييرات، حاول مرة أخرى'**
+  String get profileEditSaveFailed;
+
+  /// عنوان نافذة تجاهل التغييرات
+  ///
+  /// In ar, this message translates to:
+  /// **'تجاهل التغييرات؟'**
+  String get profileDiscardTitle;
+
+  /// No description provided for @profileDiscardBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{لديكِ تعديلات غير محفوظة على ملفكِ الشخصي. هل تريدين تجاهلها والعودة؟} other{لديك تعديلات غير محفوظة على ملفك الشخصي. هل تريد تجاهلها والعودة؟}}'**
+  String profileDiscardBody(String gender);
+
+  /// زر تجاهل التغييرات
+  ///
+  /// In ar, this message translates to:
+  /// **'تجاهل'**
+  String get profileDiscardConfirm;
+
+  /// زر البقاء في التعديل
+  ///
+  /// In ar, this message translates to:
+  /// **'متابعة التعديل'**
+  String get profileDiscardKeepEditing;
 }
 
 class _AppLocalizationsDelegate

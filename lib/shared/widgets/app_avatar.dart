@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/theme/app_extra_colors.dart';
+import '../../core/theme/app_shadows.dart';
 import '../../core/theme/app_sizes.dart';
 import '../../core/theme/app_text_styles.dart';
 
@@ -11,7 +12,11 @@ class AppAvatar extends StatelessWidget {
     super.key,
     required this.name,
     this.size = AppSizes.avatarMd,
+    this.branded = false,
   });
+
+  /// بتدرّج الهوية وحروف بيضاء وحلقة بيضاء بظل (رأس تعديل الملف).
+  final bool branded;
 
   // نسبة الحروف إلى قطر الدائرة.
   static const double _lettersRatio = 0.36;
@@ -46,15 +51,19 @@ class AppAvatar extends StatelessWidget {
     return Container(
       width: size,
       height: size,
-      padding: const EdgeInsets.all(AppSizes.avatarRing),
+      padding: EdgeInsets.all(
+        branded ? AppSizes.avatarRingWide : AppSizes.avatarRing,
+      ),
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: colors.secondary,
+        color: branded ? colors.surfaceContainerLowest : colors.secondary,
+        boxShadow: branded ? AppShadows.md(colors.shadow) : null,
       ),
       child: DecoratedBox(
         decoration: BoxDecoration(
           shape: BoxShape.circle,
-          color: context.extraColors.purpleSoft,
+          color: branded ? null : context.extraColors.purpleSoft,
+          gradient: branded ? context.extraColors.brandGradient : null,
         ),
         child: Center(
           // FittedBox حتى لا تخرج الحروف من الدائرة مع تكبير الخط.
@@ -65,7 +74,7 @@ class AppAvatar extends StatelessWidget {
               style: AppTextStyles.labelCairo.copyWith(
                 fontSize: size * _lettersRatio,
                 fontWeight: FontWeight.w700,
-                color: colors.primary,
+                color: branded ? colors.onPrimary : colors.primary,
               ),
             ),
           ),

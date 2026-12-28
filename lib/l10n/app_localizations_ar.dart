@@ -3198,4 +3198,111 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get helpStatusResolved => 'تم الحل';
+
+  @override
+  String get profileEditTitle => 'تعديل الملف الشخصي';
+
+  @override
+  String get profileEditAvatarNote =>
+      'تظهر الأحرف الأولى من اسمك بدل الصورة حفاظًا على خصوصيتك';
+
+  @override
+  String get profileEditPublicTitle => 'البيانات العامة';
+
+  @override
+  String get profileEditPublicSubtitle => 'تظهر لزملائك في ملفك العام';
+
+  @override
+  String get profileEditFirstName => 'الاسم الأول';
+
+  @override
+  String get profileEditLastName => 'اسم العائلة';
+
+  @override
+  String get profileEditFieldRequired => 'هذا الحقل مطلوب';
+
+  @override
+  String get profileEditUsernameTaken => 'اسم المستخدم مستخدم مسبقًا';
+
+  @override
+  String get profileEditBio => 'نبذة عني';
+
+  @override
+  String profileEditBioHint(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'اكتبي نبذة قصيرة عن اهتماماتكِ',
+      'other': 'اكتب نبذة قصيرة عن اهتماماتك',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String profileEditCounter(int count, int max) {
+    return '$count / $max';
+  }
+
+  @override
+  String get profileEditSchool => 'اسم المدرسة (اختياري)';
+
+  @override
+  String get profileEditSchoolHint => 'مثال: ثانوية النخبة';
+
+  @override
+  String get profileEditStudyTitle => 'البيانات الدراسية';
+
+  @override
+  String get profileEditStudySubtitle =>
+      'تُستخدم لمطابقتك مع زملاء مناسبين ولا تظهر للآخرين';
+
+  @override
+  String get profileEditStudyNote => 'لتغيير المرحلة أو الصف';
+
+  @override
+  String profileEditContactSupport(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'تواصلي مع فريق الدعم',
+      'other': 'تواصل مع فريق الدعم',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get profileEditAccountTitle => 'بيانات الحساب';
+
+  @override
+  String get profileEditContactLabel => 'وسيلة التحقق';
+
+  @override
+  String get profileEditChangePassword => 'تغيير كلمة المرور';
+
+  @override
+  String get profileEditSave => 'حفظ التغييرات';
+
+  @override
+  String get profileEditCancel => 'إلغاء';
+
+  @override
+  String get profileEditSaved => 'تم حفظ التغييرات';
+
+  @override
+  String get profileEditSaveFailed => 'تعذّر حفظ التغييرات، حاول مرة أخرى';
+
+  @override
+  String get profileDiscardTitle => 'تجاهل التغييرات؟';
+
+  @override
+  String profileDiscardBody(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'لديكِ تعديلات غير محفوظة على ملفكِ الشخصي. هل تريدين تجاهلها والعودة؟',
+      'other':
+          'لديك تعديلات غير محفوظة على ملفك الشخصي. هل تريد تجاهلها والعودة؟',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get profileDiscardConfirm => 'تجاهل';
+
+  @override
+  String get profileDiscardKeepEditing => 'متابعة التعديل';
 }

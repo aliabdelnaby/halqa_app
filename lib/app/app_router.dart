@@ -2,6 +2,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../features/auth/model/registration_model.dart';
+import '../features/moderation/model/help_faq.dart';
 import '../features/moderation/view/help_safety_screen.dart';
 import '../features/notifications/view/notifications_screen.dart';
 import 'app_routes.dart';
@@ -36,6 +37,9 @@ abstract final class AppRouter {
             gender: state.extra is StudentGender
                 ? state.extra! as StudentGender
                 : StudentGender.male,
+            initialTab:
+                HelpTab.values.asNameMap()[state.uri.queryParameters['tab']] ??
+                HelpTab.center,
           ),
         ),
       ],

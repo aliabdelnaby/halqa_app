@@ -28,7 +28,21 @@ class AppLabeledTextField extends StatelessWidget {
     this.helperText,
     this.readOnly = false,
     this.onTap,
+    this.initialValue,
+    this.onChanged,
+    this.errorText,
+    this.maxLength,
   });
+
+  /// النص الأول بلا controller (مثل حقول تعديل الملف).
+  final String? initialValue;
+  final ValueChanged<String>? onChanged;
+
+  /// خطأ يأتي من الحالة لا من validator، فيظهر دون Form.
+  final String? errorText;
+
+  /// حد الأحرف بلا عدّاد ظاهر تحت الحقل.
+  final int? maxLength;
 
   final String? label;
   final String? hint;
@@ -61,6 +75,9 @@ class AppLabeledTextField extends StatelessWidget {
     final text = Theme.of(context).textTheme;
     final field = TextFormField(
       controller: controller,
+      initialValue: initialValue,
+      onChanged: onChanged,
+      maxLength: maxLength,
       validator: validator,
       obscureText: obscureText,
       keyboardType: keyboardType,
@@ -78,7 +95,9 @@ class AppLabeledTextField extends StatelessWidget {
         hintTextDirection: textDirection,
         helperText: helperText,
         helperMaxLines: 3,
+        errorText: errorText,
         errorMaxLines: 3,
+        counterText: maxLength == null ? null : '',
         // ارتفاع أدنى لا ثابت، حتى يكبر الحقل مع تكبير الخط.
         constraints: const BoxConstraints(minHeight: AppSizes.inputHeight),
         prefixIcon: icon == null

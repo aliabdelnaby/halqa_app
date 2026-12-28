@@ -14,7 +14,7 @@ class AccountMenu extends StatelessWidget {
     required this.onRequests,
     required this.onSessions,
     required this.onHelp,
-    required this.onComingSoon,
+    required this.onCompleteProfile,
   });
 
   final int incomingRequestsCount;
@@ -23,8 +23,8 @@ class AccountMenu extends StatelessWidget {
   final VoidCallback onSessions;
   final VoidCallback onHelp;
 
-  /// للصفحات التي لم تُبنَ بعد.
-  final VoidCallback onComingSoon;
+  /// مؤقتاً يفتح تعديل الملف حتى تُصمَّم صفحة إكمال الملف والأوقات.
+  final VoidCallback onCompleteProfile;
 
   @override
   Widget build(BuildContext context) {
@@ -35,14 +35,14 @@ class AccountMenu extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: AppSpacing.md,
       children: [
-        // TODO(profile): صفحة إكمال الملف.
+        // TODO(profile): صفحة إكمال الملف والأوقات المتاحة.
         AppMenuTile(
           icon: Icons.schedule,
           title: l10n.accountCompleteProfile,
           iconColor: colors.secondary,
           iconBoxColor: extra.turquoiseSoft,
           borderColor: colors.secondary,
-          onTap: onComingSoon,
+          onTap: onCompleteProfile,
         ),
         AppMenuTile(
           icon: Icons.swap_horiz,
