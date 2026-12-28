@@ -8,6 +8,7 @@ import 'core/config/app_config.dart';
 import 'features/auth/data/supabase_auth_repository.dart';
 import 'features/matching/data/supabase_matching_repository.dart';
 import 'features/profile/data/supabase_profile_repository.dart';
+import 'features/requests/data/supabase_exchange_requests_repository.dart';
 import 'features/skills/data/supabase_my_skills_repository.dart';
 import 'features/sessions/data/mock_session_room_repository.dart';
 import 'features/achievements/data/mock_achievements_repository.dart';
@@ -48,6 +49,9 @@ Future<void> main() async {
   final supabaseSkills = supabase == null
       ? null
       : SupabaseMySkillsRepository(supabase);
+  final supabaseMatching = supabase == null
+      ? null
+      : SupabaseMatchingRepository(supabase);
 
   runApp(
     AppProviders(
@@ -65,15 +69,18 @@ Future<void> main() async {
               supabase,
               skillChanges: supabaseSkills!.changes,
             ),
-      // TODO(supabase): بيانات وهمية حتى يُربط التبادل والحظر.
-      matchingRepository: supabase == null
-          ? MockMatchingRepository(moderationStore: moderationStore)
-          : SupabaseMatchingRepository(supabase),
+      matchingRepository:
+          supabaseMatching ??
+          MockMatchingRepository(moderationStore: moderationStore),
       accountPreferencesRepository: MockAccountPreferencesRepository(),
-      exchangeRequestsRepository: MockExchangeRequestsRepository(
-        store: exchangeStore,
-        skillsStore: skillsStore,
-      ),
+      exchangeRequestsRepository: supabaseMatching == null
+          ? MockExchangeRequestsRepository(
+              store: exchangeStore,
+              skillsStore: skillsStore,
+            )
+          : SupabaseExchangeRequestsRepository(supabase!, supabaseMatching),
+      // TODO(supabase): بيانات وهمية حتى تُربط الجلسات والإنجازات والحظر
+      // والإشعارات والمساعدة.
       sessionsRepository: MockSessionsRepository(store: exchangeStore),
       sessionRoomRepository: MockSessionRoomRepository(store: exchangeStore),
       mySkillsRepository:
