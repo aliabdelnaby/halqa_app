@@ -356,7 +356,7 @@ abstract class AppLocalizations {
   /// نص بطاقة الأمان في شاشة الدخول
   ///
   /// In ar, this message translates to:
-  /// **'سجّل دخولك باسم المستخدم أو بريدك الإلكتروني وكلمة المرور، دون الحاجة لرقم الجوال.'**
+  /// **'سجّل دخولك باسم المستخدم أو بريدك الإلكتروني وكلمة المرور.'**
   String get loginSecureBody;
 
   /// No description provided for @loginIdentifierLabel.
@@ -956,7 +956,7 @@ abstract class AppLocalizations {
   /// رابط الرجوع لتغيير وسيلة التواصل
   ///
   /// In ar, this message translates to:
-  /// **'تغيير رقم الجوال أو البريد الإلكتروني'**
+  /// **'تغيير البريد الإلكتروني'**
   String get changeContactLink;
 
   /// ملاحظة أسفل صفحة رمز التسجيل
@@ -2012,7 +2012,7 @@ abstract class AppLocalizations {
   /// تسمية نوع الوسيلة
   ///
   /// In ar, this message translates to:
-  /// **'الوسيلة المعتمدة (جوال أو بريد)'**
+  /// **'الوسيلة المعتمدة'**
   String get settingsContactMethodLabel;
 
   /// تسمية الرقم أو البريد
@@ -2042,7 +2042,7 @@ abstract class AppLocalizations {
   /// ملاحظة أسفل بطاقة وسيلة التواصل
   ///
   /// In ar, this message translates to:
-  /// **'يُستخدم رقم الجوال أو البريد الإلكتروني كوسيلة توثيق واحدة للحساب، ويتطلب تغييرها التحقق عبر رمز OTP ولا تظهر للطلاب.'**
+  /// **'يُستخدم البريد الإلكتروني كوسيلة توثيق للحساب، ويتطلب تغييره التحقق عبر رمز OTP ولا يظهر للطلاب.'**
   String get settingsContactNote;
 
   /// عنوان بطاقة استعادة الحساب

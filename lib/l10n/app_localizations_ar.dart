@@ -147,7 +147,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get loginSecureBody =>
-      'سجّل دخولك باسم المستخدم أو بريدك الإلكتروني وكلمة المرور، دون الحاجة لرقم الجوال.';
+      'سجّل دخولك باسم المستخدم أو بريدك الإلكتروني وكلمة المرور.';
 
   @override
   String get loginIdentifierLabel => 'اسم المستخدم أو البريد الإلكتروني';
@@ -467,7 +467,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get resendAvailableNote => 'إعادة الإرسال متاحة خلال مهلة الانتظار';
 
   @override
-  String get changeContactLink => 'تغيير رقم الجوال أو البريد الإلكتروني';
+  String get changeContactLink => 'تغيير البريد الإلكتروني';
 
   @override
   String get verifyAccountFooter =>
@@ -1096,7 +1096,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settingsVerifiedTag => 'موثق';
 
   @override
-  String get settingsContactMethodLabel => 'الوسيلة المعتمدة (جوال أو بريد)';
+  String get settingsContactMethodLabel => 'الوسيلة المعتمدة';
 
   @override
   String get settingsContactValueLabel => 'بيانات التواصل الموثقة';
@@ -1112,7 +1112,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get settingsContactNote =>
-      'يُستخدم رقم الجوال أو البريد الإلكتروني كوسيلة توثيق واحدة للحساب، ويتطلب تغييرها التحقق عبر رمز OTP ولا تظهر للطلاب.';
+      'يُستخدم البريد الإلكتروني كوسيلة توثيق للحساب، ويتطلب تغييره التحقق عبر رمز OTP ولا يظهر للطلاب.';
 
   @override
   String get settingsAccountDataTitle => 'أمان الحساب';

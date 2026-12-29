@@ -150,7 +150,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get loginSecureBody =>
-      'Sign in with your username or email and password, no phone number needed.';
+      'Sign in with your username or email and password.';
 
   @override
   String get loginIdentifierLabel => 'Username or email';
@@ -471,7 +471,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Resending is available after the waiting period';
 
   @override
-  String get changeContactLink => 'Change mobile number or email';
+  String get changeContactLink => 'Change email';
 
   @override
   String get verifyAccountFooter =>
@@ -1096,7 +1096,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsVerifiedTag => 'Verified';
 
   @override
-  String get settingsContactMethodLabel => 'Method (phone or email)';
+  String get settingsContactMethodLabel => 'Method';
 
   @override
   String get settingsContactValueLabel => 'Verified contact details';
@@ -1112,7 +1112,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsContactNote =>
-      'Your mobile number or email is the single verification method for the account. Changing it requires an OTP code, and it is never shown to students.';
+      'Your email is the verification method for the account. Changing it requires an OTP code, and it is never shown to students.';
 
   @override
   String get settingsAccountDataTitle => 'Account security';
