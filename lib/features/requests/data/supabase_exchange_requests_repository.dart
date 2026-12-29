@@ -67,12 +67,14 @@ class SupabaseExchangeRequestsRepository implements ExchangeRequestsRepository {
   @override
   Future<void> sendRequest(ExchangeRequestModel request) async {
     final message = request.message?.trim();
+    // اسم المادة بالعربي دائماً، فيراه الزميل بالاسم نفسه أياً كانت لغته.
+    await _catalog.load();
     await _conflicts(
       () => _client.from('exchange_requests').insert({
         'sender_id': _userId,
         'receiver_id': request.peerId,
-        'teach_skill': request.teachSkill,
-        'learn_skill': request.learnSkill,
+        'teach_skill': _catalog.storedTitle(request.teachSkill),
+        'learn_skill': _catalog.storedTitle(request.learnSkill),
         'starts_at': request.startsAt.toUtc().toIso8601String(),
         'goals': [for (final g in request.goals) g.trim()],
         'message': (message?.isEmpty ?? true) ? null : message,

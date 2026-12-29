@@ -55,7 +55,14 @@ Future<void> main() async {
   final moderationStore = MockModerationStore();
   final supabase = AppConfig.hasSupabase ? Supabase.instance.client : null;
   // قائمة المواد من جدول subjects تتشاركها المستودعات التي تعرض المهارات.
-  final subjects = supabase == null ? null : SubjectCatalog(supabase);
+  // بلغة التطبيق المحفوظة لحظة التحويل، فتتبعها أسماء المواد.
+  final settingsRepository = LocalSettingsRepository(prefs);
+  final subjects = supabase == null
+      ? null
+      : SubjectCatalog(
+          supabase,
+          languageCode: () => settingsRepository.loadLocale().languageCode,
+        );
   final supabaseSkills = supabase == null
       ? null
       : SupabaseMySkillsRepository(supabase, subjects!);
@@ -75,7 +82,7 @@ Future<void> main() async {
 
   runApp(
     AppProviders(
-      settingsRepository: LocalSettingsRepository(prefs),
+      settingsRepository: settingsRepository,
       onboardingRepository: LocalOnboardingRepository(prefs),
       authRepository: supabase == null
           ? const MockAuthRepository()
