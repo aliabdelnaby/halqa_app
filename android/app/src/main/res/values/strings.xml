@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- اسم التطبيق تحت الأيقونة لأي لغة جهاز غير العربية. -->
+    <string name="app_name">Halqa</string>
+</resources>
