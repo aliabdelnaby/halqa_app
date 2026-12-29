@@ -88,6 +88,18 @@ void main() {
     await chat.close();
   });
 
+  test('الرقم والرابط لا يُرسلان ويظهر تنبيه', () async {
+    final chat = cubit();
+    await chat.load();
+    final before = chat.state.messages.length;
+    await chat.sendText('رقمي ٠٥٥ ١٢٣ ٤٥٦٧');
+    expect(chat.state.messages, hasLength(before));
+    expect(chat.state.notice, ChatNotice.contactBlocked);
+    expect(chat.acceptsText('instagram.com/ali'), isFalse);
+    expect(chat.acceptsText('حل التمرين 3 صفحة 45'), isTrue);
+    await chat.close();
+  });
+
   test('الملف الأكبر من 10 ميجا يُرفض بتنبيه', () async {
     final chat = cubit(
       media: const FakeChatMedia(

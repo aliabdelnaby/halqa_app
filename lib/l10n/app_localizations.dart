@@ -5111,6 +5111,12 @@ abstract class AppLocalizations {
   /// **'أُلغيت لعدم الحضور'**
   String get sessionChatNoShowCancelled;
 
+  /// No description provided for @sessionChatContactBlocked.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يُسمح بمشاركة أرقام الجوال أو الروابط أو البريد في الشات، حفاظًا على أمانك. الجلسات داخل حلقة فقط.'**
+  String get sessionChatContactBlocked;
+
   /// زر في رأس الشات
   ///
   /// In ar, this message translates to:

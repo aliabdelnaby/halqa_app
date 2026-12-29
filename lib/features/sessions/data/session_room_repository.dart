@@ -13,7 +13,8 @@ abstract interface class SessionRoomRepository {
   /// المكررة بمعرّفها).
   Stream<ChatMessageModel> watchMessages(String sessionId);
 
-  /// يرسل نصاً أو مرفقاً ويرجع الرسالة كما حُفظت.
+  /// يرسل نصاً أو مرفقاً ويرجع الرسالة كما حُفظت. يرمي
+  /// [ContactNotAllowedException] لنص فيه رقم أو رابط أو بريد.
   Future<ChatMessageModel> sendMessage(
     String sessionId, {
     required ChatMessageKind kind,
@@ -26,4 +27,9 @@ abstract interface class SessionRoomRepository {
 
   /// «زميلي لم يحضر»: تُلغى الجلسة بلا نقاط ويصل للزميل إشعار.
   Future<void> reportNoShow(String sessionId);
+}
+
+/// النص فيه وسيلة تواصل (رقم أو رابط أو بريد)، فرفضه الخادم.
+class ContactNotAllowedException implements Exception {
+  const ContactNotAllowedException();
 }

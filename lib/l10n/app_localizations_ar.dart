@@ -3702,6 +3702,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get sessionChatNoShowCancelled => 'أُلغيت لعدم الحضور';
 
   @override
+  String get sessionChatContactBlocked =>
+      'لا يُسمح بمشاركة أرقام الجوال أو الروابط أو البريد في الشات، حفاظًا على أمانك. الجلسات داخل حلقة فقط.';
+
+  @override
   String get sessionChatEnd => 'إنهاء الجلسة';
 
   @override

@@ -13,6 +13,7 @@ enum ChatNotice {
   noAppToOpen,
   noShowReported,
   noShowFailed,
+  contactBlocked,
 }
 
 /// حالة شات الجلسة: الجلسة ورسائلها، والتسجيل الجاري، وآخر تنبيه.

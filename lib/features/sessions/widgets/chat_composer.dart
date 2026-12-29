@@ -15,6 +15,7 @@ class ChatComposer extends StatefulWidget {
     required this.onSendText,
     required this.onAttach,
     required this.onRecord,
+    this.canSend,
   });
 
   /// معطّل أثناء إرسال رسالة سابقة.
@@ -22,6 +23,9 @@ class ChatComposer extends StatefulWidget {
   final ValueChanged<String> onSendText;
   final VoidCallback onAttach;
   final VoidCallback onRecord;
+
+  /// يرجع false لنص مرفوض (رقم أو رابط) فيبقى في الحقل ليعدّله الطالب.
+  final bool Function(String text)? canSend;
 
   @override
   State<ChatComposer> createState() => _ChatComposerState();
@@ -44,6 +48,7 @@ class _ChatComposerState extends State<ChatComposer> {
   }
 
   void _send() {
+    if (widget.canSend?.call(_controller.text.trim()) == false) return;
     widget.onSendText(_controller.text);
     _controller.clear();
   }

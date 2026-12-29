@@ -1,4 +1,5 @@
 import '../../requests/data/mock_exchange_store.dart';
+import '../model/chat_contact_filter.dart';
 import '../model/chat_message_model.dart';
 import '../model/session_model.dart';
 import '../model/session_rating_model.dart';
@@ -49,6 +50,10 @@ class MockSessionRoomRepository implements SessionRoomRepository {
     final session = _store.session(sessionId);
     if (session.phaseAt(DateTime.now()) == SessionRoomPhase.closed) {
       throw StateError('Chat $sessionId is closed');
+    }
+    if (kind == ChatMessageKind.text &&
+        ChatContactFilter.hasContactInfo(text)) {
+      throw const ContactNotAllowedException();
     }
     final message = ChatMessageModel(
       id: '$sessionId-new-${_nextId++}',

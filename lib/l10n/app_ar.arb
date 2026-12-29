@@ -1436,6 +1436,7 @@
   "sessionChatNoShowFailed": "{gender, select, female{تعذّر إلغاء الجلسة، حاولي مرة أخرى} other{تعذّر إلغاء الجلسة، حاول مرة أخرى}}",
   "@sessionChatNoShowFailed": { "placeholders": {"gender":{"type":"String"}} },
   "sessionChatNoShowCancelled": "أُلغيت لعدم الحضور",
+  "sessionChatContactBlocked": "لا يُسمح بمشاركة أرقام الجوال أو الروابط أو البريد في الشات، حفاظًا على أمانك. الجلسات داخل حلقة فقط.",
   "@sessionChatCompleted": { "description": "حالة الشات بعد التقييم" },
   "sessionChatEnd": "إنهاء الجلسة",
   "@sessionChatEnd": { "description": "زر في رأس الشات" },

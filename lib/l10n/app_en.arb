@@ -1028,6 +1028,7 @@
   "sessionChatNoShowFailed": "{gender, select, female{Couldn't cancel the session, try again} other{Couldn't cancel the session, try again}}",
   "@sessionChatNoShowFailed": { "placeholders": {"gender":{"type":"String"}} },
   "sessionChatNoShowCancelled": "Cancelled for no-show",
+  "sessionChatContactBlocked": "Sharing phone numbers, links or emails in the chat is not allowed, for your safety. Sessions stay inside Halqa.",
   "sessionChatEnd": "End session",
   "sessionChatViewProfile": "View public profile",
   "sessionChatReport": "Report",

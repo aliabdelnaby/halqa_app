@@ -5,6 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../core/utils/load_status.dart';
 import '../data/chat_media.dart';
 import '../data/session_room_repository.dart';
+import '../model/chat_contact_filter.dart';
 import '../model/chat_message_model.dart';
 import 'session_chat_state.dart';
 
@@ -51,9 +52,17 @@ class SessionChatCubit extends Cubit<SessionChatState> {
     }
   }
 
+  /// يمنع النص الذي فيه رقم أو رابط أو بريد قبل إرساله برسالة تنبيه، فيبقى
+  /// النص في الحقل ليعدّله الطالب.
+  bool acceptsText(String text) {
+    if (!ChatContactFilter.hasContactInfo(text)) return true;
+    emit(state.withNotice(ChatNotice.contactBlocked));
+    return false;
+  }
+
   Future<void> sendText(String text) {
     final trimmed = text.trim();
-    if (trimmed.isEmpty) return Future.value();
+    if (trimmed.isEmpty || !acceptsText(trimmed)) return Future.value();
     return _send(ChatMessageKind.text, text: trimmed);
   }
 
@@ -168,6 +177,8 @@ class SessionChatCubit extends Cubit<SessionChatState> {
               : [...state.messages, message],
         ),
       );
+    } on ContactNotAllowedException {
+      if (!isClosed) emit(state.withNotice(ChatNotice.contactBlocked));
     } catch (_) {
       if (!isClosed) emit(state.withNotice(ChatNotice.sendFailed));
     }

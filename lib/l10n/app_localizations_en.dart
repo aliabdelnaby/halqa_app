@@ -3598,6 +3598,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sessionChatNoShowCancelled => 'Cancelled for no-show';
 
   @override
+  String get sessionChatContactBlocked =>
+      'Sharing phone numbers, links or emails in the chat is not allowed, for your safety. Sessions stay inside Halqa.';
+
+  @override
   String get sessionChatEnd => 'End session';
 
   @override

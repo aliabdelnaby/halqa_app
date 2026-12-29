@@ -109,6 +109,7 @@ class SessionChatContent extends StatelessWidget {
             _ => ChatComposer(
               enabled: !state.isSending,
               onSendText: cubit.sendText,
+              canSend: cubit.acceptsText,
               onAttach: () => _attach(context),
               onRecord: cubit.startRecording,
             ),

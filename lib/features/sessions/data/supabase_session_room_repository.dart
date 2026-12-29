@@ -102,20 +102,29 @@ class SupabaseSessionRoomRepository implements SessionRoomRepository {
           .from(_bucket)
           .upload(storagePath, File(attachment.path));
     }
-    final row = await _client
-        .from('session_messages')
-        .insert({
-          'session_id': sessionId,
-          'sender_id': _userId,
-          'kind': kind.name,
-          'body': kind == ChatMessageKind.text ? text : null,
-          'attachment_path': storagePath,
-          'attachment_name': attachment?.name,
-          'attachment_size': attachment?.sizeBytes,
-          'duration_ms': attachment?.duration?.inMilliseconds,
-        })
-        .select()
-        .single();
+    final Map<String, dynamic> row;
+    try {
+      row = await _client
+          .from('session_messages')
+          .insert({
+            'session_id': sessionId,
+            'sender_id': _userId,
+            'kind': kind.name,
+            'body': kind == ChatMessageKind.text ? text : null,
+            'attachment_path': storagePath,
+            'attachment_name': attachment?.name,
+            'attachment_size': attachment?.sizeBytes,
+            'duration_ms': attachment?.duration?.inMilliseconds,
+          })
+          .select()
+          .single();
+    } on PostgrestException catch (e) {
+      // مشغّل block_contact_info يرفض الأرقام والروابط.
+      if (e.message.contains('contact_not_allowed')) {
+        throw const ContactNotAllowedException();
+      }
+      rethrow;
+    }
     return ChatMessageModel(
       id: row['id'] as String,
       sender: ChatSender.me,
