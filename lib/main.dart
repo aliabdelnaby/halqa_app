@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-
 import 'app/app.dart';
 import 'app/app_providers.dart';
 import 'core/config/app_config.dart';
@@ -26,6 +25,7 @@ import 'features/onboarding/data/local_onboarding_repository.dart';
 import 'features/profile/data/mock_profile_repository.dart';
 import 'features/requests/data/mock_exchange_requests_repository.dart';
 import 'features/settings/data/mock_account_preferences_repository.dart';
+import 'features/settings/data/supabase_account_preferences_repository.dart';
 import 'features/skills/data/mock_my_skills_repository.dart';
 import 'features/skills/data/mock_my_skills_store.dart';
 import 'features/sessions/data/mock_sessions_repository.dart';
@@ -89,7 +89,9 @@ Future<void> main() async {
       matchingRepository:
           supabaseMatching ??
           MockMatchingRepository(moderationStore: moderationStore),
-      accountPreferencesRepository: MockAccountPreferencesRepository(),
+      accountPreferencesRepository: supabase == null
+          ? MockAccountPreferencesRepository()
+          : SupabaseAccountPreferencesRepository(supabase),
       exchangeRequestsRepository: supabaseMatching == null
           ? MockExchangeRequestsRepository(
               store: exchangeStore,
