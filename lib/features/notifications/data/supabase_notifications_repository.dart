@@ -1,6 +1,7 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../model/notification_model.dart';
+import '../model/notifications_signal_model.dart';
 import 'notifications_repository.dart';
 
 /// إشعارات الطالب من جدول `notifications` (يكتبها الخادم وحده من دواله
@@ -60,11 +61,16 @@ class SupabaseNotificationsRepository implements NotificationsRepository {
   // Realtime على الجدول يعيد كل صفوف الطالب بعد كل تغيير، فيكفي فحصها.
   // يكفي ما في القائمة نفسها (آخر [_limit]) لأن الأقدم لا يظهر أصلاً.
   @override
-  Stream<bool> watchHasUnread() => _client
+  Stream<NotificationsSignalModel> watchSignal() => _client
       .from('notifications')
       .stream(primaryKey: ['id'])
       .eq('recipient_id', _client.auth.currentUser!.id)
       .order('created_at', ascending: false)
       .limit(_limit)
-      .map((rows) => rows.any((row) => row['is_read'] == false));
+      .map(
+        (rows) => NotificationsSignalModel(
+          hasUnread: rows.any((row) => row['is_read'] == false),
+          latestId: rows.isEmpty ? null : rows.first['id'] as String,
+        ),
+      );
 }

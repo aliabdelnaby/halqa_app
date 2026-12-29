@@ -21,8 +21,11 @@ class MainShellProviders extends StatelessWidget {
             AccountCubit(context.read<ProfileRepository>())..load(),
       ),
       BlocProvider(
-        create: (context) =>
-            UnreadNotificationsCubit(context.read<NotificationsRepository>()),
+        // الإشعار الجديد (طلب، قبول، نقاط...) يحدّث عدّادات الحساب بهدوء.
+        create: (context) => UnreadNotificationsCubit(
+          context.read<NotificationsRepository>(),
+          onArrival: () => context.read<AccountCubit>().load(quiet: true),
+        ),
       ),
     ],
     child: child,

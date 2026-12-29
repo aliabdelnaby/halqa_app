@@ -6,6 +6,7 @@ import 'package:halqa_app/features/auth/model/registration_model.dart';
 import 'package:halqa_app/features/notifications/data/mock_notifications_repository.dart';
 import 'package:halqa_app/features/notifications/data/notifications_repository.dart';
 import 'package:halqa_app/features/notifications/model/notification_model.dart';
+import 'package:halqa_app/features/notifications/model/notifications_signal_model.dart';
 import 'package:halqa_app/features/notifications/view/notifications_screen.dart';
 import 'package:halqa_app/features/notifications/widgets/notification_tile.dart';
 import 'package:halqa_app/shared/widgets/app_status_chip.dart';
@@ -25,7 +26,7 @@ class _FailingNotifications implements NotificationsRepository {
   Future<void> markAllRead() async => throw Exception();
 
   @override
-  Stream<bool> watchHasUnread() => Stream.error(Exception());
+  Stream<NotificationsSignalModel> watchSignal() => Stream.error(Exception());
 }
 
 Widget _screen({
