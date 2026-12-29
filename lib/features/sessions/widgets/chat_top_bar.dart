@@ -6,6 +6,7 @@ import '../../../core/theme/app_spacing.dart';
 import '../../../core/utils/l10n_extension.dart';
 import '../../../shared/widgets/app_avatar.dart';
 import '../../../shared/widgets/app_back_button.dart';
+import '../../../shared/widgets/app_marquee_text.dart';
 import '../model/session_model.dart';
 import 'chat_status_line.dart';
 
@@ -56,10 +57,8 @@ class ChatTopBar extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
+                    AppMarqueeText(
                       session.peerHandle,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
                       style: text.titleMedium?.copyWith(
                         color: colors.onSurface,
                       ),
@@ -79,11 +78,7 @@ class ChatTopBar extends StatelessWidget {
                         horizontal: AppSpacing.md,
                       ),
                     ),
-                    child: Text(
-                      context.l10n.sessionChatEnd,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                    ),
+                    child: AppMarqueeText(context.l10n.sessionChatEnd),
                   ),
                 ),
               menu,

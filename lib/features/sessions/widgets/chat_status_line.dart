@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/utils/date_time_text.dart';
 import '../../../core/utils/l10n_extension.dart';
+import '../../../shared/widgets/app_marquee_text.dart';
 import '../model/session_model.dart';
 import 'chat_text.dart';
 
@@ -64,10 +65,8 @@ class _ChatStatusLineState extends State<ChatStatusLine> {
       SessionRoomPhase.rated ||
       SessionRoomPhase.closed => (l10n.sessionChatCompleted, false),
     };
-    return Text(
+    return AppMarqueeText(
       label,
-      maxLines: 1,
-      overflow: TextOverflow.ellipsis,
       style: Theme.of(context).textTheme.labelMedium
           ?.copyWith(color: live ? colors.secondary : colors.onSurfaceVariant),
     );
