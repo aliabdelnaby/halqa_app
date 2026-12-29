@@ -122,6 +122,21 @@ class SessionModel extends Equatable {
         : SessionRoomPhase.live;
   }
 
+  /// أقرب لحظة بعد [now] تتغير فيها الغرفة: البداية (يظهر «إنهاء الجلسة»
+  /// و«زميلي لم يحضر»)، وانتهاء مهلة الغياب، وقفل الشات بعد التقييم.
+  /// null إن لم يبق تغيير.
+  DateTime? nextChangeAfter(DateTime now) {
+    final moments = [
+      startsAt,
+      startsAt.add(noShowAfter),
+      endsAt.add(openAfterEnd),
+    ]..sort();
+    for (final at in moments) {
+      if (at.isAfter(now)) return at;
+    }
+    return null;
+  }
+
   SessionModel copyWith({
     SessionStatus? status,
     SessionCancellationModel? cancellation,

@@ -20,6 +20,7 @@ import '../viewmodel/session_chat_cubit.dart';
 import '../viewmodel/session_chat_state.dart';
 import '../viewmodel/voice_playback_cubit.dart';
 import '../widgets/session_chat_content.dart';
+import '../widgets/session_phase_rebuilder.dart';
 
 /// شات الجلسة فوق شريط التنقل: نص وصوت وصور وملفات بين طرفي التبادل،
 /// و«إنهاء الجلسة» يقود للتقييم.
@@ -92,11 +93,14 @@ class _SessionChatView extends StatelessWidget {
         onBlocked: () => context.go(AppRoutes.accountSessions),
         child: Scaffold(
           body: switch ((state.status, state.session)) {
-            (LoadStatus.success, final session?) => SessionChatContent(
-              state: state,
+            (LoadStatus.success, final session?) => SessionPhaseRebuilder(
               session: session,
-              gender: gender,
-              onBack: () => _close(context),
+              builder: (context) => SessionChatContent(
+                state: state,
+                session: session,
+                gender: gender,
+                onBack: () => _close(context),
+              ),
             ),
             (final status, _) => Column(
               children: [
