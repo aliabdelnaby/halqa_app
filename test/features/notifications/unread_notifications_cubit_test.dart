@@ -50,10 +50,8 @@ void main() {
   test('الإشعار الجديد فقط يستدعي التحديث، لا أول قيمة ولا القراءة', () async {
     final repository = _SignalNotifications();
     var arrivals = 0;
-    final cubit = UnreadNotificationsCubit(
-      repository,
-      onArrival: () => arrivals++,
-    );
+    final cubit = UnreadNotificationsCubit(repository);
+    cubit.arrivals.listen((_) => arrivals++);
 
     repository.signals.add(
       const NotificationsSignalModel(hasUnread: false, latestId: 'n1'),
@@ -81,10 +79,8 @@ void main() {
   test('أول إشعار يصل لحساب بلا إشعارات يستدعي التحديث', () async {
     final repository = _SignalNotifications();
     var arrivals = 0;
-    final cubit = UnreadNotificationsCubit(
-      repository,
-      onArrival: () => arrivals++,
-    );
+    final cubit = UnreadNotificationsCubit(repository);
+    cubit.arrivals.listen((_) => arrivals++);
     repository.signals.add(const NotificationsSignalModel(hasUnread: false));
     await pumpEventQueue();
     repository.signals.add(

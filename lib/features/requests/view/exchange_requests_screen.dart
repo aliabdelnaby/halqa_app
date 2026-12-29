@@ -2,6 +2,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../notifications/widgets/notification_arrival_listener.dart';
 import '../../../shared/widgets/app_refresh_view.dart';
 import '../../../app/app_routes.dart';
 import '../../../core/utils/l10n_extension.dart';
@@ -38,7 +39,12 @@ class ExchangeRequestsScreen extends StatelessWidget {
           ExchangeRequestsCubit(context.read<ExchangeRequestsRepository>())
             ..selectTab(initialTab)
             ..load(),
-      child: const _ExchangeRequestsView(),
+      // طلب وارد أو رد على طلب مرسل يظهر والصفحة مفتوحة.
+      child: NotificationArrivalListener(
+        onArrival: (context) =>
+            context.read<ExchangeRequestsCubit>().load(quiet: true),
+        child: const _ExchangeRequestsView(),
+      ),
     );
   }
 }

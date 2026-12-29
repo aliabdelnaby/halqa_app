@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../features/notifications/data/notifications_repository.dart';
 import '../features/notifications/viewmodel/unread_notifications_cubit.dart';
+import '../features/notifications/widgets/notification_arrival_listener.dart';
 import '../features/profile/data/profile_repository.dart';
 import '../features/profile/viewmodel/account_cubit.dart';
 import '../features/settings/viewmodel/settings_cubit.dart';
@@ -24,18 +25,19 @@ class MainShellProviders extends StatelessWidget {
             AccountCubit(context.read<ProfileRepository>())..load(),
       ),
       BlocProvider(
-        // الإشعار الجديد (طلب، قبول، نقاط...) يحدّث عدّادات الحساب بهدوء.
-        create: (context) => UnreadNotificationsCubit(
-          context.read<NotificationsRepository>(),
-          onArrival: () => context.read<AccountCubit>().load(quiet: true),
-        ),
+        create: (context) =>
+            UnreadNotificationsCubit(context.read<NotificationsRepository>()),
       ),
     ],
     // تغيير اللغة يعيد تحميل الحساب فتظهر أسماء المواد باللغة الجديدة.
     child: BlocListener<SettingsCubit, SettingsState>(
       listenWhen: (before, after) => before.locale != after.locale,
       listener: (context, _) => context.read<AccountCubit>().load(quiet: true),
-      child: AccountResumeRefresher(child: child),
+      // الإشعار الجديد (طلب، قبول، نقاط...) يحدّث عدّادات الحساب بهدوء.
+      child: NotificationArrivalListener(
+        onArrival: (context) => context.read<AccountCubit>().load(quiet: true),
+        child: AccountResumeRefresher(child: child),
+      ),
     ),
   );
 }
