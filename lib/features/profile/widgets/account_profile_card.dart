@@ -1,10 +1,10 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:intl/intl.dart';
 
 import '../../../core/theme/app_extra_colors.dart';
 import '../../../core/theme/app_sizes.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/utils/l10n_extension.dart';
+import '../../../core/utils/rating_text.dart';
 import '../../../shared/widgets/app_avatar.dart';
 import '../../../shared/widgets/app_card.dart';
 import '../../auth/widgets/education_stage_text.dart';
@@ -23,8 +23,6 @@ class AccountProfileCard extends StatelessWidget {
     final colors = Theme.of(context).colorScheme;
     final extra = context.extraColors;
     final text = Theme.of(context).textTheme;
-    final locale = Localizations.localeOf(context).toLanguageTag();
-    final rating = account.rating;
     return AppCard(
       elevated: true,
       padding: const EdgeInsets.all(AppSpacing.xxl),
@@ -94,9 +92,7 @@ class AccountProfileCard extends StatelessWidget {
                 ),
                 Expanded(
                   child: AccountStatTile(
-                    value: rating == null
-                        ? '-'
-                        : NumberFormat('0.0', locale).format(rating),
+                    value: context.ratingText(account.rating),
                     label: l10n.accountStatRating,
                     background: extra.purpleSoft,
                     valueColor: colors.primary,

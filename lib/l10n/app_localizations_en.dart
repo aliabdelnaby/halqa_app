@@ -1002,6 +1002,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get accountStatRating => 'Rating';
 
   @override
+  String get ratingNew => 'New';
+
+  @override
   String get accountCompleteProfile =>
       'Complete your profile and available times';
 

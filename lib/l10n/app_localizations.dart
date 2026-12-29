@@ -1835,6 +1835,12 @@ abstract class AppLocalizations {
   /// **'التقييم'**
   String get accountStatRating;
 
+  /// بدل التقييم لطالب لم يُقيَّم بعد
+  ///
+  /// In ar, this message translates to:
+  /// **'جديد'**
+  String get ratingNew;
+
   /// صف في حسابي
   ///
   /// In ar, this message translates to:

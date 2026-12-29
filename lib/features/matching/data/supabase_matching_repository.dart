@@ -72,8 +72,7 @@ class SupabaseMatchingRepository implements MatchingRepository {
       learns: [for (final s in _skills(row['learns'])) _title(s)],
       isMutual: youTeach != null,
       score: _score(row),
-      // TODO(matching): الطالب بلا تقييمات يظهر 0.0 حتى يُصمَّم له شكل.
-      rating: (row['rating'] as num?)?.toDouble() ?? 0,
+      rating: (row['rating'] as num?)?.toDouble(),
       completedExchanges: row['completed_exchanges'] as int,
       teachLevel: SkillLevel.values.byName(learnFrom['level'] as String),
       subjects: {for (final s in teaches) _filterSubject(s)}.toList(),

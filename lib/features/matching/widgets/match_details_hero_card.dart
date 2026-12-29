@@ -6,6 +6,7 @@ import '../../../core/theme/app_shadows.dart';
 import '../../../core/theme/app_sizes.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/utils/l10n_extension.dart';
+import '../../../core/utils/rating_text.dart';
 import '../../auth/model/registration_model.dart';
 import '../model/match_details_model.dart';
 import 'match_party_column.dart';
@@ -125,7 +126,7 @@ class MatchDetailsHeroCard extends StatelessWidget {
                             ),
                           ),
                           TextSpan(
-                            text: ' ${match.rating.toStringAsFixed(1)}',
+                            text: ' ${context.ratingText(match.rating)}',
                             style: const TextStyle(fontWeight: FontWeight.w700),
                           ),
                           TextSpan(

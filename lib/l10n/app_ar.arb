@@ -580,6 +580,8 @@
   "@accountStatPoints": { "description": "إحصائية نقاط الإنجاز" },
   "accountStatRating": "التقييم",
   "@accountStatRating": { "description": "إحصائية التقييم" },
+  "ratingNew": "جديد",
+  "@ratingNew": { "description": "بدل التقييم لطالب لم يُقيَّم بعد" },
   "accountCompleteProfile": "إكمال الملف والأوقات المتاحة",
   "@accountCompleteProfile": { "description": "صف في حسابي" },
   "accountExchangeRequests": "طلبات التبادل ({count} واردة)",

@@ -1001,6 +1001,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get accountStatRating => 'التقييم';
 
   @override
+  String get ratingNew => 'جديد';
+
+  @override
   String get accountCompleteProfile => 'إكمال الملف والأوقات المتاحة';
 
   @override

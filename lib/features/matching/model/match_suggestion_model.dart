@@ -18,7 +18,7 @@ class MatchSuggestionModel extends Equatable {
     required this.teaches,
     required this.learns,
     required this.score,
-    required this.rating,
+    this.rating,
     required this.completedExchanges,
     required this.teachLevel,
     required this.subjects,
@@ -38,7 +38,7 @@ class MatchSuggestionModel extends Equatable {
         teaches: List<String>.from(map['teaches'] as List),
         learns: List<String>.from(map['learns'] as List),
         score: map['score'] as int,
-        rating: (map['rating'] as num).toDouble(),
+        rating: (map['rating'] as num?)?.toDouble(),
         completedExchanges: map['completed_exchanges'] as int,
         teachLevel: SkillLevel.values.byName(map['teach_level'] as String),
         subjects: [
@@ -68,7 +68,9 @@ class MatchSuggestionModel extends Equatable {
 
   /// نسبة التطابق من 0 إلى 100. تأتي جاهزة من الخادم (الحساب مؤجل).
   final int score;
-  final double rating;
+
+  /// متوسط النجوم، أو null لمن لم يُقيَّم بعد فيظهر «جديد».
+  final double? rating;
   final int completedExchanges;
 
   /// مستواه فيما يعلّمه، ومواده للتصفية.

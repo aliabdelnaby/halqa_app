@@ -4,6 +4,7 @@ import '../../../core/theme/app_extra_colors.dart';
 import '../../../core/theme/app_sizes.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/utils/l10n_extension.dart';
+import '../../../core/utils/rating_text.dart';
 import '../../../shared/widgets/app_avatar.dart';
 import '../../../shared/widgets/app_status_chip.dart';
 import '../model/match_suggestion_model.dart';
@@ -64,7 +65,7 @@ class MatchCardHeader extends StatelessWidget {
                       ),
                     ),
                     TextSpan(
-                      text: ' ${match.rating.toStringAsFixed(1)}',
+                      text: ' ${context.ratingText(match.rating)}',
                       style: TextStyle(
                         color: warning,
                         fontWeight: FontWeight.w700,

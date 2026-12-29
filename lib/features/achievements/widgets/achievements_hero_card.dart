@@ -6,6 +6,7 @@ import '../../../core/theme/app_shadows.dart';
 import '../../../core/theme/app_sizes.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/utils/l10n_extension.dart';
+import '../../../core/utils/rating_text.dart';
 import '../../auth/model/registration_model.dart';
 import '../model/achievements_model.dart';
 import 'achievements_stat_tile.dart';
@@ -69,7 +70,7 @@ class AchievementsHeroCard extends StatelessWidget {
                         Flexible(
                           child: Text(
                             l10n.achievementsRating(
-                              (a.rating ?? 0).toStringAsFixed(1),
+                              context.ratingText(a.rating),
                             ),
                             style: text.labelLarge?.copyWith(color: onCard),
                           ),

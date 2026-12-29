@@ -290,6 +290,7 @@
   "accountStatExchanges": "Exchanges",
   "accountStatPoints": "Achievement points",
   "accountStatRating": "Rating",
+  "ratingNew": "New",
   "accountCompleteProfile": "Complete your profile and available times",
   "accountExchangeRequests": "Exchange requests ({count} incoming)",
   "accountActiveSessions": "Active learning sessions",
