@@ -129,6 +129,21 @@ class MockExchangeStore {
     _changes.add(null);
   }
 
+  /// «زميلي لم يحضر»: تُلغى الجلسة بلا نقاط بعد مهلة الانتظار.
+  void cancelNoShow(String id) {
+    final index = _sessions.indexWhere((s) => s.id == id);
+    if (index < 0 || !_sessions[index].noShowAllowedAt(_now())) {
+      throw StateError('No-show not allowed for $id');
+    }
+    _sessions[index] = _sessions[index].copyWith(
+      status: SessionStatus.cancelled,
+      cancellation: const SessionCancellationModel(
+        reason: SessionCancelReason.peerNoShow,
+      ),
+    );
+    _changes.add(null);
+  }
+
   /// يحدّث طلباً وارداً ينتظر الرد، ويرمي خطأً إن لم يوجد أو سبق الرد عليه.
   ExchangeRequestItemModel _replacePending(
     String requestId,

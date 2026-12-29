@@ -4137,6 +4137,23 @@ abstract class AppLocalizations {
     String time,
   );
 
+  /// عنوان إشعار تسجيل الزميل لعدم حضور الطالب
+  ///
+  /// In ar, this message translates to:
+  /// **'فاتتك جلسة'**
+  String get notificationSessionMissedTitle;
+
+  /// No description provided for @notificationSessionMissedBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{سجّلت {username} أنكِ لم تحضري جلستكما يوم {date} الساعة {time}، فأُلغيت بلا نقاط. احرصي على مواعيدك القادمة.} other{سجّل {username} أنك لم تحضر جلستكما يوم {date} الساعة {time}، فأُلغيت بلا نقاط. احرص على مواعيدك القادمة.}}'**
+  String notificationSessionMissedBody(
+    String gender,
+    String username,
+    String date,
+    String time,
+  );
+
   /// No description provided for @notificationSessionReminderTitle.
   ///
   /// In ar, this message translates to:
@@ -4949,6 +4966,60 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'أُلغيت هذه الجلسة، والمحادثة متاحة للقراءة فقط.'**
   String get sessionChatCancelledNote;
+
+  /// No description provided for @sessionChatNoShow.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{زميلتي لم تحضر} other{زميلي لم يحضر}}'**
+  String sessionChatNoShow(String gender);
+
+  /// No description provided for @sessionChatNoShowNotYet.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{متاح بعد 15 دقيقة من بداية الجلسة إذا لم تكتب زميلتك أي رسالة.} other{متاح بعد 15 دقيقة من بداية الجلسة إذا لم يكتب زميلك أي رسالة.}}'**
+  String sessionChatNoShowNotYet(String gender);
+
+  /// No description provided for @sessionChatNoShowConfirmTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاء الجلسة لعدم الحضور؟'**
+  String get sessionChatNoShowConfirmTitle;
+
+  /// No description provided for @sessionChatNoShowConfirmBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{ستُلغى الجلسة بلا نقاط لأي طرف، وسيصل لزميلتك إشعار بأنها لم تحضر. يمكنكِ إرسال طلب جديد بموعد آخر.} other{ستُلغى الجلسة بلا نقاط لأي طرف، وسيصل لزميلك إشعار بأنه لم يحضر. يمكنك إرسال طلب جديد بموعد آخر.}}'**
+  String sessionChatNoShowConfirmBody(String gender);
+
+  /// No description provided for @sessionChatNoShowConfirm.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاء الجلسة'**
+  String get sessionChatNoShowConfirm;
+
+  /// No description provided for @sessionChatNoShowWait.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{سأنتظرها} other{سأنتظره}}'**
+  String sessionChatNoShowWait(String gender);
+
+  /// No description provided for @sessionChatNoShowDone.
+  ///
+  /// In ar, this message translates to:
+  /// **'أُلغيت الجلسة لعدم الحضور'**
+  String get sessionChatNoShowDone;
+
+  /// No description provided for @sessionChatNoShowFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{تعذّر إلغاء الجلسة، حاولي مرة أخرى} other{تعذّر إلغاء الجلسة، حاول مرة أخرى}}'**
+  String sessionChatNoShowFailed(String gender);
+
+  /// No description provided for @sessionChatNoShowCancelled.
+  ///
+  /// In ar, this message translates to:
+  /// **'أُلغيت لعدم الحضور'**
+  String get sessionChatNoShowCancelled;
 
   /// زر في رأس الشات
   ///

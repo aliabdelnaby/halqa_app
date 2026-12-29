@@ -24,7 +24,7 @@ class SupabaseSessionRoomRepository implements SessionRoomRepository {
   /// الجلسة نفسها من «جلساتي» (الزميل والحالة من وجهة نظر الطالب).
   final SessionsRepository _sessions;
 
-  /// يُستدعى بعد التقييم ليعيد «جلساتي» والشات والحساب التحميل.
+  /// يُستدعى بعد التقييم أو «لم يحضر» ليعيد «جلساتي» والشات والحساب التحميل.
   final void Function()? onRated;
 
   static const _bucket = 'session-attachments';
@@ -139,6 +139,12 @@ class SupabaseSessionRoomRepository implements SessionRoomRepository {
         'p_note': note.isEmpty ? null : note,
       },
     );
+    onRated?.call();
+  }
+
+  @override
+  Future<void> reportNoShow(String sessionId) async {
+    await _client.rpc<void>('report_no_show', params: {'p_session': sessionId});
     onRated?.call();
   }
 

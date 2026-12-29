@@ -93,6 +93,18 @@ class SessionChatCubit extends Cubit<SessionChatState> {
     }
   }
 
+  /// «زميلي لم يحضر»: تُلغى الجلسة فيصير الشات للقراءة فقط.
+  Future<void> reportNoShow() async {
+    try {
+      await _repository.reportNoShow(sessionId);
+      if (isClosed) return;
+      emit(state.withNotice(ChatNotice.noShowReported));
+      await _refreshSession();
+    } catch (_) {
+      if (!isClosed) emit(state.withNotice(ChatNotice.noShowFailed));
+    }
+  }
+
   Future<void> startRecording() async {
     if (state.isRecording) return;
     final recorder = _recorder ??= _media.createRecorder();

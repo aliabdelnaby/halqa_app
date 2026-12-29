@@ -11,6 +11,8 @@ enum ChatNotice {
   sendFailed,
   fileUnavailable,
   noAppToOpen,
+  noShowReported,
+  noShowFailed,
 }
 
 /// حالة شات الجلسة: الجلسة ورسائلها، والتسجيل الجاري، وآخر تنبيه.
@@ -40,6 +42,15 @@ class SessionChatState extends Equatable {
   final int noticeCount;
 
   bool get isRecording => recordingSince != null;
+
+  /// «زميلي لم يحضر» بعد المهلة ما دام الزميل لم يكتب منذ البداية.
+  bool canReportNoShowAt(DateTime now) {
+    final s = session;
+    if (s == null || !s.noShowAllowedAt(now)) return false;
+    return !messages.any(
+      (m) => m.sender == ChatSender.peer && !m.sentAt.isBefore(s.startsAt),
+    );
+  }
 
   SessionChatState copyWith({
     LoadStatus? status,

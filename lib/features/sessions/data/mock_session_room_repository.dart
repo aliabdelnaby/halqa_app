@@ -67,4 +67,16 @@ class MockSessionRoomRepository implements SessionRoomRepository {
     await Future<void>.delayed(delay);
     _store.completeSession(sessionId, DateTime.now());
   }
+
+  @override
+  Future<void> reportNoShow(String sessionId) async {
+    await Future<void>.delayed(delay);
+    final peerWrote = _of(_store.session(sessionId)).any(
+      (m) =>
+          m.sender == ChatSender.peer &&
+          !m.sentAt.isBefore(_store.session(sessionId).startsAt),
+    );
+    if (peerWrote) throw StateError('Peer attended ');
+    _store.cancelNoShow(sessionId);
+  }
 }

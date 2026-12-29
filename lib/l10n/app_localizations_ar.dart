@@ -2837,6 +2837,25 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get notificationSessionMissedTitle => 'فاتتك جلسة';
+
+  @override
+  String notificationSessionMissedBody(
+    String gender,
+    String username,
+    String date,
+    String time,
+  ) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female':
+          'سجّلت $username أنكِ لم تحضري جلستكما يوم $date الساعة $time، فأُلغيت بلا نقاط. احرصي على مواعيدك القادمة.',
+      'other':
+          'سجّل $username أنك لم تحضر جلستكما يوم $date الساعة $time، فأُلغيت بلا نقاط. احرص على مواعيدك القادمة.',
+    });
+    return '$_temp0';
+  }
+
+  @override
   String get notificationSessionReminderTitle => 'تذكير بالجلسة';
 
   @override
@@ -3564,6 +3583,64 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get sessionChatCancelledNote =>
       'أُلغيت هذه الجلسة، والمحادثة متاحة للقراءة فقط.';
+
+  @override
+  String sessionChatNoShow(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'زميلتي لم تحضر',
+      'other': 'زميلي لم يحضر',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String sessionChatNoShowNotYet(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female':
+          'متاح بعد 15 دقيقة من بداية الجلسة إذا لم تكتب زميلتك أي رسالة.',
+      'other': 'متاح بعد 15 دقيقة من بداية الجلسة إذا لم يكتب زميلك أي رسالة.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get sessionChatNoShowConfirmTitle => 'إلغاء الجلسة لعدم الحضور؟';
+
+  @override
+  String sessionChatNoShowConfirmBody(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'ستُلغى الجلسة بلا نقاط لأي طرف، وسيصل لزميلتك إشعار بأنها لم تحضر. يمكنكِ إرسال طلب جديد بموعد آخر.',
+      'other': 'ستُلغى الجلسة بلا نقاط لأي طرف، وسيصل لزميلك إشعار بأنه لم يحضر. يمكنك إرسال طلب جديد بموعد آخر.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get sessionChatNoShowConfirm => 'إلغاء الجلسة';
+
+  @override
+  String sessionChatNoShowWait(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'سأنتظرها',
+      'other': 'سأنتظره',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get sessionChatNoShowDone => 'أُلغيت الجلسة لعدم الحضور';
+
+  @override
+  String sessionChatNoShowFailed(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'تعذّر إلغاء الجلسة، حاولي مرة أخرى',
+      'other': 'تعذّر إلغاء الجلسة، حاول مرة أخرى',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get sessionChatNoShowCancelled => 'أُلغيت لعدم الحضور';
 
   @override
   String get sessionChatEnd => 'إنهاء الجلسة';

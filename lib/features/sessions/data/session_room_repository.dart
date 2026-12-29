@@ -23,4 +23,7 @@ abstract interface class SessionRoomRepository {
 
   /// تقييم الطالب يُنهي الجلسة من جهته ويحسب التبادل.
   Future<void> rateSession(String sessionId, SessionRatingModel rating);
+
+  /// «زميلي لم يحضر»: تُلغى الجلسة بلا نقاط ويصل للزميل إشعار.
+  Future<void> reportNoShow(String sessionId);
 }

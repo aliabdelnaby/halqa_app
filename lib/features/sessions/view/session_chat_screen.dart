@@ -72,6 +72,8 @@ class _SessionChatView extends StatelessWidget {
       ChatNotice.micDenied => l10n.sessionChatMicDenied(gender.name),
       ChatNotice.fileUnavailable => l10n.sessionChatFileUnavailable,
       ChatNotice.noAppToOpen => l10n.sessionChatNoAppToOpen,
+      ChatNotice.noShowReported => l10n.sessionChatNoShowDone,
+      ChatNotice.noShowFailed => l10n.sessionChatNoShowFailed(gender.name),
       ChatNotice.sendFailed || null => l10n.sessionChatSendFailed,
     });
   }

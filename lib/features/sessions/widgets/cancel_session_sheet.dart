@@ -17,7 +17,11 @@ Future<SessionCancellationModel?> showCancelSessionSheet(
     context,
     title: l10n.sessionCancelSheetTitle,
     subtitle: l10n.sessionCancelSheetSubtitle(g),
-    reasons: SessionCancelReason.values,
+    reasons: const [
+      SessionCancelReason.scheduleConflict,
+      SessionCancelReason.emergency,
+      SessionCancelReason.other,
+    ],
     labelOf: (reason) => _label(reason, l10n),
     other: SessionCancelReason.other,
     noteHint: l10n.sessionCancelNoteHint(g),
@@ -39,4 +43,5 @@ String _label(SessionCancelReason reason, AppLocalizations l10n) =>
         l10n.sessionCancelReasonScheduleConflict,
       SessionCancelReason.emergency => l10n.sessionCancelReasonEmergency,
       SessionCancelReason.other => l10n.sessionCancelReasonOther,
+      SessionCancelReason.peerNoShow => l10n.sessionChatNoShowCancelled,
     };

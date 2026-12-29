@@ -13,6 +13,8 @@ enum NotificationType {
   reportUpdate,
   // ألغى الزميل جلسة قادمة (يكتبه الخادم من cancel_session).
   sessionCancelled,
+  // سجّل الزميل أن الطالب لم يحضر الجلسة (من report_no_show).
+  sessionMissed,
 }
 
 /// مجموعة الإشعار في القائمة حسب وقته.

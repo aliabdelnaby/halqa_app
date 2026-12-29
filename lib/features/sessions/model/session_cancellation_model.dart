@@ -1,7 +1,8 @@
 import 'package:equatable/equatable.dart';
 
-/// أسباب إلغاء الجلسة الجاهزة، و«سبب آخر» يكتبه الطالب.
-enum SessionCancelReason { scheduleConflict, emergency, other }
+/// أسباب إلغاء الجلسة الجاهزة، و«سبب آخر» يكتبه الطالب. [peerNoShow] لا
+/// يُختار من اللوحة: يكتبه «زميلي لم يحضر» من الشات.
+enum SessionCancelReason { scheduleConflict, emergency, other, peerNoShow }
 
 /// سبب الإلغاء الإجباري، يصل للزميل حتى يعرف لماذا أُلغيت الجلسة.
 class SessionCancellationModel extends Equatable {

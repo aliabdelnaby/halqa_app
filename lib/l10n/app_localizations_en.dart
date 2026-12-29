@@ -2774,6 +2774,25 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get notificationSessionMissedTitle => 'Missed session';
+
+  @override
+  String notificationSessionMissedBody(
+    String gender,
+    String username,
+    String date,
+    String time,
+  ) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female':
+          '$username reported that you didn\'t attend your session on $date at $time, so it was cancelled with no points. Please keep your next appointments.',
+      'other':
+          '$username reported that you didn\'t attend your session on $date at $time, so it was cancelled with no points. Please keep your next appointments.',
+    });
+    return '$_temp0';
+  }
+
+  @override
   String get notificationSessionReminderTitle => 'Session reminder';
 
   @override
@@ -3461,6 +3480,63 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get sessionChatCancelledNote =>
       'This session was cancelled. The chat is read-only.';
+
+  @override
+  String sessionChatNoShow(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'My partner didn\'t show up',
+      'other': 'My partner didn\'t show up',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String sessionChatNoShowNotYet(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'Available 15 minutes after the session starts if your partner hasn\'t sent any message.',
+      'other': 'Available 15 minutes after the session starts if your partner hasn\'t sent any message.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get sessionChatNoShowConfirmTitle => 'Cancel the session for no-show?';
+
+  @override
+  String sessionChatNoShowConfirmBody(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'The session will be cancelled with no points for either of you, and your partner will be notified that she didn\'t attend. You can send a new request with another time.',
+      'other': 'The session will be cancelled with no points for either of you, and your partner will be notified that he didn\'t attend. You can send a new request with another time.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get sessionChatNoShowConfirm => 'Cancel session';
+
+  @override
+  String sessionChatNoShowWait(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'I\'ll wait',
+      'other': 'I\'ll wait',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get sessionChatNoShowDone => 'Session cancelled for no-show';
+
+  @override
+  String sessionChatNoShowFailed(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'Couldn\'t cancel the session, try again',
+      'other': 'Couldn\'t cancel the session, try again',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get sessionChatNoShowCancelled => 'Cancelled for no-show';
 
   @override
   String get sessionChatEnd => 'End session';

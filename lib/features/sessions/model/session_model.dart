@@ -93,6 +93,17 @@ class SessionModel extends Equatable {
   bool canCancelAt(DateTime now) =>
       status == SessionStatus.upcoming && now.isBefore(startsAt);
 
+  /// مهلة الانتظار قبل أن يُسمح بـ«زميلي لم يحضر».
+  static const noShowAfter = Duration(minutes: 15);
+
+  /// «زميلي لم يحضر» بعد 15 دقيقة من البداية ما دامت لم تُقيَّم؛ والخادم
+  /// يتحقق أيضاً أن الزميل لم يكتب منذ البداية.
+  bool noShowAllowedAt(DateTime now) =>
+      status == SessionStatus.upcoming &&
+      !now.isBefore(startsAt.add(noShowAfter));
+
+  bool get isNoShow => cancellation?.reason == SessionCancelReason.peerNoShow;
+
   /// انتهى وقتها ولم يقيّمها الطالب: تبقى في القادمة بزر «إنهاء الجلسة»
   /// حتى يقيّم، لأن التقييم إلزامي ولا تكتمل الجلسة دونه.
   bool awaitsRatingAt(DateTime now) =>

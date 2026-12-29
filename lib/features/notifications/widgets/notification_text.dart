@@ -25,6 +25,7 @@ extension NotificationText on NotificationModel {
       NotificationType.reportUpdate => l10n.notificationReportTitle,
       NotificationType.sessionCancelled =>
         l10n.notificationSessionCancelledTitle,
+      NotificationType.sessionMissed => l10n.notificationSessionMissedTitle,
     };
   }
 
@@ -66,7 +67,14 @@ extension NotificationText on NotificationModel {
       ),
       NotificationType.skillApproved => l10n.notificationSkillApprovedBody(g),
       NotificationType.reportUpdate => l10n.notificationReportBody(g),
-      NotificationType.sessionCancelled => l10n.notificationSessionCancelledBody(
+      NotificationType.sessionCancelled =>
+        l10n.notificationSessionCancelledBody(
+          g,
+          peer,
+          session == null ? '' : context.dayMonth(session),
+          session == null ? '' : context.timeOfDay(session),
+        ),
+      NotificationType.sessionMissed => l10n.notificationSessionMissedBody(
         g,
         peer,
         session == null ? '' : context.dayMonth(session),
@@ -90,6 +98,7 @@ extension NotificationText on NotificationModel {
     NotificationType.skillApproved => Icons.verified,
     NotificationType.reportUpdate => Icons.flag,
     NotificationType.sessionCancelled => Icons.event_busy,
+    NotificationType.sessionMissed => Icons.person_off,
   };
 
   NotificationIconTone get tone => switch (type) {
@@ -102,6 +111,7 @@ extension NotificationText on NotificationModel {
     NotificationType.requestAccepted ||
     NotificationType.skillApproved => NotificationIconTone.success,
     NotificationType.requestRejected ||
-    NotificationType.sessionCancelled => NotificationIconTone.error,
+    NotificationType.sessionCancelled ||
+    NotificationType.sessionMissed => NotificationIconTone.error,
   };
 }
