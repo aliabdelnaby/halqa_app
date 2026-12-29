@@ -20,6 +20,7 @@ import 'features/matching/data/mock_matching_repository.dart';
 import 'features/moderation/data/mock_help_repository.dart';
 import 'features/moderation/data/mock_moderation_repository.dart';
 import 'features/moderation/data/mock_moderation_store.dart';
+import 'features/moderation/data/supabase_help_repository.dart';
 import 'features/moderation/data/supabase_moderation_repository.dart';
 import 'features/onboarding/data/local_onboarding_repository.dart';
 import 'features/profile/data/mock_profile_repository.dart';
@@ -104,7 +105,6 @@ Future<void> main() async {
               supabaseSessions,
               onRated: supabaseSessions.notifyChanged,
             ),
-      // TODO(supabase): بيانات وهمية حتى تُربط المساعدة.
       mySkillsRepository:
           supabaseSkills ?? MockMySkillsRepository(store: skillsStore),
       moderationRepository:
@@ -119,7 +119,9 @@ Future<void> main() async {
       notificationsRepository: supabase == null
           ? MockNotificationsRepository()
           : SupabaseNotificationsRepository(supabase),
-      helpRepository: MockHelpRepository(),
+      helpRepository: supabase == null
+          ? MockHelpRepository()
+          : SupabaseHelpRepository(supabase),
       child: const MyApp(),
     ),
   );
