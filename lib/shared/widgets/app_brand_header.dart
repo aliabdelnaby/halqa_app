@@ -4,6 +4,7 @@ import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_text_styles.dart';
 import '../../core/utils/l10n_extension.dart';
 import 'app_logo_badge.dart';
+import 'app_marquee_text.dart';
 
 /// هوية التطبيق في رأس الصفحات: شارة الشعار، وبجانبها «حلقة» والاسم اللاتيني.
 /// مع [subtitle] يظهر سطر آخر باهت بدل الاسم اللاتيني (رأس التبويبات).
@@ -36,19 +37,15 @@ class AppBrandHeader extends StatelessWidget {
                 ),
               ),
               if (subtitle case final line?)
-                Text(
+                AppMarqueeText(
                   line,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
                   style: text.labelLarge?.copyWith(
                     color: colors.onSurfaceVariant,
                   ),
                 )
               else
-                Text(
+                AppMarqueeText(
                   l10n.brandSubtitle,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
                   textDirection: TextDirection.ltr,
                   style: text.labelLarge?.copyWith(color: colors.secondary),
                 ),

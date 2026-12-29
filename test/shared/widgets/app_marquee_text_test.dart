@@ -48,6 +48,19 @@ void main() {
     await tester.pumpWidget(const SizedBox());
   });
 
+  testWidgets('يلتزم بالاتجاه المحدد للنص اللاتيني في واجهة عربية', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      const Directionality(
+        textDirection: TextDirection.rtl,
+        child: AppMarqueeText('Halqa', textDirection: TextDirection.ltr),
+      ),
+    );
+    final text = find.text('Halqa');
+    expect(Directionality.of(tester.element(text)), TextDirection.ltr);
+  });
+
   testWidgets('مع تقليل الحركة يبقى ثابتاً', (tester) async {
     await tester.pumpWidget(_box(longText, 60, reduceMotion: true));
     expect(find.byType(SingleChildScrollView), findsNothing);

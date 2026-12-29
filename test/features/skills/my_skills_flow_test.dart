@@ -46,6 +46,11 @@ void main() {
   testWidgets('مهاراتي: إضافة ← تعديل النوع ← حذف، والرئيسية تتحدث', (
     tester,
   ) async {
+    // شعار الرأس يتحرك إن لم يتسع، و«تقليل الحركة» يثبّته حتى لا يقدّم
+    // pumpAndSettle الوقت فتختفي رسائل التأكيد قبل فحصها.
+    tester.platformDispatcher.accessibilityFeaturesTestValue =
+        const FakeAccessibilityFeatures(disableAnimations: true);
+    addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
     tester.view.physicalSize = const Size(390, 844);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);

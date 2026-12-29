@@ -7,10 +7,13 @@ import 'package:material_ui/material_ui.dart';
 /// يتبع اتجاه اللغة (يكشف آخر الجملة بترتيب قراءتها). ومع «تقليل الحركة»
 /// في الجهاز يبقى ثابتاً بنقاط.
 class AppMarqueeText extends StatefulWidget {
-  const AppMarqueeText(this.text, {super.key, this.style});
+  const AppMarqueeText(this.text, {super.key, this.style, this.textDirection});
 
   final String text;
   final TextStyle? style;
+
+  /// اتجاه يخالف اتجاه اللغة لنص بعينه (مثل الشعار اللاتيني في الواجهة العربية).
+  final TextDirection? textDirection;
 
   /// سرعة الحركة (بكسل منطقي في الثانية)، والوقفة في أول النص وآخره.
   static const double speed = 30;
@@ -79,6 +82,14 @@ class _AppMarqueeTextState extends State<AppMarqueeText> {
 
   @override
   Widget build(BuildContext context) {
+    final direction = widget.textDirection;
+    final content = _buildContent();
+    return direction == null
+        ? content
+        : Directionality(textDirection: direction, child: content);
+  }
+
+  Widget _buildContent() {
     return LayoutBuilder(
       builder: (context, constraints) {
         final moving =
