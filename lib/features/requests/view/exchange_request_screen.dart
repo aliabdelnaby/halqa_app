@@ -43,12 +43,22 @@ class _ExchangeRequestView extends StatelessWidget {
 
   void _onSubmit(BuildContext context, ExchangeRequestState state) {
     final l10n = context.l10n;
+    final g =
+        (context.read<AccountCubit>().state.account?.gender ??
+                StudentGender.male)
+            .name;
     if (state.submitStatus == SubmitStatus.success) {
       // TODO(requests): لا صفحة نجاح في التصميم بعد؛ نعرض رسالة ونرجع.
       showAppSnackBar(context, l10n.exchangeRequestSent);
       _back(context);
-    } else if (state.submitStatus == SubmitStatus.failure) {
-      showAppSnackBar(context, l10n.exchangeRequestFailed);
+    } else if (switch (state.submitStatus) {
+          SubmitStatus.failure => l10n.exchangeRequestFailed,
+          SubmitStatus.duplicate => l10n.exchangeRequestDuplicate(g),
+          SubmitStatus.conflict => l10n.exchangeRequestConflict(g),
+          _ => null,
+        }
+        case final message?) {
+      showAppSnackBar(context, message);
     }
   }
 

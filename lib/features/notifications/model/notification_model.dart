@@ -11,6 +11,8 @@ enum NotificationType {
   requestRejected,
   skillApproved,
   reportUpdate,
+  // ألغى الزميل جلسة قادمة (يكتبه الخادم من cancel_session).
+  sessionCancelled,
 }
 
 /// مجموعة الإشعار في القائمة حسب وقته.

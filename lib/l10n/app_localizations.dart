@@ -2411,6 +2411,18 @@ abstract class AppLocalizations {
   /// **'تعذّر إرسال الطلب، حاول مرة أخرى'**
   String get exchangeRequestFailed;
 
+  /// No description provided for @exchangeRequestDuplicate.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{يوجد طلب تبادل منتظر بينكِ وبين زميلتك، راجعيه في طلبات التبادل} other{يوجد طلب تبادل منتظر بينك وبين زميلك، راجعه في طلبات التبادل}}'**
+  String exchangeRequestDuplicate(String gender);
+
+  /// No description provided for @exchangeRequestConflict.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{لديكِ جلسة أخرى في هذا الموعد، اختاري وقتًا آخر} other{لديك جلسة أخرى في هذا الموعد، اختر وقتًا آخر}}'**
+  String exchangeRequestConflict(String gender);
+
   /// No description provided for @exchangeRequestsTitle.
   ///
   /// In ar, this message translates to:
@@ -2662,6 +2674,12 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'{gender, select, female{تعذّر إرسال الرد، حاولي مرة أخرى} other{تعذّر إرسال الرد، حاول مرة أخرى}}'**
   String requestReplyFailed(String gender);
+
+  /// No description provided for @requestAcceptConflict.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{تعذّر القبول: الموعد يتعارض مع جلسة قادمة لكِ أو لزميلتك} other{تعذّر القبول: الموعد يتعارض مع جلسة قادمة لك أو لزميلك}}'**
+  String requestAcceptConflict(String gender);
 
   /// No description provided for @requestsEmptyIncoming.
   ///
@@ -4094,6 +4112,23 @@ abstract class AppLocalizations {
     String username,
     String teach,
     String learn,
+  );
+
+  /// عنوان إشعار إلغاء الزميل للجلسة
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاء جلسة'**
+  String get notificationSessionCancelledTitle;
+
+  /// No description provided for @notificationSessionCancelledBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{ألغت {username} جلستكما المقررة يوم {date} الساعة {time}. يمكنكِ إرسال طلب جديد بموعد آخر.} other{ألغى {username} جلستكما المقررة يوم {date} الساعة {time}. يمكنك إرسال طلب جديد بموعد آخر.}}'**
+  String notificationSessionCancelledBody(
+    String gender,
+    String username,
+    String date,
+    String time,
   );
 
   /// No description provided for @notificationSessionReminderTitle.

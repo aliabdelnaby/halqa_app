@@ -79,5 +79,13 @@ List<NotificationModel> mockNotifications(DateTime now) {
       createdAt: daysAgo(21, 10),
       isRead: true,
     ),
+    NotificationModel(
+      id: 'n-10',
+      type: NotificationType.sessionCancelled,
+      createdAt: daysAgo(25, 18),
+      isRead: true,
+      peerUsername: 'saad_math',
+      sessionAt: daysAgo(24, 17),
+    ),
   ];
 }

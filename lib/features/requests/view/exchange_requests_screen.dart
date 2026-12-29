@@ -79,6 +79,7 @@ class _ExchangeRequestsView extends StatelessWidget {
       RequestReplyResult.rejected => l10n.requestRejectedMessage,
       RequestReplyResult.cancelled => l10n.requestCancelledMessage,
       RequestReplyResult.failed => l10n.requestReplyFailed(g),
+      RequestReplyResult.conflict => l10n.requestAcceptConflict(g),
       RequestReplyResult.none => null,
     };
     if (message != null) showAppSnackBar(context, message);

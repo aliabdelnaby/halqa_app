@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:halqa_app/features/profile/data/mock_profile_repository.dart';
+import 'package:halqa_app/features/requests/data/exchange_requests_repository.dart';
 import 'package:halqa_app/features/requests/data/mock_exchange_requests_repository.dart';
 import 'package:halqa_app/features/requests/data/mock_exchange_store.dart';
 import 'package:halqa_app/features/requests/model/exchange_request_item_model.dart';
@@ -44,6 +45,46 @@ void main() {
     expect(sent.first.myLearnSkill, 'الرياضيات والجبر');
     expect(sent.first.startsAt, startsAt);
     expect(sent.first.goals, ['الكسور']);
+  });
+
+  ExchangeRequestModel requestAt(DateTime startsAt) => ExchangeRequestModel(
+    peerId: 'mock-5',
+    teachSkill: 'العلوم',
+    learnSkill: 'الرياضيات والجبر',
+    startsAt: startsAt,
+    goals: const ['الكسور'],
+  );
+
+  test('لا طلب ثانٍ للزميل نفسه وطلبه الأول ينتظر الرد', () async {
+    await requests.sendRequest(requestAt(DateTime(2026, 12, 25, 18)));
+    expect(
+      () => requests.sendRequest(requestAt(DateTime(2026, 12, 26, 18))),
+      throwsA(
+        isA<ExchangeConflictException>().having(
+          (e) => e.conflict,
+          'conflict',
+          ExchangeConflict.duplicateRequest,
+        ),
+      ),
+    );
+  });
+
+  test('لا طلب في موعد يتداخل مع جلسة قادمة', () async {
+    final upcoming = (await sessions.fetchSessions()).firstWhere(
+      (s) => s.status == SessionStatus.upcoming,
+    );
+    expect(
+      () => requests.sendRequest(
+        requestAt(upcoming.startsAt.add(const Duration(minutes: 30))),
+      ),
+      throwsA(
+        isA<ExchangeConflictException>().having(
+          (e) => e.conflict,
+          'conflict',
+          ExchangeConflict.scheduleConflict,
+        ),
+      ),
+    );
   });
 
   test('القبول يضيف جلسة يبدأ فيها المرسل، وينقص عدّاد الحساب', () async {

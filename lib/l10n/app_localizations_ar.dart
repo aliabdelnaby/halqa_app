@@ -1425,6 +1425,25 @@ class AppLocalizationsAr extends AppLocalizations {
   String get exchangeRequestFailed => 'تعذّر إرسال الطلب، حاول مرة أخرى';
 
   @override
+  String exchangeRequestDuplicate(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female':
+          'يوجد طلب تبادل منتظر بينكِ وبين زميلتك، راجعيه في طلبات التبادل',
+      'other': 'يوجد طلب تبادل منتظر بينك وبين زميلك، راجعه في طلبات التبادل',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String exchangeRequestConflict(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'لديكِ جلسة أخرى في هذا الموعد، اختاري وقتًا آخر',
+      'other': 'لديك جلسة أخرى في هذا الموعد، اختر وقتًا آخر',
+    });
+    return '$_temp0';
+  }
+
+  @override
   String get exchangeRequestsTitle => 'طلبات التبادل';
 
   @override
@@ -1612,6 +1631,15 @@ class AppLocalizationsAr extends AppLocalizations {
     String _temp0 = intl.Intl.selectLogic(gender, {
       'female': 'تعذّر إرسال الرد، حاولي مرة أخرى',
       'other': 'تعذّر إرسال الرد، حاول مرة أخرى',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String requestAcceptConflict(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'تعذّر القبول: الموعد يتعارض مع جلسة قادمة لكِ أو لزميلتك',
+      'other': 'تعذّر القبول: الموعد يتعارض مع جلسة قادمة لك أو لزميلك',
     });
     return '$_temp0';
   }
@@ -2781,6 +2809,25 @@ class AppLocalizationsAr extends AppLocalizations {
     String _temp0 = intl.Intl.selectLogic(gender, {
       'female': 'أرسلت لكِ $username طلب تبادل: $teach مقابل $learn.',
       'other': 'أرسل لك $username طلب تبادل: $teach مقابل $learn.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get notificationSessionCancelledTitle => 'إلغاء جلسة';
+
+  @override
+  String notificationSessionCancelledBody(
+    String gender,
+    String username,
+    String date,
+    String time,
+  ) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female':
+          'ألغت $username جلستكما المقررة يوم $date الساعة $time. يمكنكِ إرسال طلب جديد بموعد آخر.',
+      'other':
+          'ألغى $username جلستكما المقررة يوم $date الساعة $time. يمكنك إرسال طلب جديد بموعد آخر.',
     });
     return '$_temp0';
   }

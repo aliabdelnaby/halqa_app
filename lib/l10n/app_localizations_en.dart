@@ -1428,6 +1428,24 @@ class AppLocalizationsEn extends AppLocalizations {
       'Could not send the request, please try again';
 
   @override
+  String exchangeRequestDuplicate(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'There is already a pending request between you and your peer. Check your exchange requests.',
+      'other': 'There is already a pending request between you and your peer. Check your exchange requests.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String exchangeRequestConflict(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'You have another session at this time. Pick another time.',
+      'other': 'You have another session at this time. Pick another time.',
+    });
+    return '$_temp0';
+  }
+
+  @override
   String get exchangeRequestsTitle => 'Exchange requests';
 
   @override
@@ -1616,6 +1634,15 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.selectLogic(gender, {
       'female': 'Couldn\'t send your reply. Try again.',
       'other': 'Couldn\'t send your reply. Try again.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String requestAcceptConflict(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'Couldn\'t accept: this time clashes with an upcoming session for you or your peer.',
+      'other': 'Couldn\'t accept: this time clashes with an upcoming session for you or your peer.',
     });
     return '$_temp0';
   }
@@ -2721,6 +2748,25 @@ class AppLocalizationsEn extends AppLocalizations {
     String learn,
   ) {
     return '$username sent you an exchange request: $teach for $learn.';
+  }
+
+  @override
+  String get notificationSessionCancelledTitle => 'Session cancelled';
+
+  @override
+  String notificationSessionCancelledBody(
+    String gender,
+    String username,
+    String date,
+    String time,
+  ) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female':
+          '$username cancelled your session on $date at $time. You can send a new request with another time.',
+      'other':
+          '$username cancelled your session on $date at $time. You can send a new request with another time.',
+    });
+    return '$_temp0';
   }
 
   @override

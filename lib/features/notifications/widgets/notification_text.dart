@@ -23,6 +23,8 @@ extension NotificationText on NotificationModel {
       NotificationType.requestRejected => l10n.notificationRequestRejectedTitle,
       NotificationType.skillApproved => l10n.notificationSkillApprovedTitle,
       NotificationType.reportUpdate => l10n.notificationReportTitle,
+      NotificationType.sessionCancelled =>
+        l10n.notificationSessionCancelledTitle,
     };
   }
 
@@ -64,6 +66,12 @@ extension NotificationText on NotificationModel {
       ),
       NotificationType.skillApproved => l10n.notificationSkillApprovedBody(g),
       NotificationType.reportUpdate => l10n.notificationReportBody(g),
+      NotificationType.sessionCancelled => l10n.notificationSessionCancelledBody(
+        g,
+        peer,
+        session == null ? '' : context.dayMonth(session),
+        session == null ? '' : context.timeOfDay(session),
+      ),
     };
   }
 
@@ -81,6 +89,7 @@ extension NotificationText on NotificationModel {
     NotificationType.requestRejected => Icons.cancel,
     NotificationType.skillApproved => Icons.verified,
     NotificationType.reportUpdate => Icons.flag,
+    NotificationType.sessionCancelled => Icons.event_busy,
   };
 
   NotificationIconTone get tone => switch (type) {
@@ -92,6 +101,7 @@ extension NotificationText on NotificationModel {
     NotificationType.sessionReminder => NotificationIconTone.warning,
     NotificationType.requestAccepted ||
     NotificationType.skillApproved => NotificationIconTone.success,
-    NotificationType.requestRejected => NotificationIconTone.error,
+    NotificationType.requestRejected ||
+    NotificationType.sessionCancelled => NotificationIconTone.error,
   };
 }

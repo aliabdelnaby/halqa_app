@@ -23,3 +23,18 @@ abstract interface class ExchangeRequestsRepository {
   /// إلغاء طلب مرسل ما دام ينتظر الرد. يرمي خطأً إن سبق الرد عليه.
   Future<void> cancelRequest(String requestId);
 }
+
+/// سبب رفض الخادم للطلب أو لقبوله.
+enum ExchangeConflict {
+  /// يوجد طلب منتظر بين الطرفين (في أي اتجاه).
+  duplicateRequest,
+
+  /// الموعد يتداخل مع جلسة قادمة (للمرسل عند الإرسال، ولأي طرف عند القبول).
+  scheduleConflict,
+}
+
+class ExchangeConflictException implements Exception {
+  const ExchangeConflictException(this.conflict);
+
+  final ExchangeConflict conflict;
+}

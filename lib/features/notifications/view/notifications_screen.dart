@@ -47,6 +47,7 @@ class _NotificationsView extends StatelessWidget {
     NotificationType.newRequest => AppRoutes.exchangeRequests(),
     NotificationType.requestRejected => AppRoutes.exchangeRequests(sent: true),
     NotificationType.sessionReminder ||
+    NotificationType.sessionCancelled ||
     NotificationType.ratingRequired ||
     NotificationType.requestAccepted => AppRoutes.accountSessions,
     NotificationType.pointsEarned => AppRoutes.achievementsBadges(points: true),

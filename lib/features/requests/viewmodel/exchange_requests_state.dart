@@ -7,7 +7,14 @@ import '../model/exchange_request_item_model.dart';
 enum RequestsTab { incoming, sent }
 
 /// نتيجة آخر رد على طلب (أو إلغائه)، لعرض رسالة بعده.
-enum RequestReplyResult { none, accepted, rejected, cancelled, failed }
+enum RequestReplyResult {
+  none,
+  accepted,
+  rejected,
+  cancelled,
+  failed,
+  conflict,
+}
 
 class ExchangeRequestsState extends Equatable {
   const ExchangeRequestsState({

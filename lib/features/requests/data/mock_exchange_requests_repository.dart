@@ -1,5 +1,6 @@
 import '../../matching/data/mock_matching_repository.dart';
 import '../../profile/model/weekly_availability_model.dart';
+import '../../sessions/model/session_model.dart';
 import '../../skills/data/mock_my_skills_store.dart';
 import '../../skills/model/my_skill_model.dart';
 import '../../skills/model/profile_skill_model.dart';
@@ -47,10 +48,36 @@ class MockExchangeRequestsRepository implements ExchangeRequestsRepository {
     );
   }
 
+  /// يرمي [ExchangeConflict.scheduleConflict] إن تداخل الموعد مع جلسة قادمة.
+  /// الزميل الوهمي بلا جلسات، فتكفي جلساتي.
+  void _checkSchedule(DateTime startsAt) {
+    final endsAt = startsAt.add(
+      const Duration(minutes: ExchangeRequestModel.sessionMinutes),
+    );
+    final clash = _store.sessions.any(
+      (s) =>
+          s.status == SessionStatus.upcoming &&
+          s.startsAt.isBefore(endsAt) &&
+          startsAt.isBefore(s.endsAt),
+    );
+    if (clash) {
+      throw const ExchangeConflictException(ExchangeConflict.scheduleConflict);
+    }
+  }
+
   @override
   Future<void> sendRequest(ExchangeRequestModel request) async {
     final peer = await _matching.fetchStudentProfile(request.peerId);
     await Future<void>.delayed(delay);
+    // نفس شروط الخادم: طلب منتظر واحد بين الطرفين، وبلا تعارض مع جلساتي.
+    final pendingWithPeer = [..._store.sent, ..._store.incoming].any(
+      (r) =>
+          r.peerName == peer.displayName && r.status == RequestStatus.pending,
+    );
+    if (pendingWithPeer) {
+      throw const ExchangeConflictException(ExchangeConflict.duplicateRequest);
+    }
+    _checkSchedule(request.startsAt);
     _store.addSent(
       ExchangeRequestItemModel(
         id: _store.newId('out'),
@@ -81,6 +108,9 @@ class MockExchangeRequestsRepository implements ExchangeRequestsRepository {
   @override
   Future<void> acceptRequest(String requestId) async {
     await Future<void>.delayed(delay);
+    _checkSchedule(
+      _store.incoming.firstWhere((r) => r.id == requestId).startsAt,
+    );
     _store.acceptIncoming(requestId);
   }
 

@@ -61,15 +61,33 @@ class SupabaseExchangeRequestsRepository implements ExchangeRequestsRepository {
   @override
   Future<void> sendRequest(ExchangeRequestModel request) async {
     final message = request.message?.trim();
-    await _client.from('exchange_requests').insert({
-      'sender_id': _userId,
-      'receiver_id': request.peerId,
-      'teach_skill': request.teachSkill,
-      'learn_skill': request.learnSkill,
-      'starts_at': request.startsAt.toUtc().toIso8601String(),
-      'goals': [for (final g in request.goals) g.trim()],
-      'message': (message?.isEmpty ?? true) ? null : message,
-    });
+    await _conflicts(
+      () => _client.from('exchange_requests').insert({
+        'sender_id': _userId,
+        'receiver_id': request.peerId,
+        'teach_skill': request.teachSkill,
+        'learn_skill': request.learnSkill,
+        'starts_at': request.startsAt.toUtc().toIso8601String(),
+        'goals': [for (final g in request.goals) g.trim()],
+        'message': (message?.isEmpty ?? true) ? null : message,
+      }),
+    );
+  }
+
+  /// أخطاء الخادم المعروفة من validate_new_request وrespond_to_request
+  /// تصل نصاً في رسالة الخطأ، فتتحول لسببها حتى تعرض الواجهة رسالته.
+  static Future<T> _conflicts<T>(Future<T> Function() call) async {
+    try {
+      return await call();
+    } on PostgrestException catch (e) {
+      for (final (code, conflict) in [
+        ('duplicate_request', ExchangeConflict.duplicateRequest),
+        ('schedule_conflict', ExchangeConflict.scheduleConflict),
+      ]) {
+        if (e.message.contains(code)) throw ExchangeConflictException(conflict);
+      }
+      rethrow;
+    }
   }
 
   @override
@@ -90,9 +108,11 @@ class SupabaseExchangeRequestsRepository implements ExchangeRequestsRepository {
   }
 
   @override
-  Future<void> acceptRequest(String requestId) => _client.rpc<void>(
-    'respond_to_request',
-    params: {'p_request': requestId, 'p_accept': true},
+  Future<void> acceptRequest(String requestId) => _conflicts(
+    () => _client.rpc<void>(
+      'respond_to_request',
+      params: {'p_request': requestId, 'p_accept': true},
+    ),
   );
 
   @override

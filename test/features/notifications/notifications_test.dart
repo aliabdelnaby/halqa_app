@@ -41,7 +41,7 @@ void main() {
     final groups = items.map((n) => NotificationGroup.of(n.createdAt, now));
     expect(groups.where((g) => g == NotificationGroup.today), hasLength(3));
     expect(groups.where((g) => g == NotificationGroup.thisWeek), hasLength(3));
-    expect(groups.where((g) => g == NotificationGroup.older), hasLength(3));
+    expect(groups.where((g) => g == NotificationGroup.older), hasLength(4));
     expect(items.where((n) => !n.isRead).map((n) => n.id), ['n-1', 'n-2']);
   });
 

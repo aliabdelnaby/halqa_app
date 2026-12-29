@@ -102,6 +102,15 @@ class ExchangeRequestsCubit extends Cubit<ExchangeRequestsState> {
           replyResult: result,
         ),
       );
+    } on ExchangeConflictException {
+      // القبول فقط يرفضه الخادم بتعارض؛ البطاقة تبقى منتظرة ليرفضها.
+      if (isClosed) return;
+      emit(
+        state.copyWith(
+          busyRequestId: () => null,
+          replyResult: RequestReplyResult.conflict,
+        ),
+      );
     } catch (_) {
       if (isClosed) return;
       emit(

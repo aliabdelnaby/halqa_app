@@ -91,6 +91,16 @@ class ExchangeRequestCubit extends Cubit<ExchangeRequestState> {
         ),
       );
       if (!isClosed) emit(state.copyWith(submitStatus: SubmitStatus.success));
+    } on ExchangeConflictException catch (e) {
+      if (isClosed) return;
+      emit(
+        state.copyWith(
+          submitStatus: switch (e.conflict) {
+            ExchangeConflict.duplicateRequest => SubmitStatus.duplicate,
+            ExchangeConflict.scheduleConflict => SubmitStatus.conflict,
+          },
+        ),
+      );
     } catch (_) {
       if (!isClosed) emit(state.copyWith(submitStatus: SubmitStatus.failure));
     }
