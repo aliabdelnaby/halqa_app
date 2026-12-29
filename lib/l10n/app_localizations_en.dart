@@ -1291,6 +1291,31 @@ class AppLocalizationsEn extends AppLocalizations {
   String get exchangeDetailsTitle => 'Exchange details';
 
   @override
+  String exchangeAvailabilityTitle(String name) {
+    return '$name\'s available times';
+  }
+
+  @override
+  String exchangeAvailabilitySubtitle(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female':
+          'Pick a time within these slots so your peer can easily accept it',
+      'other':
+          'Pick a time within these slots so your peer can easily accept it',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String exchangeAvailabilityEmpty(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'Your peer hasn\'t set available times yet. Choose a time that suits you',
+      'other': 'Your peer hasn\'t set available times yet. Choose a time that suits you',
+    });
+    return '$_temp0';
+  }
+
+  @override
   String get exchangeScheduleTitle => 'First session time';
 
   @override

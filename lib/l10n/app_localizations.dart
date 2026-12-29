@@ -2273,6 +2273,24 @@ abstract class AppLocalizations {
   /// **'تفاصيل التبادل'**
   String get exchangeDetailsTitle;
 
+  /// No description provided for @exchangeAvailabilityTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'أوقات {name} المتاحة'**
+  String exchangeAvailabilityTitle(String name);
+
+  /// No description provided for @exchangeAvailabilitySubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{اختاري موعدًا ضمن هذه الأوقات ليسهل على زميلتك قبوله} other{اختر موعدًا ضمن هذه الأوقات ليسهل على زميلك قبوله}}'**
+  String exchangeAvailabilitySubtitle(String gender);
+
+  /// No description provided for @exchangeAvailabilityEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{لم تحدد زميلتك أوقاتًا متاحة بعد، اختاري الموعد الذي يناسبكِ} other{لم يحدد زميلك أوقاتًا متاحة بعد، اختر الموعد الذي يناسبك}}'**
+  String exchangeAvailabilityEmpty(String gender);
+
   /// No description provided for @exchangeScheduleTitle.
   ///
   /// In ar, this message translates to:

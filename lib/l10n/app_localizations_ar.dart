@@ -1285,6 +1285,29 @@ class AppLocalizationsAr extends AppLocalizations {
   String get exchangeDetailsTitle => 'تفاصيل التبادل';
 
   @override
+  String exchangeAvailabilityTitle(String name) {
+    return 'أوقات $name المتاحة';
+  }
+
+  @override
+  String exchangeAvailabilitySubtitle(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'اختاري موعدًا ضمن هذه الأوقات ليسهل على زميلتك قبوله',
+      'other': 'اختر موعدًا ضمن هذه الأوقات ليسهل على زميلك قبوله',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String exchangeAvailabilityEmpty(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'لم تحدد زميلتك أوقاتًا متاحة بعد، اختاري الموعد الذي يناسبكِ',
+      'other': 'لم يحدد زميلك أوقاتًا متاحة بعد، اختر الموعد الذي يناسبك',
+    });
+    return '$_temp0';
+  }
+
+  @override
   String get exchangeScheduleTitle => 'موعد الجلسة الأولى';
 
   @override

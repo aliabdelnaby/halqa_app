@@ -14,6 +14,7 @@ import 'exchange_details_card.dart';
 import 'exchange_goals_card.dart';
 import 'exchange_message_card.dart';
 import 'exchange_summary_card.dart';
+import 'peer_availability_card.dart';
 import 'session_schedule_card.dart';
 import 'skill_choice_card.dart';
 import 'who_starts_card.dart';
@@ -66,6 +67,12 @@ class ExchangeRequestContent extends StatelessWidget {
           ),
         WhoStartsCard(gender: gender),
         ExchangeDetailsCard(gender: gender),
+        // أوقات الزميل فوق الموعد مباشرة ليختار منها.
+        PeerAvailabilityCard(
+          availability: options.peerAvailability,
+          peerName: options.peer.firstName,
+          gender: gender,
+        ),
         SessionScheduleCard(
           gender: gender,
           date: state.date,

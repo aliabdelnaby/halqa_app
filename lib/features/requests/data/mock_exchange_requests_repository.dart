@@ -1,4 +1,5 @@
 import '../../matching/data/mock_matching_repository.dart';
+import '../../profile/model/weekly_availability_model.dart';
 import '../../skills/data/mock_my_skills_store.dart';
 import '../../skills/model/my_skill_model.dart';
 import '../../skills/model/profile_skill_model.dart';
@@ -42,6 +43,7 @@ class MockExchangeRequestsRepository implements ExchangeRequestsRepository {
             ),
       ],
       learnOptions: peer.teaches,
+      peerAvailability: mockPeerAvailability,
     );
   }
 
@@ -97,3 +99,11 @@ class MockExchangeRequestsRepository implements ExchangeRequestsRepository {
     _store.cancelSent(requestId);
   }
 }
+
+/// أوقات وهمية واحدة لكل الزملاء، حتى تظهر البطاقة في الوهمي.
+final mockPeerAvailability = WeeklyAvailabilityModel({
+  AvailabilitySlot(DateTime.sunday, AvailabilityPeriod.lateAfternoon),
+  AvailabilitySlot(DateTime.tuesday, AvailabilityPeriod.afternoon),
+  AvailabilitySlot(DateTime.tuesday, AvailabilityPeriod.evening),
+  AvailabilitySlot(DateTime.thursday, AvailabilityPeriod.lateAfternoon),
+});

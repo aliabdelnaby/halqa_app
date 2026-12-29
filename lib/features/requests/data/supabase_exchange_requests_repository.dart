@@ -1,6 +1,7 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../matching/data/matching_repository.dart';
+import '../../profile/model/weekly_availability_model.dart';
 import '../../skills/data/supabase_my_skills_repository.dart';
 import '../../skills/model/profile_skill_model.dart';
 import '../model/exchange_request_item_model.dart';
@@ -25,7 +26,7 @@ class SupabaseExchangeRequestsRepository implements ExchangeRequestsRepository {
 
   @override
   Future<ExchangeRequestOptionsModel> fetchOptions(String peerId) async {
-    final (peer, rows) = await (
+    final (peer, rows, availability) = await (
       _matching.fetchStudentProfile(peerId),
       _client
           .from('skills')
@@ -33,6 +34,11 @@ class SupabaseExchangeRequestsRepository implements ExchangeRequestsRepository {
           .eq('owner_id', _userId)
           .eq('kind', 'teach')
           .order('created_at', ascending: true),
+      // الأوقات لا تُقرأ من الجدول مباشرة: سياساته لصاحبها فقط.
+      _client.rpc<Map<String, dynamic>>(
+        'peer_availability',
+        params: {'p_student': peerId},
+      ),
     ).wait;
     return ExchangeRequestOptionsModel(
       peer: peer,
@@ -48,6 +54,7 @@ class SupabaseExchangeRequestsRepository implements ExchangeRequestsRepository {
             ),
       ],
       learnOptions: peer.teaches,
+      peerAvailability: WeeklyAvailabilityModel.fromMap(availability),
     );
   }
 
