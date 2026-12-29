@@ -14,6 +14,7 @@ import 'features/sessions/data/supabase_sessions_repository.dart';
 import 'features/skills/data/supabase_my_skills_repository.dart';
 import 'features/sessions/data/mock_session_room_repository.dart';
 import 'features/achievements/data/mock_achievements_repository.dart';
+import 'features/achievements/data/supabase_achievements_repository.dart';
 import 'features/auth/data/mock_auth_repository.dart';
 import 'features/matching/data/mock_matching_repository.dart';
 import 'features/moderation/data/mock_help_repository.dart';
@@ -94,12 +95,16 @@ Future<void> main() async {
               supabaseSessions,
               onRated: supabaseSessions.notifyChanged,
             ),
-      // TODO(supabase): بيانات وهمية حتى تُربط الإنجازات والحظر والإشعارات
-      // والمساعدة.
+      // TODO(supabase): بيانات وهمية حتى يُربط الحظر والإشعارات والمساعدة.
       mySkillsRepository:
           supabaseSkills ?? MockMySkillsRepository(store: skillsStore),
       moderationRepository: MockModerationRepository(store: moderationStore),
-      achievementsRepository: MockAchievementsRepository(store: exchangeStore),
+      achievementsRepository: supabaseSessions == null
+          ? MockAchievementsRepository(store: exchangeStore)
+          : SupabaseAchievementsRepository(
+              supabase!,
+              sessionChanges: supabaseSessions.changes,
+            ),
       notificationsRepository: MockNotificationsRepository(),
       helpRepository: MockHelpRepository(),
       child: const MyApp(),
