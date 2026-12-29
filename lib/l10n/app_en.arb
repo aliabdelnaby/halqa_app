@@ -811,7 +811,7 @@
   "notificationRequestAcceptedBody": "{username} accepted your request. The session is on {day} at {time}.",
   "@notificationRequestAcceptedBody": { "placeholders": {"gender":{"type":"String"},"username":{"type":"String"},"day":{"type":"String"},"time":{"type":"String"}} },
   "notificationRatingTitle": "Rating required",
-  "notificationRatingBody": "Rate your session with {username} to get your points.",
+  "notificationRatingBody": "Rate your session with {username} within a day of its end to get your points.",
   "@notificationRatingBody": { "placeholders": {"gender":{"type":"String"},"username":{"type":"String"}} },
   "notificationPointsTitle": "New points",
   "notificationPointsBody": "You earned +{points} points",

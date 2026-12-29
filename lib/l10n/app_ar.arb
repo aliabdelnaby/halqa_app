@@ -1148,7 +1148,7 @@
   "notificationRequestAcceptedBody": "{gender, select, female{قَبِلت {username} طلبكِ. الجلسة يوم {day} {time}.} other{قَبِل {username} طلبك. الجلسة يوم {day} {time}.}}",
   "@notificationRequestAcceptedBody": { "placeholders": {"gender":{"type":"String"},"username":{"type":"String"},"day":{"type":"String"},"time":{"type":"String"}} },
   "notificationRatingTitle": "تقييم مطلوب",
-  "notificationRatingBody": "{gender, select, female{قيّمي جلستكِ مع {username} لتحصلي على نقاطكِ.} other{قيّم جلستك مع {username} لتحصل على نقاطك.}}",
+  "notificationRatingBody": "{gender, select, female{قيّمي جلستكِ مع {username} خلال يوم من نهايتها لتحصلي على نقاطكِ.} other{قيّم جلستك مع {username} خلال يوم من نهايتها لتحصل على نقاطك.}}",
   "@notificationRatingBody": { "placeholders": {"gender":{"type":"String"},"username":{"type":"String"}} },
   "notificationPointsTitle": "نقاط جديدة",
   "notificationPointsBody": "{gender, select, female{حصلتِ على +{points} نقطة} other{حصلت على +{points} نقطة}}",

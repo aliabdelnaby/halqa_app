@@ -2799,7 +2799,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String notificationRatingBody(String gender, String username) {
-    return 'Rate your session with $username to get your points.';
+    return 'Rate your session with $username within a day of its end to get your points.';
   }
 
   @override

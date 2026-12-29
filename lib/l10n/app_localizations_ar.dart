@@ -2871,8 +2871,9 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String notificationRatingBody(String gender, String username) {
     String _temp0 = intl.Intl.selectLogic(gender, {
-      'female': 'قيّمي جلستكِ مع $username لتحصلي على نقاطكِ.',
-      'other': 'قيّم جلستك مع $username لتحصل على نقاطك.',
+      'female':
+          'قيّمي جلستكِ مع $username خلال يوم من نهايتها لتحصلي على نقاطكِ.',
+      'other': 'قيّم جلستك مع $username خلال يوم من نهايتها لتحصل على نقاطك.',
     });
     return '$_temp0';
   }

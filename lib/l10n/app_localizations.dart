@@ -4173,7 +4173,7 @@ abstract class AppLocalizations {
   /// No description provided for @notificationRatingBody.
   ///
   /// In ar, this message translates to:
-  /// **'{gender, select, female{قيّمي جلستكِ مع {username} لتحصلي على نقاطكِ.} other{قيّم جلستك مع {username} لتحصل على نقاطك.}}'**
+  /// **'{gender, select, female{قيّمي جلستكِ مع {username} خلال يوم من نهايتها لتحصلي على نقاطكِ.} other{قيّم جلستك مع {username} خلال يوم من نهايتها لتحصل على نقاطك.}}'**
   String notificationRatingBody(String gender, String username);
 
   /// No description provided for @notificationPointsTitle.
