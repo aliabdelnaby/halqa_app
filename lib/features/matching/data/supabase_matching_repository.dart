@@ -17,13 +17,16 @@ import 'matching_repository.dart';
 /// النسبة، و`student_public_profile()` تعيد الملف العام. الأسماء تُستخرج هنا
 /// من قائمة المواد كما في «مهاراتي».
 class SupabaseMatchingRepository implements MatchingRepository {
-  SupabaseMatchingRepository(this._client);
+  SupabaseMatchingRepository(this._client, {Stream<void>? blockChanges})
+    : _changes = blockChanges ?? const Stream<void>.empty();
 
   final SupabaseClient _client;
 
-  // TODO(supabase): يُطلق مع ربط الحظر بالخادم.
+  /// الحظر وإلغاؤه يعيدان تحميل التطابقات والرئيسية.
+  final Stream<void> _changes;
+
   @override
-  Stream<void> get changes => const Stream<void>.empty();
+  Stream<void> get changes => _changes;
 
   Future<List<Map<String, dynamic>>> _candidates([String? studentId]) async {
     final rows = await _client.rpc<List<dynamic>>(

@@ -20,6 +20,7 @@ import 'features/matching/data/mock_matching_repository.dart';
 import 'features/moderation/data/mock_help_repository.dart';
 import 'features/moderation/data/mock_moderation_repository.dart';
 import 'features/moderation/data/mock_moderation_store.dart';
+import 'features/moderation/data/supabase_moderation_repository.dart';
 import 'features/onboarding/data/local_onboarding_repository.dart';
 import 'features/profile/data/mock_profile_repository.dart';
 import 'features/requests/data/mock_exchange_requests_repository.dart';
@@ -52,9 +53,15 @@ Future<void> main() async {
   final supabaseSkills = supabase == null
       ? null
       : SupabaseMySkillsRepository(supabase);
+  final supabaseModeration = supabase == null
+      ? null
+      : SupabaseModerationRepository(supabase);
   final supabaseMatching = supabase == null
       ? null
-      : SupabaseMatchingRepository(supabase);
+      : SupabaseMatchingRepository(
+          supabase,
+          blockChanges: supabaseModeration!.changes,
+        );
   final supabaseSessions = supabase == null
       ? null
       : SupabaseSessionsRepository(supabase);
@@ -95,10 +102,12 @@ Future<void> main() async {
               supabaseSessions,
               onRated: supabaseSessions.notifyChanged,
             ),
-      // TODO(supabase): بيانات وهمية حتى يُربط الحظر والإشعارات والمساعدة.
+      // TODO(supabase): بيانات وهمية حتى تُربط الإشعارات والمساعدة.
       mySkillsRepository:
           supabaseSkills ?? MockMySkillsRepository(store: skillsStore),
-      moderationRepository: MockModerationRepository(store: moderationStore),
+      moderationRepository:
+          supabaseModeration ??
+          MockModerationRepository(store: moderationStore),
       achievementsRepository: supabaseSessions == null
           ? MockAchievementsRepository(store: exchangeStore)
           : SupabaseAchievementsRepository(
