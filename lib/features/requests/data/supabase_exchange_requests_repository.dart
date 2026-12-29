@@ -2,7 +2,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../matching/data/matching_repository.dart';
 import '../../profile/model/weekly_availability_model.dart';
-import '../../skills/data/supabase_my_skills_repository.dart';
+import '../../skills/data/subject_catalog.dart';
 import '../../skills/model/profile_skill_model.dart';
 import '../model/exchange_request_item_model.dart';
 import '../model/exchange_request_model.dart';
@@ -15,9 +15,14 @@ import 'exchange_requests_repository.dart';
 /// `my_exchange_requests`، والرد والإلغاء من دالتي `respond_to_request`
 /// و`cancel_request`، فلا يغيّر الطالب الحالة مباشرة.
 class SupabaseExchangeRequestsRepository implements ExchangeRequestsRepository {
-  SupabaseExchangeRequestsRepository(this._client, this._matching);
+  SupabaseExchangeRequestsRepository(
+    this._client,
+    this._matching,
+    this._catalog,
+  );
 
   final SupabaseClient _client;
+  final SubjectCatalog _catalog;
 
   /// الملف العام للزميل يأتي من التطابق (بقواعد الظهور نفسها).
   final MatchingRepository _matching;
@@ -26,6 +31,7 @@ class SupabaseExchangeRequestsRepository implements ExchangeRequestsRepository {
 
   @override
   Future<ExchangeRequestOptionsModel> fetchOptions(String peerId) async {
+    await _catalog.load();
     final (peer, rows, availability) = await (
       _matching.fetchStudentProfile(peerId),
       _client
@@ -45,7 +51,7 @@ class SupabaseExchangeRequestsRepository implements ExchangeRequestsRepository {
       // وصف المهارة: دروسها إن كُتبت، وإلا تصنيفها (كالوهمي).
       teachOptions: [
         for (final row in rows)
-          if (SupabaseMySkillsRepository.subjectOf(row) case final subject)
+          if (_catalog.subjectOf(row) case final subject)
             ProfileSkillModel(
               title: subject.title,
               description:

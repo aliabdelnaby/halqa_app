@@ -2,7 +2,7 @@ import '../model/my_skill_model.dart';
 import '../model/skill_subject_model.dart';
 
 /// المواد بنفس التصميم: أساسية ثم اختيارية، و«أخرى» تضيفها الواجهة في آخرها.
-/// قائمة واحدة لكل المراحل مؤقتاً، وتُستبدل بجدول في Supabase حسب المرحلة.
+/// قائمة واحدة لكل المراحل للوهمي، ونفسها في جدول `subjects` على Supabase.
 const mockSkillSubjects = [
   SkillSubjectModel(
     id: 'math',

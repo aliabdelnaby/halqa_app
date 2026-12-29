@@ -6,7 +6,7 @@ import '../../auth/data/auth_repository.dart';
 import '../../auth/model/contact_target_model.dart';
 import '../../auth/model/registration_model.dart';
 import '../../auth/model/student_profile_model.dart';
-import '../../skills/data/supabase_my_skills_repository.dart';
+import '../../skills/data/subject_catalog.dart';
 import '../model/profile_edit_model.dart';
 import '../model/student_account_model.dart';
 import '../model/weekly_availability_model.dart';
@@ -20,7 +20,8 @@ class SupabaseProfileRepository implements ProfileRepository {
   /// [sessionChanges] من «جلساتي»: الإلغاء والتقييم يغيّران أرقامه.
   /// [blockChanges] من الحظر: يلغي الطلبات المنتظرة فيتغير عدّاد الواردة.
   SupabaseProfileRepository(
-    this._client, {
+    this._client,
+    this._catalog, {
     Stream<void>? skillChanges,
     Stream<void>? sessionChanges,
     Stream<void>? blockChanges,
@@ -31,6 +32,7 @@ class SupabaseProfileRepository implements ProfileRepository {
   }
 
   final SupabaseClient _client;
+  final SubjectCatalog _catalog;
   final _changes = StreamController<void>.broadcast();
 
   User get _user => _client.auth.currentUser!;
@@ -41,6 +43,7 @@ class SupabaseProfileRepository implements ProfileRepository {
   @override
   Future<StudentAccountModel> fetchCurrentAccount() async {
     final id = _user.id;
+    await _catalog.load();
     final (profile, private, skills, stats) = await (
       _client.from('profiles').select().eq('id', id).single(),
       _client.from('student_private').select('gender').eq('id', id).single(),
@@ -54,7 +57,7 @@ class SupabaseProfileRepository implements ProfileRepository {
     final numbers = stats.first as Map<String, dynamic>;
     List<String> titles(String kind) => [
       for (final s in skills)
-        if (s['kind'] == kind) SupabaseMySkillsRepository.subjectOf(s).title,
+        if (s['kind'] == kind) _catalog.subjectOf(s).title,
     ];
     return StudentAccountModel(
       // الحساب المكتمل له اسم دائماً (البداية توجّه الناقص لإكمال الملف).

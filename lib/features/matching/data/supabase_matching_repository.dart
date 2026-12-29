@@ -2,7 +2,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../auth/model/registration_model.dart';
 import '../../auth/model/student_profile_model.dart';
-import '../../skills/data/supabase_my_skills_repository.dart';
+import '../../skills/data/subject_catalog.dart';
 import '../../skills/model/my_skill_model.dart';
 import '../../skills/model/profile_skill_model.dart';
 import '../model/match_details_model.dart';
@@ -17,10 +17,14 @@ import 'matching_repository.dart';
 /// النسبة، و`student_public_profile()` تعيد الملف العام. الأسماء تُستخرج هنا
 /// من قائمة المواد كما في «مهاراتي».
 class SupabaseMatchingRepository implements MatchingRepository {
-  SupabaseMatchingRepository(this._client, {Stream<void>? blockChanges})
-    : _changes = blockChanges ?? const Stream<void>.empty();
+  SupabaseMatchingRepository(
+    this._client,
+    this._catalog, {
+    Stream<void>? blockChanges,
+  }) : _changes = blockChanges ?? const Stream<void>.empty();
 
   final SupabaseClient _client;
+  final SubjectCatalog _catalog;
 
   /// الحظر وإلغاؤه يعيدان تحميل التطابقات والرئيسية.
   final Stream<void> _changes;
@@ -29,6 +33,7 @@ class SupabaseMatchingRepository implements MatchingRepository {
   Stream<void> get changes => _changes;
 
   Future<List<Map<String, dynamic>>> _candidates([String? studentId]) async {
+    await _catalog.load();
     final rows = await _client.rpc<List<dynamic>>(
       'match_candidates',
       params: {'p_student': ?studentId},
@@ -36,8 +41,7 @@ class SupabaseMatchingRepository implements MatchingRepository {
     return rows.cast<Map<String, dynamic>>();
   }
 
-  static String _title(Map<String, dynamic> skill) =>
-      SupabaseMySkillsRepository.subjectOf(skill).title;
+  String _title(Map<String, dynamic> skill) => _catalog.subjectOf(skill).title;
 
   static List<Map<String, dynamic>> _skills(Object? list) =>
       (list as List).cast<Map<String, dynamic>>();
@@ -57,7 +61,7 @@ class SupabaseMatchingRepository implements MatchingRepository {
       (row['mutual_score'] as int) +
       (row['level_score'] as int);
 
-  static MatchSuggestionModel _suggestion(Map<String, dynamic> row) {
+  MatchSuggestionModel _suggestion(Map<String, dynamic> row) {
     final teaches = _skills(row['teaches']);
     final learnFrom = row['learn_from'] as Map<String, dynamic>;
     final youTeach = row['you_teach'] as Map<String, dynamic>?;
@@ -111,8 +115,8 @@ class SupabaseMatchingRepository implements MatchingRepository {
     );
   }
 
-  static ProfileSkillModel _profileSkill(Map<String, dynamic> skill) {
-    final subject = SupabaseMySkillsRepository.subjectOf(skill);
+  ProfileSkillModel _profileSkill(Map<String, dynamic> skill) {
+    final subject = _catalog.subjectOf(skill);
     return ProfileSkillModel(
       title: subject.title,
       description: skill['lessons'] as String? ?? '',
@@ -124,6 +128,7 @@ class SupabaseMatchingRepository implements MatchingRepository {
   Future<StudentPublicProfileModel> fetchStudentProfile(
     String studentId,
   ) async {
+    await _catalog.load();
     final map = await _client.rpc<Map<String, dynamic>?>(
       'student_public_profile',
       params: {'p_student': studentId},

@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+
 import 'app/app.dart';
 import 'app/app_providers.dart';
 import 'core/config/app_config.dart';
@@ -11,6 +12,7 @@ import 'features/requests/data/supabase_exchange_requests_repository.dart';
 import 'features/sessions/data/supabase_session_room_repository.dart';
 import 'features/sessions/data/supabase_sessions_repository.dart';
 import 'features/skills/data/supabase_my_skills_repository.dart';
+import 'features/skills/data/subject_catalog.dart';
 import 'features/sessions/data/mock_session_room_repository.dart';
 import 'features/achievements/data/mock_achievements_repository.dart';
 import 'features/achievements/data/supabase_achievements_repository.dart';
@@ -52,9 +54,11 @@ Future<void> main() async {
   // ومخزن الحظر يخفي المحظورين من التطابقات والرئيسية.
   final moderationStore = MockModerationStore();
   final supabase = AppConfig.hasSupabase ? Supabase.instance.client : null;
+  // قائمة المواد من جدول subjects تتشاركها المستودعات التي تعرض المهارات.
+  final subjects = supabase == null ? null : SubjectCatalog(supabase);
   final supabaseSkills = supabase == null
       ? null
-      : SupabaseMySkillsRepository(supabase);
+      : SupabaseMySkillsRepository(supabase, subjects!);
   final supabaseModeration = supabase == null
       ? null
       : SupabaseModerationRepository(supabase);
@@ -62,6 +66,7 @@ Future<void> main() async {
       ? null
       : SupabaseMatchingRepository(
           supabase,
+          subjects!,
           blockChanges: supabaseModeration!.changes,
         );
   final supabaseSessions = supabase == null
@@ -82,6 +87,7 @@ Future<void> main() async {
             )
           : SupabaseProfileRepository(
               supabase,
+              subjects!,
               skillChanges: supabaseSkills!.changes,
               sessionChanges: supabaseSessions!.changes,
               blockChanges: supabaseModeration!.changes,
@@ -97,7 +103,11 @@ Future<void> main() async {
               store: exchangeStore,
               skillsStore: skillsStore,
             )
-          : SupabaseExchangeRequestsRepository(supabase!, supabaseMatching),
+          : SupabaseExchangeRequestsRepository(
+              supabase!,
+              supabaseMatching,
+              subjects!,
+            ),
       sessionsRepository:
           supabaseSessions ?? MockSessionsRepository(store: exchangeStore),
       sessionRoomRepository: supabaseSessions == null

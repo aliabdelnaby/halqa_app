@@ -4,16 +4,17 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../model/my_skill_model.dart';
 import '../model/skill_subject_model.dart';
-import 'mock_skill_subjects.dart';
 import 'my_skills_repository.dart';
+import 'subject_catalog.dart';
 
 /// «مهاراتي» من جدول `skills`. المادة من القائمة تُحفظ بمعرّفها
 /// (`subject_id`)، والمكتوبة بـ«أخرى» بنصها (`custom_title`). الصف يُعرف بنوعه
 /// ومادته معاً (فريدان لكل طالب في القاعدة)، فلا يحتاج النموذج معرّفاً.
 class SupabaseMySkillsRepository implements MySkillsRepository {
-  SupabaseMySkillsRepository(this._client);
+  SupabaseMySkillsRepository(this._client, this._catalog);
 
   final SupabaseClient _client;
+  final SubjectCatalog _catalog;
   final _changes = StreamController<void>.broadcast();
 
   /// يُطلق بعد كل إضافة أو تعديل أو حذف، فيعيد الحساب التحميل أينما فُتح
@@ -22,24 +23,12 @@ class SupabaseMySkillsRepository implements MySkillsRepository {
 
   String get _userId => _client.auth.currentUser!.id;
 
-  // TODO(supabase): قائمة المواد ثابتة في التطبيق حتى تُنقل لجدول يديره المدير.
   @override
-  Future<List<SkillSubjectModel>> fetchSubjects() async => mockSkillSubjects;
-
-  /// مادة الصف: من القائمة بمعرّفها، وإلا مكتوبة بـ«أخرى».
-  static SkillSubjectModel subjectOf(Map<String, dynamic> row) {
-    final custom = row['custom_title'] as String?;
-    // معرّف الصف للمكتوبة، لأن نصها قد لا يصلح في مسار صفحة التعديل.
-    final rowId = 'custom-${row['id'] ?? custom}';
-    if (custom != null) return SkillSubjectModel.custom(custom, id: rowId);
-    final id = row['subject_id'] as String;
-    return mockSkillSubjects.where((s) => s.id == id).firstOrNull ??
-        // مادة أُزيلت من القائمة بعد إضافتها: تبقى باسمها.
-        SkillSubjectModel.custom(id, id: rowId);
-  }
+  Future<List<SkillSubjectModel>> fetchSubjects() => _catalog.activeSubjects();
 
   @override
   Future<List<MySkillModel>> fetchMySkills() async {
+    await _catalog.load();
     final rows = await _client
         .from('skills')
         .select('id, kind, subject_id, custom_title, level, lessons')
@@ -48,7 +37,7 @@ class SupabaseMySkillsRepository implements MySkillsRepository {
     return [
       for (final row in rows)
         MySkillModel(
-          subject: subjectOf(row),
+          subject: _catalog.subjectOf(row),
           kind: SkillKind.values.byName(row['kind'] as String),
           level: SkillLevel.values.byName(row['level'] as String),
           lessons: row['lessons'] as String?,
