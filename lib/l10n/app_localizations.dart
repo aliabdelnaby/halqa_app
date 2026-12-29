@@ -377,6 +377,30 @@ abstract class AppLocalizations {
   /// **'أدخل اسم المستخدم أو البريد الإلكتروني'**
   String get loginIdentifierRequired;
 
+  /// No description provided for @settingsLanguage.
+  ///
+  /// In ar, this message translates to:
+  /// **'اللغة'**
+  String get settingsLanguage;
+
+  /// No description provided for @settingsLanguageSheetTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'لغة التطبيق'**
+  String get settingsLanguageSheetTitle;
+
+  /// No description provided for @languageNameArabic.
+  ///
+  /// In ar, this message translates to:
+  /// **'العربية'**
+  String get languageNameArabic;
+
+  /// No description provided for @languageNameEnglish.
+  ///
+  /// In ar, this message translates to:
+  /// **'English'**
+  String get languageNameEnglish;
+
   /// عنوان حقل اسم المستخدم
   ///
   /// In ar, this message translates to:

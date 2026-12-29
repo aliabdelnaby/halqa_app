@@ -160,6 +160,18 @@ class AppLocalizationsAr extends AppLocalizations {
       'أدخل اسم المستخدم أو البريد الإلكتروني';
 
   @override
+  String get settingsLanguage => 'اللغة';
+
+  @override
+  String get settingsLanguageSheetTitle => 'لغة التطبيق';
+
+  @override
+  String get languageNameArabic => 'العربية';
+
+  @override
+  String get languageNameEnglish => 'English';
+
+  @override
   String get usernameLabel => 'اسم المستخدم';
 
   @override

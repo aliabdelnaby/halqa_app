@@ -4,8 +4,9 @@ import '../../../core/theme/app_spacing.dart';
 import '../../../core/utils/l10n_extension.dart';
 import '../../../shared/widgets/app_menu_tile.dart';
 import '../../auth/model/registration_model.dart';
+import 'language_sheet.dart';
 
-/// روابط أسفل الإعدادات: المحظورون، والوثائق، والشروط والموافقات، ومركز
+/// روابط أسفل الإعدادات: اللغة، والمحظورون، والوثائق، والشروط والموافقات، ومركز
 /// المساعدة.
 class SettingsLinks extends StatelessWidget {
   const SettingsLinks({
@@ -15,6 +16,7 @@ class SettingsLinks extends StatelessWidget {
     required this.onDocuments,
     required this.onTerms,
     required this.onHelp,
+    required this.onLanguage,
   });
 
   final StudentGender gender;
@@ -22,6 +24,7 @@ class SettingsLinks extends StatelessWidget {
   final VoidCallback onDocuments;
   final VoidCallback onTerms;
   final VoidCallback onHelp;
+  final VoidCallback onLanguage;
 
   @override
   Widget build(BuildContext context) {
@@ -31,6 +34,16 @@ class SettingsLinks extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: AppSpacing.md,
       children: [
+        AppMenuTile(
+          icon: Icons.translate,
+          title: l10n.settingsLanguage,
+          subtitle: languageName(
+            context,
+            Localizations.localeOf(context).languageCode,
+          ),
+          iconColor: colors.secondary,
+          onTap: onLanguage,
+        ),
         AppMenuTile(
           icon: Icons.block,
           title: l10n.settingsBlocked(gender.name),

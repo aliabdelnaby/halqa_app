@@ -50,7 +50,10 @@ void main() {
     final moderationStore = MockModerationStore();
     await tester.pumpWidget(
       AppProviders(
-        settingsRepository: LocalSettingsRepository(prefs),
+        settingsRepository: LocalSettingsRepository(
+          prefs,
+          deviceLanguage: 'ar',
+        ),
         onboardingRepository: LocalOnboardingRepository(prefs),
         authRepository: const MockAuthRepository(delay: Duration.zero),
         profileRepository: MockProfileRepository(

@@ -162,6 +162,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get loginIdentifierRequired => 'Enter your username or email';
 
   @override
+  String get settingsLanguage => 'Language';
+
+  @override
+  String get settingsLanguageSheetTitle => 'App language';
+
+  @override
+  String get languageNameArabic => 'العربية';
+
+  @override
+  String get languageNameEnglish => 'English';
+
+  @override
   String get usernameLabel => 'Username';
 
   @override
