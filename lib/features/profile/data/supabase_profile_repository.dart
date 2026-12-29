@@ -18,13 +18,16 @@ import 'profile_repository.dart';
 class SupabaseProfileRepository implements ProfileRepository {
   /// [skillChanges] من «مهاراتي»: تعديل المهارات يغيّر مهارات الحساب.
   /// [sessionChanges] من «جلساتي»: الإلغاء والتقييم يغيّران أرقامه.
+  /// [blockChanges] من الحظر: يلغي الطلبات المنتظرة فيتغير عدّاد الواردة.
   SupabaseProfileRepository(
     this._client, {
     Stream<void>? skillChanges,
     Stream<void>? sessionChanges,
+    Stream<void>? blockChanges,
   }) {
-    skillChanges?.listen((_) => _changes.add(null));
-    sessionChanges?.listen((_) => _changes.add(null));
+    for (final source in [skillChanges, sessionChanges, blockChanges]) {
+      source?.listen((_) => _changes.add(null));
+    }
   }
 
   final SupabaseClient _client;

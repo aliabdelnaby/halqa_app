@@ -31,6 +31,7 @@ import 'features/sessions/data/mock_sessions_repository.dart';
 import 'features/requests/data/mock_exchange_store.dart';
 import 'features/settings/data/local_settings_repository.dart';
 import 'features/notifications/data/mock_notifications_repository.dart';
+import 'features/notifications/data/supabase_notifications_repository.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -82,6 +83,7 @@ Future<void> main() async {
               supabase,
               skillChanges: supabaseSkills!.changes,
               sessionChanges: supabaseSessions!.changes,
+              blockChanges: supabaseModeration!.changes,
             ),
       matchingRepository:
           supabaseMatching ??
@@ -102,7 +104,7 @@ Future<void> main() async {
               supabaseSessions,
               onRated: supabaseSessions.notifyChanged,
             ),
-      // TODO(supabase): بيانات وهمية حتى تُربط الإشعارات والمساعدة.
+      // TODO(supabase): بيانات وهمية حتى تُربط المساعدة.
       mySkillsRepository:
           supabaseSkills ?? MockMySkillsRepository(store: skillsStore),
       moderationRepository:
@@ -114,7 +116,9 @@ Future<void> main() async {
               supabase!,
               sessionChanges: supabaseSessions.changes,
             ),
-      notificationsRepository: MockNotificationsRepository(),
+      notificationsRepository: supabase == null
+          ? MockNotificationsRepository()
+          : SupabaseNotificationsRepository(supabase),
       helpRepository: MockHelpRepository(),
       child: const MyApp(),
     ),
