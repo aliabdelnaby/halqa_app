@@ -1431,6 +1431,33 @@ class AppLocalizationsEn extends AppLocalizations {
   String get exchangeRequestSent => 'Exchange request sent';
 
   @override
+  String requestSentBody(String gender, String username) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female':
+          'Your request will reach $username. You will find her reply under Sent in exchange requests.',
+      'other':
+          'Your request will reach $username. You will find his reply under Sent in exchange requests.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String requestSentSkills(String teach, String learn) {
+    return '$teach ↔ $learn';
+  }
+
+  @override
+  String requestSentWhen(String day, String date, String time) {
+    return '$day $date • $time';
+  }
+
+  @override
+  String get requestSentViewRequests => 'View my sent requests';
+
+  @override
+  String get requestSentDone => 'OK';
+
+  @override
   String get exchangeRequestFailed =>
       'Could not send the request, please try again';
 

@@ -16,6 +16,7 @@ import '../data/exchange_requests_repository.dart';
 import '../viewmodel/exchange_request_cubit.dart';
 import '../viewmodel/exchange_request_state.dart';
 import '../widgets/exchange_request_content.dart';
+import '../widgets/request_sent_dialog.dart';
 
 /// إرسال طلب تبادل لزميل: المهارتان والموعد والرسالة.
 class ExchangeRequestScreen extends StatelessWidget {
@@ -41,16 +42,31 @@ class _ExchangeRequestView extends StatelessWidget {
   void _back(BuildContext context) =>
       context.canPop() ? context.pop() : context.go(AppRoutes.matches);
 
-  void _onSubmit(BuildContext context, ExchangeRequestState state) {
+  Future<void> _onSubmit(
+    BuildContext context,
+    ExchangeRequestState state,
+  ) async {
     final l10n = context.l10n;
-    final g =
-        (context.read<AccountCubit>().state.account?.gender ??
-                StudentGender.male)
-            .name;
+    final gender =
+        context.read<AccountCubit>().state.account?.gender ??
+        StudentGender.male;
+    final g = gender.name;
     if (state.submitStatus == SubmitStatus.success) {
-      // TODO(requests): لا صفحة نجاح في التصميم بعد؛ نعرض رسالة ونرجع.
-      showAppSnackBar(context, l10n.exchangeRequestSent);
-      _back(context);
+      // نافذة لا صفحة: يرى الطالب ملخص طلبه ثم يعود أو يفتح «المرسلة».
+      final action = await showRequestSentDialog(
+        context,
+        gender: gender,
+        peerUsername: state.options?.peer.username ?? '',
+        teachSkill: state.teachSkill ?? '',
+        learnSkill: state.learnSkill ?? '',
+        startsAt: state.startsAt ?? DateTime.now(),
+      );
+      if (!context.mounted) return;
+      if (action == RequestSentAction.viewRequests) {
+        context.go(AppRoutes.exchangeRequests(sent: true));
+      } else {
+        _back(context);
+      }
     } else if (switch (state.submitStatus) {
           SubmitStatus.failure => l10n.exchangeRequestFailed,
           SubmitStatus.duplicate => l10n.exchangeRequestDuplicate(g),

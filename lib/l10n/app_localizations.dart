@@ -2417,6 +2417,36 @@ abstract class AppLocalizations {
   /// **'تم إرسال طلب التبادل'**
   String get exchangeRequestSent;
 
+  /// No description provided for @requestSentBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{سيصل طلبك إلى {username}، وستجدين ردّها في «المرسلة» ضمن طلبات التبادل.} other{سيصل طلبك إلى {username}، وستجد ردّه في «المرسلة» ضمن طلبات التبادل.}}'**
+  String requestSentBody(String gender, String username);
+
+  /// No description provided for @requestSentSkills.
+  ///
+  /// In ar, this message translates to:
+  /// **'{teach} ↔ {learn}'**
+  String requestSentSkills(String teach, String learn);
+
+  /// No description provided for @requestSentWhen.
+  ///
+  /// In ar, this message translates to:
+  /// **'{day} {date} • {time}'**
+  String requestSentWhen(String day, String date, String time);
+
+  /// No description provided for @requestSentViewRequests.
+  ///
+  /// In ar, this message translates to:
+  /// **'عرض طلباتي المرسلة'**
+  String get requestSentViewRequests;
+
+  /// No description provided for @requestSentDone.
+  ///
+  /// In ar, this message translates to:
+  /// **'حسنًا'**
+  String get requestSentDone;
+
   /// No description provided for @exchangeRequestFailed.
   ///
   /// In ar, this message translates to:

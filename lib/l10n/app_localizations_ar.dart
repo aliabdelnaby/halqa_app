@@ -1429,6 +1429,33 @@ class AppLocalizationsAr extends AppLocalizations {
   String get exchangeRequestSent => 'تم إرسال طلب التبادل';
 
   @override
+  String requestSentBody(String gender, String username) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female':
+          'سيصل طلبك إلى $username، وستجدين ردّها في «المرسلة» ضمن طلبات التبادل.',
+      'other':
+          'سيصل طلبك إلى $username، وستجد ردّه في «المرسلة» ضمن طلبات التبادل.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String requestSentSkills(String teach, String learn) {
+    return '$teach ↔ $learn';
+  }
+
+  @override
+  String requestSentWhen(String day, String date, String time) {
+    return '$day $date • $time';
+  }
+
+  @override
+  String get requestSentViewRequests => 'عرض طلباتي المرسلة';
+
+  @override
+  String get requestSentDone => 'حسنًا';
+
+  @override
   String get exchangeRequestFailed => 'تعذّر إرسال الطلب، حاول مرة أخرى';
 
   @override
