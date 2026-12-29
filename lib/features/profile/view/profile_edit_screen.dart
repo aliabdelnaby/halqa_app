@@ -95,8 +95,8 @@ class _ProfileEditView extends StatelessWidget {
                       AppRoutes.helpTab(HelpTab.support),
                       extra: gender,
                     ),
-                    // TODO(profile): رابط تغيير كلمة المرور مخفي حتى تُصمَّم صفحته
-                    // (تمرير onChangePassword يُظهره).
+                    onChangePassword: () =>
+                        context.push(AppRoutes.changePassword),
                   ),
                   _ => const AppLoadingView(),
                 },

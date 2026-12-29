@@ -63,6 +63,10 @@ abstract final class AppRoutes {
   static const String profileEditPattern = 'edit';
   static const String profileEdit = '/account/edit';
 
+  /// تغيير كلمة المرور فوق تعديل الملف.
+  static const String changePasswordPattern = 'password';
+  static const String changePassword = '/account/edit/password';
+
   /// إكمال الملف والأوقات المتاحة فوق شريط التنقل (من حسابي).
   static const String profileCompletionPattern = 'complete';
   static const String profileCompletion = '/account/complete';

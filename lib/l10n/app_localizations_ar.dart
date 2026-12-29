@@ -280,6 +280,22 @@ class AppLocalizationsAr extends AppLocalizations {
   String get passwordsDoNotMatch => 'كلمتا المرور غير متطابقتين';
 
   @override
+  String get currentPasswordLabel => 'كلمة المرور الحالية';
+
+  @override
+  String get currentPasswordRequired => 'أدخل كلمة المرور الحالية';
+
+  @override
+  String get changePasswordSameAsCurrent =>
+      'يجب أن تختلف عن كلمة المرور الحالية';
+
+  @override
+  String get changePasswordWrongCurrent => 'كلمة المرور الحالية غير صحيحة';
+
+  @override
+  String get changePasswordSuccess => 'تم تغيير كلمة المرور';
+
+  @override
   String get resetPasswordSave => 'حفظ كلمة المرور الجديدة';
 
   @override

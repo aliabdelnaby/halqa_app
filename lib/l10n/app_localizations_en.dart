@@ -285,6 +285,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get passwordsDoNotMatch => 'Passwords do not match';
 
   @override
+  String get currentPasswordLabel => 'Current password';
+
+  @override
+  String get currentPasswordRequired => 'Enter your current password';
+
+  @override
+  String get changePasswordSameAsCurrent =>
+      'Must be different from your current password';
+
+  @override
+  String get changePasswordWrongCurrent => 'Current password is incorrect';
+
+  @override
+  String get changePasswordSuccess => 'Password changed';
+
+  @override
   String get resetPasswordSave => 'Save new password';
 
   @override

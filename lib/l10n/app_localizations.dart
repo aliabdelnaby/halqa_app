@@ -611,6 +611,36 @@ abstract class AppLocalizations {
   /// **'كلمتا المرور غير متطابقتين'**
   String get passwordsDoNotMatch;
 
+  /// حقل كلمة المرور الحالية في تغييرها
+  ///
+  /// In ar, this message translates to:
+  /// **'كلمة المرور الحالية'**
+  String get currentPasswordLabel;
+
+  /// خطأ ترك الحالية فارغة
+  ///
+  /// In ar, this message translates to:
+  /// **'أدخل كلمة المرور الحالية'**
+  String get currentPasswordRequired;
+
+  /// خطأ تطابق الجديدة مع الحالية
+  ///
+  /// In ar, this message translates to:
+  /// **'يجب أن تختلف عن كلمة المرور الحالية'**
+  String get changePasswordSameAsCurrent;
+
+  /// رسالة الحالية الخاطئة
+  ///
+  /// In ar, this message translates to:
+  /// **'كلمة المرور الحالية غير صحيحة'**
+  String get changePasswordWrongCurrent;
+
+  /// رسالة نجاح تغيير كلمة المرور
+  ///
+  /// In ar, this message translates to:
+  /// **'تم تغيير كلمة المرور'**
+  String get changePasswordSuccess;
+
   /// زر حفظ كلمة المرور الجديدة
   ///
   /// In ar, this message translates to:

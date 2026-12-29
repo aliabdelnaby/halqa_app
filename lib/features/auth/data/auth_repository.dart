@@ -21,6 +21,13 @@ abstract interface class AuthRepository {
   /// يعيّن كلمة المرور الجديدة بعد التحقق من الرمز.
   Future<void> resetPassword(String newPassword);
 
+  /// يغيّر كلمة المرور من داخل الحساب بعد التأكد من الحالية.
+  /// يرمي [InvalidCredentialsException] إن كانت الحالية غير صحيحة.
+  Future<void> changePassword({
+    required String currentPassword,
+    required String newPassword,
+  });
+
   /// ينشئ الحساب ويرسل رمز التحقق لوسيلة التواصل.
   /// يرمي [UsernameTakenException] إن كان اسم المستخدم محجوزاً.
   Future<void> register(RegistrationModel registration);

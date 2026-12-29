@@ -82,6 +82,28 @@ class SupabaseAuthRepository implements AuthRepository {
   Future<void> resetPassword(String newPassword) =>
       _auth.updateUser(UserAttributes(password: newPassword));
 
+  // البريد من جلسة الطالب نفسه، فيُتحقق من الحالية بتسجيل دخول جديد
+  // (يجدد الجلسة أيضاً فيقبل الخادم تغيير كلمة المرور).
+  @override
+  Future<void> changePassword({
+    required String currentPassword,
+    required String newPassword,
+  }) async {
+    try {
+      await _auth.signInWithPassword(
+        email: _auth.currentUser!.email!,
+        password: currentPassword,
+      );
+    } on AuthException catch (e) {
+      // انقطاع الشبكة ليس كلمة مرور خاطئة.
+      if (e.code == 'invalid_credentials') {
+        throw const InvalidCredentialsException();
+      }
+      rethrow;
+    }
+    await _auth.updateUser(UserAttributes(password: newPassword));
+  }
+
   @override
   Future<void> register(RegistrationModel registration) async {
     final available = await _client.rpc<bool>(

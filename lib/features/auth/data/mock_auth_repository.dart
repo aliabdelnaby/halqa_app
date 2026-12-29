@@ -33,6 +33,12 @@ class MockAuthRepository implements AuthRepository {
   Future<void> resetPassword(String newPassword) => _wait();
 
   @override
+  Future<void> changePassword({
+    required String currentPassword,
+    required String newPassword,
+  }) => _wait();
+
+  @override
   Future<void> register(RegistrationModel registration) => _wait();
 
   @override

@@ -2,6 +2,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../features/auth/view/change_password_screen.dart';
 import '../features/achievements/view/achievements_screen.dart';
 import '../features/achievements/view/badges_points_screen.dart';
 import '../features/home/view/home_screen.dart';
@@ -130,6 +131,14 @@ abstract final class MainTabsRoute {
                     parentNavigatorKey: rootKey,
                     builder: (context, state) =>
                         ProfileEditScreen(gender: _gender(state)),
+                    routes: [
+                      GoRoute(
+                        path: AppRoutes.changePasswordPattern,
+                        parentNavigatorKey: rootKey,
+                        builder: (context, state) =>
+                            const ChangePasswordScreen(),
+                      ),
+                    ],
                   ),
                   GoRoute(
                     path: AppRoutes.profileCompletionPattern,
