@@ -23,6 +23,9 @@ class ExchangeRequestModel extends Equatable {
   static const int maxGoals = 3;
   static const int maxGoalLength = 80;
 
+  /// أقصى عدد للطلبات المرسلة المنتظرة في وقت واحد (والخادم يفرضه).
+  static const int maxPendingSent = 5;
+
   /// أقصى طول للرسالة الاختيارية.
   static const int maxMessageLength = 300;
 

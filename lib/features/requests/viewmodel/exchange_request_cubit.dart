@@ -98,6 +98,7 @@ class ExchangeRequestCubit extends Cubit<ExchangeRequestState> {
           submitStatus: switch (e.conflict) {
             ExchangeConflict.duplicateRequest => SubmitStatus.duplicate,
             ExchangeConflict.scheduleConflict => SubmitStatus.conflict,
+            ExchangeConflict.tooManyPending => SubmitStatus.tooManyPending,
           },
         ),
       );

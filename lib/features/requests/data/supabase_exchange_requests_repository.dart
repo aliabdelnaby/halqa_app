@@ -89,6 +89,7 @@ class SupabaseExchangeRequestsRepository implements ExchangeRequestsRepository {
       for (final (code, conflict) in [
         ('duplicate_request', ExchangeConflict.duplicateRequest),
         ('schedule_conflict', ExchangeConflict.scheduleConflict),
+        ('too_many_pending', ExchangeConflict.tooManyPending),
       ]) {
         if (e.message.contains(code)) throw ExchangeConflictException(conflict);
       }

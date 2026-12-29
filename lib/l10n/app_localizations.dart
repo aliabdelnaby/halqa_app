@@ -2519,6 +2519,12 @@ abstract class AppLocalizations {
   /// **'{gender, select, female{لديكِ جلسة أخرى في هذا الموعد، اختاري وقتًا آخر} other{لديك جلسة أخرى في هذا الموعد، اختر وقتًا آخر}}'**
   String exchangeRequestConflict(String gender);
 
+  /// No description provided for @exchangeRequestTooMany.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{لديكِ {count} طلبات تنتظر الرد، انتظري ردّها أو ألغي أحدها من طلباتك المرسلة قبل طلب جديد} other{لديك {count} طلبات تنتظر الرد، انتظر ردّها أو ألغِ أحدها من طلباتك المرسلة قبل طلب جديد}}'**
+  String exchangeRequestTooMany(String gender, int count);
+
   /// No description provided for @exchangeRequestsTitle.
   ///
   /// In ar, this message translates to:

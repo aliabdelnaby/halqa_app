@@ -5,7 +5,15 @@ import '../model/exchange_request_options_model.dart';
 
 /// مراحل إرسال الطلب بعد ضغط الزر. [duplicate] و[conflict] رفض الخادم
 /// لطلب منتظر آخر مع الزميل أو لموعد يتداخل مع جلسة قادمة.
-enum SubmitStatus { idle, submitting, success, failure, duplicate, conflict }
+enum SubmitStatus {
+  idle,
+  submitting,
+  success,
+  failure,
+  duplicate,
+  conflict,
+  tooManyPending,
+}
 
 /// حالة نموذج طلب التبادل.
 class ExchangeRequestState extends Equatable {

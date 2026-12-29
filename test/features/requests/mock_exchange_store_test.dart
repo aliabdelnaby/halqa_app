@@ -69,6 +69,37 @@ void main() {
     );
   });
 
+  test('لا طلب جديد ولدى المرسل 5 طلبات منتظرة', () async {
+    final sample = store.sent.first;
+    var i = 0;
+    while (store.sent.where((r) => r.status == RequestStatus.pending).length <
+        ExchangeRequestModel.maxPendingSent) {
+      store.addSent(
+        ExchangeRequestItemModel(
+          id: 'extra-${i++}',
+          direction: RequestDirection.sent,
+          peerName: 'زميل $i',
+          peerStage: sample.peerStage,
+          peerGrade: sample.peerGrade,
+          myTeachSkill: 'العلوم',
+          myLearnSkill: 'الفيزياء',
+          startsAt: DateTime(2026, 12, 28, 18),
+          goals: const ['هدف'],
+        ),
+      );
+    }
+    expect(
+      () => requests.sendRequest(requestAt(DateTime(2026, 12, 25, 18))),
+      throwsA(
+        isA<ExchangeConflictException>().having(
+          (e) => e.conflict,
+          'conflict',
+          ExchangeConflict.tooManyPending,
+        ),
+      ),
+    );
+  });
+
   test('لا طلب في موعد يتداخل مع جلسة قادمة', () async {
     final upcoming = (await sessions.fetchSessions()).firstWhere(
       (s) => s.status == SessionStatus.upcoming,

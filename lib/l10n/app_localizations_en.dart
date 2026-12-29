@@ -1509,6 +1509,17 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String exchangeRequestTooMany(String gender, int count) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female':
+          'You have $count requests waiting for a reply. Wait for a reply or cancel one of your sent requests first.',
+      'other':
+          'You have $count requests waiting for a reply. Wait for a reply or cancel one of your sent requests first.',
+    });
+    return '$_temp0';
+  }
+
+  @override
   String get exchangeRequestsTitle => 'Exchange requests';
 
   @override

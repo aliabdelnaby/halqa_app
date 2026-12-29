@@ -432,6 +432,8 @@
   "@exchangeRequestDuplicate": { "placeholders": {"gender":{"type":"String"}} },
   "exchangeRequestConflict": "{gender, select, female{You have another session at this time. Pick another time.} other{You have another session at this time. Pick another time.}}",
   "@exchangeRequestConflict": { "placeholders": {"gender":{"type":"String"}} },
+  "exchangeRequestTooMany": "{gender, select, female{You have {count} requests waiting for a reply. Wait for a reply or cancel one of your sent requests first.} other{You have {count} requests waiting for a reply. Wait for a reply or cancel one of your sent requests first.}}",
+  "@exchangeRequestTooMany": { "placeholders": {"gender":{"type":"String"}, "count":{"type":"int"}} },
   "exchangeRequestsTitle": "Exchange requests",
   "exchangeRequestsSubtitle": "{gender, select, female{Follow incoming and sent skill exchange requests} other{Follow incoming and sent skill exchange requests}}",
   "@exchangeRequestsSubtitle": { "placeholders": {"gender":{"type":"String"}} },

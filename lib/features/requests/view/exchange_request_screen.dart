@@ -13,6 +13,7 @@ import '../../../shared/widgets/app_top_bar.dart';
 import '../../auth/model/registration_model.dart';
 import '../../profile/viewmodel/account_cubit.dart';
 import '../data/exchange_requests_repository.dart';
+import '../model/exchange_request_model.dart';
 import '../viewmodel/exchange_request_cubit.dart';
 import '../viewmodel/exchange_request_state.dart';
 import '../widgets/exchange_request_content.dart';
@@ -71,6 +72,10 @@ class _ExchangeRequestView extends StatelessWidget {
           SubmitStatus.failure => l10n.exchangeRequestFailed,
           SubmitStatus.duplicate => l10n.exchangeRequestDuplicate(g),
           SubmitStatus.conflict => l10n.exchangeRequestConflict(g),
+          SubmitStatus.tooManyPending => l10n.exchangeRequestTooMany(
+            g,
+            ExchangeRequestModel.maxPendingSent,
+          ),
           _ => null,
         }
         case final message?) {

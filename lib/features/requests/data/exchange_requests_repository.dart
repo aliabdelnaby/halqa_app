@@ -31,6 +31,9 @@ enum ExchangeConflict {
 
   /// الموعد يتداخل مع جلسة قادمة (للمرسل عند الإرسال، ولأي طرف عند القبول).
   scheduleConflict,
+
+  /// للمرسل [ExchangeRequestModel.maxPendingSent] طلبات منتظرة بالفعل.
+  tooManyPending,
 }
 
 class ExchangeConflictException implements Exception {

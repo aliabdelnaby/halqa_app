@@ -767,6 +767,8 @@
   "@exchangeRequestDuplicate": { "placeholders": {"gender":{"type":"String"}} },
   "exchangeRequestConflict": "{gender, select, female{لديكِ جلسة أخرى في هذا الموعد، اختاري وقتًا آخر} other{لديك جلسة أخرى في هذا الموعد، اختر وقتًا آخر}}",
   "@exchangeRequestConflict": { "placeholders": {"gender":{"type":"String"}} },
+  "exchangeRequestTooMany": "{gender, select, female{لديكِ {count} طلبات تنتظر الرد، انتظري ردّها أو ألغي أحدها من طلباتك المرسلة قبل طلب جديد} other{لديك {count} طلبات تنتظر الرد، انتظر ردّها أو ألغِ أحدها من طلباتك المرسلة قبل طلب جديد}}",
+  "@exchangeRequestTooMany": { "placeholders": {"gender":{"type":"String"}, "count":{"type":"int"}} },
   "exchangeRequestsTitle": "طلبات التبادل",
   "exchangeRequestsSubtitle": "{gender, select, female{تابعي طلبات تبادل المهارات الواردة والمرسلة} other{تابع طلبات تبادل المهارات الواردة والمرسلة}}",
   "@exchangeRequestsSubtitle": { "description": "جنس الطالب الحالي", "placeholders": {"gender":{"type":"String"}} },

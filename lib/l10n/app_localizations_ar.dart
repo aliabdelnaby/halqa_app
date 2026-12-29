@@ -1507,6 +1507,17 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String exchangeRequestTooMany(String gender, int count) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female':
+          'لديكِ $count طلبات تنتظر الرد، انتظري ردّها أو ألغي أحدها من طلباتك المرسلة قبل طلب جديد',
+      'other':
+          'لديك $count طلبات تنتظر الرد، انتظر ردّها أو ألغِ أحدها من طلباتك المرسلة قبل طلب جديد',
+    });
+    return '$_temp0';
+  }
+
+  @override
   String get exchangeRequestsTitle => 'طلبات التبادل';
 
   @override

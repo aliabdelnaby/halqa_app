@@ -69,13 +69,19 @@ class MockExchangeRequestsRepository implements ExchangeRequestsRepository {
   Future<void> sendRequest(ExchangeRequestModel request) async {
     final peer = await _matching.fetchStudentProfile(request.peerId);
     await Future<void>.delayed(delay);
-    // نفس شروط الخادم: طلب منتظر واحد بين الطرفين، وبلا تعارض مع جلساتي.
+    // نفس شروط الخادم: طلب منتظر واحد بين الطرفين، وبلا تعارض مع جلساتي، وحتى 5 مرسلة منتظرة.
     final pendingWithPeer = [..._store.sent, ..._store.incoming].any(
       (r) =>
           r.peerName == peer.displayName && r.status == RequestStatus.pending,
     );
     if (pendingWithPeer) {
       throw const ExchangeConflictException(ExchangeConflict.duplicateRequest);
+    }
+    final pendingSent = _store.sent.where(
+      (r) => r.status == RequestStatus.pending,
+    );
+    if (pendingSent.length >= ExchangeRequestModel.maxPendingSent) {
+      throw const ExchangeConflictException(ExchangeConflict.tooManyPending);
     }
     _checkSchedule(request.startsAt);
     _store.addSent(
