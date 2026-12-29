@@ -14,13 +14,16 @@ class LoginCubit extends Cubit<LoginState> {
       emit(state.copyWith(isPasswordVisible: !state.isPasswordVisible));
 
   Future<void> submit({
-    required String username,
+    required String identifier,
     required String password,
   }) async {
     if (state.isSubmitting) return;
     emit(state.copyWith(status: LoginStatus.submitting));
     try {
-      await _repository.signIn(username: username.trim(), password: password);
+      await _repository.signIn(
+        identifier: identifier.trim(),
+        password: password,
+      );
       final session = await _repository.sessionStatus();
       if (isClosed) return;
       emit(

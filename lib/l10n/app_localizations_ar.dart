@@ -147,7 +147,17 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get loginSecureBody =>
-      'سجّل دخولك باسم المستخدم وكلمة المرور فقط، دون الحاجة لإدخال الجوال أو البريد.';
+      'سجّل دخولك باسم المستخدم أو بريدك الإلكتروني وكلمة المرور، دون الحاجة لرقم الجوال.';
+
+  @override
+  String get loginIdentifierLabel => 'اسم المستخدم أو البريد الإلكتروني';
+
+  @override
+  String get loginIdentifierHint => 'أدخل اسم المستخدم أو البريد';
+
+  @override
+  String get loginIdentifierRequired =>
+      'أدخل اسم المستخدم أو البريد الإلكتروني';
 
   @override
   String get usernameLabel => 'اسم المستخدم';
@@ -186,7 +196,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get loginFooter => 'منصة تعليمية رقمية مستقلة وآمنة لجميع المراحل';
 
   @override
-  String get loginInvalidCredentials => 'اسم المستخدم أو كلمة المرور غير صحيحة';
+  String get loginInvalidCredentials =>
+      'بيانات الدخول أو كلمة المرور غير صحيحة';
 
   @override
   String get loginAccountSuspended =>

@@ -9,8 +9,9 @@ abstract interface class AuthRepository {
   /// الجلسة المحفوظة من فتح سابق، وأين توقف الطالب في التسجيل.
   Future<AuthSessionStatus> sessionStatus();
 
-  /// يرمي [InvalidCredentialsException] إن كانت البيانات غير صحيحة.
-  Future<void> signIn({required String username, required String password});
+  /// [identifier] اسم المستخدم أو البريد (يُعرف البريد بـ«@»). يرمي
+  /// [InvalidCredentialsException] إن كانت البيانات غير صحيحة.
+  Future<void> signIn({required String identifier, required String password});
 
   /// يرسل رمز الاستعادة. لا يكشف إن كان الحساب موجوداً (حفاظاً على الخصوصية).
   Future<void> sendRecoveryCode(ContactTargetModel target);

@@ -14,11 +14,11 @@ import 'package:halqa_app/l10n/app_localizations.dart';
 class _FakeAuth extends MockAuthRepository {
   _FakeAuth() : super(delay: Duration.zero);
 
-  String? lastUsername;
+  String? lastIdentifier;
 
   @override
-  Future<void> signIn({required String username, required String password}) {
-    lastUsername = username;
+  Future<void> signIn({required String identifier, required String password}) {
+    lastIdentifier = identifier;
     if (password == 'wrong') throw const InvalidCredentialsException();
     return Future.value();
   }
@@ -75,9 +75,9 @@ void main() {
     await tester.tap(find.byIcon(Icons.login));
     await tester.pump();
 
-    expect(find.text('اسم المستخدم مطلوب'), findsOneWidget);
+    expect(find.text('أدخل اسم المستخدم أو البريد الإلكتروني'), findsOneWidget);
     expect(find.text('كلمة المرور مطلوبة'), findsOneWidget);
-    expect(auth.lastUsername, isNull);
+    expect(auth.lastIdentifier, isNull);
   });
 
   testWidgets('زر العين يُظهر كلمة المرور ويخفيها', (tester) async {
@@ -98,7 +98,16 @@ void main() {
 
     await _fillAndSubmit(tester, '  ali  ', 'secret');
 
-    expect(auth.lastUsername, 'ali');
+    expect(auth.lastIdentifier, 'ali');
+    expect(find.text(_home), findsOneWidget);
+  });
+
+  testWidgets('البريد يُقبل في الخانة نفسها', (tester) async {
+    final auth = await _pumpLogin(tester);
+
+    await _fillAndSubmit(tester, ' ali@example.com ', 'secret');
+
+    expect(auth.lastIdentifier, 'ali@example.com');
     expect(find.text(_home), findsOneWidget);
   });
 
@@ -107,6 +116,6 @@ void main() {
 
     await _fillAndSubmit(tester, 'ali', 'wrong');
 
-    expect(find.text('اسم المستخدم أو كلمة المرور غير صحيحة'), findsOneWidget);
+    expect(find.text('بيانات الدخول أو كلمة المرور غير صحيحة'), findsOneWidget);
   });
 }

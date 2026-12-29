@@ -356,8 +356,26 @@ abstract class AppLocalizations {
   /// نص بطاقة الأمان في شاشة الدخول
   ///
   /// In ar, this message translates to:
-  /// **'سجّل دخولك باسم المستخدم وكلمة المرور فقط، دون الحاجة لإدخال الجوال أو البريد.'**
+  /// **'سجّل دخولك باسم المستخدم أو بريدك الإلكتروني وكلمة المرور، دون الحاجة لرقم الجوال.'**
   String get loginSecureBody;
+
+  /// No description provided for @loginIdentifierLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسم المستخدم أو البريد الإلكتروني'**
+  String get loginIdentifierLabel;
+
+  /// No description provided for @loginIdentifierHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'أدخل اسم المستخدم أو البريد'**
+  String get loginIdentifierHint;
+
+  /// No description provided for @loginIdentifierRequired.
+  ///
+  /// In ar, this message translates to:
+  /// **'أدخل اسم المستخدم أو البريد الإلكتروني'**
+  String get loginIdentifierRequired;
 
   /// عنوان حقل اسم المستخدم
   ///
@@ -434,7 +452,7 @@ abstract class AppLocalizations {
   /// خطأ الدخول ببيانات خاطئة
   ///
   /// In ar, this message translates to:
-  /// **'اسم المستخدم أو كلمة المرور غير صحيحة'**
+  /// **'بيانات الدخول أو كلمة المرور غير صحيحة'**
   String get loginInvalidCredentials;
 
   /// رسالة دخول حساب أوقفه المدير

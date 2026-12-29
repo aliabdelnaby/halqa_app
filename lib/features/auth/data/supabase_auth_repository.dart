@@ -54,14 +54,18 @@ class SupabaseAuthRepository implements AuthRepository {
 
   @override
   Future<void> signIn({
-    required String username,
+    required String identifier,
     required String password,
   }) async {
+    final value = identifier.trim();
+    // البريد يكتبه الطالب بنفسه فيدخل به مباشرة؛ واسم المستخدم يمر بالخادم
+    // حتى لا يرى التطبيق البريد المرتبط به.
+    if (value.contains('@')) return _signInWithEmail(value, password);
     final FunctionResponse response;
     try {
       response = await _client.functions.invoke(
         'username-login',
-        body: {'username': username.trim(), 'password': password},
+        body: {'username': value, 'password': password},
       );
     } on FunctionException catch (e) {
       // 401 = بيانات خاطئة، وغيره خطأ شبكة أو خادم يظهر كفشل عام.
@@ -72,6 +76,20 @@ class SupabaseAuthRepository implements AuthRepository {
     }
     final data = response.data as Map<String, dynamic>;
     await _auth.setSession(data['refresh_token'] as String);
+  }
+
+  /// الرد نفسه للبريد غير المسجل وكلمة المرور الخاطئة والبريد غير المؤكد،
+  /// كما في اسم المستخدم، فلا يُعرف إن كان البريد مسجلاً. انقطاع الشبكة يبقى
+  /// فشلاً عاماً.
+  Future<void> _signInWithEmail(String email, String password) async {
+    try {
+      await _auth.signInWithPassword(email: email, password: password);
+    } on AuthException catch (e) {
+      if (e.code == 'invalid_credentials' || e.code == 'email_not_confirmed') {
+        throw const InvalidCredentialsException();
+      }
+      rethrow;
+    }
   }
 
   @override

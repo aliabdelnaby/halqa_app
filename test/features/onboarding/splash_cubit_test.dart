@@ -70,7 +70,7 @@ void main() {
   group('الدخول لحساب لم يكمل التسجيل', () {
     Future<LoginStatus> login(AuthSessionStatus status) async {
       final cubit = LoginCubit(_SessionAuth(status));
-      await cubit.submit(username: 'khaled', password: 'secret123');
+      await cubit.submit(identifier: 'khaled', password: 'secret123');
       final result = cubit.state.status;
       await cubit.close();
       return result;

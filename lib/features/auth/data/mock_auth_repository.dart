@@ -19,7 +19,7 @@ class MockAuthRepository implements AuthRepository {
       AuthSessionStatus.signedOut;
 
   @override
-  Future<void> signIn({required String username, required String password}) =>
+  Future<void> signIn({required String identifier, required String password}) =>
       _wait();
 
   @override

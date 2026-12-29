@@ -150,7 +150,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get loginSecureBody =>
-      'Sign in with just your username and password, no phone number or email needed.';
+      'Sign in with your username or email and password, no phone number needed.';
+
+  @override
+  String get loginIdentifierLabel => 'Username or email';
+
+  @override
+  String get loginIdentifierHint => 'Enter your username or email';
+
+  @override
+  String get loginIdentifierRequired => 'Enter your username or email';
 
   @override
   String get usernameLabel => 'Username';
@@ -190,7 +199,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'An independent, safe digital learning platform for all stages';
 
   @override
-  String get loginInvalidCredentials => 'Incorrect username or password';
+  String get loginInvalidCredentials => 'Incorrect sign-in details or password';
 
   @override
   String get loginAccountSuspended =>

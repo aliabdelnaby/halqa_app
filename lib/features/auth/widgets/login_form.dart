@@ -27,12 +27,12 @@ class LoginForm extends StatefulWidget {
 
 class _LoginFormState extends State<LoginForm> {
   final _formKey = GlobalKey<FormState>();
-  final _username = TextEditingController();
+  final _identifier = TextEditingController();
   final _password = TextEditingController();
 
   @override
   void dispose() {
-    _username.dispose();
+    _identifier.dispose();
     _password.dispose();
     super.dispose();
   }
@@ -41,7 +41,7 @@ class _LoginFormState extends State<LoginForm> {
     if (!_formKey.currentState!.validate()) return;
     FocusScope.of(context).unfocus();
     context.read<LoginCubit>().submit(
-      username: _username.text,
+      identifier: _identifier.text,
       password: _password.text,
     );
   }
@@ -64,14 +64,17 @@ class _LoginFormState extends State<LoginForm> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               AppLabeledTextField(
-                label: l10n.usernameLabel,
-                hint: l10n.usernameHint,
+                label: l10n.loginIdentifierLabel,
+                hint: l10n.loginIdentifierHint,
                 icon: Icons.person_outline,
-                controller: _username,
+                controller: _identifier,
                 enabled: !state.isSubmitting,
                 textInputAction: TextInputAction.next,
-                autofillHints: const [AutofillHints.username],
-                validator: (v) => _required(v, l10n.usernameRequired),
+                autofillHints: const [
+                  AutofillHints.username,
+                  AutofillHints.email,
+                ],
+                validator: (v) => _required(v, l10n.loginIdentifierRequired),
               ),
               const SizedBox(height: AppSpacing.lg),
               AppLabeledTextField(

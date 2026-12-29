@@ -17,7 +17,7 @@ class _SuspendedAuth extends MockAuthRepository {
 void main() {
   test('الحساب الموقوف لا يدخل ويظهر سببه', () async {
     final cubit = LoginCubit(const _SuspendedAuth());
-    await cubit.submit(username: 'khalid', password: 'pass1234');
+    await cubit.submit(identifier: 'khalid', password: 'pass1234');
     expect(cubit.state.status, LoginStatus.suspended);
     await cubit.close();
   });
