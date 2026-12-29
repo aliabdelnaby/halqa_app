@@ -94,10 +94,15 @@ class SupabaseAuthRepository implements AuthRepository {
     required String currentPassword,
     required String newPassword,
   }) async {
+    await _checkPassword(currentPassword);
+    await _auth.updateUser(UserAttributes(password: newPassword));
+  }
+
+  Future<void> _checkPassword(String password) async {
     try {
       await _auth.signInWithPassword(
         email: _auth.currentUser!.email!,
-        password: currentPassword,
+        password: password,
       );
     } on AuthException catch (e) {
       // انقطاع الشبكة ليس كلمة مرور خاطئة.
@@ -106,7 +111,45 @@ class SupabaseAuthRepository implements AuthRepository {
       }
       rethrow;
     }
-    await _auth.updateUser(UserAttributes(password: newPassword));
+  }
+
+  // يحتاج إيقاف «Secure email change» في Supabase حتى يكفي رمز البريد
+  // الجديد، فالتأكد من كلمة المرور يقوم مقام تأكيد البريد القديم.
+  @override
+  Future<void> requestEmailChange({
+    required String currentPassword,
+    required String newEmail,
+  }) async {
+    final email = newEmail.trim().toLowerCase();
+    if (email == _auth.currentUser!.email?.toLowerCase()) {
+      throw const EmailUnavailableException(isCurrent: true);
+    }
+    await _checkPassword(currentPassword);
+    try {
+      await _auth.updateUser(UserAttributes(email: email));
+    } on AuthException catch (e) {
+      if (e.code == 'email_exists') throw const EmailUnavailableException();
+      rethrow;
+    }
+  }
+
+  @override
+  Future<void> resendEmailChangeCode(String newEmail) => _auth.resend(
+    type: OtpType.emailChange,
+    email: newEmail.trim().toLowerCase(),
+  );
+
+  @override
+  Future<void> confirmEmailChange(String newEmail, String code) async {
+    try {
+      await _auth.verifyOTP(
+        email: newEmail.trim().toLowerCase(),
+        token: code,
+        type: OtpType.emailChange,
+      );
+    } on AuthException {
+      throw const InvalidCodeException();
+    }
   }
 
   @override

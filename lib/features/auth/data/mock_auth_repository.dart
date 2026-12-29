@@ -39,6 +39,18 @@ class MockAuthRepository implements AuthRepository {
   }) => _wait();
 
   @override
+  Future<void> requestEmailChange({
+    required String currentPassword,
+    required String newEmail,
+  }) => _wait();
+
+  @override
+  Future<void> resendEmailChangeCode(String newEmail) => _wait();
+
+  @override
+  Future<void> confirmEmailChange(String newEmail, String code) => _wait();
+
+  @override
   Future<void> register(RegistrationModel registration) => _wait();
 
   @override

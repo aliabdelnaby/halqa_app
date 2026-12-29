@@ -22,7 +22,7 @@ class VerifiedContactCard extends StatelessWidget {
   final ContactTargetModel contact;
   final bool isVerified;
 
-  /// بلا قيمة يختفي الزر (التغيير يحتاج تحققاً جديداً لم يُبنَ بعد).
+  /// «تغيير البريد الإلكتروني»؛ بلا قيمة يختفي الزر.
   final VoidCallback? onChange;
 
   @override

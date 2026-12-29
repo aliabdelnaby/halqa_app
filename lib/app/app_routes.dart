@@ -71,6 +71,9 @@ abstract final class AppRoutes {
   static const String profileCompletionPattern = 'complete';
   static const String profileCompletion = '/account/complete';
 
+  /// تغيير البريد فوق شريط التنقل (من الإعدادات).
+  static const String changeEmail = '/account/settings/email';
+
   /// الطلاب المحظورون وإلغاء الحظر (من الإعدادات).
   static const String blockedStudents = '/account/settings/blocked';
 

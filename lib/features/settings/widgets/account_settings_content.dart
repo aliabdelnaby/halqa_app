@@ -7,6 +7,7 @@ import '../../../shared/widgets/app_scroll_page.dart';
 import '../../auth/model/legal_document.dart';
 import '../../moderation/view/open_help.dart';
 import '../../profile/model/student_account_model.dart';
+import '../../profile/viewmodel/account_cubit.dart';
 import '../../profile/view/open_profile_edit.dart';
 import '../viewmodel/account_settings_cubit.dart';
 import 'account_data_card.dart';
@@ -26,19 +27,26 @@ class AccountSettingsContent extends StatelessWidget {
 
   final StudentAccountModel account;
 
+  // البريد الجديد يظهر بعد إعادة تحميل الحساب.
+  Future<void> _changeEmail(BuildContext context) async {
+    final changed = await context.push<bool>(AppRoutes.changeEmail);
+    if (changed == true && context.mounted) {
+      await context.read<AccountCubit>().load(quiet: true);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final cubit = context.read<AccountSettingsCubit>();
     final state = context.watch<AccountSettingsCubit>().state;
     final prefs = state.preferences;
-    // TODO(settings): زر «تغيير وسيلة التواصل» وبند «التفضيلات التعليمية»
-    // مخفيان حتى تُبنى صفحتاهما (تمرير الدالة يُظهرهما).
     return AppScrollPage(
       children: [
         SettingsProfileCard(account: account, onEdit: context.openProfileEdit),
         VerifiedContactCard(
           contact: account.contact,
           isVerified: account.isVerified,
+          onChange: () => _changeEmail(context),
         ),
         AccountDataCard(
           onRecovery: () => context.push(AppRoutes.recoverAccount),

@@ -300,6 +300,42 @@ class AppLocalizationsAr extends AppLocalizations {
   String get changePasswordSuccess => 'تم تغيير كلمة المرور';
 
   @override
+  String get changeEmailTitle => 'تغيير البريد الإلكتروني';
+
+  @override
+  String get changeEmailSubtitle =>
+      'سنرسل رمز تحقق إلى بريدك الجديد، ولن يتغير بريد حسابك حتى تُدخل الرمز.';
+
+  @override
+  String get changeEmailNewLabel => 'البريد الإلكتروني الجديد';
+
+  @override
+  String get changeEmailSend => 'إرسال الرمز';
+
+  @override
+  String get changeEmailTaken => 'هذا البريد مستخدم في حساب آخر';
+
+  @override
+  String get changeEmailSame => 'هذا هو بريد حسابك الحالي';
+
+  @override
+  String get changeEmailCodeTitle => 'أدخل رمز التحقق';
+
+  @override
+  String changeEmailCodeSubtitle(String email) {
+    return 'أرسلنا رمزًا من 6 أرقام إلى $email';
+  }
+
+  @override
+  String get changeEmailVerify => 'تأكيد البريد الجديد';
+
+  @override
+  String get changeEmailEdit => 'تعديل البريد';
+
+  @override
+  String get changeEmailSuccess => 'تم تغيير بريدك الإلكتروني';
+
+  @override
   String get resetPasswordSave => 'حفظ كلمة المرور الجديدة';
 
   @override
@@ -1049,21 +1085,14 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settingsContactStatusValue => 'موثق عبر رمز التحقق (OTP)';
 
   @override
-  String get settingsChangeContact => 'تغيير وسيلة التواصل';
+  String get settingsChangeContact => 'تغيير البريد الإلكتروني';
 
   @override
   String get settingsContactNote =>
       'يُستخدم رقم الجوال أو البريد الإلكتروني كوسيلة توثيق واحدة للحساب، ويتطلب تغييرها التحقق عبر رمز OTP ولا تظهر للطلاب.';
 
   @override
-  String get settingsAccountDataTitle => 'الحساب والبيانات التعليمية';
-
-  @override
-  String get settingsEducationPrefs => 'التفضيلات التعليمية والأوقات';
-
-  @override
-  String get settingsEducationPrefsHint =>
-      'المرحلة والصف (اسم المدرسة اختياري)';
+  String get settingsAccountDataTitle => 'أمان الحساب';
 
   @override
   String get settingsRecovery => 'استعادة اسم المستخدم أو كلمة المرور';

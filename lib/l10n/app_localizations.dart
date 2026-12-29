@@ -647,6 +647,72 @@ abstract class AppLocalizations {
   /// **'تم تغيير كلمة المرور'**
   String get changePasswordSuccess;
 
+  /// No description provided for @changeEmailTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تغيير البريد الإلكتروني'**
+  String get changeEmailTitle;
+
+  /// No description provided for @changeEmailSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'سنرسل رمز تحقق إلى بريدك الجديد، ولن يتغير بريد حسابك حتى تُدخل الرمز.'**
+  String get changeEmailSubtitle;
+
+  /// No description provided for @changeEmailNewLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'البريد الإلكتروني الجديد'**
+  String get changeEmailNewLabel;
+
+  /// No description provided for @changeEmailSend.
+  ///
+  /// In ar, this message translates to:
+  /// **'إرسال الرمز'**
+  String get changeEmailSend;
+
+  /// No description provided for @changeEmailTaken.
+  ///
+  /// In ar, this message translates to:
+  /// **'هذا البريد مستخدم في حساب آخر'**
+  String get changeEmailTaken;
+
+  /// No description provided for @changeEmailSame.
+  ///
+  /// In ar, this message translates to:
+  /// **'هذا هو بريد حسابك الحالي'**
+  String get changeEmailSame;
+
+  /// No description provided for @changeEmailCodeTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'أدخل رمز التحقق'**
+  String get changeEmailCodeTitle;
+
+  /// No description provided for @changeEmailCodeSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'أرسلنا رمزًا من 6 أرقام إلى {email}'**
+  String changeEmailCodeSubtitle(String email);
+
+  /// No description provided for @changeEmailVerify.
+  ///
+  /// In ar, this message translates to:
+  /// **'تأكيد البريد الجديد'**
+  String get changeEmailVerify;
+
+  /// No description provided for @changeEmailEdit.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعديل البريد'**
+  String get changeEmailEdit;
+
+  /// No description provided for @changeEmailSuccess.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم تغيير بريدك الإلكتروني'**
+  String get changeEmailSuccess;
+
   /// زر حفظ كلمة المرور الجديدة
   ///
   /// In ar, this message translates to:
@@ -1928,7 +1994,7 @@ abstract class AppLocalizations {
   /// زر تغيير وسيلة التواصل
   ///
   /// In ar, this message translates to:
-  /// **'تغيير وسيلة التواصل'**
+  /// **'تغيير البريد الإلكتروني'**
   String get settingsChangeContact;
 
   /// ملاحظة أسفل بطاقة وسيلة التواصل
@@ -1937,23 +2003,11 @@ abstract class AppLocalizations {
   /// **'يُستخدم رقم الجوال أو البريد الإلكتروني كوسيلة توثيق واحدة للحساب، ويتطلب تغييرها التحقق عبر رمز OTP ولا تظهر للطلاب.'**
   String get settingsContactNote;
 
-  /// عنوان بطاقة البيانات التعليمية
+  /// عنوان بطاقة استعادة الحساب
   ///
   /// In ar, this message translates to:
-  /// **'الحساب والبيانات التعليمية'**
+  /// **'أمان الحساب'**
   String get settingsAccountDataTitle;
-
-  /// صف التفضيلات التعليمية
-  ///
-  /// In ar, this message translates to:
-  /// **'التفضيلات التعليمية والأوقات'**
-  String get settingsEducationPrefs;
-
-  /// وصف صف التفضيلات التعليمية
-  ///
-  /// In ar, this message translates to:
-  /// **'المرحلة والصف (اسم المدرسة اختياري)'**
-  String get settingsEducationPrefsHint;
 
   /// صف الاستعادة
   ///

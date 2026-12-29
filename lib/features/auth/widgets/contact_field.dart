@@ -21,7 +21,7 @@ class ContactField extends StatelessWidget {
     this.textInputAction = TextInputAction.done,
   });
 
-  static final _email = RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$');
+  static final emailPattern = RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$');
 
   final ContactChannel channel;
   final TextEditingController controller;
@@ -49,8 +49,9 @@ class ContactField extends StatelessWidget {
         textInputAction: textInputAction,
         autofillHints: const [AutofillHints.email],
         onSubmitted: (_) => onSubmitted?.call(),
-        validator: (v) =>
-            _email.hasMatch(v?.trim() ?? '') ? null : l10n.recoveryEmailInvalid,
+        validator: (v) => emailPattern.hasMatch(v?.trim() ?? '')
+            ? null
+            : l10n.recoveryEmailInvalid,
       );
     }
 

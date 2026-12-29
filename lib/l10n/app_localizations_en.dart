@@ -305,6 +305,42 @@ class AppLocalizationsEn extends AppLocalizations {
   String get changePasswordSuccess => 'Password changed';
 
   @override
+  String get changeEmailTitle => 'Change email';
+
+  @override
+  String get changeEmailSubtitle =>
+      'We will send a verification code to your new email. Your account email won\'t change until you enter it.';
+
+  @override
+  String get changeEmailNewLabel => 'New email';
+
+  @override
+  String get changeEmailSend => 'Send code';
+
+  @override
+  String get changeEmailTaken => 'This email is used by another account';
+
+  @override
+  String get changeEmailSame => 'This is already your account email';
+
+  @override
+  String get changeEmailCodeTitle => 'Enter the verification code';
+
+  @override
+  String changeEmailCodeSubtitle(String email) {
+    return 'We sent a 6-digit code to $email';
+  }
+
+  @override
+  String get changeEmailVerify => 'Confirm new email';
+
+  @override
+  String get changeEmailEdit => 'Edit email';
+
+  @override
+  String get changeEmailSuccess => 'Your email has been changed';
+
+  @override
   String get resetPasswordSave => 'Save new password';
 
   @override
@@ -1051,21 +1087,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsContactStatusValue => 'Verified by code (OTP)';
 
   @override
-  String get settingsChangeContact => 'Change contact method';
+  String get settingsChangeContact => 'Change email';
 
   @override
   String get settingsContactNote =>
       'Your mobile number or email is the single verification method for the account. Changing it requires an OTP code, and it is never shown to students.';
 
   @override
-  String get settingsAccountDataTitle => 'Account and education data';
-
-  @override
-  String get settingsEducationPrefs => 'Learning preferences and times';
-
-  @override
-  String get settingsEducationPrefsHint =>
-      'Stage and grade (school name optional)';
+  String get settingsAccountDataTitle => 'Account security';
 
   @override
   String get settingsRecovery => 'Recover username or password';

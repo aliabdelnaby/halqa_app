@@ -9,12 +9,16 @@ class RecoveryOtpLinks extends StatelessWidget {
     super.key,
     required this.onChangeMethod,
     required this.onResend,
+    this.changeLabel,
   });
 
   final VoidCallback onChangeMethod;
 
   /// null أثناء إعادة الإرسال.
   final VoidCallback? onResend;
+
+  /// نص الرابط الأول، والافتراضي «تغيير وسيلة الاستعادة».
+  final String? changeLabel;
 
   @override
   Widget build(BuildContext context) {
@@ -36,7 +40,7 @@ class RecoveryOtpLinks extends StatelessWidget {
             foregroundColor: WidgetStatePropertyAll(colors.primary),
           ),
           child: Text(
-            l10n.recoveryChangeMethod,
+            changeLabel ?? l10n.recoveryChangeMethod,
             style: style?.copyWith(
               decoration: TextDecoration.underline,
               decorationColor: colors.primary,

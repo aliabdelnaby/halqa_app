@@ -28,6 +28,19 @@ abstract interface class AuthRepository {
     required String newPassword,
   });
 
+  /// يتأكد من كلمة المرور الحالية ثم يرسل رمزاً للبريد الجديد. البريد لا
+  /// يتغير حتى [confirmEmailChange]. يرمي [InvalidCredentialsException]
+  /// للحالية الخاطئة، و[EmailUnavailableException] للبريد المستخدم أو الحالي.
+  Future<void> requestEmailChange({
+    required String currentPassword,
+    required String newEmail,
+  });
+
+  Future<void> resendEmailChangeCode(String newEmail);
+
+  /// يرمي [InvalidCodeException] إن كان الرمز خاطئاً أو منتهياً.
+  Future<void> confirmEmailChange(String newEmail, String code);
+
   /// ينشئ الحساب ويرسل رمز التحقق لوسيلة التواصل.
   /// يرمي [UsernameTakenException] إن كان اسم المستخدم محجوزاً.
   Future<void> register(RegistrationModel registration);
@@ -60,6 +73,13 @@ class InvalidCredentialsException implements Exception {
 /// رمز التحقق غير صحيح أو انتهت صلاحيته.
 class InvalidCodeException implements Exception {
   const InvalidCodeException();
+}
+
+/// البريد الجديد مستخدم في حساب آخر، أو هو البريد الحالي ([isCurrent]).
+class EmailUnavailableException implements Exception {
+  const EmailUnavailableException({this.isCurrent = false});
+
+  final bool isCurrent;
 }
 
 /// اسم المستخدم محجوز لحساب آخر.
