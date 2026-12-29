@@ -620,7 +620,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get legalTermsS3Body =>
-      '> The platform is for primary, intermediate and secondary school students.\n- Students register with a username and password and verify one contact: a mobile number or an email.\n- Date of birth, stage, grade and gender are requested for internal matching use only.\n- Guardian consent and a student pledge are required before using the platform.\n- The school name is optional, and no school code is required to register.';
+      '> The platform is for primary, intermediate and secondary school students.\n- Students register with a username and password and verify their email with a code.\n- Date of birth, stage, grade and gender are requested for internal matching use only.\n- Guardian consent and a student pledge are required before using the platform.\n- The school name is optional, and no school code is required to register.';
 
   @override
   String get legalTermsS4Title => 'Article 4: Account and security';
@@ -681,7 +681,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get legalPrivacyS2Body =>
-      '> Depending on the features used, data may include:\n## A. Account data\n- Username.\n- Sign-in information.\n- Verification information linked to the account.\n## B. Contact data\n- Mobile number, if the student chooses it.\n- Email, if the student chooses it.\n- Contact verification status.\n> Collecting both a mobile number and an email is not required.\n## C. Learning data\n- School stage.\n- Grade.\n- Class, when needed.\n- School name, if the student chooses to provide it.\n- Interests, subjects and skills.\n## D. Matching data\n- Skills the student can teach.\n- Skills the student wants to learn.\n- Date of birth and gender, for internal matching use only.\n## E. Usage data\n- Exchange requests, sessions, ratings and reports.';
+      '> Depending on the features used, data may include:\n## A. Account data\n- Username.\n- Sign-in information.\n- Verification information linked to the account.\n## B. Contact data\n- Email, only to send the verification code and recover the account.\n- Email verification status.\n> The email is never shown to any student, and no mobile number is requested.\n## C. Learning data\n- School stage.\n- Grade.\n- Class, when needed.\n- School name, if the student chooses to provide it.\n- Interests, subjects and skills.\n## D. Matching data\n- Skills the student can teach.\n- Skills the student wants to learn.\n- Date of birth and gender, for internal matching use only.\n## E. Usage data\n- Exchange requests, sessions, ratings and reports.';
 
   @override
   String get legalPrivacyS3Title => 'Article 3: How data is used';
@@ -702,7 +702,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get legalPrivacyS5Body =>
-      '- Access is limited to authorized parties, only as their tasks require.\n- Platform moderators see only the data needed to review reports.\n- Data is never sold or shared with third parties for marketing.\n- Data retention periods will be set before the official launch.';
+      '- Access is limited to authorized parties, only as their tasks require.\n- Platform moderators see only the data needed to review reports.\n- Data is never sold or shared with third parties for marketing.\n- Session messages are deleted after 90 days, and their attachments after 30 days.\n- Reports are deleted one year after they are closed.\n- An account and its data are deleted as soon as the student asks.';
 
   @override
   String get legalPrivacyS6Title =>
@@ -825,14 +825,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get legalSessionsS4Body =>
-      '- Exchanges are one-to-one only: one student with one student, no groups.\n- The student who sends the request teaches their skill first, then the other party teaches theirs.\n- Sessions are online inside the platform only, with no in-person meetings.';
+      '- Exchanges are one-to-one only: one student with one student, no groups.\n- The student who sends the request teaches their skill first, then the other party teaches theirs.\n- Sessions are online inside the platform only, with no in-person meetings.\n- A session takes place in an in-app chat: text, voice messages up to two minutes, images, and files up to 10 MB, with no video.';
 
   @override
   String get legalSessionsS5Title => 'Article 5: Requests and appointments';
 
   @override
   String get legalSessionsS5Body =>
-      '- A request states the skill the sender teaches and the skill they want to learn.\n- A request has one appointment with a future date and start time, and every session lasts a fixed 60 minutes.\n- An optional message can be attached to the request.\n- The recipient either accepts the exchange and the appointment together, or declines the whole request with a reason.';
+      '- A request states the skill the sender teaches and the skill they want to learn.\n- A request has one appointment with a future date and start time, and every session lasts a fixed 60 minutes.\n- The sender writes 1 to 3 session goals so both sides can prepare.\n- An optional message can be attached to the request.\n- The recipient either accepts the exchange and the appointment together, or declines the whole request with a reason.';
 
   @override
   String get legalSessionsS6Title => 'Article 6: Attendance and ratings';

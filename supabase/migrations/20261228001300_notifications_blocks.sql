@@ -3,7 +3,7 @@
 -- ─── التقييم: نفس الشروط السابقة، مع إشعارين ───
 -- أول من يقيّم يُشعر زميله بـ«تقييم مطلوب»، وباكتمال الجلسة يحصل الطرفان
 -- على «نقاط جديدة».
--- TODO(points): 100 نقطة لكل تبادل مؤقتاً، كما في account_stats وmy_achievements.
+-- 100 نقطة لكل تبادل، كما في account_stats وmy_achievements.
 create or replace function public.submit_rating(
   p_session uuid, p_stars int, p_tags text[], p_note text default null
 ) returns void

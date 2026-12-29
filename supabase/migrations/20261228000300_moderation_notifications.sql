@@ -253,8 +253,8 @@ $$;
 -- تحذف ما تجاوز المدد في app_settings. تُجدول يومياً بعد تفعيل pg_cron:
 --   select cron.schedule('halqa-purge', '0 3 * * *',
 --     'select public.purge_expired_data()');
--- TODO(supabase): حذف ملفات المرفقات بعد attachment_retention_days يتم من
--- Edge Function عبر Storage API (الحذف من الجدول وحده لا يحذف الملف).
+-- ملفات المرفقات تحذفها Edge Function «purge-attachments» عبر Storage API
+-- (الحذف من الجدول وحده لا يحذف الملف)، والجدولة في 20261228001700.
 create function public.purge_expired_data()
 returns void
 language plpgsql security definer set search_path = ''

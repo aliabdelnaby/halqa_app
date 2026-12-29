@@ -20,7 +20,6 @@ as $$
   select
     (select count(*)::int from done),
     -- 100 نقطة لكل تبادل مكتمل، كما يعرضها سجل النقاط الحالي.
-    -- TODO(points): قواعد النقاط والأوسمة النهائية مؤجلة.
     (select count(*)::int * 100 from done),
     (select round(avg(r.stars), 1) from public.session_ratings r, me
       where r.session_id in (select id from done) and r.rater_id <> me.id),

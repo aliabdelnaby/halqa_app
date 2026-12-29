@@ -4,11 +4,10 @@
 -- تعلمها. security definer لأن تاريخ الميلاد لا يُقرأ لغير صاحبه، والدوال
 -- لا تعيد إلا البيانات العامة.
 --
--- النسبة مؤقتة بأوزان «كيف نحسب؟» (50/30/20) حتى تُعتمد الأوزان النهائية:
+-- النسبة بأوزان «كيف نحسب؟» المعتمدة (50/30/20):
 --   المهارات 50 × (مهاراتي للتعلم التي يعلّمها ÷ كل مهاراتي للتعلم)،
 --   والتبادل المتبادل 30 إن كان يريد تعلم مهارة أعلّمها،
 --   والمستوى 20 لمتقدم و14 لمتوسط و8 لمبتدئ (أعلى مستوى فيما يعلّمني).
--- TODO(matching): الأوزان وحساب كل عامل قرار مؤجل.
 
 -- المادة نفسها: معرّف القائمة، أو النص المكتوب بلا اعتبار لحالة الحروف.
 create function public.skill_key(p_subject text, p_custom text)
@@ -27,7 +26,7 @@ as $$
   )
   select
     (select count(*)::int from done),
-    -- TODO(points): 100 لكل تبادل مؤقتاً كما في account_stats.
+    -- 100 نقطة لكل تبادل، كما في account_stats.
     (select count(*)::int * 100 from done),
     (select round(avg(r.stars), 1) from public.session_ratings r
       where r.session_id in (select id from done) and r.rater_id <> p_user);
