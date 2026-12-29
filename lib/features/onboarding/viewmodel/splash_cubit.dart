@@ -28,7 +28,8 @@ class SplashCubit extends Cubit<SplashDestination?> {
       AuthSessionStatus.signedIn => SplashDestination.home,
       AuthSessionStatus.needsProfile => SplashDestination.registerProfile,
       AuthSessionStatus.needsConsents => SplashDestination.registerConsents,
-      AuthSessionStatus.signedOut =>
+      // الموقوف خرج من جلسته، ويرى السبب حين يحاول الدخول.
+      AuthSessionStatus.signedOut || AuthSessionStatus.suspended =>
         _onboardingRepository.hasSeenOnboarding()
             ? SplashDestination.authGateway
             : SplashDestination.onboarding,

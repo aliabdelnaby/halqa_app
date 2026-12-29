@@ -32,6 +32,8 @@ class LoginScreen extends StatelessWidget {
         context.go(AppRoutes.registerConsents);
       case LoginStatus.invalidCredentials:
         showAppSnackBar(context, l10n.loginInvalidCredentials);
+      case LoginStatus.suspended:
+        showAppSnackBar(context, l10n.loginAccountSuspended);
       case LoginStatus.failure:
         showAppSnackBar(context, l10n.genericError);
       case LoginStatus.idle || LoginStatus.submitting:

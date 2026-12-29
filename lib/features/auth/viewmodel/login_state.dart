@@ -8,6 +8,8 @@ enum LoginStatus {
   needsProfile,
   needsConsents,
   invalidCredentials,
+  // كلمة المرور صحيحة لكن المدير أوقف الحساب.
+  suspended,
   failure,
 }
 

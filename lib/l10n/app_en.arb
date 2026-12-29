@@ -57,6 +57,7 @@
   "loginCreateAccountLink": "Create a new account",
   "loginFooter": "An independent, safe digital learning platform for all stages",
   "loginInvalidCredentials": "Incorrect username or password",
+  "loginAccountSuspended": "This account has been suspended for breaking the platform rules.",
   "genericError": "Something went wrong, please try again",
   "comingSoon": "This page is under construction",
   "recoverAccountTitle": "Account recovery",

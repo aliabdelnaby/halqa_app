@@ -28,13 +28,18 @@ class SupabaseAuthRepository implements AuthRepository {
     try {
       final row = await _client
           .from('profiles')
-          .select('stage, consents_accepted_at')
+          .select('stage, consents_accepted_at, suspended_at')
           .eq('id', user.id)
           .maybeSingle();
       // الحساب حُذف من الخادم: ننهي الجلسة المحلية ونعود للبوابة.
       if (row == null) {
         await _auth.signOut(scope: SignOutScope.local);
         return AuthSessionStatus.signedOut;
+      }
+      // أوقفه المدير: لا يبقى داخل التطبيق.
+      if (row['suspended_at'] != null) {
+        await _auth.signOut(scope: SignOutScope.local);
+        return AuthSessionStatus.suspended;
       }
       if (row['stage'] == null) return AuthSessionStatus.needsProfile;
       if (row['consents_accepted_at'] == null) {

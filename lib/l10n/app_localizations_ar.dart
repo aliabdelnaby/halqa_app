@@ -189,6 +189,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get loginInvalidCredentials => 'اسم المستخدم أو كلمة المرور غير صحيحة';
 
   @override
+  String get loginAccountSuspended =>
+      'تم إيقاف هذا الحساب لمخالفة قواعد المنصة.';
+
+  @override
   String get genericError => 'حدث خطأ، حاول مرة أخرى';
 
   @override

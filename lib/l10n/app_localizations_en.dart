@@ -193,6 +193,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get loginInvalidCredentials => 'Incorrect username or password';
 
   @override
+  String get loginAccountSuspended =>
+      'This account has been suspended for breaking the platform rules.';
+
+  @override
   String get genericError => 'Something went wrong, please try again';
 
   @override

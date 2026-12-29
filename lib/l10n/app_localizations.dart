@@ -437,6 +437,12 @@ abstract class AppLocalizations {
   /// **'اسم المستخدم أو كلمة المرور غير صحيحة'**
   String get loginInvalidCredentials;
 
+  /// رسالة دخول حساب أوقفه المدير
+  ///
+  /// In ar, this message translates to:
+  /// **'تم إيقاف هذا الحساب لمخالفة قواعد المنصة.'**
+  String get loginAccountSuspended;
+
   /// خطأ عام غير متوقع
   ///
   /// In ar, this message translates to:

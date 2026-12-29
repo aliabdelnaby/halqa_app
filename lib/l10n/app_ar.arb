@@ -114,6 +114,8 @@
   "@loginFooter": { "description": "السطر التعريفي أسفل شاشة الدخول" },
   "loginInvalidCredentials": "اسم المستخدم أو كلمة المرور غير صحيحة",
   "@loginInvalidCredentials": { "description": "خطأ الدخول ببيانات خاطئة" },
+  "loginAccountSuspended": "تم إيقاف هذا الحساب لمخالفة قواعد المنصة.",
+  "@loginAccountSuspended": { "description": "رسالة دخول حساب أوقفه المدير" },
   "genericError": "حدث خطأ، حاول مرة أخرى",
   "@genericError": { "description": "خطأ عام غير متوقع" },
   "comingSoon": "هذه الصفحة قيد الإنشاء",
