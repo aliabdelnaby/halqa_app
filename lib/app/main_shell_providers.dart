@@ -5,6 +5,7 @@ import '../features/notifications/data/notifications_repository.dart';
 import '../features/notifications/viewmodel/unread_notifications_cubit.dart';
 import '../features/profile/data/profile_repository.dart';
 import '../features/profile/viewmodel/account_cubit.dart';
+import 'account_resume_refresher.dart';
 
 /// ما تحتاجه التبويبات كلها فوقها: حساب الطالب ونقطة جرس الإشعارات.
 /// يُنشأ مع كل دخول، فلا يبقى شيء من حساب سابق.
@@ -28,6 +29,6 @@ class MainShellProviders extends StatelessWidget {
         ),
       ),
     ],
-    child: child,
+    child: AccountResumeRefresher(child: child),
   );
 }
