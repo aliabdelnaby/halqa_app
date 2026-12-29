@@ -155,7 +155,10 @@ class SupabaseSessionRoomRepository implements SessionRoomRepository {
           : ChatAttachmentModel(
               name: row['attachment_name'] as String? ?? '',
               sizeBytes: row['attachment_size'] as int? ?? 0,
-              path: await _localCopy(storagePath),
+              // الملف المحذوف بعد مدة الاحتفاظ لا يُطلب من الخادم.
+              path: row['attachment_deleted_at'] == null
+                  ? await _localCopy(storagePath)
+                  : '',
               duration: switch (row['duration_ms']) {
                 final int ms => Duration(milliseconds: ms),
                 _ => null,
