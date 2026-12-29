@@ -40,7 +40,6 @@ class AccountMenu extends StatelessWidget {
           title: l10n.accountCompleteProfile,
           iconColor: colors.secondary,
           iconBoxColor: extra.turquoiseSoft,
-          borderColor: colors.secondary,
           onTap: onCompleteProfile,
         ),
         AppMenuTile(
