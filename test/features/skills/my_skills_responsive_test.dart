@@ -2,11 +2,10 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'package:halqa_app/app/main_shell_providers.dart';
 import 'package:halqa_app/app/main_shell.dart';
 import 'package:halqa_app/core/utils/l10n_extension.dart';
 import 'package:halqa_app/features/auth/model/registration_model.dart';
-import 'package:halqa_app/features/profile/data/profile_repository.dart';
-import 'package:halqa_app/features/profile/viewmodel/account_cubit.dart';
 import 'package:halqa_app/features/skills/data/mock_my_skills_repository.dart';
 import 'package:halqa_app/features/skills/data/mock_my_skills_store.dart';
 import 'package:halqa_app/features/skills/data/my_skills_repository.dart';
@@ -31,9 +30,7 @@ class _SkillsFrame extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final screen = BlocProvider(
-      create: (context) =>
-          AccountCubit(context.read<ProfileRepository>())..load(),
+    final screen = MainShellProviders(
       child: Scaffold(
         body: const MySkillsScreen(),
         bottomNavigationBar: AppBottomNavBar(

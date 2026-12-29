@@ -6,6 +6,7 @@ import '../../../core/utils/l10n_extension.dart';
 import '../../../shared/widgets/app_avatar.dart';
 import '../../../shared/widgets/app_brand_top_bar.dart';
 import '../../../shared/widgets/app_icon_circle_button.dart';
+import '../../notifications/viewmodel/unread_notifications_cubit.dart';
 import '../../profile/viewmodel/account_cubit.dart';
 
 /// رأس الرئيسية: الهوية، وزر الإشعارات، وصورة الطالب التي تفتح حسابي.
@@ -33,7 +34,7 @@ class HomeTopBar extends StatelessWidget {
         AppIconCircleButton(
           icon: Icons.notifications,
           tooltip: l10n.notificationsTooltip,
-          showBadge: true,
+          showBadge: context.select((UnreadNotificationsCubit c) => c.state),
           onPressed: onNotifications,
         ),
         if (account != null)

@@ -7,4 +7,8 @@ abstract interface class NotificationsRepository {
   Future<void> markRead(String id);
 
   Future<void> markAllRead();
+
+  /// هل يوجد إشعار غير مقروء، أول قيمة فوراً ثم مع كل تغيير (وصول إشعار
+  /// أو قراءته)، لنقطة الجرس في الرؤوس.
+  Stream<bool> watchHasUnread();
 }

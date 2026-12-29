@@ -1,7 +1,7 @@
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'package:halqa_app/app/main_shell_providers.dart';
 import 'package:halqa_app/app/main_shell.dart';
 import 'package:halqa_app/core/utils/l10n_extension.dart';
 import 'package:halqa_app/features/home/view/home_screen.dart';
@@ -18,9 +18,7 @@ import 'package:halqa_app/features/matching/widgets/match_card.dart';
 import 'package:halqa_app/features/matching/widgets/match_choice_pill.dart';
 import 'package:halqa_app/features/matching/widgets/match_suggestion_card.dart';
 import 'package:halqa_app/shared/widgets/app_segmented_tabs.dart';
-import 'package:halqa_app/features/profile/data/profile_repository.dart';
 import 'package:halqa_app/features/profile/view/account_screen.dart';
-import 'package:halqa_app/features/profile/viewmodel/account_cubit.dart';
 import 'package:halqa_app/features/settings/view/account_settings_screen.dart';
 import 'package:halqa_app/features/settings/widgets/settings_check_row.dart';
 import 'package:halqa_app/features/settings/widgets/delete_account_button.dart';
@@ -39,9 +37,7 @@ class _TabFrame extends StatelessWidget {
   final Widget child;
 
   @override
-  Widget build(BuildContext context) => BlocProvider(
-    create: (context) =>
-        AccountCubit(context.read<ProfileRepository>())..load(),
+  Widget build(BuildContext context) => MainShellProviders(
     child: Scaffold(
       body: child,
       bottomNavigationBar: AppBottomNavBar(

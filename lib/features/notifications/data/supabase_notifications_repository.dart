@@ -56,4 +56,15 @@ class SupabaseNotificationsRepository implements NotificationsRepository {
         .eq('recipient_id', _client.auth.currentUser!.id)
         .eq('is_read', false);
   }
+
+  // Realtime على الجدول يعيد كل صفوف الطالب بعد كل تغيير، فيكفي فحصها.
+  // يكفي ما في القائمة نفسها (آخر [_limit]) لأن الأقدم لا يظهر أصلاً.
+  @override
+  Stream<bool> watchHasUnread() => _client
+      .from('notifications')
+      .stream(primaryKey: ['id'])
+      .eq('recipient_id', _client.auth.currentUser!.id)
+      .order('created_at', ascending: false)
+      .limit(_limit)
+      .map((rows) => rows.any((row) => row['is_read'] == false));
 }

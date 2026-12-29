@@ -1,4 +1,3 @@
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -10,11 +9,9 @@ import '../features/matching/view/match_details_screen.dart';
 import '../features/matching/view/matches_screen.dart';
 import '../features/moderation/view/blocked_students_screen.dart';
 import '../features/matching/view/student_public_profile_screen.dart';
-import '../features/profile/data/profile_repository.dart';
 import '../features/profile/view/account_screen.dart';
 import '../features/profile/view/profile_completion_screen.dart';
 import '../features/profile/view/profile_edit_screen.dart';
-import '../features/profile/viewmodel/account_cubit.dart';
 import '../features/requests/view/exchange_request_screen.dart';
 import '../features/requests/view/exchange_requests_screen.dart';
 import '../features/requests/viewmodel/exchange_requests_state.dart';
@@ -27,6 +24,7 @@ import '../features/auth/model/registration_model.dart';
 import '../features/skills/model/my_skill_model.dart';
 import '../features/settings/view/account_settings_screen.dart';
 import 'app_routes.dart';
+import 'main_shell_providers.dart';
 import 'main_shell.dart';
 
 /// التبويبات الخمسة بصفحاتها الفرعية. حساب الطالب يُحمّل مرة واحدة فوقها كلها.
@@ -51,11 +49,8 @@ abstract final class MainTabsRoute {
   /// [rootKey] للصفحات التي تُفتح فوق شريط التنقل (نموذج المهارة).
   static StatefulShellRoute route(GlobalKey<NavigatorState> rootKey) =>
       StatefulShellRoute.indexedStack(
-        builder: (context, state, shell) => BlocProvider(
-          create: (context) =>
-              AccountCubit(context.read<ProfileRepository>())..load(),
-          child: MainShell(navigationShell: shell),
-        ),
+        builder: (context, state, shell) =>
+            MainShellProviders(child: MainShell(navigationShell: shell)),
         branches: [
           _tab(AppRoutes.home, const HomeScreen()),
           _tab(

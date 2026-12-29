@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import '../model/notification_model.dart';
 import 'mock_notifications.dart';
 import 'notifications_repository.dart';
@@ -18,6 +20,10 @@ class MockNotificationsRepository implements NotificationsRepository {
   List<NotificationModel> get _list =>
       _items ??= mockNotifications(DateTime.now());
 
+  final _changes = StreamController<void>.broadcast();
+
+  bool get _hasUnread => _list.any((n) => !n.isRead);
+
   @override
   Future<List<NotificationModel>> fetchNotifications() async {
     await Future<void>.delayed(delay);
@@ -28,11 +34,19 @@ class MockNotificationsRepository implements NotificationsRepository {
   Future<void> markRead(String id) async {
     await Future<void>.delayed(delay);
     _items = [for (final n in _list) n.id == id ? n.copyWith(isRead: true) : n];
+    _changes.add(null);
   }
 
   @override
   Future<void> markAllRead() async {
     await Future<void>.delayed(delay);
     _items = [for (final n in _list) n.copyWith(isRead: true)];
+    _changes.add(null);
+  }
+
+  @override
+  Stream<bool> watchHasUnread() async* {
+    yield _hasUnread;
+    yield* _changes.stream.map((_) => _hasUnread);
   }
 }

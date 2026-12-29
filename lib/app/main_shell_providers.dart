@@ -1,0 +1,30 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../features/notifications/data/notifications_repository.dart';
+import '../features/notifications/viewmodel/unread_notifications_cubit.dart';
+import '../features/profile/data/profile_repository.dart';
+import '../features/profile/viewmodel/account_cubit.dart';
+
+/// ما تحتاجه التبويبات كلها فوقها: حساب الطالب ونقطة جرس الإشعارات.
+/// يُنشأ مع كل دخول، فلا يبقى شيء من حساب سابق.
+class MainShellProviders extends StatelessWidget {
+  const MainShellProviders({super.key, required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => MultiBlocProvider(
+    providers: [
+      BlocProvider(
+        create: (context) =>
+            AccountCubit(context.read<ProfileRepository>())..load(),
+      ),
+      BlocProvider(
+        create: (context) =>
+            UnreadNotificationsCubit(context.read<NotificationsRepository>()),
+      ),
+    ],
+    child: child,
+  );
+}

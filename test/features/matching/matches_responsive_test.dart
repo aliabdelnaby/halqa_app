@@ -2,6 +2,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'package:halqa_app/app/main_shell_providers.dart';
 import 'package:halqa_app/app/main_shell.dart';
 import 'package:halqa_app/core/utils/l10n_extension.dart';
 import 'package:halqa_app/features/auth/model/registration_model.dart';
@@ -15,8 +16,6 @@ import 'package:halqa_app/features/matching/view/matches_screen.dart';
 import 'package:halqa_app/features/matching/widgets/match_filter_sheet.dart';
 import 'package:halqa_app/features/matching/widgets/match_how_sheet.dart';
 import 'package:halqa_app/features/matching/widgets/matches_message_card.dart';
-import 'package:halqa_app/features/profile/data/profile_repository.dart';
-import 'package:halqa_app/features/profile/viewmodel/account_cubit.dart';
 import 'package:halqa_app/features/skills/data/mock_my_skills_repository.dart';
 import 'package:halqa_app/features/skills/data/mock_my_skills_store.dart';
 import 'package:halqa_app/features/skills/data/my_skills_repository.dart';
@@ -51,9 +50,7 @@ class _Frame extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final page = BlocProvider(
-      create: (context) =>
-          AccountCubit(context.read<ProfileRepository>())..load(),
+    final page = MainShellProviders(
       child: Scaffold(
         body: const MatchesScreen(),
         bottomNavigationBar: AppBottomNavBar(

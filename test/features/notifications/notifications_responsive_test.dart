@@ -23,6 +23,9 @@ class _FailingNotifications implements NotificationsRepository {
 
   @override
   Future<void> markAllRead() async => throw Exception();
+
+  @override
+  Stream<bool> watchHasUnread() => Stream.error(Exception());
 }
 
 Widget _screen({

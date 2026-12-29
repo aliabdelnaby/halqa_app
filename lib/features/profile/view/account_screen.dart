@@ -12,6 +12,7 @@ import '../../../shared/widgets/app_loading_view.dart';
 import '../../../shared/widgets/app_note_card.dart';
 import '../../../shared/widgets/app_scroll_page.dart';
 import '../../../core/utils/load_status.dart';
+import '../../notifications/viewmodel/unread_notifications_cubit.dart';
 import '../viewmodel/account_cubit.dart';
 import '../widgets/account_menu.dart';
 import '../widgets/account_profile_card.dart';
@@ -36,7 +37,9 @@ class AccountScreen extends StatelessWidget {
               AppIconCircleButton(
                 icon: Icons.notifications,
                 tooltip: l10n.notificationsTooltip,
-                showBadge: true,
+                showBadge: context.select(
+                  (UnreadNotificationsCubit c) => c.state,
+                ),
                 onPressed: context.openNotifications,
               ),
             ],

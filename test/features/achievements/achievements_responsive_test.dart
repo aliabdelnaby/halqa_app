@@ -2,6 +2,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'package:halqa_app/app/main_shell_providers.dart';
 import 'package:halqa_app/app/main_shell.dart';
 import 'package:halqa_app/core/utils/l10n_extension.dart';
 import 'package:halqa_app/features/achievements/data/achievements_repository.dart';
@@ -12,8 +13,6 @@ import 'package:halqa_app/features/achievements/view/badges_points_screen.dart';
 import 'package:halqa_app/features/achievements/widgets/completed_exchange_tile.dart';
 import 'package:halqa_app/features/achievements/widgets/monthly_goal_sheet.dart';
 import 'package:halqa_app/features/auth/model/registration_model.dart';
-import 'package:halqa_app/features/profile/data/profile_repository.dart';
-import 'package:halqa_app/features/profile/viewmodel/account_cubit.dart';
 import 'package:halqa_app/shared/widgets/app_bottom_nav_bar.dart';
 
 import '../../helpers/responsive_test_helper.dart';
@@ -32,9 +31,7 @@ class _FailingAchievements implements AchievementsRepository {
 
 /// صفحة داخل إطار التبويبات مع حساب محمّل، ومستودع إنجازات بديل اختياري.
 Widget _inShell(Widget screen, {AchievementsRepository? repository}) {
-  final page = BlocProvider(
-    create: (context) =>
-        AccountCubit(context.read<ProfileRepository>())..load(),
+  final page = MainShellProviders(
     child: Builder(
       builder: (context) => Scaffold(
         body: screen,
