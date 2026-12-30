@@ -661,9 +661,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get legalLastUpdated => 'آخر تحديث: يناير 2026';
 
   @override
-  String get legalGuidanceCopy => 'نسخة استرشادية';
-
-  @override
   String get legalTermsTitle => 'شروط وأحكام الاستخدام';
 
   @override
@@ -727,7 +724,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get legalTermsS6Body =>
-      '- يجوز تحديث هذه الشروط عند الحاجة، ويُشعَر المستخدمون بالتعديلات الجوهرية.\n- استمرار استخدام المنصة بعد التحديث يعني الموافقة على الشروط المعدلة.\n> هذه الوثيقة مسودة استرشادية، وتُعتمد صيغتها النهائية قبل الإطلاق الرسمي.';
+      '- يجوز تحديث هذه الشروط عند الحاجة، ويُشعَر المستخدمون بالتعديلات الجوهرية.\n- استمرار استخدام المنصة بعد التحديث يعني الموافقة على الشروط المعدلة.\n> للاستفسار عن هذه الشروط، تواصل مع فريق الدعم من «المساعدة والأمان والبلاغات» في حسابي.';
 
   @override
   String get legalPrivacyTitle => 'سياسة الخصوصية وحماية البيانات';

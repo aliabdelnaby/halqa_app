@@ -656,9 +656,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get legalLastUpdated => 'Last updated: January 2026';
 
   @override
-  String get legalGuidanceCopy => 'Guidance copy';
-
-  @override
   String get legalTermsTitle => 'Terms and conditions of use';
 
   @override
@@ -723,7 +720,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get legalTermsS6Body =>
-      '- These terms may be updated when needed, and users will be notified of material changes.\n- Continuing to use the platform after an update means accepting the updated terms.\n> This document is a guidance draft; its final wording will be approved before the official launch.';
+      '- These terms may be updated when needed, and users will be notified of material changes.\n- Continuing to use the platform after an update means accepting the updated terms.\n> For any questions about these terms, contact the support team from “Help, safety and reports” in your account.';
 
   @override
   String get legalPrivacyTitle => 'Privacy and data protection policy';

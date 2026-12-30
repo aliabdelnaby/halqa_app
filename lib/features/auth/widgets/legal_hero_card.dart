@@ -68,15 +68,7 @@ class LegalHeroCard extends StatelessWidget {
             ),
           ),
           Divider(height: 1, color: onCard.withValues(alpha: 0.25)),
-          Wrap(
-            alignment: WrapAlignment.spaceBetween,
-            spacing: AppSpacing.sm,
-            runSpacing: AppSpacing.xs,
-            children: [
-              Text(l10n.legalLastUpdated, style: small),
-              Text(l10n.legalGuidanceCopy, style: small),
-            ],
-          ),
+          Text(l10n.legalLastUpdated, style: small),
         ],
       ),
     );
