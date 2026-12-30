@@ -5,6 +5,7 @@ import '../features/auth/model/registration_model.dart';
 import '../features/moderation/model/help_faq.dart';
 import '../features/moderation/view/help_safety_screen.dart';
 import '../features/notifications/view/notifications_screen.dart';
+import 'admin_route.dart';
 import 'app_routes.dart';
 import 'auth_routes.dart';
 import 'main_tabs_route.dart';
@@ -22,6 +23,7 @@ abstract final class AppRouter {
       routes: [
         ...AuthRoutes.routes,
         MainTabsRoute.route(rootKey),
+        AdminRoute.route(),
         // خارج التبويبات فيغطي شريط التنقل كما في التصميم.
         GoRoute(
           path: AppRoutes.notifications,

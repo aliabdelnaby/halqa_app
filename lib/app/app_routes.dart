@@ -94,6 +94,13 @@ abstract final class AppRoutes {
   /// الإشعارات فوق شريط التنقل، تُفتح من جرس أي تبويب.
   static const String notifications = '/notifications';
 
+  /// واجهة المدير بتبويباتها الأربعة، يدخلها حساب role = admin بدل تبويبات
+  /// الطالب.
+  static const String adminHome = '/admin/home';
+  static const String adminStudents = '/admin/students';
+  static const String adminReports = '/admin/reports';
+  static const String adminSettings = '/admin/settings';
+
   /// المساعدة والأمان فوق شريط التنقل، تُفتح من حسابي والإعدادات.
   static const String help = '/help';
 

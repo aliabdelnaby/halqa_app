@@ -41,6 +41,8 @@ class SplashScreen extends StatelessWidget {
               context.go(AppRoutes.registerProfile);
             case SplashDestination.registerConsents:
               context.go(AppRoutes.registerConsents);
+            case SplashDestination.admin:
+              context.go(AppRoutes.adminHome);
             case null:
               break;
           }

@@ -55,6 +55,13 @@ void main() {
       );
     });
 
+    test('المدير: واجهة المدير', () async {
+      expect(
+        await destination(AuthSessionStatus.admin),
+        SplashDestination.admin,
+      );
+    });
+
     test('تسجيل لم يكتمل: يكمل من حيث توقف', () async {
       expect(
         await destination(AuthSessionStatus.needsProfile),
@@ -86,6 +93,7 @@ void main() {
         LoginStatus.needsConsents,
       );
       expect(await login(AuthSessionStatus.signedIn), LoginStatus.success);
+      expect(await login(AuthSessionStatus.admin), LoginStatus.admin);
       // الوهمي بلا جلسة محفوظة يدخل كالمكتمل.
       expect(await login(AuthSessionStatus.signedOut), LoginStatus.success);
     });

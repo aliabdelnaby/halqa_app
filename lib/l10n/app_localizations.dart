@@ -1985,6 +1985,282 @@ abstract class AppLocalizations {
   /// **'الإعدادات والخصوصية'**
   String get accountSettings;
 
+  /// No description provided for @adminNavHome.
+  ///
+  /// In ar, this message translates to:
+  /// **'الرئيسية'**
+  String get adminNavHome;
+
+  /// No description provided for @adminNavStudents.
+  ///
+  /// In ar, this message translates to:
+  /// **'الطلاب'**
+  String get adminNavStudents;
+
+  /// No description provided for @adminNavReports.
+  ///
+  /// In ar, this message translates to:
+  /// **'البلاغات'**
+  String get adminNavReports;
+
+  /// No description provided for @adminNavSettings.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإعدادات'**
+  String get adminNavSettings;
+
+  /// No description provided for @adminHomeTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'لوحة تحكم حلقة'**
+  String get adminHomeTitle;
+
+  /// ما ينتظر المدير في الرئيسية
+  ///
+  /// In ar, this message translates to:
+  /// **'ينتظر مراجعتك: {reports, plural, =0{لا بلاغات} =1{بلاغ واحد} =2{بلاغان} few{{reports} بلاغات} other{{reports} بلاغًا}} و{support, plural, =0{لا طلبات دعم} =1{طلب دعم واحد} =2{طلبا دعم} few{{support} طلبات دعم} other{{support} طلب دعم}}.'**
+  String adminHomeWaiting(int reports, int support);
+
+  /// No description provided for @adminHomeNothingWaiting.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا شيء ينتظر مراجعتك الآن.'**
+  String get adminHomeNothingWaiting;
+
+  /// No description provided for @adminHomeStudentsSection.
+  ///
+  /// In ar, this message translates to:
+  /// **'الطلاب'**
+  String get adminHomeStudentsSection;
+
+  /// No description provided for @adminHomeExchangesSection.
+  ///
+  /// In ar, this message translates to:
+  /// **'التبادلات'**
+  String get adminHomeExchangesSection;
+
+  /// No description provided for @adminHomeReviewSection.
+  ///
+  /// In ar, this message translates to:
+  /// **'المراجعة والإشراف'**
+  String get adminHomeReviewSection;
+
+  /// No description provided for @adminStatStudents.
+  ///
+  /// In ar, this message translates to:
+  /// **'طالب وطالبة أكملوا التسجيل'**
+  String get adminStatStudents;
+
+  /// No description provided for @adminStatNewWeek.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجّلوا هذا الأسبوع'**
+  String get adminStatNewWeek;
+
+  /// No description provided for @adminStatMale.
+  ///
+  /// In ar, this message translates to:
+  /// **'طلاب'**
+  String get adminStatMale;
+
+  /// No description provided for @adminStatFemale.
+  ///
+  /// In ar, this message translates to:
+  /// **'طالبات'**
+  String get adminStatFemale;
+
+  /// No description provided for @adminStatUpcomingSessions.
+  ///
+  /// In ar, this message translates to:
+  /// **'جلسات قادمة'**
+  String get adminStatUpcomingSessions;
+
+  /// No description provided for @adminStatCompletedSessions.
+  ///
+  /// In ar, this message translates to:
+  /// **'جلسات مكتملة'**
+  String get adminStatCompletedSessions;
+
+  /// No description provided for @adminStatPendingRequests.
+  ///
+  /// In ar, this message translates to:
+  /// **'طلبات تبادل تنتظر الرد'**
+  String get adminStatPendingRequests;
+
+  /// No description provided for @adminStatOpenReports.
+  ///
+  /// In ar, this message translates to:
+  /// **'بلاغات مفتوحة'**
+  String get adminStatOpenReports;
+
+  /// No description provided for @adminStatOpenSupport.
+  ///
+  /// In ar, this message translates to:
+  /// **'طلبات دعم قيد المراجعة'**
+  String get adminStatOpenSupport;
+
+  /// No description provided for @adminStatSuspended.
+  ///
+  /// In ar, this message translates to:
+  /// **'حسابات موقوفة'**
+  String get adminStatSuspended;
+
+  /// No description provided for @adminSignOutTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تسجيل الخروج من لوحة المدير؟'**
+  String get adminSignOutTitle;
+
+  /// No description provided for @adminSignOutBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'ستحتاج إلى بيانات الدخول للعودة.'**
+  String get adminSignOutBody;
+
+  /// No description provided for @adminReportsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'بلاغات الطلاب'**
+  String get adminReportsTitle;
+
+  /// No description provided for @adminReportsOpen.
+  ///
+  /// In ar, this message translates to:
+  /// **'مفتوحة'**
+  String get adminReportsOpen;
+
+  /// No description provided for @adminReportsClosed.
+  ///
+  /// In ar, this message translates to:
+  /// **'مغلقة'**
+  String get adminReportsClosed;
+
+  /// No description provided for @adminReportsNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'هذه الصفحة للمدير فقط. إيقاف الحساب يُخرج الطالب من التطبيق خلال دقيقة ويلغي طلباته المنتظرة وجلساته القادمة.'**
+  String get adminReportsNote;
+
+  /// No description provided for @adminReportsEmptyOpenTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد بلاغات مفتوحة'**
+  String get adminReportsEmptyOpenTitle;
+
+  /// No description provided for @adminReportsEmptyOpenBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'كل البلاغات تمت مراجعتها.'**
+  String get adminReportsEmptyOpenBody;
+
+  /// No description provided for @adminReportsEmptyClosedTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد بلاغات مغلقة'**
+  String get adminReportsEmptyClosedTitle;
+
+  /// No description provided for @adminReportsEmptyClosedBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'البلاغات التي تغلقها تظهر هنا.'**
+  String get adminReportsEmptyClosedBody;
+
+  /// No description provided for @adminReportReported.
+  ///
+  /// In ar, this message translates to:
+  /// **'المُبلَّغ عنه'**
+  String get adminReportReported;
+
+  /// No description provided for @adminReportReporter.
+  ///
+  /// In ar, this message translates to:
+  /// **'المُبلِّغ'**
+  String get adminReportReporter;
+
+  /// No description provided for @adminReportDeletedAccount.
+  ///
+  /// In ar, this message translates to:
+  /// **'حساب محذوف'**
+  String get adminReportDeletedAccount;
+
+  /// No description provided for @adminReportSuspended.
+  ///
+  /// In ar, this message translates to:
+  /// **'موقوف'**
+  String get adminReportSuspended;
+
+  /// عدد البلاغات المفتوحة على الطالب نفسه
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =1{بلاغ مفتوح} =2{بلاغان مفتوحان} few{{count} بلاغات مفتوحة} other{{count} بلاغًا مفتوحًا}}'**
+  String adminReportOpenCount(int count);
+
+  /// وقت إغلاق البلاغ النسبي مثل «منذ ساعة»
+  ///
+  /// In ar, this message translates to:
+  /// **'أُغلق {time}'**
+  String adminReportClosedAt(String time);
+
+  /// No description provided for @adminReportClose.
+  ///
+  /// In ar, this message translates to:
+  /// **'إغلاق البلاغ'**
+  String get adminReportClose;
+
+  /// No description provided for @adminReportSuspend.
+  ///
+  /// In ar, this message translates to:
+  /// **'إيقاف الحساب'**
+  String get adminReportSuspend;
+
+  /// No description provided for @adminReportUnsuspend.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاء الإيقاف'**
+  String get adminReportUnsuspend;
+
+  /// No description provided for @adminSuspendConfirmTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'إيقاف حساب {username}؟'**
+  String adminSuspendConfirmTitle(String username);
+
+  /// No description provided for @adminSuspendConfirmBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'سيخرج من التطبيق خلال دقيقة، وتُلغى طلباته المنتظرة وجلساته القادمة ويصل لزملائه إشعار بالإلغاء. يمكنك إلغاء الإيقاف لاحقًا.'**
+  String get adminSuspendConfirmBody;
+
+  /// No description provided for @adminSuspendCancel.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاء'**
+  String get adminSuspendCancel;
+
+  /// No description provided for @adminReportClosedDone.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم إغلاق البلاغ'**
+  String get adminReportClosedDone;
+
+  /// No description provided for @adminSuspendDone.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم إيقاف الحساب'**
+  String get adminSuspendDone;
+
+  /// No description provided for @adminUnsuspendDone.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم إلغاء إيقاف الحساب'**
+  String get adminUnsuspendDone;
+
+  /// No description provided for @adminActionFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر تنفيذ الإجراء، حاول مرة أخرى.'**
+  String get adminActionFailed;
+
   /// صف في حسابي
   ///
   /// In ar, this message translates to:

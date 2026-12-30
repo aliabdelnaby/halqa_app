@@ -18,9 +18,11 @@ import 'features/achievements/data/mock_achievements_repository.dart';
 import 'features/achievements/data/supabase_achievements_repository.dart';
 import 'features/auth/data/mock_auth_repository.dart';
 import 'features/matching/data/mock_matching_repository.dart';
+import 'features/admin/data/mock_admin_repository.dart';
 import 'features/moderation/data/mock_help_repository.dart';
 import 'features/moderation/data/mock_moderation_repository.dart';
 import 'features/moderation/data/mock_moderation_store.dart';
+import 'features/admin/data/supabase_admin_repository.dart';
 import 'features/moderation/data/supabase_help_repository.dart';
 import 'features/moderation/data/supabase_moderation_repository.dart';
 import 'features/onboarding/data/local_onboarding_repository.dart';
@@ -141,6 +143,9 @@ Future<void> main() async {
       helpRepository: supabase == null
           ? MockHelpRepository()
           : SupabaseHelpRepository(supabase),
+      adminRepository: supabase == null
+          ? MockAdminRepository()
+          : SupabaseAdminRepository(supabase),
       child: const MyApp(),
     ),
   );

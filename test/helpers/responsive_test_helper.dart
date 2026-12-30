@@ -9,6 +9,7 @@ import 'fake_chat_media.dart';
 
 import 'package:halqa_app/features/achievements/data/mock_achievements_repository.dart';
 import 'package:halqa_app/features/notifications/data/mock_notifications_repository.dart';
+import 'package:halqa_app/features/admin/data/mock_admin_repository.dart';
 import 'package:halqa_app/features/moderation/data/mock_help_repository.dart';
 import 'package:halqa_app/features/moderation/data/mock_moderation_repository.dart';
 import 'package:halqa_app/features/moderation/data/mock_moderation_store.dart';
@@ -98,6 +99,9 @@ void testResponsive(
                   delay: Duration.zero,
                 ),
                 helpRepository: MockHelpRepository(delay: Duration.zero),
+                adminRepository: MockAdminRepository(
+                  delay: Duration.zero,
+                ),
                 achievementsRepository: MockAchievementsRepository(
                   delay: Duration.zero,
                 ),

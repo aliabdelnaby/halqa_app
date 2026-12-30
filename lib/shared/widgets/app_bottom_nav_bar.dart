@@ -15,18 +15,23 @@ class AppBottomNavBar extends StatelessWidget {
     required this.destinations,
     required this.selectedIndex,
     required this.onSelected,
+    this.raisedCenter = true,
   });
 
   final List<AppNavDestination> destinations;
   final int selectedIndex;
   final ValueChanged<int> onSelected;
 
-  int get _centerIndex => destinations.length ~/ 2;
+  /// الدائرة الوسطى المرفوعة (تبويبات الطالب)، وبدونها عناصر متساوية
+  /// (واجهة المدير).
+  final bool raisedCenter;
+
+  /// -1 بلا دائرة وسطى فتظهر كل الأيقونات.
+  int get _centerIndex => raisedCenter ? destinations.length ~/ 2 : -1;
 
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
-    final center = destinations[_centerIndex];
     return DecoratedBox(
       decoration: BoxDecoration(
         color: colors.surfaceContainerLowest,
@@ -65,13 +70,14 @@ class AppBottomNavBar extends StatelessWidget {
                       ),
                   ],
                 ),
-                PositionedDirectional(
-                  top: -AppSizes.navCenterLift,
-                  child: AppNavCenterButton(
-                    icon: center.icon,
-                    onTap: () => onSelected(_centerIndex),
+                if (raisedCenter)
+                  PositionedDirectional(
+                    top: -AppSizes.navCenterLift,
+                    child: AppNavCenterButton(
+                      icon: destinations[_centerIndex].icon,
+                      onTap: () => onSelected(_centerIndex),
+                    ),
                   ),
-                ),
               ],
             ),
           ),

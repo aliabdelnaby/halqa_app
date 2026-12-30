@@ -30,6 +30,8 @@ class LoginScreen extends StatelessWidget {
         context.go(AppRoutes.registerProfile);
       case LoginStatus.needsConsents:
         context.go(AppRoutes.registerConsents);
+      case LoginStatus.admin:
+        context.go(AppRoutes.adminHome);
       case LoginStatus.invalidCredentials:
         showAppSnackBar(context, l10n.loginInvalidCredentials);
       case LoginStatus.emailNotConfirmed:

@@ -9,6 +9,8 @@ enum LoginStatus {
   success,
   needsProfile,
   needsConsents,
+  // مدير النظام: واجهة المدير.
+  admin,
   invalidCredentials,
   // كلمة المرور صحيحة لكن البريد لم يُؤكد: بـ [LoginState.unconfirmedTarget]
   // يكمل التسجيل من صفحة الرمز، وبدونه (اسم المستخدم) يُطلب الدخول بالبريد.

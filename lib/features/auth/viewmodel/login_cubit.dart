@@ -32,6 +32,7 @@ class LoginCubit extends Cubit<LoginState> {
             AuthSessionStatus.needsProfile => LoginStatus.needsProfile,
             AuthSessionStatus.needsConsents => LoginStatus.needsConsents,
             AuthSessionStatus.suspended => LoginStatus.suspended,
+            AuthSessionStatus.admin => LoginStatus.admin,
             // الوهمي لا يحفظ جلسة (signedOut)، فيدخل كالمكتمل.
             _ => LoginStatus.success,
           },

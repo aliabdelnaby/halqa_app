@@ -14,4 +14,7 @@ enum SplashDestination {
 
   /// جلسة محفوظة توقفت قبل الموافقات.
   registerConsents,
+
+  /// جلسة محفوظة لمدير النظام: واجهة المدير.
+  admin,
 }

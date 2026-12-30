@@ -1085,6 +1085,175 @@ class AppLocalizationsEn extends AppLocalizations {
   String get accountSettings => 'Settings and privacy';
 
   @override
+  String get adminNavHome => 'Home';
+
+  @override
+  String get adminNavStudents => 'Students';
+
+  @override
+  String get adminNavReports => 'Reports';
+
+  @override
+  String get adminNavSettings => 'Settings';
+
+  @override
+  String get adminHomeTitle => 'Halqa dashboard';
+
+  @override
+  String adminHomeWaiting(int reports, int support) {
+    String _temp0 = intl.Intl.pluralLogic(
+      reports,
+      locale: localeName,
+      other: '$reports reports',
+      one: '1 report',
+      zero: 'no reports',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      support,
+      locale: localeName,
+      other: '$support support requests',
+      one: '1 support request',
+      zero: 'no support requests',
+    );
+    return 'Waiting for your review: $_temp0 and $_temp1.';
+  }
+
+  @override
+  String get adminHomeNothingWaiting => 'Nothing is waiting for your review.';
+
+  @override
+  String get adminHomeStudentsSection => 'Students';
+
+  @override
+  String get adminHomeExchangesSection => 'Exchanges';
+
+  @override
+  String get adminHomeReviewSection => 'Review and moderation';
+
+  @override
+  String get adminStatStudents => 'Students who completed sign-up';
+
+  @override
+  String get adminStatNewWeek => 'Joined this week';
+
+  @override
+  String get adminStatMale => 'Male students';
+
+  @override
+  String get adminStatFemale => 'Female students';
+
+  @override
+  String get adminStatUpcomingSessions => 'Upcoming sessions';
+
+  @override
+  String get adminStatCompletedSessions => 'Completed sessions';
+
+  @override
+  String get adminStatPendingRequests => 'Requests awaiting a reply';
+
+  @override
+  String get adminStatOpenReports => 'Open reports';
+
+  @override
+  String get adminStatOpenSupport => 'Support requests in review';
+
+  @override
+  String get adminStatSuspended => 'Suspended accounts';
+
+  @override
+  String get adminSignOutTitle => 'Sign out of the admin panel?';
+
+  @override
+  String get adminSignOutBody =>
+      'You\'ll need your sign-in details to come back.';
+
+  @override
+  String get adminReportsTitle => 'Student reports';
+
+  @override
+  String get adminReportsOpen => 'Open';
+
+  @override
+  String get adminReportsClosed => 'Closed';
+
+  @override
+  String get adminReportsNote =>
+      'This page is for admins only. Suspending an account signs the student out within a minute and cancels their pending requests and upcoming sessions.';
+
+  @override
+  String get adminReportsEmptyOpenTitle => 'No open reports';
+
+  @override
+  String get adminReportsEmptyOpenBody => 'All reports have been reviewed.';
+
+  @override
+  String get adminReportsEmptyClosedTitle => 'No closed reports';
+
+  @override
+  String get adminReportsEmptyClosedBody => 'Reports you close appear here.';
+
+  @override
+  String get adminReportReported => 'Reported';
+
+  @override
+  String get adminReportReporter => 'Reported by';
+
+  @override
+  String get adminReportDeletedAccount => 'Deleted account';
+
+  @override
+  String get adminReportSuspended => 'Suspended';
+
+  @override
+  String adminReportOpenCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count open reports',
+      one: '1 open report',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String adminReportClosedAt(String time) {
+    return 'Closed $time';
+  }
+
+  @override
+  String get adminReportClose => 'Close report';
+
+  @override
+  String get adminReportSuspend => 'Suspend account';
+
+  @override
+  String get adminReportUnsuspend => 'Lift suspension';
+
+  @override
+  String adminSuspendConfirmTitle(String username) {
+    return 'Suspend $username?';
+  }
+
+  @override
+  String get adminSuspendConfirmBody =>
+      'They\'ll be signed out within a minute, their pending requests and upcoming sessions will be cancelled, and their peers will be notified. You can lift the suspension later.';
+
+  @override
+  String get adminSuspendCancel => 'Cancel';
+
+  @override
+  String get adminReportClosedDone => 'Report closed';
+
+  @override
+  String get adminSuspendDone => 'Account suspended';
+
+  @override
+  String get adminUnsuspendDone => 'Suspension lifted';
+
+  @override
+  String get adminActionFailed => 'Couldn\'t complete the action. Try again.';
+
+  @override
   String get accountHelp => 'Help, safety and reports';
 
   @override

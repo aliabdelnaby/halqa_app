@@ -1085,6 +1085,180 @@ class AppLocalizationsAr extends AppLocalizations {
   String get accountSettings => 'الإعدادات والخصوصية';
 
   @override
+  String get adminNavHome => 'الرئيسية';
+
+  @override
+  String get adminNavStudents => 'الطلاب';
+
+  @override
+  String get adminNavReports => 'البلاغات';
+
+  @override
+  String get adminNavSettings => 'الإعدادات';
+
+  @override
+  String get adminHomeTitle => 'لوحة تحكم حلقة';
+
+  @override
+  String adminHomeWaiting(int reports, int support) {
+    String _temp0 = intl.Intl.pluralLogic(
+      reports,
+      locale: localeName,
+      other: '$reports بلاغًا',
+      few: '$reports بلاغات',
+      two: 'بلاغان',
+      one: 'بلاغ واحد',
+      zero: 'لا بلاغات',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      support,
+      locale: localeName,
+      other: '$support طلب دعم',
+      few: '$support طلبات دعم',
+      two: 'طلبا دعم',
+      one: 'طلب دعم واحد',
+      zero: 'لا طلبات دعم',
+    );
+    return 'ينتظر مراجعتك: $_temp0 و$_temp1.';
+  }
+
+  @override
+  String get adminHomeNothingWaiting => 'لا شيء ينتظر مراجعتك الآن.';
+
+  @override
+  String get adminHomeStudentsSection => 'الطلاب';
+
+  @override
+  String get adminHomeExchangesSection => 'التبادلات';
+
+  @override
+  String get adminHomeReviewSection => 'المراجعة والإشراف';
+
+  @override
+  String get adminStatStudents => 'طالب وطالبة أكملوا التسجيل';
+
+  @override
+  String get adminStatNewWeek => 'سجّلوا هذا الأسبوع';
+
+  @override
+  String get adminStatMale => 'طلاب';
+
+  @override
+  String get adminStatFemale => 'طالبات';
+
+  @override
+  String get adminStatUpcomingSessions => 'جلسات قادمة';
+
+  @override
+  String get adminStatCompletedSessions => 'جلسات مكتملة';
+
+  @override
+  String get adminStatPendingRequests => 'طلبات تبادل تنتظر الرد';
+
+  @override
+  String get adminStatOpenReports => 'بلاغات مفتوحة';
+
+  @override
+  String get adminStatOpenSupport => 'طلبات دعم قيد المراجعة';
+
+  @override
+  String get adminStatSuspended => 'حسابات موقوفة';
+
+  @override
+  String get adminSignOutTitle => 'تسجيل الخروج من لوحة المدير؟';
+
+  @override
+  String get adminSignOutBody => 'ستحتاج إلى بيانات الدخول للعودة.';
+
+  @override
+  String get adminReportsTitle => 'بلاغات الطلاب';
+
+  @override
+  String get adminReportsOpen => 'مفتوحة';
+
+  @override
+  String get adminReportsClosed => 'مغلقة';
+
+  @override
+  String get adminReportsNote =>
+      'هذه الصفحة للمدير فقط. إيقاف الحساب يُخرج الطالب من التطبيق خلال دقيقة ويلغي طلباته المنتظرة وجلساته القادمة.';
+
+  @override
+  String get adminReportsEmptyOpenTitle => 'لا توجد بلاغات مفتوحة';
+
+  @override
+  String get adminReportsEmptyOpenBody => 'كل البلاغات تمت مراجعتها.';
+
+  @override
+  String get adminReportsEmptyClosedTitle => 'لا توجد بلاغات مغلقة';
+
+  @override
+  String get adminReportsEmptyClosedBody => 'البلاغات التي تغلقها تظهر هنا.';
+
+  @override
+  String get adminReportReported => 'المُبلَّغ عنه';
+
+  @override
+  String get adminReportReporter => 'المُبلِّغ';
+
+  @override
+  String get adminReportDeletedAccount => 'حساب محذوف';
+
+  @override
+  String get adminReportSuspended => 'موقوف';
+
+  @override
+  String adminReportOpenCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count بلاغًا مفتوحًا',
+      few: '$count بلاغات مفتوحة',
+      two: 'بلاغان مفتوحان',
+      one: 'بلاغ مفتوح',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String adminReportClosedAt(String time) {
+    return 'أُغلق $time';
+  }
+
+  @override
+  String get adminReportClose => 'إغلاق البلاغ';
+
+  @override
+  String get adminReportSuspend => 'إيقاف الحساب';
+
+  @override
+  String get adminReportUnsuspend => 'إلغاء الإيقاف';
+
+  @override
+  String adminSuspendConfirmTitle(String username) {
+    return 'إيقاف حساب $username؟';
+  }
+
+  @override
+  String get adminSuspendConfirmBody =>
+      'سيخرج من التطبيق خلال دقيقة، وتُلغى طلباته المنتظرة وجلساته القادمة ويصل لزملائه إشعار بالإلغاء. يمكنك إلغاء الإيقاف لاحقًا.';
+
+  @override
+  String get adminSuspendCancel => 'إلغاء';
+
+  @override
+  String get adminReportClosedDone => 'تم إغلاق البلاغ';
+
+  @override
+  String get adminSuspendDone => 'تم إيقاف الحساب';
+
+  @override
+  String get adminUnsuspendDone => 'تم إلغاء إيقاف الحساب';
+
+  @override
+  String get adminActionFailed => 'تعذّر تنفيذ الإجراء، حاول مرة أخرى.';
+
+  @override
   String get accountHelp => 'المساعدة والأمان والبلاغات';
 
   @override
