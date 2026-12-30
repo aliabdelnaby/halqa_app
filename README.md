@@ -93,6 +93,3 @@ flutter test
 
 ---
 
-<div align="center">
-<sub>نموذج أولي لمسابقة · ليس للنشر على المتاجر</sub>
-</div>
