@@ -1,6 +1,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <!-- الرسائل الصوتية في شات الجلسة. -->
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <!-- تنبيه «أخذ لقطة شاشة» في شات الجلسة (أندرويد 14 أو أحدث، إذن عادي بلا سؤال). -->
+    <uses-permission android:name="android.permission.DETECT_SCREEN_CAPTURE" />
     <application
         android:label="@string/app_name"
         android:name="${applicationName}"

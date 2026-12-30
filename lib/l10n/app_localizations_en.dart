@@ -3701,6 +3701,24 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sessionChatYesterday => 'Yesterday';
 
   @override
+  String sessionChatScreenshotMine(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'You took a screenshot',
+      'other': 'You took a screenshot',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String sessionChatScreenshotPeer(String gender, String name) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': '$name took a screenshot',
+      'other': '$name took a screenshot',
+    });
+    return '$_temp0';
+  }
+
+  @override
   String sessionChatAccepted(String day, String time, int minutes) {
     return 'Exchange accepted • Session on $day at $time for $minutes minutes';
   }

@@ -5243,6 +5243,18 @@ abstract class AppLocalizations {
   /// **'أمس'**
   String get sessionChatYesterday;
 
+  /// سطر نظام في الشات بعد لقطة الطالب للشاشة
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{أخذتِ لقطة شاشة} other{أخذتَ لقطة شاشة}}'**
+  String sessionChatScreenshotMine(String gender);
+
+  /// سطر نظام في الشات بعد لقطة الزميل للشاشة
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{أخذت {name} لقطة شاشة} other{أخذ {name} لقطة شاشة}}'**
+  String sessionChatScreenshotPeer(String gender, String name);
+
   /// No description provided for @sessionChatAccepted.
   ///
   /// In ar, this message translates to:

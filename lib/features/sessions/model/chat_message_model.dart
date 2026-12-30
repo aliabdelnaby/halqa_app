@@ -3,8 +3,9 @@ import 'package:equatable/equatable.dart';
 /// مرسل الرسالة بالنسبة للطالب الحالي.
 enum ChatSender { me, peer }
 
-/// نوع الرسالة: نص، أو رسالة صوتية، أو صورة، أو ملف (PDF أو Office).
-enum ChatMessageKind { text, voice, image, file }
+/// نوع الرسالة: نص، أو رسالة صوتية، أو صورة، أو ملف (PDF أو Office)، أو
+/// تنبيه «أخذ لقطة شاشة» يظهر للطرفين كسطر نظام.
+enum ChatMessageKind { text, voice, image, file, screenshot }
 
 /// مرفق رسالة: ملف على الجهاز (أو رابط بعد ربط الخادم) بحجمه، ومدته للصوت.
 /// المسار الفارغ في البيانات الوهمية يعني مرفقاً للعرض فقط.

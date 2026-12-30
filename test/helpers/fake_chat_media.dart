@@ -3,17 +3,21 @@ import 'package:halqa_app/features/sessions/model/chat_message_model.dart';
 
 /// أدوات جهاز وهمية للاختبار: التسجيل ينجح دائماً، والاختيار يرجع مرفقاً
 /// بحجم [pickSizeBytes] (أكبر من 10 ميجا لاختبار الرفض)، وفتح الملف يرجع
-/// [openResult].
+/// [openResult]، ولقطات الشاشة من [screenCaptures].
 class FakeChatMedia implements ChatMedia {
   const FakeChatMedia({
     this.pickSizeBytes = 2048,
     this.micAllowed = true,
     this.openResult = FileOpenResult.opened,
+    this.screenCaptures = const Stream<void>.empty(),
   });
 
   final int pickSizeBytes;
   final bool micAllowed;
   final FileOpenResult openResult;
+
+  @override
+  final Stream<void> screenCaptures;
 
   @override
   VoiceRecorder createRecorder() => _FakeRecorder(micAllowed);

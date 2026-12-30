@@ -3,7 +3,8 @@ import '../model/session_model.dart';
 import 'mock_sessions.dart';
 
 /// رسائل الشات الوهمية الأولى بنفس التصميم: للجلسة الجارية نص وصوت وصورة
-/// وملف، وللجلسات المكتملة رسالتا شكر. المرفقات بلا ملفات (للعرض فقط).
+/// وملف وتنبيه لقطة شاشة من الزميل، وللجلسات المكتملة رسالتا شكر. المرفقات
+/// بلا ملفات (للعرض فقط).
 List<ChatMessageModel> mockSessionMessages(SessionModel session) {
   final start = session.startsAt;
   ChatMessageModel msg(
@@ -67,6 +68,7 @@ List<ChatMessageModel> mockSessionMessages(SessionModel session) {
           sizeBytes: 1258291,
         ),
       ),
+      msg('6', ChatSender.peer, 6, kind: ChatMessageKind.screenshot),
     ];
   }
   if (session.status == SessionStatus.completed) {

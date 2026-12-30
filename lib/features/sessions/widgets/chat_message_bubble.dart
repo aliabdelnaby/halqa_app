@@ -100,6 +100,8 @@ class ChatMessageBubble extends StatelessWidget {
         mine: mine,
         onOpen: () => onOpenFile(message.attachment!),
       ),
+      // يُعرض سطر نظام في ChatMessageList لا فقاعة.
+      ChatMessageKind.screenshot => const SizedBox.shrink(),
     };
   }
 }

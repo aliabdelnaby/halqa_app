@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:file_picker/file_picker.dart';
+import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:just_audio/just_audio.dart';
 import 'package:open_filex/open_filex.dart';
@@ -11,7 +12,8 @@ import '../model/chat_message_model.dart';
 import 'chat_media.dart';
 
 /// أدوات الجهاز الحقيقية: record للتسجيل، وjust_audio للتشغيل، وimage_picker
-/// للصور، وfile_picker لملفات PDF وOffice، وopen_filex لفتحها.
+/// للصور، وfile_picker لملفات PDF وOffice، وopen_filex لفتحها. ولقطات الشاشة من
+/// كود أندرويد في `MainActivity` عبر قناة `halqa/screen_capture`.
 class DeviceChatMedia implements ChatMedia {
   const DeviceChatMedia();
 
@@ -48,6 +50,14 @@ class DeviceChatMedia implements ChatMedia {
       path: image.path,
     );
   }
+
+  static const _screenCapture = EventChannel('halqa/screen_capture');
+
+  @override
+  Stream<void> get screenCaptures => _screenCapture
+      .receiveBroadcastStream()
+      // على iOS (لا كود له بعد) لا تتوفر القناة، فلا يظهر خطأ.
+      .handleError((Object _) {});
 
   @override
   Future<FileOpenResult> open(String path) async {

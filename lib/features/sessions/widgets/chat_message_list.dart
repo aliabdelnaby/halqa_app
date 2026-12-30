@@ -46,6 +46,18 @@ class ChatMessageList extends StatelessWidget {
     };
   }
 
+  /// «أخذتَ لقطة شاشة» أو «أخذ فلان لقطة شاشة»، والزميل من جنس الطالب نفسه.
+  Widget _screenshotLine(BuildContext context, ChatMessageModel message) {
+    final l10n = context.l10n;
+    return ChatPillLabel(
+      key: ValueKey(message.id),
+      system: true,
+      text: message.isMine
+          ? l10n.sessionChatScreenshotMine(gender.name)
+          : l10n.sessionChatScreenshotPeer(gender.name, session.peerName),
+    );
+  }
+
   /// العناصر بترتيب القراءة من الأعلى.
   List<Widget> _items(BuildContext context) {
     final accepted = ChatPillLabel(
@@ -63,6 +75,10 @@ class ChatMessageList extends StatelessWidget {
       if (day != lastDay) items.add(ChatPillLabel(text: day));
       if (lastDay == null) items.add(accepted);
       lastDay = day;
+      if (message.kind == ChatMessageKind.screenshot) {
+        items.add(_screenshotLine(context, message));
+        continue;
+      }
       items.add(
         ChatMessageBubble(
           key: ValueKey(message.id),

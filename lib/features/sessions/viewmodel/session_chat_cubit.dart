@@ -7,10 +7,11 @@ import '../data/chat_media.dart';
 import '../data/session_room_repository.dart';
 import '../model/chat_contact_filter.dart';
 import '../model/chat_message_model.dart';
+import '../model/session_model.dart';
 import 'session_chat_state.dart';
 
 /// شات الجلسة: التحميل، وإرسال النص والمرفقات والصوت. التسجيل يقف ويُرسل
-/// وحده عند دقيقتين.
+/// وحده عند دقيقتين. ولقطة الشاشة تُرسل تنبيهاً يظهر للطرفين.
 class SessionChatCubit extends Cubit<SessionChatState> {
   SessionChatCubit(
     this.sessionId,
@@ -20,14 +21,19 @@ class SessionChatCubit extends Cubit<SessionChatState> {
   }) : super(const SessionChatState()) {
     // التقييم من صفحته يغيّر مرحلة الجلسة (يختفي «إنهاء الجلسة»).
     _changes = sessionChanges.listen((_) => _refreshSession());
+    _captures = _media.screenCaptures.listen((_) => _reportScreenshot());
   }
 
   final String sessionId;
   final SessionRoomRepository _repository;
   final ChatMedia _media;
   late final StreamSubscription<void> _changes;
+  late final StreamSubscription<void> _captures;
+  DateTime? _lastScreenshot;
   StreamSubscription<ChatMessageModel>? _incoming;
   VoiceRecorder? _recorder;
+
+  static const _screenshotGap = Duration(seconds: 3);
   Timer? _recordLimit;
 
   Future<void> load() async {
@@ -184,6 +190,29 @@ class SessionChatCubit extends Cubit<SessionChatState> {
     }
   }
 
+  /// لقطة شاشة: سطر «أخذ لقطة شاشة» للطرفين ما دام الشات مفتوحاً للكتابة.
+  /// اللقطات المتتالية خلال ثوانٍ تُحسب مرة، والفشل بلا رسالة لأن الطالب
+  /// لم يطلب شيئاً.
+  Future<void> _reportScreenshot() async {
+    final session = state.session;
+    final now = DateTime.now();
+    if (session == null || session.phaseAt(now) == SessionRoomPhase.closed) {
+      return;
+    }
+    final last = _lastScreenshot;
+    if (last != null && now.difference(last) < _screenshotGap) return;
+    _lastScreenshot = now;
+    try {
+      final message = await _repository.sendMessage(
+        sessionId,
+        kind: ChatMessageKind.screenshot,
+      );
+      _receive(message);
+    } catch (_) {
+      // تبقى المحادثة كما هي.
+    }
+  }
+
   /// رسالة وصلت لحظياً؛ رسالتي التي أُضيفت عند الإرسال لا تتكرر.
   void _receive(ChatMessageModel message) {
     if (isClosed || state.messages.any((m) => m.id == message.id)) return;
@@ -203,6 +232,7 @@ class SessionChatCubit extends Cubit<SessionChatState> {
   Future<void> close() async {
     _recordLimit?.cancel();
     await _changes.cancel();
+    await _captures.cancel();
     await _incoming?.cancel();
     await _recorder?.dispose();
     return super.close();

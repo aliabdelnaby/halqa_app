@@ -197,4 +197,39 @@ void main() {
     expect(chat.state.notice, ChatNotice.sendFailed);
     await chat.close();
   });
+
+  group('لقطة الشاشة', () {
+    test('تُرسل سطر تنبيه مرة واحدة للقطات المتتالية', () async {
+      final captures = StreamController<void>.broadcast();
+      final chat = cubit(media: FakeChatMedia(screenCaptures: captures.stream));
+      await chat.load();
+      final before = chat.state.messages.length;
+      captures
+        ..add(null)
+        ..add(null);
+      await Future<void>.delayed(Duration.zero);
+      expect(chat.state.messages, hasLength(before + 1));
+      expect(chat.state.messages.last.kind, ChatMessageKind.screenshot);
+      expect(chat.state.messages.last.isMine, isTrue);
+      expect(chat.state.notice, isNull);
+      await chat.close();
+      await captures.close();
+    });
+
+    test('في الشات المغلق لا تُرسل ولا يظهر تنبيه', () async {
+      final captures = StreamController<void>.broadcast();
+      final chat = cubit(
+        id: 'session-3',
+        media: FakeChatMedia(screenCaptures: captures.stream),
+      );
+      await chat.load();
+      final before = chat.state.messages.length;
+      captures.add(null);
+      await Future<void>.delayed(Duration.zero);
+      expect(chat.state.messages, hasLength(before));
+      expect(chat.state.notice, isNull);
+      await chat.close();
+      await captures.close();
+    });
+  });
 }

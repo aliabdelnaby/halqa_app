@@ -46,4 +46,8 @@ abstract interface class ChatMedia {
 
   /// يفتح الملف في تطبيق قارئ على الجهاز (PDF أو Office).
   Future<FileOpenResult> open(String path);
+
+  /// يُطلق كلما أخذ الطالب لقطة للشاشة (أندرويد 14 أو أحدث فقط، والأقدم
+  /// لا يُطلق شيئاً).
+  Stream<void> get screenCaptures;
 }
