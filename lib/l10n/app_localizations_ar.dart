@@ -1036,10 +1036,19 @@ class AppLocalizationsAr extends AppLocalizations {
   String get matchCompatible => 'متوافق عمريًا ودراسيًا';
 
   @override
-  String matchTeachesLearns(String gender, String teach, String learn) {
+  String matchSuggestionTeaches(String gender, String skills) {
     String _temp0 = intl.Intl.selectLogic(gender, {
-      'female': 'تُعلّم $teach • تتعلم $learn',
-      'other': 'يُعلّم $teach • يتعلم $learn',
+      'female': 'تُعلّم: $skills',
+      'other': 'يُعلّم: $skills',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String matchSuggestionLearns(String gender, String skills) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'تتعلم: $skills',
+      'other': 'يتعلم: $skills',
     });
     return '$_temp0';
   }

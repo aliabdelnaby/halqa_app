@@ -1907,11 +1907,17 @@ abstract class AppLocalizations {
   /// **'متوافق عمريًا ودراسيًا'**
   String get matchCompatible;
 
-  /// ما يعلّمه المقترح وما يتعلمه
+  /// سطر ما يعلّمه المقترح في بطاقته
   ///
   /// In ar, this message translates to:
-  /// **'{gender, select, female{تُعلّم {teach} • تتعلم {learn}} other{يُعلّم {teach} • يتعلم {learn}}}'**
-  String matchTeachesLearns(String gender, String teach, String learn);
+  /// **'{gender, select, female{تُعلّم: {skills}} other{يُعلّم: {skills}}}'**
+  String matchSuggestionTeaches(String gender, String skills);
+
+  /// سطر ما يتعلمه المقترح في بطاقته
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{تتعلم: {skills}} other{يتعلم: {skills}}}'**
+  String matchSuggestionLearns(String gender, String skills);
 
   /// زر بطاقة المقترح
   ///
