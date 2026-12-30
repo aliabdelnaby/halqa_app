@@ -3,6 +3,7 @@ import '../../auth/model/student_profile_model.dart';
 import '../../moderation/model/student_report_model.dart';
 import '../../moderation/model/support_report_model.dart';
 import '../model/admin_report_model.dart';
+import '../model/admin_student_details_model.dart';
 import '../model/admin_student_model.dart';
 import '../model/admin_subject_model.dart';
 import '../model/admin_support_request_model.dart';
@@ -56,6 +57,16 @@ abstract final class MockAdminData {
       grade: 1,
       exchanges: 7,
     ),
+  ];
+
+  /// مهارات صفحة الطالب، و«ألعاب الفيديو» مكتوبة بـ«أخرى» فتُحذف.
+  static const teachSkills = [
+    AdminStudentSkillModel(id: 'skill-1', title: 'Python'),
+    AdminStudentSkillModel(id: 'skill-2', title: 'الرياضيات'),
+    AdminStudentSkillModel(id: 'skill-3', title: 'ألعاب الفيديو', custom: true),
+  ];
+  static const learnSkills = [
+    AdminStudentSkillModel(id: 'skill-4', title: 'التصميم الجرافيكي'),
   ];
 
   static List<AdminReportModel> reports(DateTime now) => [
@@ -145,6 +156,7 @@ abstract final class MockAdminData {
       status: SupportReportStatus.resolved,
       createdAt: now.subtract(const Duration(days: 6)),
       resolvedAt: now.subtract(const Duration(days: 5)),
+      reply: 'تم تحديث بياناتك، ويمكنك الآن رؤية الجلسات المناسبة.',
       requesterId: 'student-1',
       requesterUsername: 'khaled_s',
       requesterName: 'خالد عبدالله الشهري',

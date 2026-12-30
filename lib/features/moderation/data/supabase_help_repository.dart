@@ -5,7 +5,7 @@ import '../model/support_report_model.dart';
 import 'help_repository.dart';
 
 /// «بلاغاتي» وطلبات الدعم من جدول `support_requests`: الطالب يرسل ويقرأ
-/// طلباته، والمدير يراجعها ويغيّر حالتها من لوحة Supabase. الأسئلة الشائعة
+/// طلباته، والمدير يحلّها من واجهة المدير برد اختياري. الأسئلة الشائعة
 /// نصوص ثابتة في ملفات الترجمة.
 class SupabaseHelpRepository implements HelpRepository {
   SupabaseHelpRepository(this._client);
@@ -13,7 +13,7 @@ class SupabaseHelpRepository implements HelpRepository {
   final SupabaseClient _client;
 
   static const String _columns =
-      'id, type, subject, details, status, created_at';
+      'id, type, subject, details, status, created_at, admin_reply';
 
   @override
   Future<List<HelpFaq>> fetchFaqs() async => HelpFaq.values;

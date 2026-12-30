@@ -116,6 +116,21 @@ void main() {
   );
 
   testResponsive(
+    'admin support resolve sheet',
+    () => _screen(support: true),
+    interact: (tester) async {
+      // زر الحل نفسه، لا تبويب «تم الحل» الذي يحمل النص ذاته بالعربية.
+      final button = find.byType(FilledButton).first;
+      await tester.ensureVisible(button);
+      await tester.pump();
+      await tester.tap(button);
+      await tester.pump(const Duration(milliseconds: 400));
+      await tester.enterText(find.byType(TextField).last, 'تم التحديث');
+      await tester.pump();
+    },
+  );
+
+  testResponsive(
     'admin support empty',
     () => _screen(
       support: true,

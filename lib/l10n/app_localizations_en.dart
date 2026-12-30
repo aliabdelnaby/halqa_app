@@ -4213,6 +4213,42 @@ class AppLocalizationsEn extends AppLocalizations {
   String get adminSupportResolve => 'Mark resolved';
 
   @override
+  String get adminResolveTitle => 'Resolve request';
+
+  @override
+  String get adminResolveReplyLabel => 'Reply to the requester (optional)';
+
+  @override
+  String get adminResolveReplyHint =>
+      'Write what was done. They will see it in My reports';
+
+  @override
+  String supportReplyText(String reply) {
+    return 'Support team reply: $reply';
+  }
+
+  @override
+  String get adminSkillDelete => 'Delete skill';
+
+  @override
+  String get adminSkillDeleteTitle => 'Delete skill?';
+
+  @override
+  String adminSkillDeleteBody(String skill) {
+    return '\'$skill\' will be removed from the student\'s skills. This can\'t be undone.';
+  }
+
+  @override
+  String get adminSkillDeleteConfirm => 'Delete';
+
+  @override
+  String get adminSkillDeleteDone => 'Skill deleted';
+
+  @override
+  String get adminSkillCustomHint =>
+      'Typed-in skills have × to remove anything inappropriate.';
+
+  @override
   String get adminSupportViewStudent => 'View student';
 
   @override

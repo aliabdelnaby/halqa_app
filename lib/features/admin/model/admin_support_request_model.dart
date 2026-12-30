@@ -14,6 +14,7 @@ class AdminSupportRequestModel extends Equatable {
     required this.status,
     required this.createdAt,
     this.resolvedAt,
+    this.reply,
     this.requesterId,
     this.requesterUsername,
     this.requesterName,
@@ -32,6 +33,7 @@ class AdminSupportRequestModel extends Equatable {
           final String at => DateTime.parse(at).toLocal(),
           _ => null,
         },
+        reply: map['admin_reply'] as String?,
         requesterId: map['requester_id'] as String?,
         requesterUsername: map['requester_username'] as String?,
         requesterName: map['requester_name'] as String?,
@@ -47,6 +49,12 @@ class AdminSupportRequestModel extends Equatable {
   final SupportReportStatus status;
   final DateTime createdAt;
   final DateTime? resolvedAt;
+
+  /// حد رد المدير كقيد العمود admin_reply.
+  static const int maxReplyLength = 300;
+
+  /// رد المدير مع «تم الحل»، يراه صاحب الطلب في «بلاغاتي».
+  final String? reply;
   final String? requesterId;
   final String? requesterUsername;
   final String? requesterName;
@@ -59,6 +67,7 @@ class AdminSupportRequestModel extends Equatable {
   AdminSupportRequestModel copyWith({
     SupportReportStatus? status,
     DateTime? resolvedAt,
+    String? reply,
   }) => AdminSupportRequestModel(
     id: id,
     type: type,
@@ -67,6 +76,7 @@ class AdminSupportRequestModel extends Equatable {
     status: status ?? this.status,
     createdAt: createdAt,
     resolvedAt: resolvedAt ?? this.resolvedAt,
+    reply: reply ?? this.reply,
     requesterId: requesterId,
     requesterUsername: requesterUsername,
     requesterName: requesterName,
@@ -82,6 +92,7 @@ class AdminSupportRequestModel extends Equatable {
     status,
     createdAt,
     resolvedAt,
+    reply,
     requesterId,
     requesterUsername,
     requesterName,

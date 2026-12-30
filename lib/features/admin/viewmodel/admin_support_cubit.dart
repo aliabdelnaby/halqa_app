@@ -30,12 +30,16 @@ class AdminSupportCubit extends Cubit<AdminSupportState> {
 
   void selectTab(SupportReportStatus tab) => emit(state.copyWith(tab: tab));
 
-  /// يرجع false عند الفشل لتعرض الشاشة رسالة.
-  Future<bool> resolve(AdminSupportRequestModel request) async {
+  /// [reply] رد اختياري يراه صاحب الطلب. يرجع false عند الفشل لتعرض الشاشة
+  /// رسالة.
+  Future<bool> resolve(
+    AdminSupportRequestModel request, {
+    String? reply,
+  }) async {
     if (state.busyId != null) return false;
     emit(state.copyWith(busyId: () => request.id));
     try {
-      await _repository.resolveSupport(request.id);
+      await _repository.resolveSupport(request.id, reply: reply);
       final requests = await _repository.fetchSupportRequests();
       if (!isClosed) {
         emit(state.copyWith(requests: requests, busyId: () => null));

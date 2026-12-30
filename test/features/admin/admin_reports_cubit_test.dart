@@ -19,7 +19,8 @@ class _FailingActions extends MockAdminRepository {
   Future<void> closeReport(String reportId) async => throw Exception();
 
   @override
-  Future<void> resolveSupport(String requestId) async => throw Exception();
+  Future<void> resolveSupport(String requestId, {String? reply}) async =>
+      throw Exception();
 }
 
 void main() {
@@ -106,6 +107,18 @@ void main() {
       expect(support.state.countOf(SupportReportStatus.resolved), 2);
       support.selectTab(SupportReportStatus.resolved);
       expect(support.state.visible.first.resolvedAt, isNotNull);
+      await support.close();
+    });
+
+    test('الرد المكتوب يُحفظ مع الحل', () async {
+      final support = AdminSupportCubit(
+        MockAdminRepository(delay: Duration.zero),
+      );
+      await support.load();
+      final id = support.state.visible.first.id;
+      await support.resolve(support.state.visible.first, reply: 'تم التحديث');
+      final resolved = support.state.requests.firstWhere((r) => r.id == id);
+      expect(resolved.reply, 'تم التحديث');
       await support.close();
     });
 

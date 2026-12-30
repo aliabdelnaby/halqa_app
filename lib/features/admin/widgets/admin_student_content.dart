@@ -11,7 +11,7 @@ import 'admin_student_header.dart';
 import 'admin_student_reports_card.dart';
 import 'admin_student_skills_card.dart';
 
-/// محتوى «بيانات الطالب»: الرأس، والأرقام الأربعة، والمهارات، والبلاغات،
+/// محتوى «بيانات الطالب»: الرأس، والأرقام الأربعة، والمهارات (وحذف المكتوبة منها)، والبلاغات،
 /// وإجراءات المدير.
 class AdminStudentContent extends StatelessWidget {
   const AdminStudentContent({
@@ -20,12 +20,14 @@ class AdminStudentContent extends StatelessWidget {
     required this.isBusy,
     required this.onEditGrade,
     required this.onToggleSuspension,
+    required this.onDeleteSkill,
   });
 
   final AdminStudentDetailsModel details;
   final bool isBusy;
   final VoidCallback onEditGrade;
   final VoidCallback onToggleSuspension;
+  final ValueChanged<AdminStudentSkillModel> onDeleteSkill;
 
   @override
   Widget build(BuildContext context) {
@@ -57,7 +59,11 @@ class AdminStudentContent extends StatelessWidget {
             ),
           ],
         ),
-        AdminStudentSkillsCard(teach: details.teach, learn: details.learn),
+        AdminStudentSkillsCard(
+          teach: details.teach,
+          learn: details.learn,
+          onDelete: isBusy ? null : onDeleteSkill,
+        ),
         AdminStudentReportsCard(reports: details.reports),
         AdminStudentActionsCard(
           suspended: s.suspended,

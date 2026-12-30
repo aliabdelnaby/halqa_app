@@ -120,10 +120,10 @@ class SupabaseAdminRepository implements AdminRepository {
   ];
 
   @override
-  Future<void> resolveSupport(String requestId) async {
+  Future<void> resolveSupport(String requestId, {String? reply}) async {
     await _client.rpc<void>(
       'admin_resolve_support',
-      params: {'p_request': requestId},
+      params: {'p_request': requestId, 'p_reply': reply},
     );
     _changes.add(null);
   }
@@ -143,6 +143,10 @@ class SupabaseAdminRepository implements AdminRepository {
     if (map == null) throw StateError('not_found');
     return AdminStudentDetailsModel.fromMap(map);
   }
+
+  @override
+  Future<void> deleteSkill(String skillId) =>
+      _client.rpc<void>('admin_delete_skill', params: {'p_skill': skillId});
 
   @override
   Future<void> setGrade(

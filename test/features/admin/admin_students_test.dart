@@ -57,6 +57,18 @@ void main() {
     await student.close();
   });
 
+  test('حذف المهارة المكتوبة', () async {
+    final student = AdminStudentCubit(
+      MockAdminRepository(delay: Duration.zero),
+      'student-9',
+    );
+    await student.load();
+    final custom = student.state.details!.teach.firstWhere((s) => s.custom);
+    expect(await student.deleteSkill(custom.id), isTrue);
+    expect(student.state.details!.teach.any((s) => s.custom), isFalse);
+    await student.close();
+  });
+
   testResponsive('admin students', () => const AdminStudentsScreen());
 
   testResponsive(

@@ -11,9 +11,10 @@ import '../../../shared/widgets/app_refresh_view.dart';
 import '../../../shared/widgets/app_snack_bar.dart';
 import '../model/admin_support_request_model.dart';
 import '../viewmodel/admin_support_cubit.dart';
+import 'admin_resolve_sheet.dart';
 import 'admin_support_content.dart';
 
-/// قسم طلبات الدعم في تبويب البلاغات: التحميل والسحب، و«تم الحل» برسالته.
+/// قسم طلبات الدعم في تبويب البلاغات: التحميل والسحب، و«تم الحل» بلوحة الرد ثم رسالته.
 class AdminSupportSection extends StatelessWidget {
   const AdminSupportSection({super.key, required this.header});
 
@@ -24,7 +25,13 @@ class AdminSupportSection extends StatelessWidget {
     AdminSupportRequestModel request,
   ) async {
     final l10n = context.l10n;
-    final done = await context.read<AdminSupportCubit>().resolve(request);
+    final cubit = context.read<AdminSupportCubit>();
+    final reply = await showAdminResolveSheet(context);
+    if (reply == null || !context.mounted) return;
+    final done = await cubit.resolve(
+      request,
+      reply: reply.isEmpty ? null : reply,
+    );
     if (!context.mounted) return;
     showAppSnackBar(
       context,

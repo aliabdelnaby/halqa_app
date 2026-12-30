@@ -4324,6 +4324,42 @@ class AppLocalizationsAr extends AppLocalizations {
   String get adminSupportResolve => 'تم الحل';
 
   @override
+  String get adminResolveTitle => 'حل الطلب';
+
+  @override
+  String get adminResolveReplyLabel => 'رد على صاحب الطلب (اختياري)';
+
+  @override
+  String get adminResolveReplyHint =>
+      'اكتب ما تم بخصوص الطلب، ويظهر له في «بلاغاتي»';
+
+  @override
+  String supportReplyText(String reply) {
+    return 'رد فريق الدعم: $reply';
+  }
+
+  @override
+  String get adminSkillDelete => 'حذف المهارة';
+
+  @override
+  String get adminSkillDeleteTitle => 'حذف المهارة؟';
+
+  @override
+  String adminSkillDeleteBody(String skill) {
+    return 'ستُحذف «$skill» من مهارات الطالب، ولا يمكن التراجع.';
+  }
+
+  @override
+  String get adminSkillDeleteConfirm => 'حذف';
+
+  @override
+  String get adminSkillDeleteDone => 'تم حذف المهارة';
+
+  @override
+  String get adminSkillCustomHint =>
+      'المهارات المكتوبة يدويًا عليها × لحذف ما لا يليق.';
+
+  @override
   String get adminSupportViewStudent => 'عرض الطالب';
 
   @override

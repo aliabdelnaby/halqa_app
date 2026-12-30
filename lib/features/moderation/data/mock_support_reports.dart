@@ -1,6 +1,6 @@
 import '../model/support_report_model.dart';
 
-/// بلاغان وهميان بنفس التصميم، وأوقاتهما من [now].
+/// بلاغان وهميان بنفس التصميم، والمحلول برد فريق الدعم، وأوقاتهما من [now].
 List<SupportReportModel> mockSupportReports(DateTime now) => [
   SupportReportModel(
     id: 'r-1',
@@ -14,5 +14,6 @@ List<SupportReportModel> mockSupportReports(DateTime now) => [
     subject: 'رسالة غير مناسبة',
     status: SupportReportStatus.resolved,
     createdAt: now.subtract(const Duration(days: 7)),
+    reply: 'راجعنا المحادثة واتخذنا الإجراء المناسب، شكرًا لبلاغك.',
   ),
 ];

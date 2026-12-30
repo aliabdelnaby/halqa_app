@@ -1,7 +1,12 @@
 import 'package:equatable/equatable.dart';
 
 /// نوع الطلب في نموذج «تواصل مع فريق الدعم»، بترتيب القائمة.
-enum SupportRequestType { reportStudent, reportContent, technicalIssue, inquiry }
+enum SupportRequestType {
+  reportStudent,
+  reportContent,
+  technicalIssue,
+  inquiry,
+}
 
 /// حالة البلاغ كما يراها الطالب في «بلاغاتي».
 enum SupportReportStatus { inReview, resolved }
@@ -15,6 +20,7 @@ class SupportReportModel extends Equatable {
     required this.createdAt,
     this.details = '',
     this.status = SupportReportStatus.inReview,
+    this.reply,
   });
 
   /// حدود الحقلين في النموذج.
@@ -31,6 +37,9 @@ class SupportReportModel extends Equatable {
   final SupportReportStatus status;
   final DateTime createdAt;
 
+  /// رد فريق الدعم المكتوب مع «تم الحل» (اختياري).
+  final String? reply;
+
   factory SupportReportModel.fromMap(Map<String, dynamic> map) =>
       SupportReportModel(
         id: map['id'] as String,
@@ -39,6 +48,7 @@ class SupportReportModel extends Equatable {
         details: map['details'] as String? ?? '',
         status: SupportReportStatus.values.byName(map['status'] as String),
         createdAt: DateTime.parse(map['created_at'] as String),
+        reply: map['admin_reply'] as String?,
       );
 
   Map<String, dynamic> toMap() => {
@@ -48,8 +58,17 @@ class SupportReportModel extends Equatable {
     'details': details,
     'status': status.name,
     'created_at': createdAt.toIso8601String(),
+    'admin_reply': reply,
   };
 
   @override
-  List<Object?> get props => [id, type, subject, details, status, createdAt];
+  List<Object?> get props => [
+    id,
+    type,
+    subject,
+    details,
+    status,
+    createdAt,
+    reply,
+  ];
 }

@@ -5993,6 +5993,66 @@ abstract class AppLocalizations {
   /// **'تم الحل'**
   String get adminSupportResolve;
 
+  /// No description provided for @adminResolveTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'حل الطلب'**
+  String get adminResolveTitle;
+
+  /// No description provided for @adminResolveReplyLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'رد على صاحب الطلب (اختياري)'**
+  String get adminResolveReplyLabel;
+
+  /// No description provided for @adminResolveReplyHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب ما تم بخصوص الطلب، ويظهر له في «بلاغاتي»'**
+  String get adminResolveReplyHint;
+
+  /// No description provided for @supportReplyText.
+  ///
+  /// In ar, this message translates to:
+  /// **'رد فريق الدعم: {reply}'**
+  String supportReplyText(String reply);
+
+  /// No description provided for @adminSkillDelete.
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف المهارة'**
+  String get adminSkillDelete;
+
+  /// No description provided for @adminSkillDeleteTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف المهارة؟'**
+  String get adminSkillDeleteTitle;
+
+  /// No description provided for @adminSkillDeleteBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'ستُحذف «{skill}» من مهارات الطالب، ولا يمكن التراجع.'**
+  String adminSkillDeleteBody(String skill);
+
+  /// No description provided for @adminSkillDeleteConfirm.
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف'**
+  String get adminSkillDeleteConfirm;
+
+  /// No description provided for @adminSkillDeleteDone.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم حذف المهارة'**
+  String get adminSkillDeleteDone;
+
+  /// No description provided for @adminSkillCustomHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'المهارات المكتوبة يدويًا عليها × لحذف ما لا يليق.'**
+  String get adminSkillCustomHint;
+
   /// No description provided for @adminSupportViewStudent.
   ///
   /// In ar, this message translates to:

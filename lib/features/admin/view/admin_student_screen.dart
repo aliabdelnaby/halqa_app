@@ -12,6 +12,7 @@ import '../../../shared/widgets/app_top_bar.dart';
 import '../data/admin_repository.dart';
 import '../viewmodel/admin_student_cubit.dart';
 import '../widgets/admin_grade_sheet.dart';
+import '../widgets/admin_skill_delete.dart';
 import '../widgets/admin_student_content.dart';
 import '../widgets/admin_suspend_confirm.dart';
 
@@ -93,6 +94,7 @@ class _AdminStudentView extends StatelessWidget {
                   isBusy: state.isBusy,
                   onEditGrade: () => _editGrade(context),
                   onToggleSuspension: () => _toggleSuspension(context),
+                  onDeleteSkill: (s) => deleteAdminSkill(context, s),
                 ),
                 _ => const AppLoadingView(),
               },

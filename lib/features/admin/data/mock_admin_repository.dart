@@ -33,6 +33,9 @@ class MockAdminRepository implements AdminRepository {
   List<AdminSupportRequestModel>? _support;
   List<AdminStudentModel> _students;
   List<AdminSubjectModel> _subjects = List.of(MockAdminData.subjects);
+
+  /// المهارات المحذوفة من صفحة الطالب (المهارات نفسها لكل الطلاب).
+  final Set<String> _deletedSkills = {};
   final _changes = StreamController<void>.broadcast();
 
   @override
@@ -138,7 +141,7 @@ class MockAdminRepository implements AdminRepository {
   }
 
   @override
-  Future<void> resolveSupport(String requestId) async {
+  Future<void> resolveSupport(String requestId, {String? reply}) async {
     await _wait();
     _support = [
       for (final r in _supportList)
@@ -146,6 +149,7 @@ class MockAdminRepository implements AdminRepository {
             ? r.copyWith(
                 status: SupportReportStatus.resolved,
                 resolvedAt: DateTime.now(),
+                reply: reply,
               )
             : r,
     ];
@@ -181,8 +185,14 @@ class MockAdminRepository implements AdminRepository {
       joinedAt: now.subtract(const Duration(days: 48)),
       sessions: student.exchanges + 3,
       rating: student.exchanges > 0 ? 4.6 : null,
-      teach: const ['Python', 'الرياضيات'],
-      learn: const ['التصميم الجرافيكي'],
+      teach: [
+        for (final s in MockAdminData.teachSkills)
+          if (!_deletedSkills.contains(s.id)) s,
+      ],
+      learn: [
+        for (final s in MockAdminData.learnSkills)
+          if (!_deletedSkills.contains(s.id)) s,
+      ],
       reports: [
         for (final r in _reportList)
           if (r.reportedId == studentId)
@@ -195,6 +205,12 @@ class MockAdminRepository implements AdminRepository {
             ),
       ],
     );
+  }
+
+  @override
+  Future<void> deleteSkill(String skillId) async {
+    await _wait();
+    _deletedSkills.add(skillId);
   }
 
   @override

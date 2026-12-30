@@ -11,7 +11,7 @@ import '../model/support_report_model.dart';
 import 'support_report_text.dart';
 import '../../../shared/widgets/app_trailing_row.dart';
 
-/// بند في «بلاغاتي»: «النوع — الموضوع» ووقته، ووسم الحالة في النهاية.
+/// بند في «بلاغاتي»: «النوع — الموضوع» ووقته، ووسم الحالة في النهاية، ثم رد فريق الدعم إن وُجد.
 class SupportReportTile extends StatelessWidget {
   const SupportReportTile({
     super.key,
@@ -38,38 +38,42 @@ class SupportReportTile extends StatelessWidget {
         color: context.extraColors.purpleSoft,
         borderRadius: AppRadius.cardAll,
       ),
-      child: Row(
-        spacing: AppSpacing.md,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: AppSpacing.sm,
         children: [
-          Expanded(
-            child: AppTrailingRow(
-              leading: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                spacing: AppSpacing.xs,
-                children: [
-                  Text(
-                    l10n.helpReportTitle(
-                      report.type.label(l10n, gender),
-                      report.subject,
-                    ),
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: text.titleSmall?.copyWith(color: colors.onSurface),
+          AppTrailingRow(
+            leading: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: AppSpacing.xs,
+              children: [
+                Text(
+                  l10n.helpReportTitle(
+                    report.type.label(l10n, gender),
+                    report.subject,
                   ),
-                  Text(
-                    context.timeAgo(report.createdAt, now),
-                    style: text.bodySmall?.copyWith(
-                      color: colors.onSurfaceVariant,
-                    ),
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: text.titleSmall?.copyWith(color: colors.onSurface),
+                ),
+                Text(
+                  context.timeAgo(report.createdAt, now),
+                  style: text.bodySmall?.copyWith(
+                    color: colors.onSurfaceVariant,
                   ),
-                ],
-              ),
-              trailing: AppStatusChip(
-                label: report.status.label(l10n),
-                tone: report.status.tone,
-              ),
+                ),
+              ],
+            ),
+            trailing: AppStatusChip(
+              label: report.status.label(l10n),
+              tone: report.status.tone,
             ),
           ),
+          if (report.reply case final reply? when reply.isNotEmpty)
+            Text(
+              l10n.supportReplyText(reply),
+              style: text.bodyMedium?.copyWith(color: colors.onSurface),
+            ),
         ],
       ),
     );

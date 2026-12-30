@@ -38,13 +38,17 @@ abstract interface class AdminRepository {
   /// قيد المراجعة وتم الحل، الأحدث أولاً.
   Future<List<AdminSupportRequestModel>> fetchSupportRequests();
 
-  /// «تم الحل» يصل لصاحبه إشعار «تحديث على بلاغ».
-  Future<void> resolveSupport(String requestId);
+  /// «تم الحل» برد اختياري يراه صاحبه في «بلاغاتي»، ويصله إشعار «تحديث على
+  /// بلاغ».
+  Future<void> resolveSupport(String requestId, {String? reply});
 
   /// من أكمل التسجيل، الأحدث أولاً.
   Future<List<AdminStudentModel>> fetchStudents();
 
   Future<AdminStudentDetailsModel> fetchStudent(String studentId);
+
+  /// يحذف مهارة مكتوبة بـ«أخرى» لا تليق (مهارات المواد لا تُحذف).
+  Future<void> deleteSkill(String skillId);
 
   /// بطلب الطالب عبر الدعم.
   Future<void> setGrade(

@@ -10,10 +10,11 @@ import '../../moderation/widgets/support_report_text.dart';
 import '../model/admin_support_request_model.dart';
 import 'admin_card_actions.dart';
 import 'admin_expandable_text.dart';
+import 'admin_note_box.dart';
 import 'admin_person_cell.dart';
 
 /// طلب دعم عند المدير: النوع ووقته، والموضوع، والتفاصيل بـ«عرض المزيد»،
-/// وصاحبه، ثم «تم الحل» و«عرض الطالب». المحلول بوسم «تم الحل» ووقته.
+/// وصاحبه، ثم «تم الحل» و«عرض الطالب». المحلول بوسم «تم الحل» ووقته ورد المدير إن كتبه.
 class AdminSupportCard extends StatelessWidget {
   const AdminSupportCard({
     super.key,
@@ -88,6 +89,8 @@ class AdminSupportCard extends StatelessWidget {
                 ),
               ],
             ),
+          if (request.reply case final reply? when reply.isNotEmpty)
+            AdminNoteBox(text: l10n.supportReplyText(reply)),
           AdminCardActions(
             isBusy: isBusy,
             children: [
