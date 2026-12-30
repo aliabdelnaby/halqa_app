@@ -101,6 +101,10 @@ abstract final class AppRoutes {
   static const String adminReports = '/admin/reports';
   static const String adminSettings = '/admin/settings';
 
+  /// صفحة المواد فوق الشريط، من الإعدادات.
+  static const String adminSubjectsPattern = 'subjects';
+  static const String adminSubjects = '$adminSettings/subjects';
+
   /// طلبات الدعم في تبويب البلاغات، والموقوفون في تبويب الطلاب.
   static const String adminSupport = '$adminReports?section=support';
   static const String adminSuspendedStudents =

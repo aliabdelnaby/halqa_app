@@ -1,97 +1,73 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../../../core/theme/app_extra_colors.dart';
+import '../../../core/theme/app_sizes.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/utils/l10n_extension.dart';
 import '../../../shared/widgets/app_card.dart';
-import '../../matching/widgets/match_choice_pill.dart';
 import '../model/admin_subject_model.dart';
-import 'admin_subject_row.dart';
+import 'admin_stat_icon.dart';
 
-/// «المواد الدراسية»: زر «إضافة مادة»، ثم المواد الأساسية والاختيارية
-/// بمفتاح تفعيل لكل مادة. [enabled] false أثناء حفظ تعديل.
+/// «المواد الدراسية» في الإعدادات: ملخص بعدد المفعّلة والموقوفة، والضغط
+/// يفتح صفحة المواد حيث الإضافة والتعديل والإيقاف.
 class AdminSubjectsCard extends StatelessWidget {
   const AdminSubjectsCard({
     super.key,
     required this.subjects,
-    required this.enabled,
-    required this.onAdd,
-    required this.onEdit,
-    required this.onActiveChanged,
+    required this.onOpen,
   });
 
   final List<AdminSubjectModel> subjects;
-  final bool enabled;
-  final VoidCallback onAdd;
-  final ValueChanged<AdminSubjectModel> onEdit;
-  final void Function(AdminSubjectModel subject, bool active) onActiveChanged;
+  final VoidCallback onOpen;
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final colors = Theme.of(context).colorScheme;
     final text = Theme.of(context).textTheme;
-    final groups = {
-      AdminSubjectGroup.core: l10n.skillSubjectGroupCore,
-      AdminSubjectGroup.elective: l10n.skillSubjectGroupElective,
-    };
+    final active = subjects.where((s) => s.isActive).length;
     return AppCard(
-      padding: const EdgeInsets.all(AppSpacing.xl),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: AppSpacing.sm,
-        children: [
-          Row(
+      padding: EdgeInsets.zero,
+      child: InkWell(
+        onTap: onOpen,
+        child: Padding(
+          padding: const EdgeInsets.all(AppSpacing.xl),
+          child: Row(
             spacing: AppSpacing.md,
             children: [
+              const AdminStatIcon(
+                icon: Icons.menu_book_outlined,
+                tone: AdminStatTone.purple,
+              ),
               Expanded(
-                child: Text(
-                  l10n.adminSubjectsTitle,
-                  style: text.titleMedium?.copyWith(color: colors.onSurface),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      l10n.adminSubjectsTitle,
+                      style: text.titleMedium?.copyWith(
+                        color: colors.onSurface,
+                      ),
+                    ),
+                    Text(
+                      l10n.adminSubjectsSummary(
+                        active,
+                        subjects.length - active,
+                      ),
+                      style: text.bodyMedium?.copyWith(
+                        color: colors.onSurfaceVariant,
+                      ),
+                    ),
+                  ],
                 ),
               ),
-              Flexible(
-                child: MatchChoicePill(
-                  label: l10n.adminSubjectAdd,
-                  icon: Icons.add,
-                  selected: false,
-                  borderless: true,
-                  background: context.extraColors.purpleSoft,
-                  foreground: colors.primary,
-                  onTap: () {
-                    if (enabled) onAdd();
-                  },
-                ),
+              Icon(
+                Icons.chevron_right,
+                size: AppSizes.iconMd,
+                color: colors.onSurfaceVariant,
               ),
             ],
           ),
-          if (subjects.isEmpty)
-            Text(
-              l10n.adminSubjectsEmpty,
-              style: text.bodyMedium?.copyWith(color: colors.onSurfaceVariant),
-            ),
-          for (final MapEntry(key: group, value: title) in groups.entries)
-            if (subjects.any((s) => s.group == group)) ...[
-              Padding(
-                padding: const EdgeInsetsDirectional.only(top: AppSpacing.sm),
-                child: Text(
-                  title,
-                  style: text.labelLarge?.copyWith(
-                    color: colors.onSurfaceVariant,
-                  ),
-                ),
-              ),
-              for (final s in subjects.where((s) => s.group == group))
-                AdminSubjectRow(
-                  key: ValueKey(s.id),
-                  subject: s,
-                  onTap: enabled ? () => onEdit(s) : null,
-                  onActiveChanged: enabled
-                      ? (active) => onActiveChanged(s, active)
-                      : null,
-                ),
-            ],
-        ],
+        ),
       ),
     );
   }

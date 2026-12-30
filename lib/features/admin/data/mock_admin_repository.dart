@@ -275,6 +275,19 @@ class MockAdminRepository implements AdminRepository {
     ];
   }
 
+  /// مواد في مهارات طلاب وهميين، فلا تُحذف.
+  static const _usedSubjects = {'math', 'physics'};
+
+  @override
+  Future<void> deleteSubject(String subjectId) async {
+    await _wait();
+    if (_usedSubjects.contains(subjectId)) throw const SubjectInUseException();
+    _subjects = [
+      for (final s in _subjects)
+        if (s.id != subjectId) s,
+    ];
+  }
+
   @override
   Future<void> setRetention(AdminRetention retention, int days) async {
     await _wait();

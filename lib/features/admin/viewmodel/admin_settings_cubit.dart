@@ -3,11 +3,10 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../core/utils/load_status.dart';
 import '../data/admin_repository.dart';
 import '../model/admin_settings_model.dart';
-import '../model/admin_subject_model.dart';
 import 'admin_settings_state.dart';
 
-/// تبويب الإعدادات: المواد (إضافة وتعديل وإيقاف) ومدد الاحتفاظ. كل إجراء
-/// يرجع false عند الفشل لتعرض الشاشة رسالة، ثم تُعاد الإعدادات من المستودع.
+/// تبويب الإعدادات: ملخص المواد (تُعدَّل في صفحتها) ومدد الاحتفاظ. كل
+/// إجراء يرجع false عند الفشل لتعرض الشاشة رسالة، ثم تُعاد الإعدادات من المستودع.
 class AdminSettingsCubit extends Cubit<AdminSettingsState> {
   AdminSettingsCubit(this._repository) : super(const AdminSettingsState());
 
@@ -28,30 +27,6 @@ class AdminSettingsCubit extends Cubit<AdminSettingsState> {
       return false;
     }
   }
-
-  /// المفتاح يتبدّل فوراً، ويرجع لحاله إن فشل الحفظ.
-  Future<bool> setSubjectActive(AdminSubjectModel subject, bool active) async {
-    final settings = state.settings;
-    if (settings == null || state.isBusy) return false;
-    emit(
-      state.copyWith(
-        settings: settings.copyWith(
-          subjects: [
-            for (final s in settings.subjects)
-              s.id == subject.id ? s.copyWith(isActive: active) : s,
-          ],
-        ),
-      ),
-    );
-    final done = await _run(
-      () => _repository.setSubjectActive(subject.id, active: active),
-    );
-    if (!done && !isClosed) emit(state.copyWith(settings: settings));
-    return done;
-  }
-
-  Future<bool> saveSubject(AdminSubjectDraft draft) =>
-      _run(() => _repository.saveSubject(draft));
 
   Future<bool> setRetention(AdminRetention retention, int days) =>
       _run(() => _repository.setRetention(retention, days));

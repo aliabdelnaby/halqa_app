@@ -1,17 +1,22 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/utils/l10n_extension.dart';
+import '../../../shared/widgets/app_danger_text_button.dart';
 import '../../../shared/widgets/app_labeled_dropdown.dart';
 import '../../../shared/widgets/app_labeled_text_field.dart';
 import '../../../shared/widgets/app_primary_button.dart';
 import '../model/admin_subject_model.dart';
 import 'admin_sheet_frame.dart';
 
-/// «إضافة مادة» أو «تعديل المادة» ([subject] موجودة). ترجع null إن أُغلقت.
-Future<AdminSubjectDraft?> showAdminSubjectSheet(
+/// نتيجة لوحة المادة: حفظ [draft]، أو [delete] لحذف المادة المفتوحة.
+typedef AdminSubjectSheetResult = ({AdminSubjectDraft? draft, bool delete});
+
+/// «إضافة مادة» أو «تعديل المادة» ([subject] موجودة، وفيها «حذف المادة»).
+/// ترجع null إن أُغلقت.
+Future<AdminSubjectSheetResult?> showAdminSubjectSheet(
   BuildContext context, {
   AdminSubjectModel? subject,
-}) => showAdminSheet<AdminSubjectDraft>(
+}) => showAdminSheet<AdminSubjectSheetResult>(
   context,
   (_) => AdminSubjectSheet(subject: subject),
 );
@@ -33,12 +38,16 @@ class _AdminSubjectSheetState extends State<AdminSubjectSheet> {
 
   void _submit() {
     final en = _titleEn.trim();
-    Navigator.of(context).pop((
-      id: widget.subject?.id,
-      title: _title.trim(),
-      titleEn: en.isEmpty ? null : en,
-      group: _group,
-    ));
+    final AdminSubjectSheetResult result = (
+      draft: (
+        id: widget.subject?.id,
+        title: _title.trim(),
+        titleEn: en.isEmpty ? null : en,
+        group: _group,
+      ),
+      delete: false,
+    );
+    Navigator.of(context).pop(result);
   }
 
   @override
@@ -80,6 +89,14 @@ class _AdminSubjectSheetState extends State<AdminSubjectSheet> {
               : l10n.adminSubjectSubmitAdd,
           onPressed: _title.trim().isEmpty ? null : _submit,
         ),
+        if (editing)
+          AppDangerTextButton(
+            label: l10n.adminSubjectDelete,
+            icon: Icons.delete_outline,
+            onPressed: () =>
+                Navigator.of(context)
+                    .pop<AdminSubjectSheetResult>((draft: null, delete: true)),
+          ),
       ],
     );
   }

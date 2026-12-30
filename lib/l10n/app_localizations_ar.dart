@@ -4550,6 +4550,53 @@ class AppLocalizationsAr extends AppLocalizations {
   String get adminSubjectsEmpty => 'لا توجد مواد بعد';
 
   @override
+  String get adminSubjectDelete => 'حذف المادة';
+
+  @override
+  String get adminSubjectDeleteTitle => 'حذف المادة نهائيًا؟';
+
+  @override
+  String adminSubjectDeleteBody(String subject) {
+    return 'ستختفي «$subject» من قائمة المواد. المادة التي أضافها طلاب في مهاراتهم لا تُحذف، ويمكنك إيقافها بدلًا من ذلك.';
+  }
+
+  @override
+  String get adminSubjectDeleteConfirm => 'حذف';
+
+  @override
+  String get adminSubjectDeleteDone => 'تم حذف المادة';
+
+  @override
+  String get adminSubjectInUse =>
+      'لا يمكن حذف المادة لأن طلابًا أضافوها في مهاراتهم. أوقفها بدلًا من ذلك';
+
+  @override
+  String get adminSubjectsNoResults => 'لا توجد مادة بهذا الاسم';
+
+  @override
+  String get adminSubjectsSearchHint => 'ابحث باسم المادة بالعربي أو الإنجليزي';
+
+  @override
+  String adminSubjectsSummary(int active, int inactive) {
+    return 'مفعّلة: $active • موقوفة: $inactive';
+  }
+
+  @override
+  String adminSubjectFilterAll(int count) {
+    return 'الكل ($count)';
+  }
+
+  @override
+  String adminSubjectFilterActive(int count) {
+    return 'مفعّلة ($count)';
+  }
+
+  @override
+  String adminSubjectFilterInactive(int count) {
+    return 'موقوفة ($count)';
+  }
+
+  @override
   String get adminRetentionTitle => 'مدد الاحتفاظ بالبيانات';
 
   @override

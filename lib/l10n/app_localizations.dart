@@ -6359,6 +6359,78 @@ abstract class AppLocalizations {
   /// **'لا توجد مواد بعد'**
   String get adminSubjectsEmpty;
 
+  /// No description provided for @adminSubjectDelete.
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف المادة'**
+  String get adminSubjectDelete;
+
+  /// No description provided for @adminSubjectDeleteTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف المادة نهائيًا؟'**
+  String get adminSubjectDeleteTitle;
+
+  /// No description provided for @adminSubjectDeleteBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'ستختفي «{subject}» من قائمة المواد. المادة التي أضافها طلاب في مهاراتهم لا تُحذف، ويمكنك إيقافها بدلًا من ذلك.'**
+  String adminSubjectDeleteBody(String subject);
+
+  /// No description provided for @adminSubjectDeleteConfirm.
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف'**
+  String get adminSubjectDeleteConfirm;
+
+  /// No description provided for @adminSubjectDeleteDone.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم حذف المادة'**
+  String get adminSubjectDeleteDone;
+
+  /// No description provided for @adminSubjectInUse.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يمكن حذف المادة لأن طلابًا أضافوها في مهاراتهم. أوقفها بدلًا من ذلك'**
+  String get adminSubjectInUse;
+
+  /// No description provided for @adminSubjectsNoResults.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد مادة بهذا الاسم'**
+  String get adminSubjectsNoResults;
+
+  /// No description provided for @adminSubjectsSearchHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابحث باسم المادة بالعربي أو الإنجليزي'**
+  String get adminSubjectsSearchHint;
+
+  /// No description provided for @adminSubjectsSummary.
+  ///
+  /// In ar, this message translates to:
+  /// **'مفعّلة: {active} • موقوفة: {inactive}'**
+  String adminSubjectsSummary(int active, int inactive);
+
+  /// No description provided for @adminSubjectFilterAll.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكل ({count})'**
+  String adminSubjectFilterAll(int count);
+
+  /// No description provided for @adminSubjectFilterActive.
+  ///
+  /// In ar, this message translates to:
+  /// **'مفعّلة ({count})'**
+  String adminSubjectFilterActive(int count);
+
+  /// No description provided for @adminSubjectFilterInactive.
+  ///
+  /// In ar, this message translates to:
+  /// **'موقوفة ({count})'**
+  String adminSubjectFilterInactive(int count);
+
   /// No description provided for @adminRetentionTitle.
   ///
   /// In ar, this message translates to:

@@ -4436,6 +4436,53 @@ class AppLocalizationsEn extends AppLocalizations {
   String get adminSubjectsEmpty => 'No subjects yet';
 
   @override
+  String get adminSubjectDelete => 'Delete subject';
+
+  @override
+  String get adminSubjectDeleteTitle => 'Delete this subject permanently?';
+
+  @override
+  String adminSubjectDeleteBody(String subject) {
+    return '“$subject” will be removed from the subject list. Subjects that students added to their skills can\'t be deleted; turn them off instead.';
+  }
+
+  @override
+  String get adminSubjectDeleteConfirm => 'Delete';
+
+  @override
+  String get adminSubjectDeleteDone => 'Subject deleted';
+
+  @override
+  String get adminSubjectInUse =>
+      'This subject can\'t be deleted because students added it to their skills. Turn it off instead';
+
+  @override
+  String get adminSubjectsNoResults => 'No subject matches this name';
+
+  @override
+  String get adminSubjectsSearchHint => 'Search by Arabic or English name';
+
+  @override
+  String adminSubjectsSummary(int active, int inactive) {
+    return 'Active: $active • Off: $inactive';
+  }
+
+  @override
+  String adminSubjectFilterAll(int count) {
+    return 'All ($count)';
+  }
+
+  @override
+  String adminSubjectFilterActive(int count) {
+    return 'Active ($count)';
+  }
+
+  @override
+  String adminSubjectFilterInactive(int count) {
+    return 'Off ($count)';
+  }
+
+  @override
   String get adminRetentionTitle => 'Data retention';
 
   @override

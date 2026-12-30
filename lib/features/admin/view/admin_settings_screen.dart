@@ -1,6 +1,8 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../app/app_routes.dart';
 import '../../../core/utils/l10n_extension.dart';
 import '../../../core/utils/load_status.dart';
 import '../../../shared/widgets/app_error_view.dart';
@@ -10,14 +12,12 @@ import '../../../shared/widgets/app_snack_bar.dart';
 import '../../../shared/widgets/app_top_bar.dart';
 import '../data/admin_repository.dart';
 import '../model/admin_settings_model.dart';
-import '../model/admin_subject_model.dart';
 import '../viewmodel/admin_settings_cubit.dart';
 import '../widgets/admin_retention_sheet.dart';
 import '../widgets/admin_settings_content.dart';
 import '../widgets/admin_sign_out.dart';
-import '../widgets/admin_subject_sheet.dart';
 
-/// تبويب «الإعدادات» في واجهة المدير: المواد ومدد الاحتفاظ وتسجيل الخروج.
+/// تبويب «الإعدادات» في واجهة المدير: ملخص المواد ومدد الاحتفاظ وتسجيل الخروج.
 class AdminSettingsScreen extends StatelessWidget {
   const AdminSettingsScreen({super.key});
 
@@ -44,29 +44,11 @@ class _AdminSettingsView extends StatelessWidget {
     );
   }
 
-  Future<void> _editSubject(
-    BuildContext context, [
-    AdminSubjectModel? subject,
-  ]) async {
+  // ما تغيّر في صفحة المواد يظهر في ملخصها بعد الرجوع.
+  Future<void> _openSubjects(BuildContext context) async {
     final cubit = context.read<AdminSettingsCubit>();
-    final message = context.l10n.adminSubjectSaved;
-    final draft = await showAdminSubjectSheet(context, subject: subject);
-    if (draft == null) return;
-    final done = await cubit.saveSubject(draft);
-    if (context.mounted) _result(context, done, message);
-  }
-
-  Future<void> _setActive(
-    BuildContext context,
-    AdminSubjectModel subject,
-    bool active,
-  ) async {
-    final done = await context.read<AdminSettingsCubit>().setSubjectActive(
-      subject,
-      active,
-    );
-    // النجاح ظاهر في المفتاح نفسه، فالرسالة للفشل فقط.
-    if (!done && context.mounted) _result(context, false, '');
+    await context.push(AppRoutes.adminSubjects);
+    await cubit.load(quiet: true);
   }
 
   Future<void> _editRetention(
@@ -101,10 +83,7 @@ class _AdminSettingsView extends StatelessWidget {
                 (LoadStatus.success, final s?) => AdminSettingsContent(
                   settings: s,
                   enabled: !state.isBusy,
-                  onAddSubject: () => _editSubject(context),
-                  onEditSubject: (subject) => _editSubject(context, subject),
-                  onSubjectActive: (subject, active) =>
-                      _setActive(context, subject, active),
+                  onOpenSubjects: () => _openSubjects(context),
                   onEditRetention: (r) => _editRetention(context, r),
                   onSignOut: () => confirmAdminSignOut(context),
                 ),

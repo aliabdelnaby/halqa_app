@@ -7,7 +7,10 @@ import 'package:halqa_app/features/admin/data/mock_admin_repository.dart';
 import 'package:halqa_app/features/admin/model/admin_settings_model.dart';
 import 'package:halqa_app/features/admin/model/admin_subject_model.dart';
 import 'package:halqa_app/features/admin/view/admin_settings_screen.dart';
+import 'package:halqa_app/features/admin/view/admin_subjects_screen.dart';
 import 'package:halqa_app/features/admin/viewmodel/admin_settings_cubit.dart';
+import 'package:halqa_app/features/admin/viewmodel/admin_subjects_cubit.dart';
+import 'package:halqa_app/features/admin/viewmodel/admin_subjects_state.dart';
 import 'package:halqa_app/features/admin/widgets/admin_retention_sheet.dart';
 import 'package:halqa_app/features/admin/widgets/admin_subject_sheet.dart';
 
@@ -24,14 +27,22 @@ class _FailingToggle extends MockAdminRepository {
 }
 
 void main() {
-  test('إضافة مادة وتعديل مدة وإيقاف مادة', () async {
+  test('تعديل مدة الاحتفاظ', () async {
     final settings = AdminSettingsCubit(
       MockAdminRepository(delay: Duration.zero),
     );
     await settings.load();
-    final count = settings.state.settings!.subjects.length;
+    expect(await settings.setRetention(AdminRetention.chat, 60), isTrue);
+    expect(settings.state.settings!.retention[AdminRetention.chat], 60);
+    await settings.close();
+  });
+
+  test('إضافة مادة وإيقافها والبحث والتصفية', () async {
+    final cubit = AdminSubjectsCubit(MockAdminRepository(delay: Duration.zero));
+    await cubit.load();
+    final count = cubit.state.subjects.length;
     expect(
-      await settings.saveSubject((
+      await cubit.save((
         id: null,
         title: 'الكيمياء',
         titleEn: 'Chemistry',
@@ -39,22 +50,39 @@ void main() {
       )),
       isTrue,
     );
-    expect(settings.state.settings!.subjects, hasLength(count + 1));
-    expect(await settings.setRetention(AdminRetention.chat, 60), isTrue);
-    expect(settings.state.settings!.retention[AdminRetention.chat], 60);
-    final math = settings.state.settings!.subjects.first;
-    expect(await settings.setSubjectActive(math, false), isTrue);
-    expect(settings.state.settings!.subjects.first.isActive, isFalse);
-    await settings.close();
+    expect(cubit.state.subjects, hasLength(count + 1));
+    cubit.search('chem');
+    expect(cubit.state.visible.single.title, 'الكيمياء');
+    cubit.search('');
+    final first = cubit.state.subjects.first;
+    expect(await cubit.setActive(first, false), isTrue);
+    cubit.selectFilter(AdminSubjectFilter.inactive);
+    expect(cubit.state.visible.map((s) => s.id), contains(first.id));
+    expect(cubit.state.count(AdminSubjectFilter.all), count + 1);
+    await cubit.close();
+  });
+
+  test('حذف مادة غير مستخدمة ورفض حذف المستخدمة', () async {
+    final cubit = AdminSubjectsCubit(MockAdminRepository(delay: Duration.zero));
+    await cubit.load();
+    final count = cubit.state.subjects.length;
+    final unused = cubit.state.subjects.last;
+    expect(await cubit.delete(unused), AdminSubjectDeleteResult.done);
+    expect(cubit.state.subjects, hasLength(count - 1));
+    final used = cubit.state.subjects.firstWhere((s) => s.id == 'math');
+    expect(await cubit.delete(used), AdminSubjectDeleteResult.inUse);
+    expect(cubit.state.subjects, hasLength(count - 1));
+    expect(cubit.state.isBusy, isFalse);
+    await cubit.close();
   });
 
   test('فشل إيقاف المادة يرجع المفتاح لحاله', () async {
-    final settings = AdminSettingsCubit(_FailingToggle());
-    await settings.load();
-    final math = settings.state.settings!.subjects.first;
-    expect(await settings.setSubjectActive(math, false), isFalse);
-    expect(settings.state.settings!.subjects.first.isActive, isTrue);
-    await settings.close();
+    final cubit = AdminSubjectsCubit(_FailingToggle());
+    await cubit.load();
+    final first = cubit.state.subjects.first;
+    expect(await cubit.setActive(first, false), isFalse);
+    expect(cubit.state.subjects.first.isActive, isTrue);
+    await cubit.close();
   });
 
   testResponsive('admin settings', () => const AdminSettingsScreen());
@@ -64,6 +92,25 @@ void main() {
     () => RepositoryProvider<AdminRepository>.value(
       value: FailingAdminRepository(),
       child: const AdminSettingsScreen(),
+    ),
+  );
+
+  testResponsive('admin subjects', () => const AdminSubjectsScreen());
+
+  testResponsive(
+    'admin subjects no results',
+    () => const AdminSubjectsScreen(),
+    interact: (tester) async {
+      await tester.enterText(find.byType(TextField), 'zzz');
+      await tester.pump();
+    },
+  );
+
+  testResponsive(
+    'admin subjects error',
+    () => RepositoryProvider<AdminRepository>.value(
+      value: FailingAdminRepository(),
+      child: const AdminSubjectsScreen(),
     ),
   );
 

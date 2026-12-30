@@ -212,6 +212,21 @@ class SupabaseAdminRepository implements AdminRepository {
       );
 
   @override
+  Future<void> deleteSubject(String subjectId) async {
+    try {
+      await _client.rpc<void>(
+        'admin_delete_subject',
+        params: {'p_id': subjectId},
+      );
+    } on PostgrestException catch (e) {
+      if (e.message.contains('subject_in_use')) {
+        throw const SubjectInUseException();
+      }
+      rethrow;
+    }
+  }
+
+  @override
   Future<void> setRetention(AdminRetention retention, int days) =>
       _client.rpc<void>(
         'admin_set_retention',

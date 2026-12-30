@@ -63,5 +63,13 @@ abstract interface class AdminRepository {
 
   Future<void> setSubjectActive(String subjectId, {required bool active});
 
+  /// يرمي [SubjectInUseException] إن كانت في مهارات طالب (تُوقف بدلاً منه).
+  Future<void> deleteSubject(String subjectId);
+
   Future<void> setRetention(AdminRetention retention, int days);
+}
+
+/// المادة في مهارات طالب فلا تُحذف حتى لا تضيع مهارته.
+class SubjectInUseException implements Exception {
+  const SubjectInUseException();
 }
