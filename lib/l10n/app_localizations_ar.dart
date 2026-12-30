@@ -3219,8 +3219,17 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String notificationReportBody(String gender) {
     String _temp0 = intl.Intl.selectLogic(gender, {
-      'female': 'تم استلام بلاغكِ وهو قيد المراجعة.',
-      'other': 'تم استلام بلاغك وهو قيد المراجعة.',
+      'female': 'تم حل بلاغكِ. افتحي «بلاغاتي» لمعرفة التفاصيل.',
+      'other': 'تم حل بلاغك. افتح «بلاغاتي» لمعرفة التفاصيل.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String notificationReportRepliedBody(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'تم حل بلاغكِ، ومعه رد من فريق الدعم في «بلاغاتي».',
+      'other': 'تم حل بلاغك، ومعه رد من فريق الدعم في «بلاغاتي».',
     });
     return '$_temp0';
   }

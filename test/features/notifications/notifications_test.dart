@@ -87,4 +87,14 @@ void main() {
     final n = mockNotifications(now)[3];
     expect(NotificationModel.fromMap(n.toMap()), n);
   });
+
+  test('has_reply يصل من الخادم مع «تحديث على بلاغ»', () {
+    final report = mockNotifications(
+      now,
+    ).firstWhere((n) => n.type == NotificationType.reportUpdate);
+    expect(report.hasReply, isTrue);
+    expect(NotificationModel.fromMap(report.toMap()), report);
+    final map = report.toMap()..remove('has_reply');
+    expect(NotificationModel.fromMap(map).hasReply, isFalse);
+  });
 }

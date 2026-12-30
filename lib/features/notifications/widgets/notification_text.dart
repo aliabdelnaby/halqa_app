@@ -66,7 +66,10 @@ extension NotificationText on NotificationModel {
         peer,
       ),
       NotificationType.skillApproved => l10n.notificationSkillApprovedBody(g),
-      NotificationType.reportUpdate => l10n.notificationReportBody(g),
+      NotificationType.reportUpdate =>
+        hasReply
+            ? l10n.notificationReportRepliedBody(g)
+            : l10n.notificationReportBody(g),
       NotificationType.sessionCancelled =>
         l10n.notificationSessionCancelledBody(
           g,

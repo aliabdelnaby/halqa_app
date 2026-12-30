@@ -78,6 +78,7 @@ List<NotificationModel> mockNotifications(DateTime now) {
       type: NotificationType.reportUpdate,
       createdAt: daysAgo(21, 10),
       isRead: true,
+      hasReply: true,
     ),
     NotificationModel(
       id: 'n-10',

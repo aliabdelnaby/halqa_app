@@ -49,6 +49,7 @@ class NotificationModel extends Equatable {
     this.myLearnSkill,
     this.sessionAt,
     this.points,
+    this.hasReply = false,
   });
 
   final String id;
@@ -65,6 +66,9 @@ class NotificationModel extends Equatable {
   final DateTime? sessionAt;
   final int? points;
 
+  /// «تحديث على بلاغ» معه رد من فريق الدعم في «بلاغاتي».
+  final bool hasReply;
+
   NotificationModel copyWith({bool? isRead}) => NotificationModel(
     id: id,
     type: type,
@@ -77,6 +81,7 @@ class NotificationModel extends Equatable {
     myLearnSkill: myLearnSkill,
     sessionAt: sessionAt,
     points: points,
+    hasReply: hasReply,
   );
 
   factory NotificationModel.fromMap(Map<String, dynamic> map) =>
@@ -95,6 +100,7 @@ class NotificationModel extends Equatable {
           _ => null,
         },
         points: map['points'] as int?,
+        hasReply: map['has_reply'] as bool? ?? false,
       );
 
   Map<String, dynamic> toMap() => {
@@ -109,6 +115,7 @@ class NotificationModel extends Equatable {
     'my_learn_skill': myLearnSkill,
     'session_at': sessionAt?.toIso8601String(),
     'points': points,
+    'has_reply': hasReply,
   };
 
   @override
@@ -124,5 +131,6 @@ class NotificationModel extends Equatable {
     myLearnSkill,
     sessionAt,
     points,
+    hasReply,
   ];
 }

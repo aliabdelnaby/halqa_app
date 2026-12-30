@@ -3127,7 +3127,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String notificationReportBody(String gender) {
-    return 'Your report was received and is under review.';
+    return 'Your report was resolved. Open “My reports” for details.';
+  }
+
+  @override
+  String notificationReportRepliedBody(String gender) {
+    return 'Your report was resolved, with a reply from the support team in “My reports”.';
   }
 
   @override

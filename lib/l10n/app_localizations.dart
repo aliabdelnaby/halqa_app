@@ -4706,8 +4706,14 @@ abstract class AppLocalizations {
   /// No description provided for @notificationReportBody.
   ///
   /// In ar, this message translates to:
-  /// **'{gender, select, female{تم استلام بلاغكِ وهو قيد المراجعة.} other{تم استلام بلاغك وهو قيد المراجعة.}}'**
+  /// **'{gender, select, female{تم حل بلاغكِ. افتحي «بلاغاتي» لمعرفة التفاصيل.} other{تم حل بلاغك. افتح «بلاغاتي» لمعرفة التفاصيل.}}'**
   String notificationReportBody(String gender);
+
+  /// No description provided for @notificationReportRepliedBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{تم حل بلاغكِ، ومعه رد من فريق الدعم في «بلاغاتي».} other{تم حل بلاغك، ومعه رد من فريق الدعم في «بلاغاتي».}}'**
+  String notificationReportRepliedBody(String gender);
 
   /// No description provided for @notificationJustNow.
   ///
