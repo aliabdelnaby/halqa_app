@@ -2189,6 +2189,60 @@ abstract class AppLocalizations {
   /// **'إغلاق البلاغ'**
   String get adminReportClose;
 
+  /// No description provided for @adminReportViewChat.
+  ///
+  /// In ar, this message translates to:
+  /// **'عرض المحادثة'**
+  String get adminReportViewChat;
+
+  /// No description provided for @adminReportNoChats.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد محادثات بينهما'**
+  String get adminReportNoChats;
+
+  /// No description provided for @adminChatTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'محادثة البلاغ'**
+  String get adminChatTitle;
+
+  /// No description provided for @adminChatReadOnly.
+  ///
+  /// In ar, this message translates to:
+  /// **'للقراءة فقط، وتظهر محادثات الطالبين مع بعضهما فقط.'**
+  String get adminChatReadOnly;
+
+  /// No description provided for @adminChatReporter.
+  ///
+  /// In ar, this message translates to:
+  /// **'صاحب البلاغ'**
+  String get adminChatReporter;
+
+  /// No description provided for @adminChatReported.
+  ///
+  /// In ar, this message translates to:
+  /// **'المُبلَّغ عنه'**
+  String get adminChatReported;
+
+  /// No description provided for @adminChatCancelled.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملغاة'**
+  String get adminChatCancelled;
+
+  /// No description provided for @adminChatLoadFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر تحميل الرسائل. اضغط على الجلسة للمحاولة مجددًا.'**
+  String get adminChatLoadFailed;
+
+  /// No description provided for @adminChatScreenshot.
+  ///
+  /// In ar, this message translates to:
+  /// **'أخذ {name} لقطة شاشة'**
+  String adminChatScreenshot(String name);
+
   /// No description provided for @adminReportSuspend.
   ///
   /// In ar, this message translates to:

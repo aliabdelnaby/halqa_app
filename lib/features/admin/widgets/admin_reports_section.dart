@@ -74,6 +74,7 @@ class AdminReportsSection extends StatelessWidget {
           onClose: (r) => _close(context, r),
           onToggleSuspension: (r) => _toggleSuspension(context, r),
           onOpenStudent: (id) => _openStudent(context, id),
+          onOpenChat: (r) => context.push(AppRoutes.adminReportChat(r.id)),
         ),
         _ => const AppLoadingView(),
       },

@@ -15,7 +15,7 @@ import 'admin_report_parties.dart';
 import 'admin_suspend_button.dart';
 
 /// بلاغ في لوحة المدير: السبب ووقته، ونص البلاغ، والطرفان، وتنبيه بعدد
-/// البلاغات المفتوحة على الطالب، ثم «إغلاق البلاغ» للمفتوح وزر الإيقاف.
+/// البلاغات المفتوحة على الطالب، و«عرض المحادثة» أو «لا توجد محادثات بينهما»، ثم «إغلاق البلاغ» للمفتوح وزر الإيقاف.
 class AdminReportCard extends StatelessWidget {
   const AdminReportCard({
     super.key,
@@ -25,6 +25,7 @@ class AdminReportCard extends StatelessWidget {
     required this.onClose,
     required this.onToggleSuspension,
     required this.onOpenStudent,
+    required this.onOpenChat,
   });
 
   final AdminReportModel report;
@@ -35,6 +36,9 @@ class AdminReportCard extends StatelessWidget {
   final VoidCallback? onClose;
   final VoidCallback? onToggleSuspension;
   final ValueChanged<String> onOpenStudent;
+
+  /// يظهر حين يكون بين الطرفين جلسات فيها رسائل.
+  final VoidCallback onOpenChat;
 
   @override
   Widget build(BuildContext context) {
@@ -82,6 +86,17 @@ class AdminReportCard extends StatelessWidget {
                 ),
               ],
             ),
+          if (report.chatSessions > 0)
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: TextButton.icon(
+                onPressed: onOpenChat,
+                icon: const Icon(Icons.forum_outlined, size: AppSizes.iconMd),
+                label: Text(l10n.adminReportViewChat),
+              ),
+            )
+          else
+            Text(l10n.adminReportNoChats, style: muted),
           if (closedAt != null)
             Text(
               l10n.adminReportClosedAt(context.timeAgo(closedAt, now)),

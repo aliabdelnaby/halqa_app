@@ -172,7 +172,7 @@ class SupabaseSessionRoomRepository implements SessionRoomRepository {
               sizeBytes: row['attachment_size'] as int? ?? 0,
               // الملف المحذوف بعد مدة الاحتفاظ لا يُطلب من الخادم.
               path: row['attachment_deleted_at'] == null
-                  ? await _localCopy(storagePath)
+                  ? await localCopy(_client, storagePath)
                   : '',
               duration: switch (row['duration_ms']) {
                 final int ms => Duration(milliseconds: ms),
@@ -183,14 +183,18 @@ class SupabaseSessionRoomRepository implements SessionRoomRepository {
   }
 
   /// ينزّل المرفق مرة واحدة إلى مجلد مؤقت. عند الفشل (حُذف بعد مدة الاحتفاظ
-  /// أو انقطع الاتصال) يرجع مساراً فارغاً فتظهر «تعذّر فتح الملف».
-  Future<String> _localCopy(String storagePath) async {
+  /// أو انقطع الاتصال) يرجع مساراً فارغاً فتظهر «تعذّر فتح الملف». عامة لأن
+  /// شات البلاغ عند المدير يعرض المرفقات نفسها.
+  static Future<String> localCopy(
+    SupabaseClient client,
+    String storagePath,
+  ) async {
     final file = File(
       '${Directory.systemTemp.path}/halqa_chat/${storagePath.replaceAll('/', '_')}',
     );
     if (await file.exists()) return file.path;
     try {
-      final bytes = await _client.storage.from(_bucket).download(storagePath);
+      final bytes = await client.storage.from(_bucket).download(storagePath);
       await file.parent.create(recursive: true);
       await file.writeAsBytes(bytes);
       return file.path;

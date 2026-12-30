@@ -19,6 +19,7 @@ class AdminReportsContent extends StatelessWidget {
     required this.onClose,
     required this.onToggleSuspension,
     required this.onOpenStudent,
+    required this.onOpenChat,
   });
 
   final Widget header;
@@ -27,6 +28,7 @@ class AdminReportsContent extends StatelessWidget {
   final ValueChanged<AdminReportModel> onClose;
   final ValueChanged<AdminReportModel> onToggleSuspension;
   final ValueChanged<String> onOpenStudent;
+  final ValueChanged<AdminReportModel> onOpenChat;
 
   @override
   Widget build(BuildContext context) {
@@ -66,6 +68,7 @@ class AdminReportsContent extends StatelessWidget {
                   ? () => onToggleSuspension(report)
                   : null,
               onOpenStudent: onOpenStudent,
+              onOpenChat: () => onOpenChat(report),
             ),
       ],
     );

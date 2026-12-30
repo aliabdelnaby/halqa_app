@@ -21,6 +21,7 @@ class AdminReportModel extends Equatable {
     this.reportedName,
     this.reportedSuspended = false,
     this.reportedOpenReports = 0,
+    this.chatSessions = 0,
   });
 
   factory AdminReportModel.fromMap(Map<String, dynamic> map) =>
@@ -40,6 +41,7 @@ class AdminReportModel extends Equatable {
         reportedName: map['reported_name'] as String?,
         reportedSuspended: map['reported_suspended'] as bool? ?? false,
         reportedOpenReports: map['reported_open_reports'] as int? ?? 0,
+        chatSessions: map['chat_sessions'] as int? ?? 0,
       );
 
   final String id;
@@ -56,6 +58,9 @@ class AdminReportModel extends Equatable {
 
   /// بلاغات المُبلَّغ عنه المفتوحة كلها (هذا منها إن كان مفتوحاً).
   final int reportedOpenReports;
+
+  /// جلسات الطرفين التي فيها رسائل؛ صفر يُخفي «عرض المحادثة».
+  final int chatSessions;
 
   bool get isOpen => status == AdminReportStatus.open;
 
@@ -80,6 +85,7 @@ class AdminReportModel extends Equatable {
     reportedName: reportedName,
     reportedSuspended: reportedSuspended ?? this.reportedSuspended,
     reportedOpenReports: reportedOpenReports ?? this.reportedOpenReports,
+    chatSessions: chatSessions,
   );
 
   Map<String, dynamic> toMap() => {
@@ -95,6 +101,7 @@ class AdminReportModel extends Equatable {
     'reported_name': reportedName,
     'reported_suspended': reportedSuspended,
     'reported_open_reports': reportedOpenReports,
+    'chat_sessions': chatSessions,
   };
 
   @override
@@ -111,5 +118,6 @@ class AdminReportModel extends Equatable {
     reportedName,
     reportedSuspended,
     reportedOpenReports,
+    chatSessions,
   ];
 }

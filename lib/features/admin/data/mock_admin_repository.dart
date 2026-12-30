@@ -2,7 +2,9 @@ import 'dart:async';
 
 import '../../auth/model/student_profile_model.dart';
 import '../../moderation/model/support_report_model.dart';
+import '../../sessions/model/chat_message_model.dart';
 import '../model/admin_overview_model.dart';
+import '../model/admin_report_chats_model.dart';
 import '../model/admin_report_model.dart';
 import '../model/admin_settings_model.dart';
 import '../model/admin_student_details_model.dart';
@@ -10,6 +12,7 @@ import '../model/admin_student_model.dart';
 import '../model/admin_subject_model.dart';
 import '../model/admin_support_request_model.dart';
 import 'admin_repository.dart';
+import 'mock_admin_chats.dart';
 import 'mock_admin_data.dart';
 
 /// واجهة المدير الوهمية في الذاكرة للعرض والاختبار ببيانات التصميم
@@ -95,6 +98,21 @@ class MockAdminRepository implements AdminRepository {
             : r,
     ];
     _changes.add(null);
+  }
+
+  @override
+  Future<AdminReportChatsModel> fetchReportChats(String reportId) async {
+    await _wait();
+    return MockAdminChats.chats(reportId, DateTime.now());
+  }
+
+  @override
+  Future<List<ChatMessageModel>> fetchReportMessages(
+    String reportId,
+    String sessionId,
+  ) async {
+    await _wait();
+    return MockAdminChats.messages(sessionId, DateTime.now());
   }
 
   @override

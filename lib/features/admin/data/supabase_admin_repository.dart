@@ -3,7 +3,10 @@ import 'dart:async';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../auth/model/student_profile_model.dart';
+import '../../sessions/data/supabase_session_room_repository.dart';
+import '../../sessions/model/chat_message_model.dart';
 import '../model/admin_overview_model.dart';
+import '../model/admin_report_chats_model.dart';
 import '../model/admin_report_model.dart';
 import '../model/admin_settings_model.dart';
 import '../model/admin_student_details_model.dart';
@@ -49,6 +52,58 @@ class SupabaseAdminRepository implements AdminRepository {
       params: {'p_report': reportId},
     );
     _changes.add(null);
+  }
+
+  @override
+  Future<AdminReportChatsModel> fetchReportChats(String reportId) async {
+    final map = await _client.rpc<Map<String, dynamic>?>(
+      'admin_report_chats',
+      params: {'p_report': reportId},
+    );
+    if (map == null) throw StateError('not_found');
+    return AdminReportChatsModel.fromMap(map);
+  }
+
+  @override
+  Future<List<ChatMessageModel>> fetchReportMessages(
+    String reportId,
+    String sessionId,
+  ) async {
+    final rows = await _client.rpc<List<dynamic>>(
+      'admin_report_messages',
+      params: {'p_report': reportId, 'p_session': sessionId},
+    );
+    return Future.wait([
+      for (final row in rows.cast<Map<String, dynamic>>()) _message(row),
+    ]);
+  }
+
+  Future<ChatMessageModel> _message(Map<String, dynamic> row) async {
+    final storagePath = row['attachment_path'] as String?;
+    return ChatMessageModel(
+      id: row['id'] as String,
+      sender: row['from_reporter'] == true ? ChatSender.me : ChatSender.peer,
+      kind: ChatMessageKind.values.byName(row['kind'] as String),
+      sentAt: DateTime.parse(row['created_at'] as String).toLocal(),
+      text: row['body'] as String? ?? '',
+      attachment: storagePath == null
+          ? null
+          : ChatAttachmentModel(
+              name: row['attachment_name'] as String? ?? '',
+              sizeBytes: row['attachment_size'] as int? ?? 0,
+              // المحذوف بعد مدة الاحتفاظ لا يُطلب من الخادم.
+              path: row['attachment_deleted_at'] == null
+                  ? await SupabaseSessionRoomRepository.localCopy(
+                      _client,
+                      storagePath,
+                    )
+                  : '',
+              duration: switch (row['duration_ms']) {
+                final int ms => Duration(milliseconds: ms),
+                _ => null,
+              },
+            ),
+    );
   }
 
   @override

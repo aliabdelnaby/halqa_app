@@ -1198,6 +1198,37 @@ class AppLocalizationsEn extends AppLocalizations {
   String get adminReportClose => 'Close report';
 
   @override
+  String get adminReportViewChat => 'View chat';
+
+  @override
+  String get adminReportNoChats => 'No chats between them';
+
+  @override
+  String get adminChatTitle => 'Report chat';
+
+  @override
+  String get adminChatReadOnly =>
+      'Read only. Only chats between these two students are shown.';
+
+  @override
+  String get adminChatReporter => 'Reporter';
+
+  @override
+  String get adminChatReported => 'Reported';
+
+  @override
+  String get adminChatCancelled => 'Cancelled';
+
+  @override
+  String get adminChatLoadFailed =>
+      'Couldn\'t load messages. Tap the session to try again.';
+
+  @override
+  String adminChatScreenshot(String name) {
+    return '$name took a screenshot';
+  }
+
+  @override
   String get adminReportSuspend => 'Suspend account';
 
   @override

@@ -69,6 +69,7 @@ abstract final class MockAdminData {
       reportedId: 'student-9',
       reportedUsername: 'majed_99',
       reportedName: 'ماجد العتيبي',
+      chatSessions: 1,
     ),
     AdminReportModel(
       id: 'report-2',
@@ -80,6 +81,7 @@ abstract final class MockAdminData {
       reportedId: 'student-12',
       reportedUsername: 'faisal_d',
       reportedName: 'فيصل الدوسري',
+      chatSessions: 2,
     ),
     AdminReportModel(
       id: 'report-3',

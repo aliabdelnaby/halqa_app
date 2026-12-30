@@ -1,5 +1,7 @@
 import '../../auth/model/student_profile_model.dart';
+import '../../sessions/model/chat_message_model.dart';
 import '../model/admin_overview_model.dart';
+import '../model/admin_report_chats_model.dart';
 import '../model/admin_report_model.dart';
 import '../model/admin_settings_model.dart';
 import '../model/admin_student_details_model.dart';
@@ -19,6 +21,16 @@ abstract interface class AdminRepository {
   Future<List<AdminReportModel>> fetchReports();
 
   Future<void> closeReport(String reportId);
+
+  /// طرفا البلاغ وجلساتهما التي فيها رسائل، أياً كان مكان البلاغ.
+  Future<AdminReportChatsModel> fetchReportChats(String reportId);
+
+  /// رسائل جلسة من جلسات البلاغ، الأقدم أولاً: صاحب البلاغ «me» والمُبلَّغ
+  /// عنه «peer».
+  Future<List<ChatMessageModel>> fetchReportMessages(
+    String reportId,
+    String sessionId,
+  );
 
   /// الإيقاف يُخرج الطالب من التطبيق ويلغي طلباته المنتظرة وجلساته القادمة.
   Future<void> setSuspended(String studentId, {required bool suspended});

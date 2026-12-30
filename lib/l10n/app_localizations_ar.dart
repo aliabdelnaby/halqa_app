@@ -1199,6 +1199,37 @@ class AppLocalizationsAr extends AppLocalizations {
   String get adminReportClose => 'إغلاق البلاغ';
 
   @override
+  String get adminReportViewChat => 'عرض المحادثة';
+
+  @override
+  String get adminReportNoChats => 'لا توجد محادثات بينهما';
+
+  @override
+  String get adminChatTitle => 'محادثة البلاغ';
+
+  @override
+  String get adminChatReadOnly =>
+      'للقراءة فقط، وتظهر محادثات الطالبين مع بعضهما فقط.';
+
+  @override
+  String get adminChatReporter => 'صاحب البلاغ';
+
+  @override
+  String get adminChatReported => 'المُبلَّغ عنه';
+
+  @override
+  String get adminChatCancelled => 'ملغاة';
+
+  @override
+  String get adminChatLoadFailed =>
+      'تعذّر تحميل الرسائل. اضغط على الجلسة للمحاولة مجددًا.';
+
+  @override
+  String adminChatScreenshot(String name) {
+    return 'أخذ $name لقطة شاشة';
+  }
+
+  @override
   String get adminReportSuspend => 'إيقاف الحساب';
 
   @override

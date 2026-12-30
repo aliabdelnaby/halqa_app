@@ -110,6 +110,10 @@ abstract final class AppRoutes {
   static const String adminStudentPattern = ':studentId';
   static String adminStudent(String id) => '$adminStudents/$id';
 
+  /// محادثة بلاغ فوق شريط التنقل.
+  static const String adminReportChatPattern = 'chat/:reportId';
+  static String adminReportChat(String id) => '$adminReports/chat/$id';
+
   /// المساعدة والأمان فوق شريط التنقل، تُفتح من حسابي والإعدادات.
   static const String help = '/help';
 
