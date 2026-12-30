@@ -13,16 +13,12 @@ class AppNavBarItem extends StatelessWidget {
     required this.selected,
     required this.onTap,
     this.showIcon = true,
-    this.labelColor,
   });
 
   final AppNavDestination destination;
   final bool selected;
   final VoidCallback onTap;
   final bool showIcon;
-
-  /// لون ثابت للاسم (اسم الدائرة الوسطى بالأساسي دائماً).
-  final Color? labelColor;
 
   /// فوقه يظهر «99+».
   static const int maxBadge = 99;
@@ -65,8 +61,11 @@ class AppNavBarItem extends StatelessWidget {
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.labelMedium
-                    ?.copyWith(color: labelColor ?? color),
+                // اسم النشط أثقل قليلاً حتى يتميّز بغير اللون وحده.
+                style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                  color: color,
+                  fontWeight: selected ? FontWeight.w700 : null,
+                ),
               ),
             ],
           ),

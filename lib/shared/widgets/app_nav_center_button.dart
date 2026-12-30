@@ -5,7 +5,7 @@ import '../../core/theme/app_shadows.dart';
 import '../../core/theme/app_sizes.dart';
 
 /// دائرة «التطابقات» المرفوعة في وسط شريط التنقل، بتدرّج الهوية وحلقة
-/// بلون الخلفية تفصلها عن الشريط.
+/// بلون الشريط نفسه فتبدو جزءاً منه.
 class AppNavCenterButton extends StatelessWidget {
   const AppNavCenterButton({
     super.key,
@@ -28,7 +28,7 @@ class AppNavCenterButton extends StatelessWidget {
         padding: const EdgeInsets.all(ring),
         decoration: BoxDecoration(
           shape: BoxShape.circle,
-          color: colors.surface,
+          color: colors.surfaceContainerLowest,
         ),
         child: DecoratedBox(
           decoration: BoxDecoration(

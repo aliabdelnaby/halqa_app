@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/theme/app_breakpoints.dart';
@@ -32,9 +33,27 @@ class AppBottomNavBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
+    final barColor = colors.surfaceContainerLowest;
+    // شريط أزرار النظام تحته بلون الشريط نفسه، وبلا الطبقة الرمادية التي
+    // يضيفها أندرويد فوق التطبيقات الممتدة حتى الحافة.
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemUiOverlayStyle(
+        systemNavigationBarColor: barColor,
+        systemNavigationBarDividerColor: barColor,
+        systemNavigationBarContrastEnforced: false,
+        systemNavigationBarIconBrightness:
+            ThemeData.estimateBrightnessForColor(barColor) == Brightness.dark
+            ? Brightness.light
+            : Brightness.dark,
+      ),
+      child: _bar(colors, barColor),
+    );
+  }
+
+  Widget _bar(ColorScheme colors, Color barColor) {
     return DecoratedBox(
       decoration: BoxDecoration(
-        color: colors.surfaceContainerLowest,
+        color: barColor,
         border: Border(top: BorderSide(color: colors.surfaceContainerHigh)),
         boxShadow: AppShadows.lg(colors.shadow),
       ),
@@ -65,7 +84,6 @@ class AppBottomNavBar extends StatelessWidget {
                           selected: i == selectedIndex,
                           onTap: () => onSelected(i),
                           showIcon: i != _centerIndex,
-                          labelColor: i == _centerIndex ? colors.primary : null,
                         ),
                       ),
                   ],
