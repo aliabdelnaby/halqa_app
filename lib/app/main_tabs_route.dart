@@ -27,6 +27,7 @@ import '../features/settings/view/account_settings_screen.dart';
 import 'app_routes.dart';
 import 'main_shell_providers.dart';
 import 'main_shell.dart';
+import 'suspension_guard.dart';
 
 /// التبويبات الخمسة بصفحاتها الفرعية. حساب الطالب يُحمّل مرة واحدة فوقها كلها.
 abstract final class MainTabsRoute {
@@ -50,8 +51,9 @@ abstract final class MainTabsRoute {
   /// [rootKey] للصفحات التي تُفتح فوق شريط التنقل (نموذج المهارة).
   static StatefulShellRoute route(GlobalKey<NavigatorState> rootKey) =>
       StatefulShellRoute.indexedStack(
-        builder: (context, state, shell) =>
-            MainShellProviders(child: MainShell(navigationShell: shell)),
+        builder: (context, state, shell) => MainShellProviders(
+          child: SuspensionGuard(child: MainShell(navigationShell: shell)),
+        ),
         branches: [
           _tab(AppRoutes.home, const HomeScreen()),
           _tab(
