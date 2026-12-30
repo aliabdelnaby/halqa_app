@@ -6,6 +6,7 @@ import 'package:halqa_app/features/admin/data/mock_admin_repository.dart';
 import 'package:halqa_app/features/admin/model/admin_report_model.dart';
 import 'package:halqa_app/features/admin/viewmodel/admin_reports_cubit.dart';
 import 'package:halqa_app/features/admin/viewmodel/admin_reports_state.dart';
+import 'package:halqa_app/features/admin/viewmodel/admin_skill_reviews_cubit.dart';
 import 'package:halqa_app/features/admin/viewmodel/admin_support_cubit.dart';
 import 'package:halqa_app/features/moderation/model/support_report_model.dart';
 
@@ -21,6 +22,9 @@ class _FailingActions extends MockAdminRepository {
   @override
   Future<void> resolveSupport(String requestId, {String? reply}) async =>
       throw Exception();
+
+  @override
+  Future<void> approveSkill(String skillId) async => throw Exception();
 }
 
 void main() {
@@ -129,6 +133,57 @@ void main() {
       expect(support.state.countOf(SupportReportStatus.inReview), 2);
       expect(support.state.busyId, isNull);
       await support.close();
+    });
+  });
+
+  group('مهارات للمراجعة', () {
+    test('القبول يُخرج المهارة من القائمة وينقص العدّاد', () async {
+      final repository = MockAdminRepository(delay: Duration.zero);
+      final skills = AdminSkillReviewsCubit(repository);
+      await skills.load();
+      expect(skills.state.skills, hasLength(2));
+      expect(await skills.approve(skills.state.skills.first), isTrue);
+      expect(skills.state.skills, hasLength(1));
+      expect((await repository.fetchOverview()).pendingSkills, 1);
+      await skills.close();
+    });
+
+    test('الحذف يُخرجها من القائمة ومن صفحة الطالب', () async {
+      final repository = MockAdminRepository(delay: Duration.zero);
+      final skills = AdminSkillReviewsCubit(repository);
+      await skills.load();
+      final games = skills.state.skills.firstWhere((s) => s.id == 'skill-3');
+      expect(await skills.delete(games), isTrue);
+      expect(skills.state.skills.map((s) => s.id), isNot(contains('skill-3')));
+      final student = await repository.fetchStudent('student-1');
+      expect(student.teach.map((s) => s.id), isNot(contains('skill-3')));
+      await skills.close();
+    });
+
+    test('الحذف من صفحة الطالب يحدّث القائمة', () async {
+      final repository = MockAdminRepository(delay: Duration.zero);
+      final skills = AdminSkillReviewsCubit(repository);
+      await skills.load();
+      await repository.deleteSkill('skill-3');
+      await Future<void>.delayed(const Duration(milliseconds: 10));
+      expect(skills.state.skills.map((s) => s.id), ['skill-6']);
+      await skills.close();
+    });
+
+    test('فشل القبول يرجع false ويبقي المهارة', () async {
+      final skills = AdminSkillReviewsCubit(_FailingActions());
+      await skills.load();
+      expect(await skills.approve(skills.state.skills.first), isFalse);
+      expect(skills.state.skills, hasLength(2));
+      expect(skills.state.busyId, isNull);
+      await skills.close();
+    });
+
+    test('فشل التحميل يظهر صفحة الخطأ', () async {
+      final skills = AdminSkillReviewsCubit(FailingAdminRepository());
+      await skills.load();
+      expect(skills.state.status, LoadStatus.failure);
+      await skills.close();
     });
   });
 }

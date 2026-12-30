@@ -60,6 +60,7 @@ class _AdminHomeView extends StatelessWidget {
                   overview: state.overview,
                   onReports: () => context.go(AppRoutes.adminReports),
                   onSupport: () => context.go(AppRoutes.adminSupport),
+                  onSkills: () => context.go(AppRoutes.adminSkillReviews),
                   onSuspended: () =>
                       context.go(AppRoutes.adminSuspendedStudents),
                 ),

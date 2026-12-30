@@ -15,11 +15,15 @@ class AdminWaitingCard extends StatelessWidget {
     super.key,
     required this.reports,
     required this.support,
+    required this.skills,
     required this.onReview,
   });
 
   final int reports;
   final int support;
+
+  /// مهارات مكتوبة بـ«أخرى» لم تُراجع.
+  final int skills;
   final VoidCallback onReview;
 
   @override
@@ -28,7 +32,7 @@ class AdminWaitingCard extends StatelessWidget {
     final colors = Theme.of(context).colorScheme;
     final text = Theme.of(context).textTheme;
     final onCard = colors.onPrimary;
-    final total = reports + support;
+    final total = reports + support + skills;
     return Container(
       padding: const EdgeInsets.all(AppSpacing.xl),
       decoration: BoxDecoration(
@@ -62,7 +66,8 @@ class AdminWaitingCard extends StatelessWidget {
                       ),
                       Text(
                         '${l10n.adminReportOpenCount(reports)} • '
-                        '${l10n.adminWaitingSupport(support)}',
+                        '${l10n.adminWaitingSupport(support)} • '
+                        '${l10n.adminWaitingSkills(skills)}',
                         style: text.bodyMedium?.copyWith(
                           color: onCard.withValues(alpha: 0.9),
                         ),

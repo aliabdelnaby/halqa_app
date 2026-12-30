@@ -2,7 +2,9 @@ import '../../auth/model/registration_model.dart';
 import '../../auth/model/student_profile_model.dart';
 import '../../moderation/model/student_report_model.dart';
 import '../../moderation/model/support_report_model.dart';
+import '../../skills/model/my_skill_model.dart';
 import '../model/admin_report_model.dart';
+import '../model/admin_skill_review_model.dart';
 import '../model/admin_student_details_model.dart';
 import '../model/admin_student_model.dart';
 import '../model/admin_subject_model.dart';
@@ -67,6 +69,29 @@ abstract final class MockAdminData {
   ];
   static const learnSkills = [
     AdminStudentSkillModel(id: 'skill-4', title: 'التصميم الجرافيكي'),
+  ];
+
+  /// «مهارات للمراجعة»: «ألعاب الفيديو» نفسها في صفحة الطالب، فحذفها من
+  /// القائمة يحذفها من هناك أيضاً.
+  static List<AdminSkillReviewModel> skillReviews(DateTime now) => [
+    AdminSkillReviewModel(
+      id: 'skill-6',
+      title: 'تعديل الصور',
+      kind: SkillKind.learn,
+      createdAt: now.subtract(const Duration(minutes: 40)),
+      ownerId: 'student-9',
+      ownerUsername: 'majed_99',
+      ownerName: 'ماجد العتيبي',
+    ),
+    AdminSkillReviewModel(
+      id: 'skill-3',
+      title: 'ألعاب الفيديو',
+      kind: SkillKind.teach,
+      createdAt: now.subtract(const Duration(hours: 5)),
+      ownerId: 'student-1',
+      ownerUsername: 'khaled_s',
+      ownerName: 'خالد عبدالله الشهري',
+    ),
   ];
 
   static List<AdminReportModel> reports(DateTime now) => [

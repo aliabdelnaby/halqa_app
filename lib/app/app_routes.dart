@@ -105,11 +105,17 @@ abstract final class AppRoutes {
   static const String adminSubjectsPattern = 'subjects';
   static const String adminSubjects = '$adminSettings/subjects';
 
+  /// «إرسال إعلان» فوق الشريط، من الإعدادات.
+  static const String adminAnnouncementPattern = 'announcement';
+  static const String adminAnnouncement = '$adminSettings/announcement';
+
   /// تغيير كلمة مرور المدير فوق الشريط، من الإعدادات.
   static const String adminPassword = '$adminSettings/$changePasswordPattern';
 
-  /// طلبات الدعم في تبويب البلاغات، والموقوفون في تبويب الطلاب.
+  /// طلبات الدعم و«مهارات للمراجعة» في تبويب البلاغات، والموقوفون في تبويب
+  /// الطلاب.
   static const String adminSupport = '$adminReports?section=support';
+  static const String adminSkillReviews = '$adminReports?section=skills';
   static const String adminSuspendedStudents =
       '$adminStudents?filter=suspended';
 

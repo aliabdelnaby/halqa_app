@@ -1,12 +1,16 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/utils/l10n_extension.dart';
 import '../../../shared/widgets/app_scroll_page.dart';
 import '../model/admin_settings_model.dart';
 import 'admin_account_card.dart';
+import 'admin_entry_card.dart';
 import 'admin_retention_card.dart';
+import 'admin_stat_icon.dart';
 import 'admin_subjects_card.dart';
 
-/// تبويب الإعدادات: ملخص المواد (يفتح صفحتها)، ومدد الاحتفاظ، والحساب.
+/// تبويب الإعدادات: ملخص المواد (يفتح صفحتها)، و«إرسال إعلان»، ومدد
+/// الاحتفاظ، والحساب.
 /// [enabled] false أثناء حفظ مدة.
 class AdminSettingsContent extends StatelessWidget {
   const AdminSettingsContent({
@@ -14,6 +18,7 @@ class AdminSettingsContent extends StatelessWidget {
     required this.settings,
     required this.enabled,
     required this.onOpenSubjects,
+    required this.onAnnounce,
     required this.onEditRetention,
     required this.onChangePassword,
     required this.onSignOut,
@@ -22,6 +27,7 @@ class AdminSettingsContent extends StatelessWidget {
   final AdminSettingsModel settings;
   final bool enabled;
   final VoidCallback onOpenSubjects;
+  final VoidCallback onAnnounce;
   final ValueChanged<AdminRetention> onEditRetention;
   final VoidCallback onChangePassword;
   final VoidCallback onSignOut;
@@ -31,6 +37,13 @@ class AdminSettingsContent extends StatelessWidget {
     return AppScrollPage(
       children: [
         AdminSubjectsCard(subjects: settings.subjects, onOpen: onOpenSubjects),
+        AdminEntryCard(
+          icon: Icons.campaign_outlined,
+          tone: AdminStatTone.teal,
+          title: context.l10n.adminAnnouncementTitle,
+          subtitle: context.l10n.adminAnnouncementEntry,
+          onOpen: onAnnounce,
+        ),
         AdminRetentionCard(
           retention: settings.retention,
           enabled: enabled,

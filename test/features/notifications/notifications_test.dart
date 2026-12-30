@@ -97,4 +97,16 @@ void main() {
     final map = report.toMap()..remove('has_reply');
     expect(NotificationModel.fromMap(map).hasReply, isFalse);
   });
+
+  test('«حذف مهارة» يصل باسم المهارة في حقل نوعها', () {
+    final n = NotificationModel.fromMap({
+      'id': 'n-removed',
+      'type': 'skillRemoved',
+      'created_at': now.toIso8601String(),
+      'my_learn_skill': 'تعديل الصور',
+    });
+    expect(n.type, NotificationType.skillRemoved);
+    expect(n.myLearnSkill, 'تعديل الصور');
+    expect(n.myTeachSkill, isNull);
+  });
 }

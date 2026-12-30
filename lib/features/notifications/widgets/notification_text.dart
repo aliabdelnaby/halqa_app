@@ -26,6 +26,9 @@ extension NotificationText on NotificationModel {
       NotificationType.sessionCancelled =>
         l10n.notificationSessionCancelledTitle,
       NotificationType.sessionMissed => l10n.notificationSessionMissedTitle,
+      NotificationType.skillRemoved => l10n.notificationSkillRemovedTitle,
+      NotificationType.announcement =>
+        announcementTitle ?? l10n.notificationAnnouncementTitle,
     };
   }
 
@@ -83,6 +86,12 @@ extension NotificationText on NotificationModel {
         session == null ? '' : context.dayMonth(session),
         session == null ? '' : context.timeOfDay(session),
       ),
+      // اسم المهارة في حقل نوعها (أعلّمها أو أتعلمها).
+      NotificationType.skillRemoved => l10n.notificationSkillRemovedBody(
+        g,
+        myTeachSkill ?? myLearnSkill ?? '',
+      ),
+      NotificationType.announcement => announcementBody ?? '',
     };
   }
 
@@ -102,6 +111,8 @@ extension NotificationText on NotificationModel {
     NotificationType.reportUpdate => Icons.flag,
     NotificationType.sessionCancelled => Icons.event_busy,
     NotificationType.sessionMissed => Icons.person_off,
+    NotificationType.skillRemoved => Icons.remove_circle,
+    NotificationType.announcement => Icons.campaign,
   };
 
   NotificationIconTone get tone => switch (type) {
@@ -109,12 +120,14 @@ extension NotificationText on NotificationModel {
     NotificationType.pointsEarned => NotificationIconTone.teal,
     NotificationType.newRequest ||
     NotificationType.ratingRequired ||
-    NotificationType.reportUpdate => NotificationIconTone.purple,
+    NotificationType.reportUpdate ||
+    NotificationType.announcement => NotificationIconTone.purple,
     NotificationType.sessionReminder => NotificationIconTone.warning,
     NotificationType.requestAccepted ||
     NotificationType.skillApproved => NotificationIconTone.success,
     NotificationType.requestRejected ||
     NotificationType.sessionCancelled ||
-    NotificationType.sessionMissed => NotificationIconTone.error,
+    NotificationType.sessionMissed ||
+    NotificationType.skillRemoved => NotificationIconTone.error,
   };
 }

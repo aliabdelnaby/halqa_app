@@ -5,17 +5,29 @@ import 'package:material_ui/material_ui.dart';
 import 'package:halqa_app/features/admin/data/admin_repository.dart';
 import 'package:halqa_app/features/admin/data/mock_admin_repository.dart';
 import 'package:halqa_app/features/admin/model/admin_report_model.dart';
+import 'package:halqa_app/features/admin/model/admin_skill_review_model.dart';
 import 'package:halqa_app/features/admin/model/admin_support_request_model.dart';
 import 'package:halqa_app/features/admin/view/admin_reports_screen.dart';
 import 'package:halqa_app/features/admin/widgets/admin_sub_tabs.dart';
 import 'package:halqa_app/features/moderation/model/student_report_model.dart';
 import 'package:halqa_app/features/moderation/model/support_report_model.dart';
+import 'package:halqa_app/features/skills/model/my_skill_model.dart';
 
 import '../../helpers/responsive_test_helper.dart';
 import 'failing_admin_repository.dart';
 
-Widget _screen({AdminRepository? repository, bool support = false}) {
-  final screen = AdminReportsScreen(support: support);
+Widget _screen({
+  AdminRepository? repository,
+  bool support = false,
+  bool skills = false,
+}) {
+  final screen = AdminReportsScreen(
+    section: skills
+        ? AdminReportsTab.skills
+        : support
+        ? AdminReportsTab.support
+        : AdminReportsTab.reports,
+  );
   if (repository == null) return screen;
   return RepositoryProvider<AdminRepository>.value(
     value: repository,
@@ -59,6 +71,17 @@ final _longSupport = AdminSupportRequestModel(
   requesterId: 'student-1',
   requesterUsername: 'abdulrahman_engineering_2026',
   requesterName: 'عبدالرحمن محمد العتيبي',
+);
+
+/// مهارة للمراجعة بأطول محتوى: اسم من 40 حرفاً، وصاحب باسم واسم مستخدم طويلين.
+final _longSkill = AdminSkillReviewModel(
+  id: 'long',
+  title: 'مهارة مكتوبة طويلة جدا حتى أربعين حرفا',
+  kind: SkillKind.teach,
+  createdAt: DateTime.now().subtract(const Duration(days: 20)),
+  ownerId: 'student-1',
+  ownerUsername: 'abdulrahman_engineering_2026',
+  ownerName: 'عبدالرحمن محمد العتيبي',
 );
 
 void main() {
@@ -136,5 +159,31 @@ void main() {
       support: true,
       repository: MockAdminRepository(delay: Duration.zero, support: []),
     ),
+  );
+
+  testResponsive('admin skill reviews', () => _screen(skills: true));
+
+  testResponsive(
+    'admin skill reviews long',
+    () => _screen(
+      skills: true,
+      repository: MockAdminRepository(
+        delay: Duration.zero,
+        skillReviews: [_longSkill],
+      ),
+    ),
+  );
+
+  testResponsive(
+    'admin skill reviews empty',
+    () => _screen(
+      skills: true,
+      repository: MockAdminRepository(delay: Duration.zero, skillReviews: []),
+    ),
+  );
+
+  testResponsive(
+    'admin skill reviews error',
+    () => _screen(skills: true, repository: FailingAdminRepository()),
   );
 }

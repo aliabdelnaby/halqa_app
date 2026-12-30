@@ -85,6 +85,7 @@ class _AdminSettingsView extends StatelessWidget {
                   settings: s,
                   enabled: !state.isBusy,
                   onOpenSubjects: () => _openSubjects(context),
+                  onAnnounce: () => context.push(AppRoutes.adminAnnouncement),
                   onEditRetention: (r) => _editRetention(context, r),
                   onChangePassword: () => context.push(AppRoutes.adminPassword),
                   onSignOut: () => confirmAdminSignOut(context),

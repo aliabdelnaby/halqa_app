@@ -5,10 +5,12 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../auth/model/student_profile_model.dart';
 import '../../sessions/data/supabase_session_room_repository.dart';
 import '../../sessions/model/chat_message_model.dart';
+import '../model/admin_announcement_model.dart';
 import '../model/admin_overview_model.dart';
 import '../model/admin_report_chats_model.dart';
 import '../model/admin_report_model.dart';
 import '../model/admin_settings_model.dart';
+import '../model/admin_skill_review_model.dart';
 import '../model/admin_student_details_model.dart';
 import '../model/admin_student_model.dart';
 import '../model/admin_subject_model.dart';
@@ -145,8 +147,25 @@ class SupabaseAdminRepository implements AdminRepository {
   }
 
   @override
-  Future<void> deleteSkill(String skillId) =>
-      _client.rpc<void>('admin_delete_skill', params: {'p_skill': skillId});
+  Future<List<AdminSkillReviewModel>> fetchSkillReviews() async => [
+    for (final row in await _rows('admin_pending_skills'))
+      AdminSkillReviewModel.fromMap(row),
+  ];
+
+  @override
+  Future<void> approveSkill(String skillId) async {
+    await _client.rpc<void>(
+      'admin_approve_skill',
+      params: {'p_skill': skillId},
+    );
+    _changes.add(null);
+  }
+
+  @override
+  Future<void> deleteSkill(String skillId) async {
+    await _client.rpc<void>('admin_delete_skill', params: {'p_skill': skillId});
+    _changes.add(null);
+  }
 
   @override
   Future<void> setGrade(
@@ -232,4 +251,26 @@ class SupabaseAdminRepository implements AdminRepository {
         'admin_set_retention',
         params: {'p_key': retention.key, 'p_days': days},
       );
+
+  @override
+  Future<int> countAudience(AdminAudience audience) async {
+    final count = await _client.rpc<int>(
+      'admin_announcement_audience',
+      params: audience.toParams(),
+    );
+    return count;
+  }
+
+  @override
+  Future<int> sendAnnouncement(AdminAnnouncementDraft draft) async {
+    final count = await _client.rpc<int>(
+      'admin_send_announcement',
+      params: {
+        'p_title': draft.title.trim(),
+        'p_body': draft.body.trim(),
+        ...draft.audience.toParams(),
+      },
+    );
+    return count;
+  }
 }

@@ -4,7 +4,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../data/admin_repository.dart';
 
-/// عدّاد تبويب «البلاغات»: البلاغات المفتوحة وطلبات الدعم قيد المراجعة.
+/// عدّاد تبويب «البلاغات»: البلاغات المفتوحة وطلبات الدعم قيد المراجعة
+/// والمهارات المكتوبة التي لم تُراجع.
 /// يتحدث بعد كل إغلاق أو حل من `AdminRepository.changes`، وبالفحص الدوري
 /// من `AdminPendingRefresher` لما يصل من الطلاب.
 class AdminPendingCubit extends Cubit<int> {

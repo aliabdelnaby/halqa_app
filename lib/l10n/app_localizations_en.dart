@@ -3066,6 +3066,23 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get notificationAnnouncementTitle => 'Announcement';
+
+  @override
+  String get notificationSkillRemovedTitle => 'Skill removed';
+
+  @override
+  String notificationSkillRemovedBody(String gender, String skill) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female':
+          'The support team removed \'$skill\' from your skills because it isn\'t suitable for the platform. You can add another skill from My skills.',
+      'other':
+          'The support team removed \'$skill\' from your skills because it isn\'t suitable for the platform. You can add another skill from My skills.',
+    });
+    return '$_temp0';
+  }
+
+  @override
   String get notificationSessionReminderTitle => 'Session reminder';
 
   @override
@@ -4199,6 +4216,136 @@ class AppLocalizationsEn extends AppLocalizations {
   String get adminSectionSupport => 'Support requests';
 
   @override
+  String get adminSectionSkills => 'Skills';
+
+  @override
+  String get adminAnnouncementTitle => 'Send announcement';
+
+  @override
+  String get adminAnnouncementEntry =>
+      'A notification to all students or a group';
+
+  @override
+  String get adminAudienceTitle => 'Audience';
+
+  @override
+  String get adminAudienceGender => 'Students';
+
+  @override
+  String get adminAudienceAll => 'All';
+
+  @override
+  String get adminAudienceMale => 'Boys';
+
+  @override
+  String get adminAudienceFemale => 'Girls';
+
+  @override
+  String get adminAudienceAllStages => 'All stages';
+
+  @override
+  String get adminAudienceCounting => 'Counting recipients…';
+
+  @override
+  String get adminAudienceCountFailed => 'Couldn\'t count recipients';
+
+  @override
+  String adminAudienceCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Will reach $count students',
+      one: 'Will reach 1 student',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get adminAudienceNone => 'No students in this group';
+
+  @override
+  String get adminAnnouncementTitleLabel => 'Title';
+
+  @override
+  String get adminAnnouncementTitleHint => 'e.g. New in Halqa';
+
+  @override
+  String get adminAnnouncementBodyLabel => 'Message';
+
+  @override
+  String get adminAnnouncementBodyHint =>
+      'Write what you want students to know';
+
+  @override
+  String get adminAnnouncementNote =>
+      'Arrives as an in-app notification for every student in the group, even if they turned notifications off. Suspended accounts don\'t get it. It can\'t be withdrawn once sent.';
+
+  @override
+  String get adminAnnouncementSend => 'Send';
+
+  @override
+  String get adminAnnouncementConfirmTitle => 'Send announcement?';
+
+  @override
+  String adminAnnouncementConfirmBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'The announcement will reach $count students and can\'t be withdrawn once sent.',
+      one: 'The announcement will reach 1 student and can\'t be withdrawn once sent.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String adminAnnouncementSent(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Announcement sent to $count students',
+      one: 'Announcement sent to 1 student',
+      zero: 'Sent, but no one was in the group',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String adminWaitingSkills(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count skills',
+      one: '1 skill',
+      zero: 'no skills',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get adminSkillReviewTeach => 'Teaching skill';
+
+  @override
+  String get adminSkillReviewLearn => 'Learning skill';
+
+  @override
+  String get adminSkillReviewApprove => 'Approve';
+
+  @override
+  String get adminSkillReviewApproved => 'Skill approved';
+
+  @override
+  String get adminSkillReviewsEmptyTitle => 'No skills to review';
+
+  @override
+  String get adminSkillReviewsEmptyBody =>
+      'All typed-in skills have been reviewed.';
+
+  @override
+  String get adminSkillReviewsHint =>
+      'Skills students typed in under Other. Their peers can already see them. Approve the suitable ones and delete anything inappropriate; the student is notified of a deletion.';
+
+  @override
   String adminReportReportedName(String name) {
     return 'Reported: $name';
   }
@@ -4240,7 +4387,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String adminSkillDeleteBody(String skill) {
-    return '\'$skill\' will be removed from the student\'s skills. This can\'t be undone.';
+    return '\'$skill\' will be removed from the student\'s skills and they will be notified. This can\'t be undone.';
   }
 
   @override

@@ -4616,6 +4616,24 @@ abstract class AppLocalizations {
     String time,
   );
 
+  /// No description provided for @notificationAnnouncementTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'إعلان'**
+  String get notificationAnnouncementTitle;
+
+  /// عنوان إشعار حذف المدير لمهارة مكتوبة لا تليق
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف مهارة'**
+  String get notificationSkillRemovedTitle;
+
+  /// No description provided for @notificationSkillRemovedBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{حذف فريق الدعم «{skill}» من مهاراتكِ لأنها لا تناسب المنصة. يمكنكِ إضافة مهارة أخرى من «مهاراتي».} other{حذف فريق الدعم «{skill}» من مهاراتك لأنها لا تناسب المنصة. يمكنك إضافة مهارة أخرى من «مهاراتي».}}'**
+  String notificationSkillRemovedBody(String gender, String skill);
+
   /// No description provided for @notificationSessionReminderTitle.
   ///
   /// In ar, this message translates to:
@@ -5981,6 +5999,186 @@ abstract class AppLocalizations {
   /// **'طلبات الدعم'**
   String get adminSectionSupport;
 
+  /// No description provided for @adminSectionSkills.
+  ///
+  /// In ar, this message translates to:
+  /// **'المهارات'**
+  String get adminSectionSkills;
+
+  /// No description provided for @adminAnnouncementTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'إرسال إعلان'**
+  String get adminAnnouncementTitle;
+
+  /// No description provided for @adminAnnouncementEntry.
+  ///
+  /// In ar, this message translates to:
+  /// **'إشعار لكل الطلاب أو لفئة منهم'**
+  String get adminAnnouncementEntry;
+
+  /// No description provided for @adminAudienceTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الفئة المستهدفة'**
+  String get adminAudienceTitle;
+
+  /// No description provided for @adminAudienceGender.
+  ///
+  /// In ar, this message translates to:
+  /// **'الطلاب'**
+  String get adminAudienceGender;
+
+  /// No description provided for @adminAudienceAll.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكل'**
+  String get adminAudienceAll;
+
+  /// No description provided for @adminAudienceMale.
+  ///
+  /// In ar, this message translates to:
+  /// **'طلاب'**
+  String get adminAudienceMale;
+
+  /// No description provided for @adminAudienceFemale.
+  ///
+  /// In ar, this message translates to:
+  /// **'طالبات'**
+  String get adminAudienceFemale;
+
+  /// No description provided for @adminAudienceAllStages.
+  ///
+  /// In ar, this message translates to:
+  /// **'كل المراحل'**
+  String get adminAudienceAllStages;
+
+  /// No description provided for @adminAudienceCounting.
+  ///
+  /// In ar, this message translates to:
+  /// **'جارٍ حساب العدد…'**
+  String get adminAudienceCounting;
+
+  /// No description provided for @adminAudienceCountFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر حساب العدد'**
+  String get adminAudienceCountFailed;
+
+  /// No description provided for @adminAudienceCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =1{سيصل إلى طالب واحد} =2{سيصل إلى طالبَين} few{سيصل إلى {count} طلاب} other{سيصل إلى {count} طالبًا}}'**
+  String adminAudienceCount(int count);
+
+  /// No description provided for @adminAudienceNone.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يوجد طلاب في هذه الفئة'**
+  String get adminAudienceNone;
+
+  /// No description provided for @adminAnnouncementTitleLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'عنوان الإعلان'**
+  String get adminAnnouncementTitleLabel;
+
+  /// No description provided for @adminAnnouncementTitleHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'مثال: جديد في حلقة'**
+  String get adminAnnouncementTitleHint;
+
+  /// No description provided for @adminAnnouncementBodyLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'نص الإعلان'**
+  String get adminAnnouncementBodyLabel;
+
+  /// No description provided for @adminAnnouncementBodyHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب ما تريد أن يعرفه الطلاب'**
+  String get adminAnnouncementBodyHint;
+
+  /// No description provided for @adminAnnouncementNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'يصل إشعارًا داخل التطبيق لكل طالب في الفئة حتى لو أغلق الإشعارات، ولا يصل للحسابات الموقوفة. لا يمكن سحبه بعد الإرسال.'**
+  String get adminAnnouncementNote;
+
+  /// No description provided for @adminAnnouncementSend.
+  ///
+  /// In ar, this message translates to:
+  /// **'إرسال'**
+  String get adminAnnouncementSend;
+
+  /// No description provided for @adminAnnouncementConfirmTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'إرسال الإعلان؟'**
+  String get adminAnnouncementConfirmTitle;
+
+  /// No description provided for @adminAnnouncementConfirmBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =1{سيصل الإعلان إلى طالب واحد، ولا يمكن سحبه بعد الإرسال.} =2{سيصل الإعلان إلى طالبَين، ولا يمكن سحبه بعد الإرسال.} few{سيصل الإعلان إلى {count} طلاب، ولا يمكن سحبه بعد الإرسال.} other{سيصل الإعلان إلى {count} طالبًا، ولا يمكن سحبه بعد الإرسال.}}'**
+  String adminAnnouncementConfirmBody(int count);
+
+  /// No description provided for @adminAnnouncementSent.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =0{تم الإرسال، ولم يكن في الفئة أحد} =1{تم إرسال الإعلان إلى طالب واحد} =2{تم إرسال الإعلان إلى طالبَين} few{تم إرسال الإعلان إلى {count} طلاب} other{تم إرسال الإعلان إلى {count} طالبًا}}'**
+  String adminAnnouncementSent(int count);
+
+  /// No description provided for @adminWaitingSkills.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =0{لا مهارات} =1{مهارة واحدة} =2{مهارتان} few{{count} مهارات} other{{count} مهارة}}'**
+  String adminWaitingSkills(int count);
+
+  /// No description provided for @adminSkillReviewTeach.
+  ///
+  /// In ar, this message translates to:
+  /// **'مهارة تعليم'**
+  String get adminSkillReviewTeach;
+
+  /// No description provided for @adminSkillReviewLearn.
+  ///
+  /// In ar, this message translates to:
+  /// **'مهارة تعلّم'**
+  String get adminSkillReviewLearn;
+
+  /// No description provided for @adminSkillReviewApprove.
+  ///
+  /// In ar, this message translates to:
+  /// **'مقبولة'**
+  String get adminSkillReviewApprove;
+
+  /// No description provided for @adminSkillReviewApproved.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم قبول المهارة'**
+  String get adminSkillReviewApproved;
+
+  /// No description provided for @adminSkillReviewsEmptyTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد مهارات للمراجعة'**
+  String get adminSkillReviewsEmptyTitle;
+
+  /// No description provided for @adminSkillReviewsEmptyBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'كل المهارات المكتوبة يدويًا تمت مراجعتها.'**
+  String get adminSkillReviewsEmptyBody;
+
+  /// No description provided for @adminSkillReviewsHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'مهارات كتبها الطلاب بـ«أخرى» وتظهر لزملائهم من الآن. اقبل المناسب واحذف ما لا يليق، ويصل للطالب إشعار بالحذف.'**
+  String get adminSkillReviewsHint;
+
   /// No description provided for @adminReportReportedName.
   ///
   /// In ar, this message translates to:
@@ -6038,7 +6236,7 @@ abstract class AppLocalizations {
   /// No description provided for @adminSkillDeleteBody.
   ///
   /// In ar, this message translates to:
-  /// **'ستُحذف «{skill}» من مهارات الطالب، ولا يمكن التراجع.'**
+  /// **'ستُحذف «{skill}» من مهارات الطالب ويصله إشعار بذلك، ولا يمكن التراجع.'**
   String adminSkillDeleteBody(String skill);
 
   /// No description provided for @adminSkillDeleteConfirm.

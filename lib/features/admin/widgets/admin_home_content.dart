@@ -11,20 +11,22 @@ import 'admin_stat_tile.dart';
 import 'admin_waiting_card.dart';
 
 /// رئيسية المدير: ما ينتظر المراجعة، ثم أرقام الطلاب والتبادلات والإشراف.
-/// [onReports] و[onSupport] يفتحان قسميهما في تبويب البلاغات، و[onSuspended]
-/// قائمة الموقوفين.
+/// [onReports] و[onSupport] و[onSkills] تفتح أقسامها في تبويب البلاغات،
+/// و[onSuspended] قائمة الموقوفين.
 class AdminHomeContent extends StatelessWidget {
   const AdminHomeContent({
     super.key,
     required this.overview,
     required this.onReports,
     required this.onSupport,
+    required this.onSkills,
     required this.onSuspended,
   });
 
   final AdminOverviewModel overview;
   final VoidCallback onReports;
   final VoidCallback onSupport;
+  final VoidCallback onSkills;
   final VoidCallback onSuspended;
 
   @override
@@ -36,8 +38,13 @@ class AdminHomeContent extends StatelessWidget {
         AdminWaitingCard(
           reports: o.openReports,
           support: o.openSupport,
-          // البلاغات أولاً، وإن لم تكن فطلبات الدعم.
-          onReview: o.openReports > 0 ? onReports : onSupport,
+          skills: o.pendingSkills,
+          // البلاغات أولاً، ثم طلبات الدعم، ثم المهارات.
+          onReview: o.openReports > 0
+              ? onReports
+              : o.openSupport > 0
+              ? onSupport
+              : onSkills,
         ),
         AppSectionTitle(text: l10n.adminHomeStudentsSection),
         AdminStatGrid(

@@ -1,9 +1,11 @@
 import '../../auth/model/student_profile_model.dart';
 import '../../sessions/model/chat_message_model.dart';
+import '../model/admin_announcement_model.dart';
 import '../model/admin_overview_model.dart';
 import '../model/admin_report_chats_model.dart';
 import '../model/admin_report_model.dart';
 import '../model/admin_settings_model.dart';
+import '../model/admin_skill_review_model.dart';
 import '../model/admin_student_details_model.dart';
 import '../model/admin_student_model.dart';
 import '../model/admin_subject_model.dart';
@@ -12,7 +14,8 @@ import '../model/admin_support_request_model.dart';
 /// واجهة المدير: الأرقام، والبلاغات وطلبات الدعم، والطلاب، والمواد ومدد
 /// الاحتفاظ. للمدير وحده (الخادم يرفض غيره).
 abstract interface class AdminRepository {
-  /// يُطلق بعد إغلاق بلاغ أو حل طلب دعم، فيتحدث عدّاد تبويب البلاغات.
+  /// يُطلق بعد إغلاق بلاغ أو حل طلب دعم أو مراجعة مهارة، فيتحدث عدّاد تبويب
+  /// البلاغات.
   Stream<void> get changes;
 
   Future<AdminOverviewModel> fetchOverview();
@@ -47,7 +50,14 @@ abstract interface class AdminRepository {
 
   Future<AdminStudentDetailsModel> fetchStudent(String studentId);
 
-  /// يحذف مهارة مكتوبة بـ«أخرى» لا تليق (مهارات المواد لا تُحذف).
+  /// المهارات المكتوبة بـ«أخرى» التي لم يراجعها المدير، الأحدث أولاً.
+  Future<List<AdminSkillReviewModel>> fetchSkillReviews();
+
+  /// تخرج من قائمة المراجعة وتبقى كما هي (تعود إن غيّر الطالب اسمها).
+  Future<void> approveSkill(String skillId);
+
+  /// يحذف مهارة مكتوبة بـ«أخرى» لا تليق (مهارات المواد لا تُحذف)، ويصل
+  /// لصاحبها إشعار «حذف مهارة».
   Future<void> deleteSkill(String skillId);
 
   /// بطلب الطالب عبر الدعم.
@@ -67,6 +77,12 @@ abstract interface class AdminRepository {
   Future<void> deleteSubject(String subjectId);
 
   Future<void> setRetention(AdminRetention retention, int days);
+
+  /// عدد من سيصلهم إعلان بهذه الفئة.
+  Future<int> countAudience(AdminAudience audience);
+
+  /// يرسل الإعلان إشعاراً لكل طالب في فئته، ويرجع عدد من وصلهم.
+  Future<int> sendAnnouncement(AdminAnnouncementDraft draft);
 }
 
 /// المادة في مهارات طالب فلا تُحذف حتى لا تضيع مهارته.

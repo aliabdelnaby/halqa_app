@@ -3132,6 +3132,23 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get notificationAnnouncementTitle => 'إعلان';
+
+  @override
+  String get notificationSkillRemovedTitle => 'حذف مهارة';
+
+  @override
+  String notificationSkillRemovedBody(String gender, String skill) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female':
+          'حذف فريق الدعم «$skill» من مهاراتكِ لأنها لا تناسب المنصة. يمكنكِ إضافة مهارة أخرى من «مهاراتي».',
+      'other':
+          'حذف فريق الدعم «$skill» من مهاراتك لأنها لا تناسب المنصة. يمكنك إضافة مهارة أخرى من «مهاراتي».',
+    });
+    return '$_temp0';
+  }
+
+  @override
   String get notificationSessionReminderTitle => 'تذكير بالجلسة';
 
   @override
@@ -4312,6 +4329,141 @@ class AppLocalizationsAr extends AppLocalizations {
   String get adminSectionSupport => 'طلبات الدعم';
 
   @override
+  String get adminSectionSkills => 'المهارات';
+
+  @override
+  String get adminAnnouncementTitle => 'إرسال إعلان';
+
+  @override
+  String get adminAnnouncementEntry => 'إشعار لكل الطلاب أو لفئة منهم';
+
+  @override
+  String get adminAudienceTitle => 'الفئة المستهدفة';
+
+  @override
+  String get adminAudienceGender => 'الطلاب';
+
+  @override
+  String get adminAudienceAll => 'الكل';
+
+  @override
+  String get adminAudienceMale => 'طلاب';
+
+  @override
+  String get adminAudienceFemale => 'طالبات';
+
+  @override
+  String get adminAudienceAllStages => 'كل المراحل';
+
+  @override
+  String get adminAudienceCounting => 'جارٍ حساب العدد…';
+
+  @override
+  String get adminAudienceCountFailed => 'تعذّر حساب العدد';
+
+  @override
+  String adminAudienceCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'سيصل إلى $count طالبًا',
+      few: 'سيصل إلى $count طلاب',
+      two: 'سيصل إلى طالبَين',
+      one: 'سيصل إلى طالب واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get adminAudienceNone => 'لا يوجد طلاب في هذه الفئة';
+
+  @override
+  String get adminAnnouncementTitleLabel => 'عنوان الإعلان';
+
+  @override
+  String get adminAnnouncementTitleHint => 'مثال: جديد في حلقة';
+
+  @override
+  String get adminAnnouncementBodyLabel => 'نص الإعلان';
+
+  @override
+  String get adminAnnouncementBodyHint => 'اكتب ما تريد أن يعرفه الطلاب';
+
+  @override
+  String get adminAnnouncementNote =>
+      'يصل إشعارًا داخل التطبيق لكل طالب في الفئة حتى لو أغلق الإشعارات، ولا يصل للحسابات الموقوفة. لا يمكن سحبه بعد الإرسال.';
+
+  @override
+  String get adminAnnouncementSend => 'إرسال';
+
+  @override
+  String get adminAnnouncementConfirmTitle => 'إرسال الإعلان؟';
+
+  @override
+  String adminAnnouncementConfirmBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'سيصل الإعلان إلى $count طالبًا، ولا يمكن سحبه بعد الإرسال.',
+      few: 'سيصل الإعلان إلى $count طلاب، ولا يمكن سحبه بعد الإرسال.',
+      two: 'سيصل الإعلان إلى طالبَين، ولا يمكن سحبه بعد الإرسال.',
+      one: 'سيصل الإعلان إلى طالب واحد، ولا يمكن سحبه بعد الإرسال.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String adminAnnouncementSent(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'تم إرسال الإعلان إلى $count طالبًا',
+      few: 'تم إرسال الإعلان إلى $count طلاب',
+      two: 'تم إرسال الإعلان إلى طالبَين',
+      one: 'تم إرسال الإعلان إلى طالب واحد',
+      zero: 'تم الإرسال، ولم يكن في الفئة أحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String adminWaitingSkills(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count مهارة',
+      few: '$count مهارات',
+      two: 'مهارتان',
+      one: 'مهارة واحدة',
+      zero: 'لا مهارات',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get adminSkillReviewTeach => 'مهارة تعليم';
+
+  @override
+  String get adminSkillReviewLearn => 'مهارة تعلّم';
+
+  @override
+  String get adminSkillReviewApprove => 'مقبولة';
+
+  @override
+  String get adminSkillReviewApproved => 'تم قبول المهارة';
+
+  @override
+  String get adminSkillReviewsEmptyTitle => 'لا توجد مهارات للمراجعة';
+
+  @override
+  String get adminSkillReviewsEmptyBody =>
+      'كل المهارات المكتوبة يدويًا تمت مراجعتها.';
+
+  @override
+  String get adminSkillReviewsHint =>
+      'مهارات كتبها الطلاب بـ«أخرى» وتظهر لزملائهم من الآن. اقبل المناسب واحذف ما لا يليق، ويصل للطالب إشعار بالحذف.';
+
+  @override
   String adminReportReportedName(String name) {
     return 'المُبلَّغ عنه: $name';
   }
@@ -4355,7 +4507,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String adminSkillDeleteBody(String skill) {
-    return 'ستُحذف «$skill» من مهارات الطالب، ولا يمكن التراجع.';
+    return 'ستُحذف «$skill» من مهارات الطالب ويصله إشعار بذلك، ولا يمكن التراجع.';
   }
 
   @override

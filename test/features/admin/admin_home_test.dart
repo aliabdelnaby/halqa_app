@@ -19,7 +19,8 @@ void main() {
     expect(home.state.status, LoadStatus.success);
     expect(home.state.overview.openReports, 3);
     expect(home.state.overview.openSupport, 2);
-    expect(home.state.overview.awaitingReview, 5);
+    expect(home.state.overview.pendingSkills, 2);
+    expect(home.state.overview.awaitingReview, 7);
     expect(home.state.overview.suspendedStudents, 1);
     await home.close();
   });

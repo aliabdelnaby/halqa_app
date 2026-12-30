@@ -12,31 +12,40 @@ import 'failing_admin_repository.dart';
 
 void main() {
   test(
-    'العدّاد = البلاغات المفتوحة + طلبات الدعم، ويتحدث بعد الإجراء',
+    'العدّاد = البلاغات المفتوحة + طلبات الدعم + المهارات، ويتحدث بعد الإجراء',
     () async {
       final admin = MockAdminRepository(delay: Duration.zero);
       final pending = AdminPendingCubit(admin);
       await pending.refresh();
-      expect(pending.state, 5);
+      expect(pending.state, 7);
 
       final report = (await admin.fetchReports()).firstWhere((r) => r.isOpen);
       await admin.closeReport(report.id);
       await pumpEventQueue();
-      expect(pending.state, 4);
+      expect(pending.state, 6);
 
       final support = (await admin.fetchSupportRequests()).firstWhere(
         (r) => r.isOpen,
       );
       await admin.resolveSupport(support.id);
       await pumpEventQueue();
-      expect(pending.state, 3);
+      expect(pending.state, 5);
+
+      await admin.approveSkill('skill-6');
+      await pumpEventQueue();
+      expect(pending.state, 4);
       await pending.close();
     },
   );
 
   test('لا شيء ينتظر: صفر فيختفي العدّاد', () async {
     final pending = AdminPendingCubit(
-      MockAdminRepository(delay: Duration.zero, reports: [], support: []),
+      MockAdminRepository(
+        delay: Duration.zero,
+        reports: [],
+        support: [],
+        skillReviews: [],
+      ),
     );
     await pending.refresh();
     expect(pending.state, 0);

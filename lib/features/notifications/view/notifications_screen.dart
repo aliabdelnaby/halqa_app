@@ -38,8 +38,8 @@ class _NotificationsView extends StatelessWidget {
 
   final StudentGender gender;
 
-  /// الصفحة التي يفتحها الإشعار، أو null لما لم يُبنَ بعد.
-  static String _destination(NotificationModel n) => switch (n.type) {
+  /// الصفحة التي يفتحها الإشعار، أو null لما يُقرأ في مكانه (الإعلان).
+  static String? _destination(NotificationModel n) => switch (n.type) {
     NotificationType.fullMatch => switch (n.targetId) {
       final id? => AppRoutes.matchDetails(id),
       null => AppRoutes.matches,
@@ -52,14 +52,18 @@ class _NotificationsView extends StatelessWidget {
     NotificationType.ratingRequired ||
     NotificationType.requestAccepted => AppRoutes.accountSessions,
     NotificationType.pointsEarned => AppRoutes.achievementsBadges(points: true),
-    NotificationType.skillApproved => AppRoutes.skills,
+    NotificationType.skillApproved ||
+    NotificationType.skillRemoved => AppRoutes.skills,
     // «بلاغاتي» في تبويب «الإبلاغ والدعم».
     NotificationType.reportUpdate => AppRoutes.helpTab(HelpTab.support),
+    // نص الإعلان كاملاً في القائمة، فلا صفحة له.
+    NotificationType.announcement => null,
   };
 
   void _open(BuildContext context, NotificationModel n) {
     context.read<NotificationsCubit>().markRead(n.id);
     final destination = _destination(n);
+    if (destination == null) return;
     if (n.type == NotificationType.reportUpdate) {
       // المساعدة خارج التبويبات مثل هذه الصفحة: تُفتح فوقها والرجوع يعود هنا.
       context.push(destination, extra: gender);

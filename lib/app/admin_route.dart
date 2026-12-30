@@ -1,6 +1,7 @@
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../features/admin/view/admin_announcement_screen.dart';
 import '../features/admin/view/admin_home_screen.dart';
 import '../features/admin/view/admin_report_chat_screen.dart';
 import '../features/admin/view/admin_reports_screen.dart';
@@ -52,7 +53,9 @@ abstract final class AdminRoute {
             GoRoute(
               path: AppRoutes.adminReports,
               builder: (context, state) => AdminReportsScreen(
-                support: state.uri.queryParameters['section'] == 'support',
+                section: AdminReportsTab.fromQuery(
+                  state.uri.queryParameters['section'],
+                ),
               ),
               routes: [
                 GoRoute(
@@ -74,6 +77,11 @@ abstract final class AdminRoute {
                   path: AppRoutes.adminSubjectsPattern,
                   parentNavigatorKey: rootKey,
                   builder: (context, state) => const AdminSubjectsScreen(),
+                ),
+                GoRoute(
+                  path: AppRoutes.adminAnnouncementPattern,
+                  parentNavigatorKey: rootKey,
+                  builder: (context, state) => const AdminAnnouncementScreen(),
                 ),
                 GoRoute(
                   path: AppRoutes.changePasswordPattern,

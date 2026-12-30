@@ -3,10 +3,12 @@ import 'dart:async';
 import '../../auth/model/student_profile_model.dart';
 import '../../moderation/model/support_report_model.dart';
 import '../../sessions/model/chat_message_model.dart';
+import '../model/admin_announcement_model.dart';
 import '../model/admin_overview_model.dart';
 import '../model/admin_report_chats_model.dart';
 import '../model/admin_report_model.dart';
 import '../model/admin_settings_model.dart';
+import '../model/admin_skill_review_model.dart';
 import '../model/admin_student_details_model.dart';
 import '../model/admin_student_model.dart';
 import '../model/admin_subject_model.dart';
@@ -24,13 +26,16 @@ class MockAdminRepository implements AdminRepository {
     List<AdminReportModel>? reports,
     List<AdminSupportRequestModel>? support,
     List<AdminStudentModel>? students,
+    List<AdminSkillReviewModel>? skillReviews,
   }) : _reports = reports == null ? null : List.of(reports),
+       _skillReviews = skillReviews == null ? null : List.of(skillReviews),
        _support = support == null ? null : List.of(support),
        _students = students ?? List.of(MockAdminData.students);
 
   final Duration delay;
   List<AdminReportModel>? _reports;
   List<AdminSupportRequestModel>? _support;
+  List<AdminSkillReviewModel>? _skillReviews;
   List<AdminStudentModel> _students;
   List<AdminSubjectModel> _subjects = List.of(MockAdminData.subjects);
 
@@ -50,6 +55,8 @@ class MockAdminRepository implements AdminRepository {
       _reports ??= MockAdminData.reports(DateTime.now());
   List<AdminSupportRequestModel> get _supportList =>
       _support ??= MockAdminData.support(DateTime.now());
+  List<AdminSkillReviewModel> get _skillReviewList =>
+      _skillReviews ??= MockAdminData.skillReviews(DateTime.now());
 
   Future<void> _wait() => Future<void>.delayed(delay);
 
@@ -73,6 +80,7 @@ class MockAdminRepository implements AdminRepository {
       completedSessions: 63,
       openReports: _reportList.where((r) => r.isOpen).length,
       openSupport: _supportList.where((r) => r.isOpen).length,
+      pendingSkills: _skillReviewList.length,
     );
   }
 
@@ -210,9 +218,30 @@ class MockAdminRepository implements AdminRepository {
   }
 
   @override
+  Future<List<AdminSkillReviewModel>> fetchSkillReviews() async {
+    await _wait();
+    return List.of(_skillReviewList);
+  }
+
+  void _removeReview(String skillId) => _skillReviews = [
+    for (final s in _skillReviewList)
+      if (s.id != skillId) s,
+  ];
+
+  @override
+  Future<void> approveSkill(String skillId) async {
+    await _wait();
+    _removeReview(skillId);
+    _changes.add(null);
+  }
+
+  // الإشعار للطالب يكتبه الخادم؛ لا طالب في الوهمي يصله.
+  @override
   Future<void> deleteSkill(String skillId) async {
     await _wait();
     _deletedSkills.add(skillId);
+    _removeReview(skillId);
+    _changes.add(null);
   }
 
   @override
@@ -294,5 +323,28 @@ class MockAdminRepository implements AdminRepository {
   Future<void> setRetention(AdminRetention retention, int days) async {
     await _wait();
     _retention[retention] = days;
+  }
+
+  /// من قائمة الطلاب الوهمية: غير الموقوفين في الفئة.
+  int _audienceOf(AdminAudience audience) => _students
+      .where(
+        (s) =>
+            !s.suspended &&
+            (audience.gender == null || s.gender == audience.gender) &&
+            (audience.stage == null || s.stage == audience.stage),
+      )
+      .length;
+
+  @override
+  Future<int> countAudience(AdminAudience audience) async {
+    await _wait();
+    return _audienceOf(audience);
+  }
+
+  // لا طلاب حقيقيون في الوهمي يصلهم الإشعار؛ نرجع العدد فقط.
+  @override
+  Future<int> sendAnnouncement(AdminAnnouncementDraft draft) async {
+    await _wait();
+    return _audienceOf(draft.audience);
   }
 }

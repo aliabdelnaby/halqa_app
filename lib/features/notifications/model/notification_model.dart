@@ -15,6 +15,10 @@ enum NotificationType {
   sessionCancelled,
   // سجّل الزميل أن الطالب لم يحضر الجلسة (من report_no_show).
   sessionMissed,
+  // حذف المدير مهارة مكتوبة بـ«أخرى» لا تليق (من admin_delete_skill).
+  skillRemoved,
+  // إعلان من المدير لكل الطلاب أو لفئة منهم، بنصه كما كتبه.
+  announcement,
 }
 
 /// مجموعة الإشعار في القائمة حسب وقته.
@@ -50,6 +54,8 @@ class NotificationModel extends Equatable {
     this.sessionAt,
     this.points,
     this.hasReply = false,
+    this.announcementTitle,
+    this.announcementBody,
   });
 
   final String id;
@@ -69,6 +75,10 @@ class NotificationModel extends Equatable {
   /// «تحديث على بلاغ» معه رد من فريق الدعم في «بلاغاتي».
   final bool hasReply;
 
+  /// عنوان الإعلان ونصه كما كتبهما المدير (بلا ترجمة).
+  final String? announcementTitle;
+  final String? announcementBody;
+
   NotificationModel copyWith({bool? isRead}) => NotificationModel(
     id: id,
     type: type,
@@ -82,6 +92,8 @@ class NotificationModel extends Equatable {
     sessionAt: sessionAt,
     points: points,
     hasReply: hasReply,
+    announcementTitle: announcementTitle,
+    announcementBody: announcementBody,
   );
 
   factory NotificationModel.fromMap(Map<String, dynamic> map) =>
@@ -101,6 +113,8 @@ class NotificationModel extends Equatable {
         },
         points: map['points'] as int?,
         hasReply: map['has_reply'] as bool? ?? false,
+        announcementTitle: map['title'] as String?,
+        announcementBody: map['body'] as String?,
       );
 
   Map<String, dynamic> toMap() => {
@@ -116,6 +130,8 @@ class NotificationModel extends Equatable {
     'session_at': sessionAt?.toIso8601String(),
     'points': points,
     'has_reply': hasReply,
+    'title': announcementTitle,
+    'body': announcementBody,
   };
 
   @override
@@ -132,5 +148,7 @@ class NotificationModel extends Equatable {
     sessionAt,
     points,
     hasReply,
+    announcementTitle,
+    announcementBody,
   ];
 }
