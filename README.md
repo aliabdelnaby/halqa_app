@@ -1,17 +1,98 @@
-# halqa_app
+<div align="center">
 
-A new Flutter project.
+<img src="assets/images/halqa_logo_mark.svg" width="96" alt="Halqa logo" />
 
-## Getting Started
+# حلقة | Halqa
 
-This project is a starting point for a Flutter application.
+**منصة لتبادل المهارات بين طلاب المدارس، مجاناً وبأمان.**
 
-A few resources to get you started if this is your first Flutter project:
+علّم ما تتقنه، وتعلّم ما تحتاجه، مع زميل من مرحلتك.
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+![Flutter](https://img.shields.io/badge/Flutter-3.50-02569B?logo=flutter)
+![Supabase](https://img.shields.io/badge/Supabase-Backend-3ECF8E?logo=supabase&logoColor=white)
+![Platform](https://img.shields.io/badge/Platform-Android%20%7C%20iOS-3B1E78)
+![Status](https://img.shields.io/badge/Status-Prototype-006A68)
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+</div>
+
+---
+
+## الفكرة
+
+حلقة نموذج أولي لمسابقة. هي منصة تعليمية مستقلة لطلاب المرحلة الابتدائية والمتوسطة والثانوية.
+كل طالب يضيف المهارات التي يستطيع تعليمها، والمهارات التي يريد تعلمها. المنصة تقترح عليه
+زملاء مناسبين، ثم يتبادلان المهارة في جلسة إلكترونية واحد مع واحد.
+
+## المزايا
+
+- **مطابقة ذكية:** نسبة توافق محسوبة على الخادم من المهارات والتبادل المتبادل والمستوى.
+  الطالب يُطابَق مع زملاء من الجنس نفسه والمرحلة نفسها، وفارق العمر 24 شهراً على الأكثر.
+- **طلبات التبادل:** المهارتان، وموعد واحد، وأهداف الجلسة. المستلم يقبل أو يرفض مع ذكر السبب.
+- **غرفة الجلسة:** شات فيه نصوص ورسائل صوتية وصور وملفات، وبعد الجلسة تقييم إلزامي من الطرفين.
+- **الإنجازات:** نقاط وأوسمة وهدف شهري وسجل للتبادلات المكتملة.
+- **الأمان أولاً:** الحظر والبلاغ، ومنع تبادل أرقام الجوال والروابط في الشات، وتنبيه عند لقطة الشاشة.
+  البيانات الشخصية لا تظهر في الملف العام.
+- **واجهة المدير:** متابعة الطلاب، ومراجعة البلاغات وطلبات الدعم والمهارات الجديدة، وإدارة المواد،
+  وإرسال إعلانات لفئة محددة من الطلاب.
+- **الإشعارات:** تصل لحظياً داخل التطبيق.
+- **لغتان:** العربية والإنجليزية، مع اتجاه الكتابة الصحيح لكل لغة.
+- **كل المقاسات:** التصميم يتكيّف مع الهاتف والتابلت ومع تكبير خط النظام.
+
+## التقنيات
+
+| الطبقة | المستخدم |
+|---|---|
+| الواجهة | Flutter 3.50 · `material_ui` · go_router |
+| المعمارية | MVVM مع Cubit (flutter_bloc) · Repositories |
+| الخادم | Supabase: Auth بالبريد مع رمز OTP · Postgres مع RLS · Realtime · Storage · Edge Functions · pg_cron |
+| الترجمة | `gen-l10n` (عربي / إنجليزي) |
+
+## هيكل المشروع
+
+```
+lib/
+  app/          التطبيق والتنقل وهياكل التبويبات
+  core/         الثيم والإعدادات والأدوات المشتركة
+  shared/       المكونات المشتركة
+  features/     auth · profile · skills · matching · requests · sessions
+                achievements · notifications · moderation · settings · admin
+  l10n/         ملفات الترجمة
+supabase/
+  migrations/   الجداول والدوال وسياسات الأمان (RLS)
+  functions/    Edge Functions
+```
+
+كل ميزة مقسمة إلى `model` و`data` و`viewmodel` و`view` و`widgets`. ولكل مستودع نسختان:
+وهمية (Mock) وأخرى متصلة بـ Supabase.
+
+## التشغيل
+
+```bash
+flutter pub get
+
+# بلا مفاتيح: يعمل التطبيق كاملاً على بيانات وهمية
+flutter run
+
+# مع Supabase
+flutter run --dart-define-from-file=.env.json
+```
+
+ملف `.env.json` محلي وغير مرفوع على Git، وفيه مفتاحان فقط: `SUPABASE_URL` و`SUPABASE_PUBLISHABLE_KEY`.
+
+لتجهيز الخادم: طبّق ملفات `supabase/migrations` بترتيبها، ثم انشر الدوال الموجودة في `supabase/functions`.
+
+## الاختبارات
+
+```bash
+flutter analyze
+flutter test
+```
+
+كل شاشة لها اختبار تجاوب يمر على 8 مقاسات، من هاتف عرضه 320 إلى تابلت عرضه 1366، بالطول والعرض،
+وباللغتين، وبالخط العادي والمكبّر.
+
+---
+
+<div align="center">
+<sub>نموذج أولي لمسابقة · ليس للنشر على المتاجر</sub>
+</div>
