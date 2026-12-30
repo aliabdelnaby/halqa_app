@@ -7,6 +7,7 @@ import 'package:halqa_app/app/app_routes.dart';
 import 'package:halqa_app/core/theme/app_theme.dart';
 import 'package:halqa_app/features/auth/data/auth_repository.dart';
 import 'package:halqa_app/features/auth/data/mock_auth_repository.dart';
+import 'package:halqa_app/features/auth/model/contact_target_model.dart';
 import 'package:halqa_app/features/auth/view/login_screen.dart';
 import 'package:halqa_app/l10n/app_localizations.dart';
 
@@ -20,11 +21,23 @@ class _FakeAuth extends MockAuthRepository {
   Future<void> signIn({required String identifier, required String password}) {
     lastIdentifier = identifier;
     if (password == 'wrong') throw const InvalidCredentialsException();
+    if (password == 'unconfirmed') {
+      // بالبريد يُعرف الهدف فيُرسل إليه الرمز، وباسم المستخدم لا.
+      throw EmailNotConfirmedException(
+        target: identifier.contains('@')
+            ? ContactTargetModel(
+                channel: ContactChannel.email,
+                destination: identifier,
+              )
+            : null,
+      );
+    }
     return Future.value();
   }
 }
 
 const _home = 'home';
+const _code = 'code';
 
 Future<_FakeAuth> _pumpLogin(WidgetTester tester) async {
   // مقاس هاتف حتى يظهر النموذج كاملاً دون تمرير.
@@ -49,6 +62,10 @@ Future<_FakeAuth> _pumpLogin(WidgetTester tester) async {
               builder: (_, _) => const LoginScreen(),
             ),
             GoRoute(path: AppRoutes.home, builder: (_, _) => const Text(_home)),
+            GoRoute(
+              path: AppRoutes.registerCode,
+              builder: (_, _) => const Text(_code),
+            ),
           ],
         ),
       ),
@@ -117,5 +134,29 @@ void main() {
     await _fillAndSubmit(tester, 'ali', 'wrong');
 
     expect(find.text('بيانات الدخول أو كلمة المرور غير صحيحة'), findsOneWidget);
+  });
+
+  testWidgets('البريد غير المؤكد يفتح صفحة الرمز ليكمل التسجيل', (
+    tester,
+  ) async {
+    await _pumpLogin(tester);
+
+    await _fillAndSubmit(tester, 'ali@example.com', 'unconfirmed');
+
+    expect(find.text(_code), findsOneWidget);
+  });
+
+  testWidgets('اسم مستخدم ببريد غير مؤكد يطلب الدخول بالبريد', (tester) async {
+    await _pumpLogin(tester);
+
+    await _fillAndSubmit(tester, 'ali', 'unconfirmed');
+
+    expect(find.text(_code), findsNothing);
+    expect(
+      find.text(
+        'لم يتم تأكيد بريدك بعد. ادخل ببريدك الإلكتروني لتصلك رسالة الرمز.',
+      ),
+      findsOneWidget,
+    );
   });
 }

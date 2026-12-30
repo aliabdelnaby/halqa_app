@@ -65,6 +65,8 @@
   "loginFooter": "An independent, safe digital learning platform for all stages",
   "loginInvalidCredentials": "Incorrect sign-in details or password",
   "loginAccountSuspended": "This account has been suspended for breaking the platform rules.",
+  "loginEmailNotConfirmed": "Your email isn't confirmed yet. Sign in with your email to receive the code.",
+  "loginEmailCodeSent": "Your email isn't confirmed yet. We sent you a new code.",
   "genericError": "Something went wrong, please try again",
   "comingSoon": "This page is under construction",
   "recoverAccountTitle": "Account recovery",

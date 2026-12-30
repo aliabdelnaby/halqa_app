@@ -68,7 +68,9 @@ class SupabaseAuthRepository implements AuthRepository {
         body: {'username': value, 'password': password},
       );
     } on FunctionException catch (e) {
-      // 401 = بيانات خاطئة، وغيره خطأ شبكة أو خادم يظهر كفشل عام.
+      // 401 = بيانات خاطئة، و403 = بريد غير مؤكد، وغيرهما خطأ شبكة أو خادم
+      // يظهر كفشل عام.
+      if (e.status == 403) throw const EmailNotConfirmedException();
       if (e.status == 401 || e.status == 400) {
         throw const InvalidCredentialsException();
       }
@@ -78,14 +80,26 @@ class SupabaseAuthRepository implements AuthRepository {
     await _auth.setSession(data['refresh_token'] as String);
   }
 
-  /// الرد نفسه للبريد غير المسجل وكلمة المرور الخاطئة والبريد غير المؤكد،
-  /// كما في اسم المستخدم، فلا يُعرف إن كان البريد مسجلاً. انقطاع الشبكة يبقى
-  /// فشلاً عاماً.
+  /// الرد نفسه للبريد غير المسجل وكلمة المرور الخاطئة، كما في اسم المستخدم،
+  /// فلا يُعرف إن كان البريد مسجلاً. والبريد غير المؤكد لا يذكره Supabase إلا
+  /// بعد صحة كلمة المرور، فنرسل له رمزاً جديداً ليكمل التسجيل. انقطاع الشبكة
+  /// يبقى فشلاً عاماً.
   Future<void> _signInWithEmail(String email, String password) async {
     try {
       await _auth.signInWithPassword(email: email, password: password);
     } on AuthException catch (e) {
-      if (e.code == 'invalid_credentials' || e.code == 'email_not_confirmed') {
+      if (e.code == 'email_not_confirmed') {
+        final target = ContactTargetModel(
+          channel: ContactChannel.email,
+          destination: email.toLowerCase(),
+        );
+        // فشل الإرسال (حد الإرسال مثلاً) لا يمنع صفحة الرمز وفيها «إعادة الإرسال».
+        try {
+          await resendRegistrationCode(target);
+        } catch (_) {}
+        throw EmailNotConfirmedException(target: target);
+      }
+      if (e.code == 'invalid_credentials') {
         throw const InvalidCredentialsException();
       }
       rethrow;
@@ -101,9 +115,15 @@ class SupabaseAuthRepository implements AuthRepository {
   Future<void> verifyRecoveryCode(ContactTargetModel target, String code) =>
       _verify(target, code, OtpType.recovery);
 
+  // رمز الاستعادة يفتح جلسة ليُسمح بتغيير كلمة المرور، فنغلقها بعده:
+  // الاستعادة تنتهي بصفحة الدخول، وبقاء الجلسة كان يفتح الرئيسية عند
+  // تشغيل التطبيق التالي بلا دخول. والخروج يشمل الأجهزة الأخرى أيضاً، لأن
+  // من نسي كلمة المرور قد يكون غيرها لأن أحداً عرفها.
   @override
-  Future<void> resetPassword(String newPassword) =>
-      _auth.updateUser(UserAttributes(password: newPassword));
+  Future<void> resetPassword(String newPassword) async {
+    await _auth.updateUser(UserAttributes(password: newPassword));
+    await _auth.signOut();
+  }
 
   // البريد من جلسة الطالب نفسه، فيُتحقق من الحالية بتسجيل دخول جديد
   // (يجدد الجلسة أيضاً فيقبل الخادم تغيير كلمة المرور).
@@ -172,9 +192,13 @@ class SupabaseAuthRepository implements AuthRepository {
 
   @override
   Future<void> register(RegistrationModel registration) async {
+    // يحذف أولاً تسجيلاً متروكاً بالبريد نفسه قبل تأكيده، فيكمل صاحبه باسمه.
     final available = await _client.rpc<bool>(
-      'username_available',
-      params: {'p_username': registration.username},
+      'prepare_signup',
+      params: {
+        'p_username': registration.username,
+        'p_email': _email(registration.contact),
+      },
     );
     if (!available) throw const UsernameTakenException();
     // الملف يُنشأ على الخادم من البيانات الإضافية (والدور طالب دائماً).

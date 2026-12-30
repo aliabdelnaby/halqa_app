@@ -216,6 +216,14 @@ class AppLocalizationsAr extends AppLocalizations {
       'تم إيقاف هذا الحساب لمخالفة قواعد المنصة.';
 
   @override
+  String get loginEmailNotConfirmed =>
+      'لم يتم تأكيد بريدك بعد. ادخل ببريدك الإلكتروني لتصلك رسالة الرمز.';
+
+  @override
+  String get loginEmailCodeSent =>
+      'لم يتم تأكيد بريدك بعد، أرسلنا لك رمزًا جديدًا.';
+
+  @override
   String get genericError => 'حدث خطأ، حاول مرة أخرى';
 
   @override

@@ -485,6 +485,18 @@ abstract class AppLocalizations {
   /// **'تم إيقاف هذا الحساب لمخالفة قواعد المنصة.'**
   String get loginAccountSuspended;
 
+  /// دخول باسم المستخدم لحساب لم يؤكد بريده
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يتم تأكيد بريدك بعد. ادخل ببريدك الإلكتروني لتصلك رسالة الرمز.'**
+  String get loginEmailNotConfirmed;
+
+  /// دخول بالبريد لحساب لم يؤكده، قبل صفحة الرمز
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يتم تأكيد بريدك بعد، أرسلنا لك رمزًا جديدًا.'**
+  String get loginEmailCodeSent;
+
   /// خطأ عام غير متوقع
   ///
   /// In ar, this message translates to:

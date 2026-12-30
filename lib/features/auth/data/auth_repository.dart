@@ -10,7 +10,8 @@ abstract interface class AuthRepository {
   Future<AuthSessionStatus> sessionStatus();
 
   /// [identifier] اسم المستخدم أو البريد (يُعرف البريد بـ«@»). يرمي
-  /// [InvalidCredentialsException] إن كانت البيانات غير صحيحة.
+  /// [InvalidCredentialsException] إن كانت البيانات غير صحيحة،
+  /// و[EmailNotConfirmedException] إن لم يُؤكد البريد بعد.
   Future<void> signIn({required String identifier, required String password});
 
   /// يرسل رمز الاستعادة. لا يكشف إن كان الحساب موجوداً (حفاظاً على الخصوصية).
@@ -69,6 +70,15 @@ abstract interface class AuthRepository {
 /// اسم المستخدم أو كلمة المرور غير صحيحة.
 class InvalidCredentialsException implements Exception {
   const InvalidCredentialsException();
+}
+
+/// كلمة المرور صحيحة لكن البريد لم يُؤكد (تسجيل توقف عند الرمز). [target]
+/// موجود في الدخول بالبريد فيُرسل إليه رمز جديد ويكمل التسجيل، وغائب في
+/// الدخول باسم المستخدم لأن التطبيق لا يعرف البريد المرتبط به.
+class EmailNotConfirmedException implements Exception {
+  const EmailNotConfirmedException({this.target});
+
+  final ContactTargetModel? target;
 }
 
 /// رمز التحقق غير صحيح أو انتهت صلاحيته.

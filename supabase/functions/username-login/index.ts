@@ -41,6 +41,11 @@ Deno.serve(async (req) => {
     email,
     password,
   });
+  // Supabase لا يذكر البريد غير المؤكد إلا بعد صحة كلمة المرور، فإظهاره
+  // لا يكشف حساباً لمن لا يعرف كلمة مروره. والبريد نفسه لا يُعاد للتطبيق.
+  if (signInError?.code === "email_not_confirmed") {
+    return json({ error: "email_not_confirmed" }, 403);
+  }
   if (signInError || !data.session) return invalid();
 
   return json({

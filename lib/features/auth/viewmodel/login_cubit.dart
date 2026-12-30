@@ -37,6 +37,15 @@ class LoginCubit extends Cubit<LoginState> {
           },
         ),
       );
+    } on EmailNotConfirmedException catch (e) {
+      if (!isClosed) {
+        emit(
+          state.copyWith(
+            status: LoginStatus.emailNotConfirmed,
+            unconfirmedTarget: e.target,
+          ),
+        );
+      }
     } on InvalidCredentialsException {
       if (!isClosed) {
         emit(state.copyWith(status: LoginStatus.invalidCredentials));

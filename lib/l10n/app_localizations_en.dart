@@ -218,6 +218,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'This account has been suspended for breaking the platform rules.';
 
   @override
+  String get loginEmailNotConfirmed =>
+      'Your email isn\'t confirmed yet. Sign in with your email to receive the code.';
+
+  @override
+  String get loginEmailCodeSent =>
+      'Your email isn\'t confirmed yet. We sent you a new code.';
+
+  @override
   String get genericError => 'Something went wrong, please try again';
 
   @override
