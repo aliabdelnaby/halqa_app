@@ -7,6 +7,7 @@ import '../../../core/utils/date_time_text.dart';
 import '../../../core/utils/l10n_extension.dart';
 import '../../../shared/widgets/app_status_chip.dart';
 import '../model/completed_exchange_model.dart';
+import '../../../shared/widgets/app_trailing_row.dart';
 
 /// بند في سجل النقاط: سبب النقاط، والزميل والتاريخ، وعددها.
 class PointsLogTile extends StatelessWidget {
@@ -29,33 +30,33 @@ class PointsLogTile extends StatelessWidget {
         spacing: AppSpacing.md,
         children: [
           Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              spacing: AppSpacing.xs,
-              children: [
-                Text(
-                  l10n.pointsEntryTitle(
-                    exchange.taughtSkill,
-                    exchange.learnedSkill,
+            child: AppTrailingRow(
+              leading: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                spacing: AppSpacing.xs,
+                children: [
+                  Text(
+                    l10n.pointsEntryTitle(
+                      exchange.taughtSkill,
+                      exchange.learnedSkill,
+                    ),
+                    style: text.titleSmall?.copyWith(color: colors.onSurface),
                   ),
-                  style: text.titleSmall?.copyWith(color: colors.onSurface),
-                ),
-                Text(
-                  l10n.achievementsExchangeMeta(
-                    exchange.peerUsername,
-                    context.dayMonth(exchange.completedAt),
+                  Text(
+                    l10n.achievementsExchangeMeta(
+                      exchange.peerUsername,
+                      context.dayMonth(exchange.completedAt),
+                    ),
+                    style: text.bodySmall?.copyWith(
+                      color: colors.onSurfaceVariant,
+                    ),
                   ),
-                  style: text.bodySmall?.copyWith(
-                    color: colors.onSurfaceVariant,
-                  ),
-                ),
-              ],
-            ),
-          ),
-          Flexible(
-            child: AppStatusChip(
-              label: l10n.pointsAmount(exchange.points),
-              tone: AppChipTone.success,
+                ],
+              ),
+              trailing: AppStatusChip(
+                label: l10n.pointsAmount(exchange.points),
+                tone: AppChipTone.success,
+              ),
             ),
           ),
         ],

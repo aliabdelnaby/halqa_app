@@ -9,6 +9,7 @@ import '../../../shared/widgets/app_secondary_button.dart';
 import '../../../shared/widgets/app_status_chip.dart';
 import '../../auth/widgets/education_stage_text.dart';
 import '../model/match_suggestion_model.dart';
+import '../../../shared/widgets/app_trailing_row.dart';
 
 /// بطاقة طالب مقترح للتبادل. الضغط عليها يحددها، والمحددة بحدود مميزة
 /// وزر ممتلئ.
@@ -56,43 +57,46 @@ class MatchSuggestionCard extends StatelessWidget {
                     size: AppSizes.avatarMd,
                   ),
                   Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      spacing: AppSpacing.xs,
-                      children: [
-                        Text(
-                          suggestion.displayName,
-                          style: text.titleLarge?.copyWith(
-                            color: colors.onSurface,
+                    child: AppTrailingRow(
+                      alignment: TableCellVerticalAlignment.top,
+                      leading: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        spacing: AppSpacing.xs,
+                        children: [
+                          Text(
+                            suggestion.displayName,
+                            style: text.titleLarge?.copyWith(
+                              color: colors.onSurface,
+                            ),
                           ),
-                        ),
-                        AppStatusChip(
-                          label: mutual ? l10n.matchMutual : l10n.matchOneWay,
-                          tone: mutual ? AppChipTone.teal : AppChipTone.purple,
-                        ),
-                        Text(
-                          suggestion.stage.gradeLine(
-                            l10n,
-                            suggestion.grade,
-                            withPrefix: false,
+                          AppStatusChip(
+                            label: mutual ? l10n.matchMutual : l10n.matchOneWay,
+                            tone: mutual
+                                ? AppChipTone.teal
+                                : AppChipTone.purple,
                           ),
-                          style: secondaryText,
-                        ),
-                        Text(
-                          l10n.matchTeachesLearns(
-                            suggestion.gender.name,
-                            suggestion.teaches.join(l10n.listSeparator),
-                            suggestion.learns.join(l10n.listSeparator),
+                          Text(
+                            suggestion.stage.gradeLine(
+                              l10n,
+                              suggestion.grade,
+                              withPrefix: false,
+                            ),
+                            style: secondaryText,
                           ),
-                          style: secondaryText,
-                        ),
-                      ],
-                    ),
-                  ),
-                  Flexible(
-                    child: AppStatusChip(
-                      label: l10n.matchCompatible,
-                      tone: AppChipTone.success,
+                          Text(
+                            l10n.matchTeachesLearns(
+                              suggestion.gender.name,
+                              suggestion.teaches.join(l10n.listSeparator),
+                              suggestion.learns.join(l10n.listSeparator),
+                            ),
+                            style: secondaryText,
+                          ),
+                        ],
+                      ),
+                      trailing: AppStatusChip(
+                        label: l10n.matchCompatible,
+                        tone: AppChipTone.success,
+                      ),
                     ),
                   ),
                 ],

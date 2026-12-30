@@ -11,6 +11,7 @@ import '../../auth/model/registration_model.dart';
 import '../model/achievements_model.dart';
 import 'achievements_stat_tile.dart';
 import 'monthly_goal_progress.dart';
+import '../../../shared/widgets/app_trailing_row.dart';
 
 /// بطاقة «إنجازاتي والتقدم» بتدرّج الهوية: النقاط (تفتح سجلها)، والتقييم،
 /// والأرقام الثلاثة، والهدف الشهري.
@@ -51,37 +52,38 @@ class AchievementsHeroCard extends StatelessWidget {
             spacing: AppSpacing.sm,
             children: [
               Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  spacing: AppSpacing.xs,
-                  children: [
-                    Text(
-                      l10n.achievementsTitle,
-                      style: text.headlineSmall?.copyWith(color: onCard),
-                    ),
-                    Row(
-                      spacing: AppSpacing.xs,
-                      children: [
-                        Icon(
-                          Icons.star,
-                          size: AppSizes.iconSm,
-                          color: context.extraColors.turquoiseBright,
-                        ),
-                        Flexible(
-                          child: Text(
-                            l10n.achievementsRating(
-                              context.ratingText(a.rating),
-                            ),
-                            style: text.labelLarge?.copyWith(color: onCard),
+                child: AppTrailingRow(
+                  alignment: TableCellVerticalAlignment.top,
+                  leading: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    spacing: AppSpacing.xs,
+                    children: [
+                      Text(
+                        l10n.achievementsTitle,
+                        style: text.headlineSmall?.copyWith(color: onCard),
+                      ),
+                      Row(
+                        spacing: AppSpacing.xs,
+                        children: [
+                          Icon(
+                            Icons.star,
+                            size: AppSizes.iconSm,
+                            color: context.extraColors.turquoiseBright,
                           ),
-                        ),
-                      ],
-                    ),
-                  ],
+                          Flexible(
+                            child: Text(
+                              l10n.achievementsRating(
+                                context.ratingText(a.rating),
+                              ),
+                              style: text.labelLarge?.copyWith(color: onCard),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                  trailing: _PointsChip(points: a.totalPoints, onTap: onPoints),
                 ),
-              ),
-              Flexible(
-                child: _PointsChip(points: a.totalPoints, onTap: onPoints),
               ),
             ],
           ),

@@ -7,6 +7,7 @@ import '../../../shared/widgets/app_avatar.dart';
 import '../../auth/widgets/education_stage_text.dart';
 import '../model/exchange_request_item_model.dart';
 import 'request_status_chip.dart';
+import '../../../shared/widgets/app_trailing_row.dart';
 
 /// رأس بطاقة الطلب: صورة الزميل بالحروف واسمه وصفه، وشارة الحالة.
 class RequestPeerHeader extends StatelessWidget {
@@ -25,28 +26,33 @@ class RequestPeerHeader extends StatelessWidget {
       children: [
         AppAvatar(name: request.peerName, size: AppSizes.avatarLg),
         Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            spacing: AppSpacing.xs,
-            children: [
-              Text(
-                request.peerName,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: text.titleLarge?.copyWith(color: colors.onSurface),
-              ),
-              Text(
-                request.peerStage.gradeLine(
-                  l10n,
-                  request.peerGrade,
-                  withPrefix: false,
+          child: AppTrailingRow(
+            alignment: TableCellVerticalAlignment.top,
+            leading: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: AppSpacing.xs,
+              children: [
+                Text(
+                  request.peerName,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: text.titleLarge?.copyWith(color: colors.onSurface),
                 ),
-                style: text.bodySmall?.copyWith(color: colors.onSurfaceVariant),
-              ),
-            ],
+                Text(
+                  request.peerStage.gradeLine(
+                    l10n,
+                    request.peerGrade,
+                    withPrefix: false,
+                  ),
+                  style: text.bodySmall?.copyWith(
+                    color: colors.onSurfaceVariant,
+                  ),
+                ),
+              ],
+            ),
+            trailing: RequestStatusChip(request: request),
           ),
         ),
-        Flexible(child: RequestStatusChip(request: request)),
       ],
     );
   }

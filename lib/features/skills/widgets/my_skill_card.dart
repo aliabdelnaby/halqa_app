@@ -9,6 +9,7 @@ import '../../../shared/widgets/app_status_chip.dart';
 import '../model/my_skill_model.dart';
 import 'skill_icon_data.dart';
 import 'skill_level_text.dart';
+import '../../../shared/widgets/app_trailing_row.dart';
 
 /// بطاقة مهارة في «مهاراتي»: الأيقونة والاسم والتصنيف والمستوى، والضغط يفتح
 /// تعديلها. أيقونة مهارات التعلم تركوازية.
@@ -42,34 +43,34 @@ class MySkillCard extends StatelessWidget {
                     icon: skillIconData(skill.subject.iconKey),
                     teal: skill.kind == SkillKind.learn,
                   ),
+                  // المستوى في نهاية السطر ويلتف بدل أن يدفع الاسم خارج البطاقة.
                   Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          skill.subject.title,
-                          style: text.titleMedium?.copyWith(
-                            color: colors.onSurface,
+                    child: AppTrailingRow(
+                      leading: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            skill.subject.title,
+                            style: text.titleMedium?.copyWith(
+                              color: colors.onSurface,
+                            ),
                           ),
-                        ),
-                        Text(
-                          l10n.skillCategoryLevel(
-                            skill.subject.categoryTitle ??
-                                l10n.skillSubjectOther,
-                            level,
+                          Text(
+                            l10n.skillCategoryLevel(
+                              skill.subject.categoryTitle ??
+                                  l10n.skillSubjectOther,
+                              level,
+                            ),
+                            style: text.bodySmall?.copyWith(
+                              color: colors.onSurfaceVariant,
+                            ),
                           ),
-                          style: text.bodySmall?.copyWith(
-                            color: colors.onSurfaceVariant,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  // مرن حتى لا يدفع الاسم خارج البطاقة في الشاشات الضيقة.
-                  Flexible(
-                    child: AppStatusChip(
-                      label: level,
-                      tone: AppChipTone.purple,
+                        ],
+                      ),
+                      trailing: AppStatusChip(
+                        label: level,
+                        tone: AppChipTone.purple,
+                      ),
                     ),
                   ),
                 ],

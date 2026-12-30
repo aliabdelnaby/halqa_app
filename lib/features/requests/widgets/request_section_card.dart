@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/theme/app_spacing.dart';
+import '../../../shared/widgets/app_trailing_row.dart';
 import '../../../shared/widgets/app_card.dart';
 
 /// بطاقة قسم في نموذج الطلب: عنوان (ووسم اختياري) وشرح اختياري ثم المحتوى.
@@ -37,17 +38,13 @@ class RequestSectionCard extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             spacing: AppSpacing.xs,
             children: [
-              Row(
-                spacing: AppSpacing.sm,
-                children: [
-                  Expanded(
-                    child: Text(
-                      title,
-                      style: text.titleLarge?.copyWith(color: colors.onSurface),
-                    ),
-                  ),
-                  ?trailing,
-                ],
+              // الوسم يلتصق بنهاية السطر بدل منتصفه.
+              AppTrailingRow(
+                leading: Text(
+                  title,
+                  style: text.titleLarge?.copyWith(color: colors.onSurface),
+                ),
+                trailing: trailing,
               ),
               if (subtitle case final line?)
                 Text(

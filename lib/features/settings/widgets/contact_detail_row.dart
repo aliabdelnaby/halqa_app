@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/theme/app_spacing.dart';
+import '../../../shared/widgets/app_trailing_row.dart';
 
 /// سطر تسمية وقيمتها متقابلين داخل بطاقة وسيلة التواصل.
 class ContactDetailRow extends StatelessWidget {
@@ -27,18 +28,19 @@ class ContactDetailRow extends StatelessWidget {
       spacing: AppSpacing.md,
       children: [
         Expanded(
-          child: Text(
-            label,
-            style: Theme.of(context).textTheme.bodySmall
-                ?.copyWith(color: colors.onSurfaceVariant),
-          ),
-        ),
-        Flexible(
-          child: Text(
-            value,
-            textAlign: TextAlign.end,
-            textDirection: valueDirection,
-            style: valueStyle,
+          child: AppTrailingRow(
+            alignment: TableCellVerticalAlignment.top,
+            leading: Text(
+              label,
+              style: Theme.of(context).textTheme.bodySmall
+                  ?.copyWith(color: colors.onSurfaceVariant),
+            ),
+            trailing: Text(
+              value,
+              textAlign: TextAlign.end,
+              textDirection: valueDirection,
+              style: valueStyle,
+            ),
           ),
         ),
       ],

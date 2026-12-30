@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/theme/app_sizes.dart';
 import '../../core/theme/app_spacing.dart';
+import 'app_trailing_row.dart';
 
 /// حقل إدخال بعنوان اختياري فوقه (وبجانبه وسم مثل «اختياري»)، وأيقونة
 /// اختيارية في بدايته، وزر في نهايته، وشرح صغير تحته.
@@ -111,18 +112,13 @@ class AppLabeledTextField extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: AppSpacing.sm,
       children: [
-        Row(
-          spacing: AppSpacing.sm,
-          children: [
-            Expanded(
-              child: Text(
-                label!,
-                style: text.labelLarge?.copyWith(color: colors.onSurface),
-              ),
-            ),
-            // الوسم يلتفّ لسطر جديد بدل التجاوز في الشاشات الضيقة.
-            if (labelTrailing case final tag?) Flexible(child: tag),
-          ],
+        // الوسم يلتصق بنهاية السطر ويلتفّ بدل التجاوز في الشاشات الضيقة.
+        AppTrailingRow(
+          leading: Text(
+            label!,
+            style: text.labelLarge?.copyWith(color: colors.onSurface),
+          ),
+          trailing: labelTrailing,
         ),
         field,
       ],

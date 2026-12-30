@@ -10,6 +10,7 @@ import '../../../shared/widgets/app_card.dart';
 import '../../../shared/widgets/app_status_chip.dart';
 import '../../auth/widgets/education_stage_text.dart';
 import '../model/student_public_profile_model.dart';
+import '../../../shared/widgets/app_trailing_row.dart';
 
 /// رأس الملف: الصورة والاسم والصف ووسم التوافق، ثم النبذة (اختيارية).
 class PublicProfileHeaderCard extends StatelessWidget {
@@ -42,29 +43,30 @@ class PublicProfileHeaderCard extends StatelessWidget {
             children: [
               AppAvatar(name: profile.displayName, size: AppSizes.avatarLg),
               Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  spacing: AppSpacing.xs,
-                  children: [
-                    Text(
-                      profile.displayName,
-                      style: text.headlineMedium?.copyWith(
-                        color: colors.onSurface,
+                child: AppTrailingRow(
+                  alignment: TableCellVerticalAlignment.top,
+                  leading: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    spacing: AppSpacing.xs,
+                    children: [
+                      Text(
+                        profile.displayName,
+                        style: text.headlineMedium?.copyWith(
+                          color: colors.onSurface,
+                        ),
                       ),
-                    ),
-                    Text(
-                      profile.stage.gradeLine(l10n, profile.grade),
-                      style: text.bodyMedium?.copyWith(
-                        color: colors.onSurfaceVariant,
+                      Text(
+                        profile.stage.gradeLine(l10n, profile.grade),
+                        style: text.bodyMedium?.copyWith(
+                          color: colors.onSurfaceVariant,
+                        ),
                       ),
-                    ),
-                  ],
-                ),
-              ),
-              Flexible(
-                child: AppStatusChip(
-                  label: l10n.matchCompatible,
-                  tone: AppChipTone.success,
+                    ],
+                  ),
+                  trailing: AppStatusChip(
+                    label: l10n.matchCompatible,
+                    tone: AppChipTone.success,
+                  ),
                 ),
               ),
             ],

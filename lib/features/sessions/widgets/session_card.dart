@@ -11,6 +11,7 @@ import 'session_actions.dart';
 import 'session_goals_list.dart';
 import 'session_info_row.dart';
 import 'session_people_avatars.dart';
+import '../../../shared/widgets/app_trailing_row.dart';
 
 /// بطاقة جلسة. الأقرب موعداً مفصّلة (حدود تركوازية وأهداف وزرّان)،
 /// وغيرها مختصرة، و«إلغاء الجلسة» تحت أزرار القادمة قبل بدايتها،
@@ -58,49 +59,52 @@ class SessionCard extends StatelessWidget {
             children: [
               SessionPeopleAvatars(myName: myName, peerName: session.peerName),
               Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  spacing: AppSpacing.xs,
-                  children: [
-                    Text(
-                      l10n.sessionSkillsPair(
-                        session.firstSkill,
-                        session.secondSkill,
+                child: AppTrailingRow(
+                  alignment: TableCellVerticalAlignment.top,
+                  leading: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    spacing: AppSpacing.xs,
+                    children: [
+                      Text(
+                        l10n.sessionSkillsPair(
+                          session.firstSkill,
+                          session.secondSkill,
+                        ),
+                        style: text.titleLarge?.copyWith(
+                          color: colors.onSurface,
+                        ),
                       ),
-                      style: text.titleLarge?.copyWith(color: colors.onSurface),
-                    ),
-                    Text(
-                      l10n.sessionParticipants(myName, session.peerName),
-                      style: text.bodySmall?.copyWith(
-                        color: colors.onSurfaceVariant,
+                      Text(
+                        l10n.sessionParticipants(myName, session.peerName),
+                        style: text.bodySmall?.copyWith(
+                          color: colors.onSurfaceVariant,
+                        ),
                       ),
+                    ],
+                  ),
+                  trailing: switch (session.status) {
+                    _ when session.awaitsRatingAt(DateTime.now()) =>
+                      AppStatusChip(
+                        label: l10n.sessionAwaitingRating,
+                        tone: AppChipTone.warning,
+                      ),
+                    SessionStatus.upcoming => AppStatusChip(
+                      label: l10n.sessionDayTime(
+                        context.weekday(session.startsAt),
+                        context.timeOfDay(session.startsAt),
+                      ),
+                      tone: detailed ? AppChipTone.teal : AppChipTone.purple,
                     ),
-                  ],
+                    SessionStatus.completed => AppStatusChip(
+                      label: l10n.sessionCompleted,
+                      tone: AppChipTone.success,
+                    ),
+                    SessionStatus.cancelled => AppStatusChip(
+                      label: l10n.sessionCancelled,
+                      tone: AppChipTone.outline,
+                    ),
+                  },
                 ),
-              ),
-              Flexible(
-                child: switch (session.status) {
-                  _ when session.awaitsRatingAt(DateTime.now()) =>
-                    AppStatusChip(
-                      label: l10n.sessionAwaitingRating,
-                      tone: AppChipTone.warning,
-                    ),
-                  SessionStatus.upcoming => AppStatusChip(
-                    label: l10n.sessionDayTime(
-                      context.weekday(session.startsAt),
-                      context.timeOfDay(session.startsAt),
-                    ),
-                    tone: detailed ? AppChipTone.teal : AppChipTone.purple,
-                  ),
-                  SessionStatus.completed => AppStatusChip(
-                    label: l10n.sessionCompleted,
-                    tone: AppChipTone.success,
-                  ),
-                  SessionStatus.cancelled => AppStatusChip(
-                    label: l10n.sessionCancelled,
-                    tone: AppChipTone.outline,
-                  ),
-                },
               ),
             ],
           ),

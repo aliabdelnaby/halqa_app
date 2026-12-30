@@ -8,6 +8,7 @@ import '../../../shared/widgets/app_avatar.dart';
 import '../../../shared/widgets/app_card.dart';
 import '../../../shared/widgets/app_status_chip.dart';
 import '../model/completed_exchange_model.dart';
+import '../../../shared/widgets/app_trailing_row.dart';
 
 /// تبادل مكتمل في السجل: الزميل، و«علّمت ↔ تعلّمت»، والتاريخ، ووسم «مكتمل».
 class CompletedExchangeTile extends StatelessWidget {
@@ -27,33 +28,33 @@ class CompletedExchangeTile extends StatelessWidget {
         children: [
           AppAvatar(name: exchange.peerUsername, size: AppSizes.avatarMd),
           Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              spacing: AppSpacing.xs,
-              children: [
-                Text(
-                  l10n.achievementsExchangeTitle(
-                    exchange.taughtSkill,
-                    exchange.learnedSkill,
+            child: AppTrailingRow(
+              leading: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                spacing: AppSpacing.xs,
+                children: [
+                  Text(
+                    l10n.achievementsExchangeTitle(
+                      exchange.taughtSkill,
+                      exchange.learnedSkill,
+                    ),
+                    style: text.titleSmall?.copyWith(color: colors.onSurface),
                   ),
-                  style: text.titleSmall?.copyWith(color: colors.onSurface),
-                ),
-                Text(
-                  l10n.achievementsExchangeMeta(
-                    exchange.peerUsername,
-                    context.dayMonth(exchange.completedAt),
+                  Text(
+                    l10n.achievementsExchangeMeta(
+                      exchange.peerUsername,
+                      context.dayMonth(exchange.completedAt),
+                    ),
+                    style: text.bodySmall?.copyWith(
+                      color: colors.onSurfaceVariant,
+                    ),
                   ),
-                  style: text.bodySmall?.copyWith(
-                    color: colors.onSurfaceVariant,
-                  ),
-                ),
-              ],
-            ),
-          ),
-          Flexible(
-            child: AppStatusChip(
-              label: l10n.achievementsCompleted,
-              tone: AppChipTone.success,
+                ],
+              ),
+              trailing: AppStatusChip(
+                label: l10n.achievementsCompleted,
+                tone: AppChipTone.success,
+              ),
             ),
           ),
         ],

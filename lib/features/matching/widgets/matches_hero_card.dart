@@ -7,6 +7,7 @@ import '../../../core/theme/app_sizes.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/utils/l10n_extension.dart';
 import '../../auth/model/registration_model.dart';
+import '../../../shared/widgets/app_trailing_row.dart';
 
 /// بطاقة «التطابقات الذكية» بتدرّج الهوية. مع القائمة يظهر رابط «كيف نحسب؟»
 /// وتنبيه المرحلة والفارق العمري.
@@ -43,25 +44,25 @@ class MatchesHeroCard extends StatelessWidget {
             children: [
               Icon(Icons.auto_awesome, size: AppSizes.iconLg, color: bright),
               Expanded(
-                child: Text(
-                  l10n.matchesHeroTitle,
-                  style: text.headlineSmall?.copyWith(color: onCard),
-                ),
-              ),
-              Flexible(
-                child: Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: AppSpacing.md,
-                    vertical: AppSpacing.xs,
+                child: AppTrailingRow(
+                  leading: Text(
+                    l10n.matchesHeroTitle,
+                    style: text.headlineSmall?.copyWith(color: onCard),
                   ),
-                  decoration: BoxDecoration(
-                    color: dim,
-                    borderRadius: AppRadius.pillAll,
-                  ),
-                  child: Text(
-                    l10n.matchesHeroBadge,
-                    maxLines: 2,
-                    style: text.labelMedium?.copyWith(color: onCard),
+                  trailing: Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: AppSpacing.md,
+                      vertical: AppSpacing.xs,
+                    ),
+                    decoration: BoxDecoration(
+                      color: dim,
+                      borderRadius: AppRadius.pillAll,
+                    ),
+                    child: Text(
+                      l10n.matchesHeroBadge,
+                      maxLines: 2,
+                      style: text.labelMedium?.copyWith(color: onCard),
+                    ),
                   ),
                 ),
               ),

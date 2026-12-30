@@ -9,6 +9,7 @@ import '../../../shared/widgets/app_status_chip.dart';
 import '../../auth/model/registration_model.dart';
 import '../model/support_report_model.dart';
 import 'support_report_text.dart';
+import '../../../shared/widgets/app_trailing_row.dart';
 
 /// بند في «بلاغاتي»: «النوع — الموضوع» ووقته، ووسم الحالة في النهاية.
 class SupportReportTile extends StatelessWidget {
@@ -41,31 +42,32 @@ class SupportReportTile extends StatelessWidget {
         spacing: AppSpacing.md,
         children: [
           Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              spacing: AppSpacing.xs,
-              children: [
-                Text(
-                  l10n.helpReportTitle(
-                    report.type.label(l10n, gender),
-                    report.subject,
+            child: AppTrailingRow(
+              leading: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                spacing: AppSpacing.xs,
+                children: [
+                  Text(
+                    l10n.helpReportTitle(
+                      report.type.label(l10n, gender),
+                      report.subject,
+                    ),
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: text.titleSmall?.copyWith(color: colors.onSurface),
                   ),
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: text.titleSmall?.copyWith(color: colors.onSurface),
-                ),
-                Text(
-                  context.timeAgo(report.createdAt, now),
-                  style: text.bodySmall
-                      ?.copyWith(color: colors.onSurfaceVariant),
-                ),
-              ],
-            ),
-          ),
-          Flexible(
-            child: AppStatusChip(
-              label: report.status.label(l10n),
-              tone: report.status.tone,
+                  Text(
+                    context.timeAgo(report.createdAt, now),
+                    style: text.bodySmall?.copyWith(
+                      color: colors.onSurfaceVariant,
+                    ),
+                  ),
+                ],
+              ),
+              trailing: AppStatusChip(
+                label: report.status.label(l10n),
+                tone: report.status.tone,
+              ),
             ),
           ),
         ],

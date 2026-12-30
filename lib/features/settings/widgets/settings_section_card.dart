@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/theme/app_sizes.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../shared/widgets/app_card.dart';
+import '../../../shared/widgets/app_trailing_row.dart';
 
 /// بطاقة قسم في الإعدادات: أيقونة اختيارية وعنوان، ووسم اختياري في النهاية.
 class SettingsSectionCard extends StatelessWidget {
@@ -39,14 +40,17 @@ class SettingsSectionCard extends StatelessWidget {
                   size: AppSizes.iconMd,
                   color: iconColor ?? colors.primary,
                 ),
+              // الوسم يلتصق بنهاية السطر بدل منتصفه.
               Expanded(
-                child: Text(
-                  title,
-                  style: Theme.of(context).textTheme.titleLarge
-                      ?.copyWith(color: colors.onSurface),
+                child: AppTrailingRow(
+                  leading: Text(
+                    title,
+                    style: Theme.of(context).textTheme.titleLarge
+                        ?.copyWith(color: colors.onSurface),
+                  ),
+                  trailing: trailing,
                 ),
               ),
-              if (trailing case final tag?) Flexible(child: tag),
             ],
           ),
           ...children,

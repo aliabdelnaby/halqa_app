@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/utils/l10n_extension.dart';
+import '../../../shared/widgets/app_trailing_row.dart';
 
 /// أسفل الطلب المقبول: نوع الجلسة، وزر يفتح جلساتي.
 class AcceptedRequestFooter extends StatelessWidget {
@@ -17,18 +18,18 @@ class AcceptedRequestFooter extends StatelessWidget {
       spacing: AppSpacing.md,
       children: [
         Expanded(
-          child: Text(
-            l10n.requestOnlineSession,
-            style: Theme.of(context).textTheme.bodySmall
-                ?.copyWith(color: colors.onSurfaceVariant),
-          ),
-        ),
-        Flexible(
-          child: FilledButton(
-            onPressed: onViewSessions,
-            child: Text(
-              l10n.requestViewInSessions,
-              textAlign: TextAlign.center,
+          child: AppTrailingRow(
+            leading: Text(
+              l10n.requestOnlineSession,
+              style: Theme.of(context).textTheme.bodySmall
+                  ?.copyWith(color: colors.onSurfaceVariant),
+            ),
+            trailing: FilledButton(
+              onPressed: onViewSessions,
+              child: Text(
+                l10n.requestViewInSessions,
+                textAlign: TextAlign.center,
+              ),
             ),
           ),
         ),

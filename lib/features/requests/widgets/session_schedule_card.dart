@@ -67,11 +67,9 @@ class SessionScheduleCard extends StatelessWidget {
       title: l10n.exchangeScheduleTitle,
       subtitle: l10n.exchangeScheduleSubtitle(g),
       highlighted: true,
-      trailing: Flexible(
-        child: AppStatusChip(
-          label: l10n.exchangeDurationChip(ExchangeRequestModel.sessionMinutes),
-          tone: AppChipTone.purple,
-        ),
+      trailing: AppStatusChip(
+        label: l10n.exchangeDurationChip(ExchangeRequestModel.sessionMinutes),
+        tone: AppChipTone.purple,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,

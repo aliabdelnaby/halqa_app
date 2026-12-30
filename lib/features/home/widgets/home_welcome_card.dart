@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/theme/app_sizes.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/utils/l10n_extension.dart';
+import '../../../shared/widgets/app_trailing_row.dart';
 import '../../../shared/widgets/app_avatar.dart';
 import '../../../shared/widgets/app_card.dart';
 import '../../../shared/widgets/app_status_chip.dart';
@@ -41,33 +42,34 @@ class HomeWelcomeCard extends StatelessWidget {
             children: [
               AppAvatar(name: account.displayName, size: AppSizes.avatarMd),
               Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      l10n.homeGreeting(_shortName),
-                      style: text.headlineMedium?.copyWith(
-                        color: colors.onSurface,
+                child: AppTrailingRow(
+                  leading: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        l10n.homeGreeting(_shortName),
+                        style: text.headlineMedium?.copyWith(
+                          color: colors.onSurface,
+                        ),
                       ),
-                    ),
-                    Text(
-                      account.stage.gradeLine(l10n, account.grade),
-                      style: text.bodySmall?.copyWith(
-                        color: colors.onSurfaceVariant,
+                      Text(
+                        account.stage.gradeLine(l10n, account.grade),
+                        style: text.bodySmall?.copyWith(
+                          color: colors.onSurfaceVariant,
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
+                  trailing: account.incomingRequestsCount > 0
+                      ? AppStatusChip(
+                          label: l10n.homeRequestsCount(
+                            account.incomingRequestsCount,
+                          ),
+                          tone: AppChipTone.warning,
+                        )
+                      : null,
                 ),
               ),
-              if (account.incomingRequestsCount > 0)
-                Flexible(
-                  child: AppStatusChip(
-                    label: l10n.homeRequestsCount(
-                      account.incomingRequestsCount,
-                    ),
-                    tone: AppChipTone.warning,
-                  ),
-                ),
             ],
           ),
           Divider(height: 1, color: colors.surfaceContainerHigh),
