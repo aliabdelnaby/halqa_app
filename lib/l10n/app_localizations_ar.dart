@@ -4436,6 +4436,63 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get adminAnnouncementLogTitle => 'الإعلانات السابقة';
+
+  @override
+  String get adminAnnouncementLogEmpty => 'لم تُرسل أي إعلانات بعد';
+
+  @override
+  String get adminAnnouncementLogFailed => 'تعذّر تحميل الإعلانات السابقة';
+
+  @override
+  String adminAnnouncementLogReached(int count, String time) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'وصل إلى $count طالبًا',
+      few: 'وصل إلى $count طلاب',
+      two: 'وصل إلى طالبَين',
+      one: 'وصل إلى طالب واحد',
+      zero: 'لم يصل لأحد',
+    );
+    return '$_temp0 • $time';
+  }
+
+  @override
+  String get adminStudentBio => 'النبذة';
+
+  @override
+  String get adminStudentNoBio => 'لم يكتب الطالب نبذة';
+
+  @override
+  String get adminBioClear => 'مسح النبذة';
+
+  @override
+  String get adminBioClearTitle => 'مسح النبذة؟';
+
+  @override
+  String get adminBioClearBody =>
+      'ستُمسح نبذة الطالب من ملفه العام ويصله إشعار بذلك، ولا يمكن التراجع.';
+
+  @override
+  String get adminBioClearConfirm => 'مسح';
+
+  @override
+  String get adminBioClearDone => 'تم مسح النبذة';
+
+  @override
+  String get notificationBioRemovedTitle => 'حذف النبذة';
+
+  @override
+  String notificationBioRemovedBody(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'حذف فريق الدعم نبذتكِ لأنها لا تناسب المنصة. يمكنكِ كتابة نبذة جديدة من تعديل الملف الشخصي.',
+      'other': 'حذف فريق الدعم نبذتك لأنها لا تناسب المنصة. يمكنك كتابة نبذة جديدة من تعديل الملف الشخصي.',
+    });
+    return '$_temp0';
+  }
+
+  @override
   String adminWaitingSkills(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

@@ -56,6 +56,7 @@ class _NotificationsView extends StatelessWidget {
     NotificationType.skillRemoved => AppRoutes.skills,
     // «بلاغاتي» في تبويب «الإبلاغ والدعم».
     NotificationType.reportUpdate => AppRoutes.helpTab(HelpTab.support),
+    NotificationType.bioRemoved => AppRoutes.profileEdit,
     // نص الإعلان كاملاً في القائمة، فلا صفحة له.
     NotificationType.announcement => null,
   };
@@ -67,6 +68,9 @@ class _NotificationsView extends StatelessWidget {
     if (n.type == NotificationType.reportUpdate) {
       // المساعدة خارج التبويبات مثل هذه الصفحة: تُفتح فوقها والرجوع يعود هنا.
       context.push(destination, extra: gender);
+    } else if (n.type == NotificationType.bioRemoved) {
+      // تعديل الملف يحتاج الجنس لصياغة نصوصه.
+      context.go(destination, extra: gender);
     } else {
       // go لا push: الوجهات داخل التبويبات، وهذه الصفحة فوقها.
       context.go(destination);

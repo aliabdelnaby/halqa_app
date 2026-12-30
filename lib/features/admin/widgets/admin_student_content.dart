@@ -7,11 +7,12 @@ import '../model/admin_student_details_model.dart';
 import 'admin_mini_stat.dart';
 import 'admin_stat_grid.dart';
 import 'admin_student_actions_card.dart';
+import 'admin_student_bio_card.dart';
 import 'admin_student_header.dart';
 import 'admin_student_reports_card.dart';
 import 'admin_student_skills_card.dart';
 
-/// محتوى «بيانات الطالب»: الرأس، والأرقام الأربعة، والمهارات (وحذف المكتوبة منها)، والبلاغات،
+/// محتوى «بيانات الطالب»: الرأس، والأرقام، والنبذة (ومسحها)، والمهارات (وحذف المكتوبة منها)، والبلاغات،
 /// وإجراءات المدير.
 class AdminStudentContent extends StatelessWidget {
   const AdminStudentContent({
@@ -21,6 +22,7 @@ class AdminStudentContent extends StatelessWidget {
     required this.onEditGrade,
     required this.onToggleSuspension,
     required this.onDeleteSkill,
+    required this.onClearBio,
   });
 
   final AdminStudentDetailsModel details;
@@ -28,6 +30,7 @@ class AdminStudentContent extends StatelessWidget {
   final VoidCallback onEditGrade;
   final VoidCallback onToggleSuspension;
   final ValueChanged<AdminStudentSkillModel> onDeleteSkill;
+  final VoidCallback onClearBio;
 
   @override
   Widget build(BuildContext context) {
@@ -63,6 +66,10 @@ class AdminStudentContent extends StatelessWidget {
               alert: s.openReports > 0,
             ),
           ],
+        ),
+        AdminStudentBioCard(
+          bio: details.bio,
+          onClear: isBusy ? null : onClearBio,
         ),
         AdminStudentSkillsCard(
           teach: details.teach,

@@ -29,6 +29,7 @@ extension NotificationText on NotificationModel {
       NotificationType.skillRemoved => l10n.notificationSkillRemovedTitle,
       NotificationType.announcement =>
         announcementTitle ?? l10n.notificationAnnouncementTitle,
+      NotificationType.bioRemoved => l10n.notificationBioRemovedTitle,
     };
   }
 
@@ -92,6 +93,7 @@ extension NotificationText on NotificationModel {
         myTeachSkill ?? myLearnSkill ?? '',
       ),
       NotificationType.announcement => announcementBody ?? '',
+      NotificationType.bioRemoved => l10n.notificationBioRemovedBody(g),
     };
   }
 
@@ -113,6 +115,7 @@ extension NotificationText on NotificationModel {
     NotificationType.sessionMissed => Icons.person_off,
     NotificationType.skillRemoved => Icons.remove_circle,
     NotificationType.announcement => Icons.campaign,
+    NotificationType.bioRemoved => Icons.person_remove,
   };
 
   NotificationIconTone get tone => switch (type) {
@@ -128,6 +131,7 @@ extension NotificationText on NotificationModel {
     NotificationType.requestRejected ||
     NotificationType.sessionCancelled ||
     NotificationType.sessionMissed ||
-    NotificationType.skillRemoved => NotificationIconTone.error,
+    NotificationType.skillRemoved ||
+    NotificationType.bioRemoved => NotificationIconTone.error,
   };
 }

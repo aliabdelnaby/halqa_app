@@ -3,6 +3,7 @@ import '../../auth/model/student_profile_model.dart';
 import '../../moderation/model/student_report_model.dart';
 import '../../moderation/model/support_report_model.dart';
 import '../../skills/model/my_skill_model.dart';
+import '../model/admin_announcement_model.dart';
 import '../model/admin_report_model.dart';
 import '../model/admin_skill_review_model.dart';
 import '../model/admin_student_details_model.dart';
@@ -62,6 +63,30 @@ abstract final class MockAdminData {
   ];
 
   /// مهارات صفحة الطالب، و«ألعاب الفيديو» مكتوبة بـ«أخرى» فتُحذف.
+  /// النبذات بمعرّف الطالب؛ من ليس هنا لم يكتب نبذة.
+  static const bios = {
+    'student-1': 'أحب البرمجة والرياضيات، وأشارك ما أعرفه مع زملائي بكل سرور.',
+  };
+
+  static List<AdminAnnouncementRecord> announcements(DateTime now) => [
+    AdminAnnouncementRecord(
+      id: 'announcement-2',
+      title: 'مسابقة المهارات الشهرية',
+      body: 'شارك في مسابقة هذا الشهر بإكمال تبادلين على الأقل قبل نهاية الشهر.',
+      audience: const AdminAudience(stage: EducationStage.intermediate),
+      recipients: 3,
+      sentAt: now.subtract(const Duration(days: 2)),
+    ),
+    AdminAnnouncementRecord(
+      id: 'announcement-1',
+      title: 'مرحباً بكم في حلقة',
+      body: 'نتمنى لكم تبادلات ممتعة ومفيدة، والتزموا بضوابط المنصة.',
+      audience: const AdminAudience(),
+      recipients: 4,
+      sentAt: now.subtract(const Duration(days: 20)),
+    ),
+  ];
+
   static const teachSkills = [
     AdminStudentSkillModel(id: 'skill-1', title: 'Python'),
     AdminStudentSkillModel(id: 'skill-2', title: 'الرياضيات'),

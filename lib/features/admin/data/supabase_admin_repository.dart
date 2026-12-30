@@ -168,6 +168,10 @@ class SupabaseAdminRepository implements AdminRepository {
   }
 
   @override
+  Future<void> clearBio(String studentId) =>
+      _client.rpc<void>('admin_clear_bio', params: {'p_student': studentId});
+
+  @override
   Future<void> setGrade(
     String studentId, {
     required EducationStage stage,
@@ -273,4 +277,10 @@ class SupabaseAdminRepository implements AdminRepository {
     );
     return count;
   }
+
+  @override
+  Future<List<AdminAnnouncementRecord>> fetchAnnouncementLog() async => [
+    for (final row in await _rows('admin_announcement_log'))
+      AdminAnnouncementRecord.fromMap(row),
+  ];
 }

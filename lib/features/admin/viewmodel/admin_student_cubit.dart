@@ -6,7 +6,7 @@ import '../data/admin_repository.dart';
 import 'admin_student_state.dart';
 
 /// صفحة «بيانات الطالب»: التحميل، والإيقاف أو إلغاؤه، وتعديل المرحلة والصف،
-/// وحذف مهارة مكتوبة لا تليق.
+/// وحذف مهارة مكتوبة أو نبذة لا تليق.
 /// بعد كل إجراء تُعاد البيانات من المستودع.
 class AdminStudentCubit extends Cubit<AdminStudentState> {
   AdminStudentCubit(this._repository, this.studentId)
@@ -43,6 +43,9 @@ class AdminStudentCubit extends Cubit<AdminStudentState> {
   /// مهارة مكتوبة بـ«أخرى» لا تليق.
   Future<bool> deleteSkill(String skillId) =>
       _run(() => _repository.deleteSkill(skillId));
+
+  /// نبذة لا تليق.
+  Future<bool> clearBio() => _run(() => _repository.clearBio(studentId));
 
   Future<bool> _run(Future<void> Function() call) async {
     if (state.isBusy || state.details == null) return false;

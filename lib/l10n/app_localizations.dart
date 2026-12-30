@@ -6137,6 +6137,84 @@ abstract class AppLocalizations {
   /// **'{count, plural, =0{تم الإرسال، ولم يكن في الفئة أحد} =1{تم إرسال الإعلان إلى طالب واحد} =2{تم إرسال الإعلان إلى طالبَين} few{تم إرسال الإعلان إلى {count} طلاب} other{تم إرسال الإعلان إلى {count} طالبًا}}'**
   String adminAnnouncementSent(int count);
 
+  /// No description provided for @adminAnnouncementLogTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإعلانات السابقة'**
+  String get adminAnnouncementLogTitle;
+
+  /// No description provided for @adminAnnouncementLogEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم تُرسل أي إعلانات بعد'**
+  String get adminAnnouncementLogEmpty;
+
+  /// No description provided for @adminAnnouncementLogFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر تحميل الإعلانات السابقة'**
+  String get adminAnnouncementLogFailed;
+
+  /// No description provided for @adminAnnouncementLogReached.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =0{لم يصل لأحد} =1{وصل إلى طالب واحد} =2{وصل إلى طالبَين} few{وصل إلى {count} طلاب} other{وصل إلى {count} طالبًا}} • {time}'**
+  String adminAnnouncementLogReached(int count, String time);
+
+  /// No description provided for @adminStudentBio.
+  ///
+  /// In ar, this message translates to:
+  /// **'النبذة'**
+  String get adminStudentBio;
+
+  /// No description provided for @adminStudentNoBio.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يكتب الطالب نبذة'**
+  String get adminStudentNoBio;
+
+  /// No description provided for @adminBioClear.
+  ///
+  /// In ar, this message translates to:
+  /// **'مسح النبذة'**
+  String get adminBioClear;
+
+  /// No description provided for @adminBioClearTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'مسح النبذة؟'**
+  String get adminBioClearTitle;
+
+  /// No description provided for @adminBioClearBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'ستُمسح نبذة الطالب من ملفه العام ويصله إشعار بذلك، ولا يمكن التراجع.'**
+  String get adminBioClearBody;
+
+  /// No description provided for @adminBioClearConfirm.
+  ///
+  /// In ar, this message translates to:
+  /// **'مسح'**
+  String get adminBioClearConfirm;
+
+  /// No description provided for @adminBioClearDone.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم مسح النبذة'**
+  String get adminBioClearDone;
+
+  /// No description provided for @notificationBioRemovedTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف النبذة'**
+  String get notificationBioRemovedTitle;
+
+  /// No description provided for @notificationBioRemovedBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{حذف فريق الدعم نبذتكِ لأنها لا تناسب المنصة. يمكنكِ كتابة نبذة جديدة من تعديل الملف الشخصي.} other{حذف فريق الدعم نبذتك لأنها لا تناسب المنصة. يمكنك كتابة نبذة جديدة من تعديل الملف الشخصي.}}'**
+  String notificationBioRemovedBody(String gender);
+
   /// No description provided for @adminWaitingSkills.
   ///
   /// In ar, this message translates to:

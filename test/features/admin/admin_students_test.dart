@@ -86,6 +86,30 @@ void main() {
     await student.close();
   });
 
+  test('النبذة الفارغة null، ومسحها يزيلها', () async {
+    final details = AdminStudentDetailsModel.fromMap({
+      'id': 's1',
+      'username': 'ali',
+      'display_name': 'علي',
+      'stage': 'secondary',
+      'grade': 1,
+      'gender': 'male',
+      'created_at': '2026-12-01T10:00:00Z',
+      'bio': '   ',
+    });
+    expect(details.bio, isNull);
+
+    final student = AdminStudentCubit(
+      MockAdminRepository(delay: Duration.zero),
+      'student-1',
+    );
+    await student.load();
+    expect(student.state.details!.bio, isNotNull);
+    expect(await student.clearBio(), isTrue);
+    expect(student.state.details!.bio, isNull);
+    await student.close();
+  });
+
   testResponsive('admin students', () => const AdminStudentsScreen());
 
   testResponsive(

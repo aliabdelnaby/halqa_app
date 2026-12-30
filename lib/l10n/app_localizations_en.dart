@@ -4320,6 +4320,62 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get adminAnnouncementLogTitle => 'Previous announcements';
+
+  @override
+  String get adminAnnouncementLogEmpty => 'No announcements sent yet';
+
+  @override
+  String get adminAnnouncementLogFailed =>
+      'Couldn\'t load previous announcements';
+
+  @override
+  String adminAnnouncementLogReached(int count, String time) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Reached $count students',
+      one: 'Reached 1 student',
+      zero: 'Reached no one',
+    );
+    return '$_temp0 • $time';
+  }
+
+  @override
+  String get adminStudentBio => 'Bio';
+
+  @override
+  String get adminStudentNoBio => 'The student hasn\'t written a bio';
+
+  @override
+  String get adminBioClear => 'Clear bio';
+
+  @override
+  String get adminBioClearTitle => 'Clear bio?';
+
+  @override
+  String get adminBioClearBody =>
+      'The student\'s bio will be removed from their public profile and they will be notified. This can\'t be undone.';
+
+  @override
+  String get adminBioClearConfirm => 'Clear';
+
+  @override
+  String get adminBioClearDone => 'Bio cleared';
+
+  @override
+  String get notificationBioRemovedTitle => 'Bio removed';
+
+  @override
+  String notificationBioRemovedBody(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'The support team removed your bio because it isn\'t suitable for the platform. You can write a new one from Edit profile.',
+      'other': 'The support team removed your bio because it isn\'t suitable for the platform. You can write a new one from Edit profile.',
+    });
+    return '$_temp0';
+  }
+
+  @override
   String adminWaitingSkills(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

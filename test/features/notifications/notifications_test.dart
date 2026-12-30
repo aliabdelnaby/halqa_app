@@ -109,4 +109,13 @@ void main() {
     expect(n.myLearnSkill, 'تعديل الصور');
     expect(n.myTeachSkill, isNull);
   });
+
+  test('إشعار حذف النبذة من الخادم', () {
+    final n = NotificationModel.fromMap({
+      'id': 'n-bio',
+      'type': 'bioRemoved',
+      'created_at': now.toIso8601String(),
+    });
+    expect(n.type, NotificationType.bioRemoved);
+  });
 }

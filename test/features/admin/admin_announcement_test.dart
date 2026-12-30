@@ -2,6 +2,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'package:halqa_app/core/utils/load_status.dart';
 import 'package:halqa_app/features/admin/data/admin_repository.dart';
 import 'package:halqa_app/features/admin/data/mock_admin_repository.dart';
 import 'package:halqa_app/features/admin/model/admin_announcement_model.dart';
@@ -87,6 +88,48 @@ void main() {
     });
   });
 
+  group('الإعلانات السابقة', () {
+    test('تُحمَّل الأحدث أولاً، والمرسل يظهر أولها', () async {
+      final repository = MockAdminRepository(delay: Duration.zero);
+      final cubit = AdminAnnouncementCubit(repository);
+      await cubit.loadLog();
+      expect(cubit.state.logStatus, LoadStatus.success);
+      expect(cubit.state.log, hasLength(2));
+
+      cubit.selectGender(StudentGender.female);
+      await pumpEventQueue();
+      await cubit.send(title: ' تنبيه ', body: 'نص');
+      await cubit.loadLog();
+      final first = cubit.state.log.first;
+      expect(cubit.state.log, hasLength(3));
+      expect(first.title, 'تنبيه');
+      expect(first.audience.gender, StudentGender.female);
+      expect(first.recipients, 1);
+      await cubit.close();
+    });
+
+    test('فشل التحميل', () async {
+      final cubit = AdminAnnouncementCubit(FailingAdminRepository());
+      await cubit.loadLog();
+      expect(cubit.state.logStatus, LoadStatus.failure);
+      await cubit.close();
+    });
+
+    test('من صف الخادم', () {
+      final record = AdminAnnouncementRecord.fromMap({
+        'id': 'a1',
+        'title': 'عنوان',
+        'body': 'نص',
+        'gender': 'female',
+        'stage': null,
+        'recipients': 12,
+        'created_at': '2026-12-30T10:00:00Z',
+      });
+      expect(record.audience, const AdminAudience(gender: StudentGender.female));
+      expect(record.recipients, 12);
+    });
+  });
+
   test('الإعلان يصل بعنوانه ونصه من payload', () {
     final n = NotificationModel.fromMap({
       'id': 'n-a',
@@ -122,6 +165,13 @@ void main() {
   testResponsive(
     'admin announcement nobody',
     () => _screen(MockAdminRepository(delay: Duration.zero, students: [])),
+  );
+
+  testResponsive(
+    'admin announcement empty log',
+    () => _screen(
+      MockAdminRepository(delay: Duration.zero, announcements: []),
+    ),
   );
 
   testResponsive(

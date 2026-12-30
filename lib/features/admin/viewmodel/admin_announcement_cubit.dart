@@ -1,5 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../core/utils/load_status.dart';
 import '../../auth/model/registration_model.dart';
 import '../../auth/model/student_profile_model.dart';
 import '../data/admin_repository.dart';
@@ -7,7 +8,7 @@ import '../model/admin_announcement_model.dart';
 import 'admin_announcement_state.dart';
 
 /// «إرسال إعلان» عند المدير: اختيار الفئة (الجنس والمرحلة) وعدد من سيصلهم،
-/// ثم الإرسال.
+/// ثم الإرسال، وسجل الإعلانات السابقة.
 class AdminAnnouncementCubit extends Cubit<AdminAnnouncementState> {
   AdminAnnouncementCubit(this._repository)
     : super(const AdminAnnouncementState());
@@ -39,6 +40,18 @@ class AdminAnnouncementCubit extends Cubit<AdminAnnouncementState> {
       if (!isClosed && state.audience == audience) {
         emit(state.copyWith(countFailed: true));
       }
+    }
+  }
+
+  Future<void> loadLog() async {
+    emit(state.copyWith(logStatus: LoadStatus.loading));
+    try {
+      final log = await _repository.fetchAnnouncementLog();
+      if (!isClosed) {
+        emit(state.copyWith(logStatus: LoadStatus.success, log: log));
+      }
+    } catch (_) {
+      if (!isClosed) emit(state.copyWith(logStatus: LoadStatus.failure));
     }
   }
 

@@ -60,6 +60,9 @@ abstract interface class AdminRepository {
   /// لصاحبها إشعار «حذف مهارة».
   Future<void> deleteSkill(String skillId);
 
+  /// يمسح نبذة لا تليق، ويصل لصاحبها إشعار «حذف النبذة».
+  Future<void> clearBio(String studentId);
+
   /// بطلب الطالب عبر الدعم.
   Future<void> setGrade(
     String studentId, {
@@ -83,6 +86,9 @@ abstract interface class AdminRepository {
 
   /// يرسل الإعلان إشعاراً لكل طالب في فئته، ويرجع عدد من وصلهم.
   Future<int> sendAnnouncement(AdminAnnouncementDraft draft);
+
+  /// آخر الإعلانات المرسلة، الأحدث أولاً.
+  Future<List<AdminAnnouncementRecord>> fetchAnnouncementLog();
 }
 
 /// المادة في مهارات طالب فلا تُحذف حتى لا تضيع مهارته.

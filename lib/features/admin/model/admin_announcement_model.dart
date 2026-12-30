@@ -40,3 +40,42 @@ class AdminAnnouncementDraft extends Equatable {
   @override
   List<Object?> get props => [title, body, audience];
 }
+
+/// إعلان مرسل في سجل المدير: نصه وفئته وعدد من وصلهم ووقته.
+class AdminAnnouncementRecord extends Equatable {
+  const AdminAnnouncementRecord({
+    required this.id,
+    required this.title,
+    required this.body,
+    required this.audience,
+    required this.recipients,
+    required this.sentAt,
+  });
+
+  /// من صف `admin_announcement_log`.
+  factory AdminAnnouncementRecord.fromMap(Map<String, dynamic> map) {
+    final gender = map['gender'] as String?;
+    final stage = map['stage'] as String?;
+    return AdminAnnouncementRecord(
+      id: map['id'] as String,
+      title: map['title'] as String? ?? '',
+      body: map['body'] as String? ?? '',
+      audience: AdminAudience(
+        gender: gender == null ? null : StudentGender.values.byName(gender),
+        stage: stage == null ? null : EducationStage.values.byName(stage),
+      ),
+      recipients: map['recipients'] as int? ?? 0,
+      sentAt: DateTime.parse(map['created_at'] as String).toLocal(),
+    );
+  }
+
+  final String id;
+  final String title;
+  final String body;
+  final AdminAudience audience;
+  final int recipients;
+  final DateTime sentAt;
+
+  @override
+  List<Object?> get props => [id, title, body, audience, recipients, sentAt];
+}

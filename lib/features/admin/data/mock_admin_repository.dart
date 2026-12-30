@@ -27,7 +27,9 @@ class MockAdminRepository implements AdminRepository {
     List<AdminSupportRequestModel>? support,
     List<AdminStudentModel>? students,
     List<AdminSkillReviewModel>? skillReviews,
-  }) : _reports = reports == null ? null : List.of(reports),
+    List<AdminAnnouncementRecord>? announcements,
+  }) : _announcements = announcements == null ? null : List.of(announcements),
+       _reports = reports == null ? null : List.of(reports),
        _skillReviews = skillReviews == null ? null : List.of(skillReviews),
        _support = support == null ? null : List.of(support),
        _students = students ?? List.of(MockAdminData.students);
@@ -37,6 +39,8 @@ class MockAdminRepository implements AdminRepository {
   List<AdminSupportRequestModel>? _support;
   List<AdminSkillReviewModel>? _skillReviews;
   List<AdminStudentModel> _students;
+  List<AdminAnnouncementRecord>? _announcements;
+  final Map<String, String> _bios = Map.of(MockAdminData.bios);
   List<AdminSubjectModel> _subjects = List.of(MockAdminData.subjects);
 
   /// المهارات المحذوفة من صفحة الطالب (المهارات نفسها لكل الطلاب).
@@ -191,6 +195,7 @@ class MockAdminRepository implements AdminRepository {
     return AdminStudentDetailsModel(
       student: student,
       joinedAt: now.subtract(const Duration(days: 48)),
+      bio: _bios[studentId],
       sessions: student.exchanges + 3,
       // أول طالب بغياب متكرر لتظهر حالة التنبيه.
       noShows: studentId == MockAdminData.students.first.id ? 2 : 0,
@@ -242,6 +247,13 @@ class MockAdminRepository implements AdminRepository {
     _deletedSkills.add(skillId);
     _removeReview(skillId);
     _changes.add(null);
+  }
+
+  // الإشعار للطالب يكتبه الخادم.
+  @override
+  Future<void> clearBio(String studentId) async {
+    await _wait();
+    _bios.remove(studentId);
   }
 
   @override
@@ -341,10 +353,31 @@ class MockAdminRepository implements AdminRepository {
     return _audienceOf(audience);
   }
 
-  // لا طلاب حقيقيون في الوهمي يصلهم الإشعار؛ نرجع العدد فقط.
+  List<AdminAnnouncementRecord> get _log =>
+      _announcements ??= MockAdminData.announcements(DateTime.now());
+
+  // لا طلاب حقيقيون في الوهمي يصلهم الإشعار؛ يُسجَّل الإعلان بعدد فئته.
   @override
   Future<int> sendAnnouncement(AdminAnnouncementDraft draft) async {
     await _wait();
-    return _audienceOf(draft.audience);
+    final sent = _audienceOf(draft.audience);
+    _announcements = [
+      AdminAnnouncementRecord(
+        id: 'announcement-${_log.length + 1}',
+        title: draft.title.trim(),
+        body: draft.body.trim(),
+        audience: draft.audience,
+        recipients: sent,
+        sentAt: DateTime.now(),
+      ),
+      ..._log,
+    ];
+    return sent;
+  }
+
+  @override
+  Future<List<AdminAnnouncementRecord>> fetchAnnouncementLog() async {
+    await _wait();
+    return List.of(_log);
   }
 }

@@ -63,6 +63,7 @@ class AdminStudentDetailsModel extends Equatable {
   const AdminStudentDetailsModel({
     required this.student,
     required this.joinedAt,
+    this.bio,
     this.sessions = 0,
     this.noShows = 0,
     this.rating,
@@ -84,6 +85,10 @@ class AdminStudentDetailsModel extends Equatable {
             .length,
       }),
       joinedAt: DateTime.parse(map['created_at'] as String).toLocal(),
+      bio: switch ((map['bio'] as String?)?.trim()) {
+        final b? when b.isNotEmpty => b,
+        _ => null,
+      },
       sessions: map['sessions'] as int? ?? 0,
       noShows: map['no_shows'] as int? ?? 0,
       rating: (map['rating'] as num?)?.toDouble(),
@@ -95,6 +100,9 @@ class AdminStudentDetailsModel extends Equatable {
 
   final AdminStudentModel student;
   final DateTime joinedAt;
+
+  /// النبذة العامة التي يراها الزملاء، وnull إن لم يكتبها أو مسحها المدير.
+  final String? bio;
 
   /// الجلسات غير الملغاة (القادمة والمكتملة).
   final int sessions;
@@ -117,6 +125,7 @@ class AdminStudentDetailsModel extends Equatable {
       AdminStudentDetailsModel(
         student: student ?? this.student,
         joinedAt: joinedAt,
+        bio: bio,
         sessions: sessions,
         noShows: noShows,
         rating: rating,
@@ -129,6 +138,7 @@ class AdminStudentDetailsModel extends Equatable {
   List<Object?> get props => [
     student,
     joinedAt,
+    bio,
     sessions,
     noShows,
     rating,
