@@ -6209,6 +6209,12 @@ abstract class AppLocalizations {
   /// **'بلاغات مفتوحة'**
   String get adminStudentOpenReports;
 
+  /// No description provided for @adminStudentNoShows.
+  ///
+  /// In ar, this message translates to:
+  /// **'مرات الغياب'**
+  String get adminStudentNoShows;
+
   /// No description provided for @adminStudentSkills.
   ///
   /// In ar, this message translates to:

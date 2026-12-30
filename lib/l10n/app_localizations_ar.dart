@@ -4474,6 +4474,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get adminStudentOpenReports => 'بلاغات مفتوحة';
 
   @override
+  String get adminStudentNoShows => 'مرات الغياب';
+
+  @override
   String get adminStudentSkills => 'المهارات';
 
   @override

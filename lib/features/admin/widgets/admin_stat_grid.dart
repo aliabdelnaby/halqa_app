@@ -36,12 +36,9 @@ class AdminStatGrid extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   spacing: AppSpacing.md,
                   children: [
-                    for (var j = i; j < i + fit; j++)
-                      Expanded(
-                        child: j < tiles.length
-                            ? tiles[j]
-                            : const SizedBox.shrink(),
-                      ),
+                    // الصف الأخير الناقص تتقاسم بطاقاته عرضه بدل فراغ في آخره.
+                    for (var j = i; j < i + fit && j < tiles.length; j++)
+                      Expanded(child: tiles[j]),
                   ],
                 ),
               ),

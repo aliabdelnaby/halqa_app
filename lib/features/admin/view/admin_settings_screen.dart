@@ -17,7 +17,8 @@ import '../widgets/admin_retention_sheet.dart';
 import '../widgets/admin_settings_content.dart';
 import '../widgets/admin_sign_out.dart';
 
-/// تبويب «الإعدادات» في واجهة المدير: ملخص المواد ومدد الاحتفاظ وتسجيل الخروج.
+/// تبويب «الإعدادات» في واجهة المدير: ملخص المواد ومدد الاحتفاظ وتغيير كلمة
+/// المرور وتسجيل الخروج.
 class AdminSettingsScreen extends StatelessWidget {
   const AdminSettingsScreen({super.key});
 
@@ -85,6 +86,7 @@ class _AdminSettingsView extends StatelessWidget {
                   enabled: !state.isBusy,
                   onOpenSubjects: () => _openSubjects(context),
                   onEditRetention: (r) => _editRetention(context, r),
+                  onChangePassword: () => context.push(AppRoutes.adminPassword),
                   onSignOut: () => confirmAdminSignOut(context),
                 ),
                 _ => const AppLoadingView(),

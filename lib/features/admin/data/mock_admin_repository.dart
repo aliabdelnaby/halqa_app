@@ -184,6 +184,8 @@ class MockAdminRepository implements AdminRepository {
       student: student,
       joinedAt: now.subtract(const Duration(days: 48)),
       sessions: student.exchanges + 3,
+      // أول طالب بغياب متكرر لتظهر حالة التنبيه.
+      noShows: studentId == MockAdminData.students.first.id ? 2 : 0,
       rating: student.exchanges > 0 ? 4.6 : null,
       teach: [
         for (final s in MockAdminData.teachSkills)

@@ -37,7 +37,7 @@ class AdminStudentContent extends StatelessWidget {
       children: [
         AdminStudentHeader(details: details),
         AdminStatGrid(
-          columns: 4,
+          columns: 3,
           minWidthFactor: 0.75,
           tiles: [
             AdminMiniStat(
@@ -51,6 +51,11 @@ class AdminStudentContent extends StatelessWidget {
             AdminMiniStat(
               value: context.ratingText(details.rating),
               label: l10n.adminStudentRating,
+            ),
+            AdminMiniStat(
+              value: '${details.noShows}',
+              label: l10n.adminStudentNoShows,
+              alert: details.noShows > 0,
             ),
             AdminMiniStat(
               value: '${s.openReports}',

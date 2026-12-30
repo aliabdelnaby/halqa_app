@@ -15,6 +15,7 @@ class AdminSettingsContent extends StatelessWidget {
     required this.enabled,
     required this.onOpenSubjects,
     required this.onEditRetention,
+    required this.onChangePassword,
     required this.onSignOut,
   });
 
@@ -22,6 +23,7 @@ class AdminSettingsContent extends StatelessWidget {
   final bool enabled;
   final VoidCallback onOpenSubjects;
   final ValueChanged<AdminRetention> onEditRetention;
+  final VoidCallback onChangePassword;
   final VoidCallback onSignOut;
 
   @override
@@ -37,6 +39,7 @@ class AdminSettingsContent extends StatelessWidget {
         AdminAccountCard(
           name: settings.adminName,
           email: settings.adminEmail,
+          onChangePassword: onChangePassword,
           onSignOut: onSignOut,
         ),
       ],

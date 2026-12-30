@@ -9,12 +9,13 @@ import '../features/admin/view/admin_student_screen.dart';
 import '../features/admin/view/admin_students_screen.dart';
 import '../features/admin/view/admin_subjects_screen.dart';
 import '../features/admin/viewmodel/admin_students_state.dart';
+import '../features/auth/view/change_password_screen.dart';
 import 'admin_shell.dart';
 import 'app_routes.dart';
 
 /// تبويبات واجهة المدير: الرئيسية، والطلاب، والبلاغات والدعم، والإعدادات.
 /// الصلاحية الفعلية على الخادم (`is_staff`)، فالطالب لو وصل هنا لا يرى شيئاً.
-/// [rootKey] تُفتح به «بيانات الطالب» و«محادثة البلاغ» و«المواد» فوق شريط التنقل.
+/// [rootKey] تُفتح به «بيانات الطالب» و«محادثة البلاغ» و«المواد» وتغيير كلمة المرور فوق شريط التنقل.
 abstract final class AdminRoute {
   static StatefulShellBranch _tab(GoRoute route) =>
       StatefulShellBranch(routes: [route]);
@@ -73,6 +74,11 @@ abstract final class AdminRoute {
                   path: AppRoutes.adminSubjectsPattern,
                   parentNavigatorKey: rootKey,
                   builder: (context, state) => const AdminSubjectsScreen(),
+                ),
+                GoRoute(
+                  path: AppRoutes.changePasswordPattern,
+                  parentNavigatorKey: rootKey,
+                  builder: (context, state) => const ChangePasswordScreen(),
                 ),
               ],
             ),

@@ -4360,6 +4360,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get adminStudentOpenReports => 'Open reports';
 
   @override
+  String get adminStudentNoShows => 'No-shows';
+
+  @override
   String get adminStudentSkills => 'Skills';
 
   @override

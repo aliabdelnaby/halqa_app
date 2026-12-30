@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:halqa_app/core/utils/load_status.dart';
 import 'package:halqa_app/features/admin/data/admin_repository.dart';
 import 'package:halqa_app/features/admin/data/mock_admin_repository.dart';
+import 'package:halqa_app/features/admin/model/admin_student_details_model.dart';
 import 'package:halqa_app/features/admin/view/admin_student_screen.dart';
 import 'package:halqa_app/features/admin/view/admin_students_screen.dart';
 import 'package:halqa_app/features/admin/viewmodel/admin_student_cubit.dart';
@@ -57,6 +58,22 @@ void main() {
     await student.close();
   });
 
+  test('مرات الغياب من الخادم ومن الوهمي', () async {
+    final details = AdminStudentDetailsModel.fromMap({
+      'id': 's1',
+      'username': 'ali',
+      'display_name': 'علي',
+      'stage': 'secondary',
+      'grade': 1,
+      'gender': 'male',
+      'created_at': '2026-12-01T10:00:00Z',
+      'no_shows': 3,
+    });
+    expect(details.noShows, 3);
+    final repo = MockAdminRepository(delay: Duration.zero);
+    expect((await repo.fetchStudent('student-1')).noShows, 2);
+  });
+
   test('حذف المهارة المكتوبة', () async {
     final student = AdminStudentCubit(
       MockAdminRepository(delay: Duration.zero),
@@ -98,6 +115,11 @@ void main() {
   testResponsive(
     'admin student suspended',
     () => const AdminStudentScreen(studentId: 'student-12'),
+  );
+
+  testResponsive(
+    'admin student no-shows',
+    () => const AdminStudentScreen(studentId: 'student-1'),
   );
 
   testResponsive(

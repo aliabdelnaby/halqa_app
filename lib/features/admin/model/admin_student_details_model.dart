@@ -57,13 +57,14 @@ class AdminStudentSkillModel extends Equatable {
   List<Object?> get props => [id, title, custom];
 }
 
-/// صفحة «بيانات الطالب» عند المدير: الأساسيات، وتاريخ الانضمام، والأرقام،
+/// صفحة «بيانات الطالب» عند المدير: الأساسيات، وتاريخ الانضمام، والأرقام (ومنها مرات الغياب)،
 /// والمهارات بأسمائها، والبلاغات عليه الأحدث أولاً.
 class AdminStudentDetailsModel extends Equatable {
   const AdminStudentDetailsModel({
     required this.student,
     required this.joinedAt,
     this.sessions = 0,
+    this.noShows = 0,
     this.rating,
     this.teach = const [],
     this.learn = const [],
@@ -84,6 +85,7 @@ class AdminStudentDetailsModel extends Equatable {
       }),
       joinedAt: DateTime.parse(map['created_at'] as String).toLocal(),
       sessions: map['sessions'] as int? ?? 0,
+      noShows: map['no_shows'] as int? ?? 0,
       rating: (map['rating'] as num?)?.toDouble(),
       teach: _skills(map['teach']),
       learn: _skills(map['learn']),
@@ -96,6 +98,9 @@ class AdminStudentDetailsModel extends Equatable {
 
   /// الجلسات غير الملغاة (القادمة والمكتملة).
   final int sessions;
+
+  /// الجلسات التي ألغاها زميله بـ«زميلي لم يحضر».
+  final int noShows;
 
   /// null بلا تقييمات فيظهر «جديد».
   final double? rating;
@@ -113,6 +118,7 @@ class AdminStudentDetailsModel extends Equatable {
         student: student ?? this.student,
         joinedAt: joinedAt,
         sessions: sessions,
+        noShows: noShows,
         rating: rating,
         teach: teach,
         learn: learn,
@@ -124,6 +130,7 @@ class AdminStudentDetailsModel extends Equatable {
     student,
     joinedAt,
     sessions,
+    noShows,
     rating,
     teach,
     learn,

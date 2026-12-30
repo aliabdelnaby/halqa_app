@@ -7,17 +7,20 @@ import '../../../shared/widgets/app_avatar.dart';
 import '../../../shared/widgets/app_card.dart';
 import '../../auth/model/contact_target_model.dart';
 
-/// «الحساب»: اسم المدير وبريده مخفياً جزئياً، ثم «تسجيل الخروج» بالأحمر.
+/// «الحساب»: اسم المدير وبريده مخفياً جزئياً، ثم «تغيير كلمة المرور»، ثم
+/// «تسجيل الخروج» بالأحمر.
 class AdminAccountCard extends StatelessWidget {
   const AdminAccountCard({
     super.key,
     required this.name,
     required this.email,
+    required this.onChangePassword,
     required this.onSignOut,
   });
 
   final String name;
   final String? email;
+  final VoidCallback onChangePassword;
   final VoidCallback onSignOut;
 
   @override
@@ -65,6 +68,34 @@ class AdminAccountCard extends StatelessWidget {
                 ),
               ),
             ],
+          ),
+          Divider(height: 1, color: colors.surfaceContainerHigh),
+          InkWell(
+            onTap: onChangePassword,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
+              child: Row(
+                spacing: AppSpacing.sm,
+                children: [
+                  Icon(
+                    Icons.lock_outline,
+                    size: AppSizes.iconMd,
+                    color: colors.onSurfaceVariant,
+                  ),
+                  Expanded(
+                    child: Text(
+                      l10n.profileEditChangePassword,
+                      style: text.titleSmall?.copyWith(color: colors.onSurface),
+                    ),
+                  ),
+                  Icon(
+                    Icons.chevron_right,
+                    size: AppSizes.iconMd,
+                    color: colors.onSurfaceVariant,
+                  ),
+                ],
+              ),
+            ),
           ),
           Divider(height: 1, color: colors.surfaceContainerHigh),
           InkWell(
