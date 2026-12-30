@@ -1283,17 +1283,11 @@ abstract class AppLocalizations {
   /// **'ابدأ رحلتك'**
   String get startJourney;
 
-  /// شارة رأس الوثيقة
+  /// كلمة تسبق رقم النسخة في رأس الوثيقة
   ///
   /// In ar, this message translates to:
-  /// **'مسودة للمراجعة والاعتماد'**
-  String get legalDraftBadge;
-
-  /// كلمة تسبق رقم النسخة
-  ///
-  /// In ar, this message translates to:
-  /// **'مسودة'**
-  String get legalDraftWord;
+  /// **'الإصدار'**
+  String get legalVersionWord;
 
   /// تاريخ آخر تحديث في رأس الوثيقة
   ///

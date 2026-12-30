@@ -655,10 +655,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get startJourney => 'ابدأ رحلتك';
 
   @override
-  String get legalDraftBadge => 'مسودة للمراجعة والاعتماد';
-
-  @override
-  String get legalDraftWord => 'مسودة';
+  String get legalVersionWord => 'الإصدار';
 
   @override
   String get legalLastUpdated => 'آخر تحديث: يناير 2026';

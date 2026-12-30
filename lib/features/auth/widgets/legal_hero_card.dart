@@ -9,7 +9,7 @@ import '../../../core/utils/l10n_extension.dart';
 import '../model/legal_document.dart';
 import 'legal_document_text.dart';
 
-/// رأس الوثيقة بتدرّج الهوية: شارة المسودة ورقم النسخة، والعنوان والملخص،
+/// رأس الوثيقة بتدرّج الهوية: شارة رقم الإصدار، والعنوان والملخص،
 /// وسطر آخر تحديث.
 class LegalHeroCard extends StatelessWidget {
   const LegalHeroCard({super.key, required this.document});
@@ -34,37 +34,28 @@ class LegalHeroCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         spacing: AppSpacing.md,
         children: [
-          Wrap(
-            alignment: WrapAlignment.spaceBetween,
-            crossAxisAlignment: WrapCrossAlignment.center,
-            spacing: AppSpacing.sm,
-            runSpacing: AppSpacing.sm,
-            children: [
-              Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: AppSpacing.md,
-                  vertical: AppSpacing.xs,
-                ),
-                decoration: BoxDecoration(
-                  // شارة بيضاء شفافة فوق التدرّج كما في التصميم.
-                  color: onCard.withValues(alpha: 0.2),
-                  borderRadius: AppRadius.pillAll,
-                ),
-                child: Text(l10n.legalDraftBadge, style: small),
+          Container(
+            padding: const EdgeInsets.symmetric(
+              horizontal: AppSpacing.md,
+              vertical: AppSpacing.xs,
+            ),
+            decoration: BoxDecoration(
+              // شارة بيضاء شفافة فوق التدرّج كما في التصميم.
+              color: onCard.withValues(alpha: 0.2),
+              borderRadius: AppRadius.pillAll,
+            ),
+            child: Text.rich(
+              TextSpan(
+                text: '${l10n.legalVersionWord} ',
+                children: [
+                  TextSpan(
+                    text: LegalDocument.version,
+                    style: AppTextStyles.monoSmall.copyWith(color: onCard),
+                  ),
+                ],
               ),
-              Text.rich(
-                TextSpan(
-                  text: '${l10n.legalDraftWord} ',
-                  children: [
-                    TextSpan(
-                      text: LegalDocument.version,
-                      style: AppTextStyles.monoSmall.copyWith(color: onCard),
-                    ),
-                  ],
-                ),
-                style: text.labelMedium?.copyWith(color: onCard),
-              ),
-            ],
+              style: small,
+            ),
           ),
           Text(
             document.heroTitle(l10n),

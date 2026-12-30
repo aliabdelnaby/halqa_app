@@ -650,10 +650,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get startJourney => 'Start your journey';
 
   @override
-  String get legalDraftBadge => 'Draft for review and approval';
-
-  @override
-  String get legalDraftWord => 'Draft';
+  String get legalVersionWord => 'Version';
 
   @override
   String get legalLastUpdated => 'Last updated: January 2026';
