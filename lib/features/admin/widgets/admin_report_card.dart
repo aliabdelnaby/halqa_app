@@ -7,12 +7,15 @@ import '../../../core/utils/l10n_extension.dart';
 import '../../../shared/widgets/app_card.dart';
 import '../../../shared/widgets/app_status_chip.dart';
 import '../../../shared/widgets/app_trailing_row.dart';
-import '../model/admin_report_model.dart';
-import 'admin_report_party_row.dart';
 import '../../moderation/widgets/report_reason_text.dart';
+import '../model/admin_report_model.dart';
+import 'admin_card_actions.dart';
+import 'admin_note_box.dart';
+import 'admin_report_parties.dart';
+import 'admin_suspend_button.dart';
 
-/// بلاغ في لوحة المدير: السبب ووقته، والنص المكتوب، والطرفان، ثم «إغلاق
-/// البلاغ» للمفتوح وزر الإيقاف أو إلغائه ما دام الحساب موجوداً.
+/// بلاغ في لوحة المدير: السبب ووقته، ونص البلاغ، والطرفان، وتنبيه بعدد
+/// البلاغات المفتوحة على الطالب، ثم «إغلاق البلاغ» للمفتوح وزر الإيقاف.
 class AdminReportCard extends StatelessWidget {
   const AdminReportCard({
     super.key,
@@ -21,6 +24,7 @@ class AdminReportCard extends StatelessWidget {
     required this.isBusy,
     required this.onClose,
     required this.onToggleSuspension,
+    required this.onOpenStudent,
   });
 
   final AdminReportModel report;
@@ -30,6 +34,7 @@ class AdminReportCard extends StatelessWidget {
   /// null يعطّل الأزرار أثناء إجراء على بلاغ آخر.
   final VoidCallback? onClose;
   final VoidCallback? onToggleSuspension;
+  final ValueChanged<String> onOpenStudent;
 
   @override
   Widget build(BuildContext context) {
@@ -37,6 +42,7 @@ class AdminReportCard extends StatelessWidget {
     final colors = Theme.of(context).colorScheme;
     final text = Theme.of(context).textTheme;
     final closedAt = report.closedAt;
+    final muted = text.bodySmall?.copyWith(color: colors.onSurfaceVariant);
     return AppCard(
       padding: const EdgeInsets.all(AppSpacing.lg),
       child: Column(
@@ -44,76 +50,61 @@ class AdminReportCard extends StatelessWidget {
         spacing: AppSpacing.md,
         children: [
           AppTrailingRow(
-            leading: Text(
-              report.reason.label(l10n),
-              style: text.titleMedium?.copyWith(color: colors.onSurface),
+            leading: Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: AppStatusChip(
+                label: report.reason.label(l10n),
+                tone: AppChipTone.error,
+              ),
             ),
             trailing: Text(
               context.timeAgo(report.createdAt, now),
-              style: text.bodySmall?.copyWith(color: colors.onSurfaceVariant),
+              style: muted,
             ),
           ),
           if (report.note case final note? when note.trim().isNotEmpty)
-            Text(
-              note,
-              style: text.bodyMedium?.copyWith(color: colors.onSurface),
+            AdminNoteBox(text: note),
+          AdminReportParties(report: report, onOpenStudent: onOpenStudent),
+          if (report.isOpen && report.reportedOpenReports > 1)
+            Row(
+              spacing: AppSpacing.sm,
+              children: [
+                Icon(
+                  Icons.warning_rounded,
+                  size: AppSizes.iconMd,
+                  color: colors.error,
+                ),
+                Expanded(
+                  child: Text(
+                    l10n.adminReportOpenOnStudent(report.reportedOpenReports),
+                    style: text.bodyMedium?.copyWith(color: colors.error),
+                  ),
+                ),
+              ],
             ),
-          AdminReportPartyRow(
-            label: l10n.adminReportReported,
-            username: report.reportedUsername,
-            name: report.reportedName,
-            chips: [
-              if (report.reportedSuspended)
-                AppStatusChip(
-                  label: l10n.adminReportSuspended,
-                  tone: AppChipTone.error,
-                  icon: Icons.block,
-                ),
-              if (report.reportedOpenReports > 1)
-                AppStatusChip(
-                  label: l10n.adminReportOpenCount(report.reportedOpenReports),
-                  tone: AppChipTone.warning,
-                ),
-            ],
-          ),
-          AdminReportPartyRow(
-            label: l10n.adminReportReporter,
-            username: report.reporterUsername,
-          ),
           if (closedAt != null)
             Text(
               l10n.adminReportClosedAt(context.timeAgo(closedAt, now)),
-              style: text.bodySmall?.copyWith(color: colors.onSurfaceVariant),
+              style: muted,
             ),
-          if (isBusy)
-            const Center(
-              child: SizedBox.square(
-                dimension: AppSizes.iconMd,
-                child: CircularProgressIndicator(strokeWidth: 2),
-              ),
-            )
-          else ...[
-            if (report.isOpen)
-              FilledButton(
-                onPressed: onClose,
-                child: Text(l10n.adminReportClose),
-              ),
-            if (report.canSuspend)
-              OutlinedButton(
-                onPressed: onToggleSuspension,
-                style: report.reportedSuspended
-                    ? null
-                    : OutlinedButton.styleFrom(
-                        foregroundColor: colors.error,
-                        side: BorderSide(color: colors.error),
-                      ),
-                child: Text(
-                  report.reportedSuspended
-                      ? l10n.adminReportUnsuspend
-                      : l10n.adminReportSuspend,
+          AdminCardActions(
+            isBusy: isBusy,
+            children: [
+              if (report.isOpen)
+                OutlinedButton(
+                  onPressed: onClose,
+                  child: Text(
+                    l10n.adminReportClose,
+                    textAlign: TextAlign.center,
+                  ),
                 ),
-              ),
-          ],
+              if (report.canSuspend)
+                AdminSuspendButton(
+                  suspended: report.reportedSuspended,
+                  onPressed: onToggleSuspension,
+                ),
+            ],
+          ),
         ],
       ),
     );

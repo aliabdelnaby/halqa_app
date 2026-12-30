@@ -101,6 +101,15 @@ abstract final class AppRoutes {
   static const String adminReports = '/admin/reports';
   static const String adminSettings = '/admin/settings';
 
+  /// طلبات الدعم في تبويب البلاغات، والموقوفون في تبويب الطلاب.
+  static const String adminSupport = '$adminReports?section=support';
+  static const String adminSuspendedStudents =
+      '$adminStudents?filter=suspended';
+
+  /// بيانات طالب فوق شريط التنقل.
+  static const String adminStudentPattern = ':studentId';
+  static String adminStudent(String id) => '$adminStudents/$id';
+
   /// المساعدة والأمان فوق شريط التنقل، تُفتح من حسابي والإعدادات.
   static const String help = '/help';
 

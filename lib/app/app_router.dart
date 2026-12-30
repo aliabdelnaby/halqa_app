@@ -23,7 +23,7 @@ abstract final class AppRouter {
       routes: [
         ...AuthRoutes.routes,
         MainTabsRoute.route(rootKey),
-        AdminRoute.route(),
+        AdminRoute.route(rootKey),
         // خارج التبويبات فيغطي شريط التنقل كما في التصميم.
         GoRoute(
           path: AppRoutes.notifications,

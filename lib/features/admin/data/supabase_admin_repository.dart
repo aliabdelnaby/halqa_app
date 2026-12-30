@@ -1,16 +1,26 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../auth/model/student_profile_model.dart';
 import '../model/admin_overview_model.dart';
 import '../model/admin_report_model.dart';
+import '../model/admin_settings_model.dart';
+import '../model/admin_student_details_model.dart';
+import '../model/admin_student_model.dart';
+import '../model/admin_subject_model.dart';
+import '../model/admin_support_request_model.dart';
 import 'admin_repository.dart';
 
-/// واجهة المدير من Supabase بدوال `admin_overview` و`admin_reports`
-/// و`admin_close_report` و`admin_set_suspended`، وكلها تتحقق من `is_staff()`
-/// على الخادم.
+/// واجهة المدير من Supabase بدوال `admin_*` التي تتحقق من `is_staff()` على
+/// الخادم. المواد ومدد الاحتفاظ تُقرأ من جدوليهما (سياستاهما تسمحان للمدير).
 class SupabaseAdminRepository implements AdminRepository {
   const SupabaseAdminRepository(this._client);
 
   final SupabaseClient _client;
+
+  Future<List<Map<String, dynamic>>> _rows(String function) async {
+    final rows = await _client.rpc<List<dynamic>>(function);
+    return rows.cast<Map<String, dynamic>>();
+  }
 
   @override
   Future<AdminOverviewModel> fetchOverview() async {
@@ -21,13 +31,10 @@ class SupabaseAdminRepository implements AdminRepository {
   }
 
   @override
-  Future<List<AdminReportModel>> fetchReports() async {
-    final rows = await _client.rpc<List<dynamic>>('admin_reports');
-    return [
-      for (final row in rows)
-        AdminReportModel.fromMap(row as Map<String, dynamic>),
-    ];
-  }
+  Future<List<AdminReportModel>> fetchReports() async => [
+    for (final row in await _rows('admin_reports'))
+      AdminReportModel.fromMap(row),
+  ];
 
   @override
   Future<void> closeReport(String reportId) =>
@@ -38,5 +45,103 @@ class SupabaseAdminRepository implements AdminRepository {
       _client.rpc<void>(
         'admin_set_suspended',
         params: {'p_student': studentId, 'p_suspended': suspended},
+      );
+
+  @override
+  Future<List<AdminSupportRequestModel>> fetchSupportRequests() async => [
+    for (final row in await _rows('admin_support_requests'))
+      AdminSupportRequestModel.fromMap(row),
+  ];
+
+  @override
+  Future<void> resolveSupport(String requestId) => _client.rpc<void>(
+    'admin_resolve_support',
+    params: {'p_request': requestId},
+  );
+
+  @override
+  Future<List<AdminStudentModel>> fetchStudents() async => [
+    for (final row in await _rows('admin_students'))
+      AdminStudentModel.fromMap(row),
+  ];
+
+  @override
+  Future<AdminStudentDetailsModel> fetchStudent(String studentId) async {
+    final map = await _client.rpc<Map<String, dynamic>?>(
+      'admin_student',
+      params: {'p_student': studentId},
+    );
+    if (map == null) throw StateError('not_found');
+    return AdminStudentDetailsModel.fromMap(map);
+  }
+
+  @override
+  Future<void> setGrade(
+    String studentId, {
+    required EducationStage stage,
+    required int grade,
+  }) => _client.rpc<void>(
+    'admin_set_grade',
+    params: {'p_student': studentId, 'p_stage': stage.name, 'p_grade': grade},
+  );
+
+  @override
+  Future<AdminSettingsModel> fetchSettings() async {
+    final user = _client.auth.currentUser;
+    final results = await Future.wait([
+      _client.from('subjects').select().order('sort_order'),
+      _client.from('app_settings').select('key, value'),
+      _client
+          .from('profiles')
+          .select('display_name, username')
+          .eq('id', user?.id ?? '')
+          .maybeSingle(),
+    ]);
+    final subjects = results[0]! as List<dynamic>;
+    final settings = {
+      for (final row in (results[1]! as List<dynamic>).cast<Map>())
+        row['key']: row['value'],
+    };
+    final profile = results[2] as Map<String, dynamic>?;
+    return AdminSettingsModel(
+      subjects: [
+        for (final row in subjects.cast<Map<String, dynamic>>())
+          AdminSubjectModel.fromMap(row),
+      ],
+      retention: {
+        for (final r in AdminRetention.values)
+          if (settings[r.key] case final num days) r: days.toInt(),
+      },
+      adminName:
+          profile?['display_name'] as String? ??
+          profile?['username'] as String? ??
+          '',
+      adminEmail: user?.email,
+    );
+  }
+
+  @override
+  Future<void> saveSubject(AdminSubjectDraft draft) => _client.rpc<void>(
+    'admin_save_subject',
+    params: {
+      'p_id': draft.id,
+      'p_title': draft.title,
+      'p_title_en': draft.titleEn,
+      'p_group': draft.group.name,
+    },
+  );
+
+  @override
+  Future<void> setSubjectActive(String subjectId, {required bool active}) =>
+      _client.rpc<void>(
+        'admin_set_subject_active',
+        params: {'p_id': subjectId, 'p_active': active},
+      );
+
+  @override
+  Future<void> setRetention(AdminRetention retention, int days) =>
+      _client.rpc<void>(
+        'admin_set_retention',
+        params: {'p_key': retention.key, 'p_days': days},
       );
 }

@@ -2,33 +2,63 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../features/admin/view/admin_home_screen.dart';
-import '../features/admin/view/admin_placeholder_screen.dart';
 import '../features/admin/view/admin_reports_screen.dart';
+import '../features/admin/view/admin_settings_screen.dart';
+import '../features/admin/view/admin_student_screen.dart';
+import '../features/admin/view/admin_students_screen.dart';
+import '../features/admin/viewmodel/admin_students_state.dart';
 import 'admin_shell.dart';
 import 'app_routes.dart';
 
-/// تبويبات واجهة المدير: الرئيسية، والطلاب، والبلاغات والدعم، والمواد
-/// والإعدادات. الصلاحية الفعلية على الخادم (`is_staff`)، فالطالب لو وصل هنا
-/// لا يرى شيئاً.
+/// تبويبات واجهة المدير: الرئيسية، والطلاب، والبلاغات والدعم، والإعدادات.
+/// الصلاحية الفعلية على الخادم (`is_staff`)، فالطالب لو وصل هنا لا يرى شيئاً.
+/// [rootKey] تُفتح به «بيانات الطالب» فوق شريط التنقل.
 abstract final class AdminRoute {
-  static StatefulShellBranch _tab(String path, Widget screen) =>
-      StatefulShellBranch(
-        routes: [GoRoute(path: path, builder: (context, state) => screen)],
-      );
+  static StatefulShellBranch _tab(GoRoute route) =>
+      StatefulShellBranch(routes: [route]);
 
-  static StatefulShellRoute route() => StatefulShellRoute.indexedStack(
-    builder: (context, state, shell) => AdminShell(navigationShell: shell),
-    branches: [
-      _tab(AppRoutes.adminHome, const AdminHomeScreen()),
-      _tab(
-        AppRoutes.adminStudents,
-        const AdminPlaceholderScreen(section: AdminSection.students),
-      ),
-      _tab(AppRoutes.adminReports, const AdminReportsScreen()),
-      _tab(
-        AppRoutes.adminSettings,
-        const AdminPlaceholderScreen(section: AdminSection.settings),
-      ),
-    ],
-  );
+  static StatefulShellRoute route(GlobalKey<NavigatorState> rootKey) =>
+      StatefulShellRoute.indexedStack(
+        builder: (context, state, shell) => AdminShell(navigationShell: shell),
+        branches: [
+          _tab(
+            GoRoute(
+              path: AppRoutes.adminHome,
+              builder: (context, state) => const AdminHomeScreen(),
+            ),
+          ),
+          _tab(
+            GoRoute(
+              path: AppRoutes.adminStudents,
+              builder: (context, state) => AdminStudentsScreen(
+                filter: AdminStudentFilter.values
+                    .asNameMap()[state.uri.queryParameters['filter']],
+              ),
+              routes: [
+                GoRoute(
+                  path: AppRoutes.adminStudentPattern,
+                  parentNavigatorKey: rootKey,
+                  builder: (context, state) => AdminStudentScreen(
+                    studentId: state.pathParameters['studentId']!,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          _tab(
+            GoRoute(
+              path: AppRoutes.adminReports,
+              builder: (context, state) => AdminReportsScreen(
+                support: state.uri.queryParameters['section'] == 'support',
+              ),
+            ),
+          ),
+          _tab(
+            GoRoute(
+              path: AppRoutes.adminSettings,
+              builder: (context, state) => const AdminSettingsScreen(),
+            ),
+          ),
+        ],
+      );
 }

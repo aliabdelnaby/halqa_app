@@ -1,38 +1,43 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/utils/l10n_extension.dart';
-import '../../../shared/widgets/app_note_card.dart';
 import '../../../shared/widgets/app_scroll_page.dart';
 import '../../../shared/widgets/app_section_title.dart';
 import '../model/admin_overview_model.dart';
 import 'admin_stat_grid.dart';
+import 'admin_stat_icon.dart';
+import 'admin_stat_row_tile.dart';
 import 'admin_stat_tile.dart';
+import 'admin_waiting_card.dart';
 
-/// رئيسية المدير: ما ينتظر المراجعة، ثم أرقام الطلاب والتبادلات والمراجعة.
-/// [onReview] يفتح تبويب البلاغات والدعم.
+/// رئيسية المدير: ما ينتظر المراجعة، ثم أرقام الطلاب والتبادلات والإشراف.
+/// [onReports] و[onSupport] يفتحان قسميهما في تبويب البلاغات، و[onSuspended]
+/// قائمة الموقوفين.
 class AdminHomeContent extends StatelessWidget {
   const AdminHomeContent({
     super.key,
     required this.overview,
-    required this.onReview,
+    required this.onReports,
+    required this.onSupport,
+    required this.onSuspended,
   });
 
   final AdminOverviewModel overview;
-  final VoidCallback onReview;
+  final VoidCallback onReports;
+  final VoidCallback onSupport;
+  final VoidCallback onSuspended;
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final o = overview;
-    final waiting = o.awaitingReview;
     return AppScrollPage(
       children: [
-        AppNoteCard(
-          icon: waiting > 0 ? Icons.pending_actions : Icons.task_alt,
-          tone: waiting > 0 ? AppNoteTone.purple : AppNoteTone.success,
-          text: waiting > 0
-              ? l10n.adminHomeWaiting(o.openReports, o.openSupport)
-              : l10n.adminHomeNothingWaiting,
+        AdminWaitingCard(
+          reports: o.openReports,
+          support: o.openSupport,
+          // البلاغات أولاً، وإن لم تكن فطلبات الدعم.
+          onReview: o.openReports > 0 ? onReports : onSupport,
         ),
         AppSectionTitle(text: l10n.adminHomeStudentsSection),
         AdminStatGrid(
@@ -43,25 +48,40 @@ class AdminHomeContent extends StatelessWidget {
               label: l10n.adminStatStudents,
             ),
             AdminStatTile(
-              icon: Icons.person_add_alt,
-              value: o.newStudentsWeek,
-              label: l10n.adminStatNewWeek,
-            ),
-            AdminStatTile(
-              icon: Icons.boy,
+              icon: Icons.person,
+              tone: AdminStatTone.teal,
               value: o.maleStudents,
               label: l10n.adminStatMale,
             ),
             AdminStatTile(
-              icon: Icons.girl,
+              icon: Icons.person,
               value: o.femaleStudents,
               label: l10n.adminStatFemale,
             ),
+            AdminStatTile(
+              icon: Icons.person_add,
+              tone: AdminStatTone.teal,
+              value: o.newStudentsWeek,
+              label: l10n.adminStatNewWeek,
+            ),
           ],
+        ),
+        AdminStatRowTile(
+          icon: Icons.block,
+          value: o.suspendedStudents,
+          label: l10n.adminStatSuspended,
+          onTap: onSuspended,
         ),
         AppSectionTitle(text: l10n.adminHomeExchangesSection),
         AdminStatGrid(
+          columns: 3,
           tiles: [
+            AdminStatTile(
+              icon: Icons.schedule,
+              tone: AdminStatTone.warning,
+              value: o.pendingRequests,
+              label: l10n.adminStatPendingRequests,
+            ),
             AdminStatTile(
               icon: Icons.event_available,
               value: o.upcomingSessions,
@@ -69,13 +89,9 @@ class AdminHomeContent extends StatelessWidget {
             ),
             AdminStatTile(
               icon: Icons.task_alt,
+              tone: AdminStatTone.teal,
               value: o.completedSessions,
               label: l10n.adminStatCompletedSessions,
-            ),
-            AdminStatTile(
-              icon: Icons.swap_horiz,
-              value: o.pendingRequests,
-              label: l10n.adminStatPendingRequests,
             ),
           ],
         ),
@@ -86,20 +102,15 @@ class AdminHomeContent extends StatelessWidget {
               icon: Icons.flag,
               value: o.openReports,
               label: l10n.adminStatOpenReports,
-              highlight: true,
-              onTap: onReview,
+              alert: true,
+              onTap: onReports,
             ),
             AdminStatTile(
               icon: Icons.support_agent,
               value: o.openSupport,
               label: l10n.adminStatOpenSupport,
-              highlight: true,
-              onTap: onReview,
-            ),
-            AdminStatTile(
-              icon: Icons.block,
-              value: o.suspendedStudents,
-              label: l10n.adminStatSuspended,
+              alert: true,
+              onTap: onSupport,
             ),
           ],
         ),

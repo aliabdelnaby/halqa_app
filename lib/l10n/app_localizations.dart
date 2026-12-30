@@ -2012,14 +2012,8 @@ abstract class AppLocalizations {
   /// No description provided for @adminHomeTitle.
   ///
   /// In ar, this message translates to:
-  /// **'لوحة تحكم حلقة'**
+  /// **'لوحة المدير'**
   String get adminHomeTitle;
-
-  /// ما ينتظر المدير في الرئيسية
-  ///
-  /// In ar, this message translates to:
-  /// **'ينتظر مراجعتك: {reports, plural, =0{لا بلاغات} =1{بلاغ واحد} =2{بلاغان} few{{reports} بلاغات} other{{reports} بلاغًا}} و{support, plural, =0{لا طلبات دعم} =1{طلب دعم واحد} =2{طلبا دعم} few{{support} طلبات دعم} other{{support} طلب دعم}}.'**
-  String adminHomeWaiting(int reports, int support);
 
   /// No description provided for @adminHomeNothingWaiting.
   ///
@@ -2042,19 +2036,19 @@ abstract class AppLocalizations {
   /// No description provided for @adminHomeReviewSection.
   ///
   /// In ar, this message translates to:
-  /// **'المراجعة والإشراف'**
+  /// **'الإشراف'**
   String get adminHomeReviewSection;
 
   /// No description provided for @adminStatStudents.
   ///
   /// In ar, this message translates to:
-  /// **'طالب وطالبة أكملوا التسجيل'**
+  /// **'إجمالي الطلاب'**
   String get adminStatStudents;
 
   /// No description provided for @adminStatNewWeek.
   ///
   /// In ar, this message translates to:
-  /// **'سجّلوا هذا الأسبوع'**
+  /// **'جدد هذا الأسبوع'**
   String get adminStatNewWeek;
 
   /// No description provided for @adminStatMale.
@@ -2084,7 +2078,7 @@ abstract class AppLocalizations {
   /// No description provided for @adminStatPendingRequests.
   ///
   /// In ar, this message translates to:
-  /// **'طلبات تبادل تنتظر الرد'**
+  /// **'طلبات منتظرة'**
   String get adminStatPendingRequests;
 
   /// No description provided for @adminStatOpenReports.
@@ -2096,7 +2090,7 @@ abstract class AppLocalizations {
   /// No description provided for @adminStatOpenSupport.
   ///
   /// In ar, this message translates to:
-  /// **'طلبات دعم قيد المراجعة'**
+  /// **'طلبات دعم مفتوحة'**
   String get adminStatOpenSupport;
 
   /// No description provided for @adminStatSuspended.
@@ -2120,7 +2114,7 @@ abstract class AppLocalizations {
   /// No description provided for @adminReportsTitle.
   ///
   /// In ar, this message translates to:
-  /// **'بلاغات الطلاب'**
+  /// **'البلاغات والدعم'**
   String get adminReportsTitle;
 
   /// No description provided for @adminReportsOpen.
@@ -2134,12 +2128,6 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'مغلقة'**
   String get adminReportsClosed;
-
-  /// No description provided for @adminReportsNote.
-  ///
-  /// In ar, this message translates to:
-  /// **'هذه الصفحة للمدير فقط. إيقاف الحساب يُخرج الطالب من التطبيق خلال دقيقة ويلغي طلباته المنتظرة وجلساته القادمة.'**
-  String get adminReportsNote;
 
   /// No description provided for @adminReportsEmptyOpenTitle.
   ///
@@ -2164,12 +2152,6 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'البلاغات التي تغلقها تظهر هنا.'**
   String get adminReportsEmptyClosedBody;
-
-  /// No description provided for @adminReportReported.
-  ///
-  /// In ar, this message translates to:
-  /// **'المُبلَّغ عنه'**
-  String get adminReportReported;
 
   /// No description provided for @adminReportReporter.
   ///
@@ -5902,6 +5884,432 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'تعذّر التحديث، حاول مرة أخرى.'**
   String get refreshFailed;
+
+  /// No description provided for @adminHomeGreeting.
+  ///
+  /// In ar, this message translates to:
+  /// **'أهلاً بك، مدير حلقة'**
+  String get adminHomeGreeting;
+
+  /// No description provided for @adminHomeWaitingTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'بانتظار مراجعتك'**
+  String get adminHomeWaitingTitle;
+
+  /// No description provided for @adminHomeReviewNow.
+  ///
+  /// In ar, this message translates to:
+  /// **'مراجعة الآن'**
+  String get adminHomeReviewNow;
+
+  /// No description provided for @adminWaitingSupport.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =0{لا طلبات دعم} =1{طلب دعم واحد} =2{طلبا دعم} few{{count} طلبات دعم} other{{count} طلب دعم}}'**
+  String adminWaitingSupport(int count);
+
+  /// No description provided for @adminSectionReports.
+  ///
+  /// In ar, this message translates to:
+  /// **'بلاغات الطلاب'**
+  String get adminSectionReports;
+
+  /// No description provided for @adminSectionSupport.
+  ///
+  /// In ar, this message translates to:
+  /// **'طلبات الدعم'**
+  String get adminSectionSupport;
+
+  /// No description provided for @adminReportReportedName.
+  ///
+  /// In ar, this message translates to:
+  /// **'المُبلَّغ عنه: {name}'**
+  String adminReportReportedName(String name);
+
+  /// No description provided for @adminReportOpenOnStudent.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =1{بلاغ مفتوح على هذا الطالب} =2{بلاغان مفتوحان على هذا الطالب} few{{count} بلاغات مفتوحة على هذا الطالب} other{{count} بلاغًا مفتوحًا على هذا الطالب}}'**
+  String adminReportOpenOnStudent(int count);
+
+  /// No description provided for @adminSupportResolve.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم الحل'**
+  String get adminSupportResolve;
+
+  /// No description provided for @adminSupportViewStudent.
+  ///
+  /// In ar, this message translates to:
+  /// **'عرض الطالب'**
+  String get adminSupportViewStudent;
+
+  /// No description provided for @adminSupportShowMore.
+  ///
+  /// In ar, this message translates to:
+  /// **'عرض المزيد'**
+  String get adminSupportShowMore;
+
+  /// No description provided for @adminSupportShowLess.
+  ///
+  /// In ar, this message translates to:
+  /// **'عرض أقل'**
+  String get adminSupportShowLess;
+
+  /// No description provided for @adminSupportResolvedAt.
+  ///
+  /// In ar, this message translates to:
+  /// **'حُلّ {time}'**
+  String adminSupportResolvedAt(String time);
+
+  /// No description provided for @adminSupportResolvedDone.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم الحل وأُبلغ صاحب الطلب'**
+  String get adminSupportResolvedDone;
+
+  /// No description provided for @adminSupportEmptyOpenTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد طلبات قيد المراجعة'**
+  String get adminSupportEmptyOpenTitle;
+
+  /// No description provided for @adminSupportEmptyOpenBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'كل طلبات الدعم تمت معالجتها.'**
+  String get adminSupportEmptyOpenBody;
+
+  /// No description provided for @adminSupportEmptyResolvedTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد طلبات محلولة'**
+  String get adminSupportEmptyResolvedTitle;
+
+  /// No description provided for @adminSupportEmptyResolvedBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'الطلبات التي تحلها تظهر هنا.'**
+  String get adminSupportEmptyResolvedBody;
+
+  /// No description provided for @adminStudentsCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =0{لا طلاب} =1{طالب واحد} =2{طالبان} few{{count} طلاب} other{{count} طالبًا}}'**
+  String adminStudentsCount(int count);
+
+  /// No description provided for @adminStudentsSearchHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابحث باسم المستخدم أو الاسم'**
+  String get adminStudentsSearchHint;
+
+  /// No description provided for @adminFilterAll.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكل'**
+  String get adminFilterAll;
+
+  /// No description provided for @adminFilterMale.
+  ///
+  /// In ar, this message translates to:
+  /// **'طلاب'**
+  String get adminFilterMale;
+
+  /// No description provided for @adminFilterFemale.
+  ///
+  /// In ar, this message translates to:
+  /// **'طالبات'**
+  String get adminFilterFemale;
+
+  /// No description provided for @adminFilterSuspended.
+  ///
+  /// In ar, this message translates to:
+  /// **'موقوفون'**
+  String get adminFilterSuspended;
+
+  /// No description provided for @adminStudentExchanges.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =0{لا تبادلات} =1{تبادل واحد} =2{تبادلان} few{{count} تبادلات} other{{count} تبادل}}'**
+  String adminStudentExchanges(int count);
+
+  /// No description provided for @adminStudentReportsBadge.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =1{بلاغ} =2{بلاغان} few{{count} بلاغات} other{{count} بلاغ}}'**
+  String adminStudentReportsBadge(int count);
+
+  /// No description provided for @adminStudentsNoResults.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يوجد طالب بهذا الاسم'**
+  String get adminStudentsNoResults;
+
+  /// No description provided for @adminStudentsEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يوجد طلاب في هذه القائمة'**
+  String get adminStudentsEmpty;
+
+  /// No description provided for @adminStudentTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'بيانات الطالب'**
+  String get adminStudentTitle;
+
+  /// No description provided for @adminStudentJoined.
+  ///
+  /// In ar, this message translates to:
+  /// **'انضم في {date}'**
+  String adminStudentJoined(String date);
+
+  /// No description provided for @adminStudentActive.
+  ///
+  /// In ar, this message translates to:
+  /// **'نشط'**
+  String get adminStudentActive;
+
+  /// No description provided for @adminStudentSessions.
+  ///
+  /// In ar, this message translates to:
+  /// **'جلسات'**
+  String get adminStudentSessions;
+
+  /// No description provided for @adminStudentCompleted.
+  ///
+  /// In ar, this message translates to:
+  /// **'تبادلات مكتملة'**
+  String get adminStudentCompleted;
+
+  /// No description provided for @adminStudentRating.
+  ///
+  /// In ar, this message translates to:
+  /// **'التقييم'**
+  String get adminStudentRating;
+
+  /// No description provided for @adminStudentOpenReports.
+  ///
+  /// In ar, this message translates to:
+  /// **'بلاغات مفتوحة'**
+  String get adminStudentOpenReports;
+
+  /// No description provided for @adminStudentSkills.
+  ///
+  /// In ar, this message translates to:
+  /// **'المهارات'**
+  String get adminStudentSkills;
+
+  /// No description provided for @adminStudentTeaches.
+  ///
+  /// In ar, this message translates to:
+  /// **'يعلّم'**
+  String get adminStudentTeaches;
+
+  /// No description provided for @adminStudentLearns.
+  ///
+  /// In ar, this message translates to:
+  /// **'يتعلم'**
+  String get adminStudentLearns;
+
+  /// No description provided for @adminStudentNoSkills.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يضف مهارات بعد'**
+  String get adminStudentNoSkills;
+
+  /// No description provided for @adminStudentReports.
+  ///
+  /// In ar, this message translates to:
+  /// **'البلاغات على هذا الطالب'**
+  String get adminStudentReports;
+
+  /// No description provided for @adminStudentNoReports.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد بلاغات على هذا الطالب'**
+  String get adminStudentNoReports;
+
+  /// No description provided for @adminReportStatusOpen.
+  ///
+  /// In ar, this message translates to:
+  /// **'مفتوح'**
+  String get adminReportStatusOpen;
+
+  /// No description provided for @adminReportStatusClosed.
+  ///
+  /// In ar, this message translates to:
+  /// **'مغلق'**
+  String get adminReportStatusClosed;
+
+  /// No description provided for @adminStudentActions.
+  ///
+  /// In ar, this message translates to:
+  /// **'إجراءات المدير'**
+  String get adminStudentActions;
+
+  /// No description provided for @adminEditGrade.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعديل المرحلة والصف'**
+  String get adminEditGrade;
+
+  /// No description provided for @adminSuspendHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'سيُلغى كل طلب منتظر وكل جلسة قادمة لهذا الطالب'**
+  String get adminSuspendHint;
+
+  /// No description provided for @adminSave.
+  ///
+  /// In ar, this message translates to:
+  /// **'حفظ'**
+  String get adminSave;
+
+  /// No description provided for @adminGradeDone.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم تعديل المرحلة والصف'**
+  String get adminGradeDone;
+
+  /// No description provided for @adminSubjectsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'المواد الدراسية'**
+  String get adminSubjectsTitle;
+
+  /// No description provided for @adminSubjectAdd.
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة مادة'**
+  String get adminSubjectAdd;
+
+  /// No description provided for @adminSubjectEdit.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعديل المادة'**
+  String get adminSubjectEdit;
+
+  /// No description provided for @adminSubjectTitleAr.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسم المادة بالعربي'**
+  String get adminSubjectTitleAr;
+
+  /// No description provided for @adminSubjectTitleArHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'مثال: الفيزياء'**
+  String get adminSubjectTitleArHint;
+
+  /// No description provided for @adminSubjectTitleEn.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسم المادة بالإنجليزي (اختياري)'**
+  String get adminSubjectTitleEn;
+
+  /// No description provided for @adminSubjectTitleEnHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'e.g. Physics'**
+  String get adminSubjectTitleEnHint;
+
+  /// No description provided for @adminSubjectGroup.
+  ///
+  /// In ar, this message translates to:
+  /// **'التصنيف'**
+  String get adminSubjectGroup;
+
+  /// No description provided for @adminSubjectSubmitAdd.
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة'**
+  String get adminSubjectSubmitAdd;
+
+  /// No description provided for @adminSubjectSubmitSave.
+  ///
+  /// In ar, this message translates to:
+  /// **'حفظ التغييرات'**
+  String get adminSubjectSubmitSave;
+
+  /// No description provided for @adminSubjectSaved.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم حفظ المادة'**
+  String get adminSubjectSaved;
+
+  /// No description provided for @adminSubjectsEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد مواد بعد'**
+  String get adminSubjectsEmpty;
+
+  /// No description provided for @adminRetentionTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'مدد الاحتفاظ بالبيانات'**
+  String get adminRetentionTitle;
+
+  /// No description provided for @adminRetentionChat.
+  ///
+  /// In ar, this message translates to:
+  /// **'رسائل الشات'**
+  String get adminRetentionChat;
+
+  /// No description provided for @adminRetentionAttachments.
+  ///
+  /// In ar, this message translates to:
+  /// **'المرفقات'**
+  String get adminRetentionAttachments;
+
+  /// No description provided for @adminRetentionReports.
+  ///
+  /// In ar, this message translates to:
+  /// **'البلاغات المغلقة'**
+  String get adminRetentionReports;
+
+  /// No description provided for @adminRetentionDays.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =1{يوم واحد} =2{يومان} few{{count} أيام} other{{count} يومًا}}'**
+  String adminRetentionDays(int count);
+
+  /// No description provided for @adminRetentionField.
+  ///
+  /// In ar, this message translates to:
+  /// **'المدة بالأيام'**
+  String get adminRetentionField;
+
+  /// No description provided for @adminRetentionSuffix.
+  ///
+  /// In ar, this message translates to:
+  /// **'يومًا'**
+  String get adminRetentionSuffix;
+
+  /// No description provided for @adminRetentionHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'تُحذف البيانات الأقدم من هذه المدة تلقائيًا كل يوم.'**
+  String get adminRetentionHint;
+
+  /// No description provided for @adminRetentionInvalid.
+  ///
+  /// In ar, this message translates to:
+  /// **'أدخل عددًا من {min} إلى {max}'**
+  String adminRetentionInvalid(int min, int max);
+
+  /// No description provided for @adminRetentionSaved.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم حفظ المدة'**
+  String get adminRetentionSaved;
+
+  /// No description provided for @adminAccountTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحساب'**
+  String get adminAccountTitle;
 }
 
 class _AppLocalizationsDelegate

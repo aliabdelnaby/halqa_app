@@ -81,4 +81,7 @@ abstract final class AppSizes {
 
   // أيقونة الحالة الفارغة داخل دائرتها الكبيرة (لا توجد إشعارات).
   static const double emptyStateIcon = 40;
+
+  /// أقل عرض لبطاقة رقم في رئيسية المدير قبل أن تنزل للصف التالي.
+  static const double adminStatMinWidth = 100;
 }

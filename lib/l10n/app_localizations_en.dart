@@ -1097,26 +1097,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get adminNavSettings => 'Settings';
 
   @override
-  String get adminHomeTitle => 'Halqa dashboard';
-
-  @override
-  String adminHomeWaiting(int reports, int support) {
-    String _temp0 = intl.Intl.pluralLogic(
-      reports,
-      locale: localeName,
-      other: '$reports reports',
-      one: '1 report',
-      zero: 'no reports',
-    );
-    String _temp1 = intl.Intl.pluralLogic(
-      support,
-      locale: localeName,
-      other: '$support support requests',
-      one: '1 support request',
-      zero: 'no support requests',
-    );
-    return 'Waiting for your review: $_temp0 and $_temp1.';
-  }
+  String get adminHomeTitle => 'Admin dashboard';
 
   @override
   String get adminHomeNothingWaiting => 'Nothing is waiting for your review.';
@@ -1128,13 +1109,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get adminHomeExchangesSection => 'Exchanges';
 
   @override
-  String get adminHomeReviewSection => 'Review and moderation';
+  String get adminHomeReviewSection => 'Moderation';
 
   @override
-  String get adminStatStudents => 'Students who completed sign-up';
+  String get adminStatStudents => 'Total students';
 
   @override
-  String get adminStatNewWeek => 'Joined this week';
+  String get adminStatNewWeek => 'New this week';
 
   @override
   String get adminStatMale => 'Male students';
@@ -1149,13 +1130,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get adminStatCompletedSessions => 'Completed sessions';
 
   @override
-  String get adminStatPendingRequests => 'Requests awaiting a reply';
+  String get adminStatPendingRequests => 'Pending requests';
 
   @override
   String get adminStatOpenReports => 'Open reports';
 
   @override
-  String get adminStatOpenSupport => 'Support requests in review';
+  String get adminStatOpenSupport => 'Open support requests';
 
   @override
   String get adminStatSuspended => 'Suspended accounts';
@@ -1168,17 +1149,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'You\'ll need your sign-in details to come back.';
 
   @override
-  String get adminReportsTitle => 'Student reports';
+  String get adminReportsTitle => 'Reports & support';
 
   @override
   String get adminReportsOpen => 'Open';
 
   @override
   String get adminReportsClosed => 'Closed';
-
-  @override
-  String get adminReportsNote =>
-      'This page is for admins only. Suspending an account signs the student out within a minute and cancels their pending requests and upcoming sessions.';
 
   @override
   String get adminReportsEmptyOpenTitle => 'No open reports';
@@ -1191,9 +1168,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get adminReportsEmptyClosedBody => 'Reports you close appear here.';
-
-  @override
-  String get adminReportReported => 'Reported';
 
   @override
   String get adminReportReporter => 'Reported by';
@@ -4160,4 +4134,281 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get refreshFailed => 'Couldn\'t refresh. Try again.';
+
+  @override
+  String get adminHomeGreeting => 'Welcome, Halqa admin';
+
+  @override
+  String get adminHomeWaitingTitle => 'Awaiting your review';
+
+  @override
+  String get adminHomeReviewNow => 'Review now';
+
+  @override
+  String adminWaitingSupport(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count support requests',
+      one: '1 support request',
+      zero: 'no support requests',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get adminSectionReports => 'Student reports';
+
+  @override
+  String get adminSectionSupport => 'Support requests';
+
+  @override
+  String adminReportReportedName(String name) {
+    return 'Reported: $name';
+  }
+
+  @override
+  String adminReportOpenOnStudent(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count open reports on this student',
+      one: '1 open report on this student',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get adminSupportResolve => 'Mark resolved';
+
+  @override
+  String get adminSupportViewStudent => 'View student';
+
+  @override
+  String get adminSupportShowMore => 'Show more';
+
+  @override
+  String get adminSupportShowLess => 'Show less';
+
+  @override
+  String adminSupportResolvedAt(String time) {
+    return 'Resolved $time';
+  }
+
+  @override
+  String get adminSupportResolvedDone =>
+      'Resolved and the student was notified';
+
+  @override
+  String get adminSupportEmptyOpenTitle => 'No requests in review';
+
+  @override
+  String get adminSupportEmptyOpenBody =>
+      'All support requests have been handled.';
+
+  @override
+  String get adminSupportEmptyResolvedTitle => 'No resolved requests';
+
+  @override
+  String get adminSupportEmptyResolvedBody =>
+      'Requests you resolve appear here.';
+
+  @override
+  String adminStudentsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count students',
+      one: '1 student',
+      zero: 'No students',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get adminStudentsSearchHint => 'Search by username or name';
+
+  @override
+  String get adminFilterAll => 'All';
+
+  @override
+  String get adminFilterMale => 'Boys';
+
+  @override
+  String get adminFilterFemale => 'Girls';
+
+  @override
+  String get adminFilterSuspended => 'Suspended';
+
+  @override
+  String adminStudentExchanges(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count exchanges',
+      one: '1 exchange',
+      zero: 'No exchanges',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String adminStudentReportsBadge(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count reports',
+      one: '1 report',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get adminStudentsNoResults => 'No student matches this name';
+
+  @override
+  String get adminStudentsEmpty => 'No students in this list';
+
+  @override
+  String get adminStudentTitle => 'Student details';
+
+  @override
+  String adminStudentJoined(String date) {
+    return 'Joined $date';
+  }
+
+  @override
+  String get adminStudentActive => 'Active';
+
+  @override
+  String get adminStudentSessions => 'Sessions';
+
+  @override
+  String get adminStudentCompleted => 'Completed exchanges';
+
+  @override
+  String get adminStudentRating => 'Rating';
+
+  @override
+  String get adminStudentOpenReports => 'Open reports';
+
+  @override
+  String get adminStudentSkills => 'Skills';
+
+  @override
+  String get adminStudentTeaches => 'Teaches';
+
+  @override
+  String get adminStudentLearns => 'Learns';
+
+  @override
+  String get adminStudentNoSkills => 'No skills added yet';
+
+  @override
+  String get adminStudentReports => 'Reports on this student';
+
+  @override
+  String get adminStudentNoReports => 'No reports on this student';
+
+  @override
+  String get adminReportStatusOpen => 'Open';
+
+  @override
+  String get adminReportStatusClosed => 'Closed';
+
+  @override
+  String get adminStudentActions => 'Admin actions';
+
+  @override
+  String get adminEditGrade => 'Edit stage and grade';
+
+  @override
+  String get adminSuspendHint =>
+      'All pending requests and upcoming sessions of this student will be cancelled';
+
+  @override
+  String get adminSave => 'Save';
+
+  @override
+  String get adminGradeDone => 'Stage and grade updated';
+
+  @override
+  String get adminSubjectsTitle => 'Subjects';
+
+  @override
+  String get adminSubjectAdd => 'Add subject';
+
+  @override
+  String get adminSubjectEdit => 'Edit subject';
+
+  @override
+  String get adminSubjectTitleAr => 'Subject name in Arabic';
+
+  @override
+  String get adminSubjectTitleArHint => 'e.g. الفيزياء';
+
+  @override
+  String get adminSubjectTitleEn => 'Subject name in English (optional)';
+
+  @override
+  String get adminSubjectTitleEnHint => 'e.g. Physics';
+
+  @override
+  String get adminSubjectGroup => 'Category';
+
+  @override
+  String get adminSubjectSubmitAdd => 'Add';
+
+  @override
+  String get adminSubjectSubmitSave => 'Save changes';
+
+  @override
+  String get adminSubjectSaved => 'Subject saved';
+
+  @override
+  String get adminSubjectsEmpty => 'No subjects yet';
+
+  @override
+  String get adminRetentionTitle => 'Data retention';
+
+  @override
+  String get adminRetentionChat => 'Chat messages';
+
+  @override
+  String get adminRetentionAttachments => 'Attachments';
+
+  @override
+  String get adminRetentionReports => 'Closed reports';
+
+  @override
+  String adminRetentionDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days',
+      one: '1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get adminRetentionField => 'Duration in days';
+
+  @override
+  String get adminRetentionSuffix => 'days';
+
+  @override
+  String get adminRetentionHint =>
+      'Data older than this is deleted automatically every day.';
+
+  @override
+  String adminRetentionInvalid(int min, int max) {
+    return 'Enter a number from $min to $max';
+  }
+
+  @override
+  String get adminRetentionSaved => 'Duration saved';
+
+  @override
+  String get adminAccountTitle => 'Account';
 }

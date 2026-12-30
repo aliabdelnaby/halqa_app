@@ -1,113 +1,241 @@
+import '../../auth/model/student_profile_model.dart';
+import '../../moderation/model/support_report_model.dart';
 import '../model/admin_overview_model.dart';
 import '../model/admin_report_model.dart';
-import '../../moderation/model/student_report_model.dart';
+import '../model/admin_settings_model.dart';
+import '../model/admin_student_details_model.dart';
+import '../model/admin_student_model.dart';
+import '../model/admin_subject_model.dart';
+import '../model/admin_support_request_model.dart';
 import 'admin_repository.dart';
+import 'mock_admin_data.dart';
 
-/// واجهة المدير الوهمية في الذاكرة للعرض والاختبار: أرقام ثابتة، وبلاغان
-/// مفتوحان عن الطالب نفسه وبلاغ مغلق. الأوقات تُحسب من أول تحميل.
+/// واجهة المدير الوهمية في الذاكرة للعرض والاختبار ببيانات التصميم
+/// (`MockAdminData`). عدد البلاغات المفتوحة وحالة الإيقاف تُحسب من القوائم
+/// فتتحدث بعد كل إجراء.
 class MockAdminRepository implements AdminRepository {
   MockAdminRepository({
     this.delay = const Duration(milliseconds: 500),
     List<AdminReportModel>? reports,
-    this.openSupport = 2,
-  }) : _items = reports;
+    List<AdminSupportRequestModel>? support,
+    List<AdminStudentModel>? students,
+  }) : _reports = reports == null ? null : List.of(reports),
+       _support = support == null ? null : List.of(support),
+       _students = students ?? List.of(MockAdminData.students);
 
   final Duration delay;
+  List<AdminReportModel>? _reports;
+  List<AdminSupportRequestModel>? _support;
+  List<AdminStudentModel> _students;
+  List<AdminSubjectModel> _subjects = List.of(MockAdminData.subjects);
+  final Map<AdminRetention, int> _retention = {
+    AdminRetention.chat: 90,
+    AdminRetention.attachments: 30,
+    AdminRetention.closedReports: 365,
+  };
 
-  /// طلبات الدعم المفتوحة في الأرقام (حتى يُبنى قسم الدعم).
-  final int openSupport;
-  List<AdminReportModel>? _items;
+  List<AdminReportModel> get _reportList =>
+      _reports ??= MockAdminData.reports(DateTime.now());
+  List<AdminSupportRequestModel> get _supportList =>
+      _support ??= MockAdminData.support(DateTime.now());
 
-  List<AdminReportModel> get _list => _items ??= _initial(DateTime.now());
+  Future<void> _wait() => Future<void>.delayed(delay);
 
-  static List<AdminReportModel> _initial(DateTime now) => [
-    AdminReportModel(
-      id: 'report-1',
-      reason: ReportReason.personalDataRequest,
-      status: AdminReportStatus.open,
-      createdAt: now.subtract(const Duration(minutes: 25)),
-      reporterUsername: 'fahad_design',
-      reportedId: 'student-9',
-      reportedUsername: 'majed_99',
-      reportedName: 'ماجد سعد',
-      reportedOpenReports: 2,
-    ),
-    AdminReportModel(
-      id: 'report-2',
-      reason: ReportReason.other,
-      status: AdminReportStatus.open,
-      createdAt: now.subtract(const Duration(hours: 5)),
-      note: 'يطلب التواصل خارج المنصة بعد كل جلسة.',
-      reporterUsername: 'omar_math',
-      reportedId: 'student-9',
-      reportedUsername: 'majed_99',
-      reportedName: 'ماجد سعد',
-      reportedOpenReports: 2,
-    ),
-    AdminReportModel(
-      id: 'report-3',
-      reason: ReportReason.misleadingInfo,
-      status: AdminReportStatus.closed,
-      createdAt: now.subtract(const Duration(days: 3)),
-      closedAt: now.subtract(const Duration(days: 2)),
-      reporterUsername: 'sultan_robot',
-      reportedId: 'student-12',
-      reportedUsername: 'nawaf_code',
-      reportedName: 'نواف علي',
-    ),
-  ];
+  bool _isSuspended(String? id) =>
+      _students.any((s) => s.id == id && s.suspended);
+
+  int _openReportsOf(String? id) =>
+      _reportList.where((r) => r.isOpen && r.reportedId == id).length;
 
   @override
   Future<AdminOverviewModel> fetchOverview() async {
-    await Future<void>.delayed(delay);
+    await _wait();
     return AdminOverviewModel(
       students: 48,
       maleStudents: 26,
       femaleStudents: 22,
       newStudentsWeek: 7,
-      suspendedStudents: _list.where((r) => r.reportedSuspended).length,
+      suspendedStudents: _students.where((s) => s.suspended).length,
       pendingRequests: 9,
       upcomingSessions: 14,
       completedSessions: 63,
-      openReports: _list.where((r) => r.isOpen).length,
-      openSupport: openSupport,
+      openReports: _reportList.where((r) => r.isOpen).length,
+      openSupport: _supportList.where((r) => r.isOpen).length,
     );
   }
 
   @override
   Future<List<AdminReportModel>> fetchReports() async {
-    await Future<void>.delayed(delay);
-    return List.of(_list);
+    await _wait();
+    return [
+      for (final r in _reportList)
+        r.copyWith(
+          reportedSuspended: r.reportedSuspended || _isSuspended(r.reportedId),
+          reportedOpenReports: _openReportsOf(r.reportedId),
+        ),
+    ];
   }
 
   @override
   Future<void> closeReport(String reportId) async {
-    await Future<void>.delayed(delay);
-    final closed = _list.firstWhere((r) => r.id == reportId);
-    if (!closed.isOpen) return;
-    _items = [
-      for (final r in _list)
-        if (r.id == reportId)
-          r.copyWith(
-            status: AdminReportStatus.closed,
-            closedAt: DateTime.now(),
-            reportedOpenReports: r.reportedOpenReports - 1,
-          )
-        else if (r.reportedId == closed.reportedId)
-          r.copyWith(reportedOpenReports: r.reportedOpenReports - 1)
-        else
-          r,
+    await _wait();
+    _reports = [
+      for (final r in _reportList)
+        r.id == reportId && r.isOpen
+            ? r.copyWith(
+                status: AdminReportStatus.closed,
+                closedAt: DateTime.now(),
+              )
+            : r,
     ];
   }
 
   @override
   Future<void> setSuspended(String studentId, {required bool suspended}) async {
-    await Future<void>.delayed(delay);
-    _items = [
-      for (final r in _list)
+    await _wait();
+    _students = [
+      for (final s in _students)
+        s.id == studentId ? s.copyWith(suspended: suspended) : s,
+    ];
+    // بلاغ عن طالب ليس في القائمة يحمل حالته بنفسه.
+    _reports = [
+      for (final r in _reportList)
         r.reportedId == studentId
             ? r.copyWith(reportedSuspended: suspended)
             : r,
     ];
+  }
+
+  @override
+  Future<List<AdminSupportRequestModel>> fetchSupportRequests() async {
+    await _wait();
+    return List.of(_supportList);
+  }
+
+  @override
+  Future<void> resolveSupport(String requestId) async {
+    await _wait();
+    _support = [
+      for (final r in _supportList)
+        r.id == requestId && r.isOpen
+            ? r.copyWith(
+                status: SupportReportStatus.resolved,
+                resolvedAt: DateTime.now(),
+              )
+            : r,
+    ];
+  }
+
+  @override
+  Future<List<AdminStudentModel>> fetchStudents() async {
+    await _wait();
+    return [
+      for (final s in _students)
+        AdminStudentModel(
+          id: s.id,
+          username: s.username,
+          name: s.name,
+          gender: s.gender,
+          stage: s.stage,
+          grade: s.grade,
+          suspended: s.suspended,
+          exchanges: s.exchanges,
+          openReports: _openReportsOf(s.id),
+        ),
+    ];
+  }
+
+  @override
+  Future<AdminStudentDetailsModel> fetchStudent(String studentId) async {
+    final students = await fetchStudents();
+    final student = students.firstWhere((s) => s.id == studentId);
+    final now = DateTime.now();
+    return AdminStudentDetailsModel(
+      student: student,
+      joinedAt: now.subtract(const Duration(days: 48)),
+      sessions: student.exchanges + 3,
+      rating: student.exchanges > 0 ? 4.6 : null,
+      teach: const ['Python', 'الرياضيات'],
+      learn: const ['التصميم الجرافيكي'],
+      reports: [
+        for (final r in _reportList)
+          if (r.reportedId == studentId)
+            AdminStudentReportModel(
+              id: r.id,
+              reason: r.reason,
+              status: r.status,
+              createdAt: r.createdAt,
+              note: r.note,
+            ),
+      ],
+    );
+  }
+
+  @override
+  Future<void> setGrade(
+    String studentId, {
+    required EducationStage stage,
+    required int grade,
+  }) async {
+    await _wait();
+    _students = [
+      for (final s in _students)
+        s.id == studentId ? s.copyWith(stage: stage, grade: grade) : s,
+    ];
+  }
+
+  @override
+  Future<AdminSettingsModel> fetchSettings() async {
+    await _wait();
+    return AdminSettingsModel(
+      subjects: List.of(_subjects),
+      retention: Map.of(_retention),
+      adminName: 'مدير حلقة',
+      adminEmail: 'admin@halqa.edu.sa',
+    );
+  }
+
+  @override
+  Future<void> saveSubject(AdminSubjectDraft draft) async {
+    await _wait();
+    final saved = AdminSubjectModel(
+      id: draft.id ?? 'sub_${DateTime.now().microsecondsSinceEpoch}',
+      title: draft.title,
+      titleEn: draft.titleEn,
+      group: draft.group,
+    );
+    final exists = _subjects.any((s) => s.id == draft.id);
+    _subjects = exists
+        ? [
+            for (final s in _subjects)
+              s.id == draft.id
+                  ? AdminSubjectModel(
+                      id: s.id,
+                      title: saved.title,
+                      titleEn: saved.titleEn,
+                      group: saved.group,
+                      isActive: s.isActive,
+                    )
+                  : s,
+          ]
+        : [..._subjects, saved];
+  }
+
+  @override
+  Future<void> setSubjectActive(
+    String subjectId, {
+    required bool active,
+  }) async {
+    await _wait();
+    _subjects = [
+      for (final s in _subjects)
+        s.id == subjectId ? s.copyWith(isActive: active) : s,
+    ];
+  }
+
+  @override
+  Future<void> setRetention(AdminRetention retention, int days) async {
+    await _wait();
+    _retention[retention] = days;
   }
 }

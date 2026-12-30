@@ -1,8 +1,14 @@
+import '../../auth/model/student_profile_model.dart';
 import '../model/admin_overview_model.dart';
 import '../model/admin_report_model.dart';
+import '../model/admin_settings_model.dart';
+import '../model/admin_student_details_model.dart';
+import '../model/admin_student_model.dart';
+import '../model/admin_subject_model.dart';
+import '../model/admin_support_request_model.dart';
 
-/// واجهة المدير: أرقام الرئيسية، وبلاغات الطلاب ومراجعتها، وإيقاف الحساب أو
-/// إعادته. للمدير وحده (الخادم يرفض غيره).
+/// واجهة المدير: الأرقام، والبلاغات وطلبات الدعم، والطلاب، والمواد ومدد
+/// الاحتفاظ. للمدير وحده (الخادم يرفض غيره).
 abstract interface class AdminRepository {
   Future<AdminOverviewModel> fetchOverview();
 
@@ -13,4 +19,30 @@ abstract interface class AdminRepository {
 
   /// الإيقاف يُخرج الطالب من التطبيق ويلغي طلباته المنتظرة وجلساته القادمة.
   Future<void> setSuspended(String studentId, {required bool suspended});
+
+  /// قيد المراجعة وتم الحل، الأحدث أولاً.
+  Future<List<AdminSupportRequestModel>> fetchSupportRequests();
+
+  /// «تم الحل» يصل لصاحبه إشعار «تحديث على بلاغ».
+  Future<void> resolveSupport(String requestId);
+
+  /// من أكمل التسجيل، الأحدث أولاً.
+  Future<List<AdminStudentModel>> fetchStudents();
+
+  Future<AdminStudentDetailsModel> fetchStudent(String studentId);
+
+  /// بطلب الطالب عبر الدعم.
+  Future<void> setGrade(
+    String studentId, {
+    required EducationStage stage,
+    required int grade,
+  });
+
+  Future<AdminSettingsModel> fetchSettings();
+
+  Future<void> saveSubject(AdminSubjectDraft draft);
+
+  Future<void> setSubjectActive(String subjectId, {required bool active});
+
+  Future<void> setRetention(AdminRetention retention, int days);
 }

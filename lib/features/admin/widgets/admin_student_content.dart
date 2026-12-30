@@ -1,0 +1,71 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../../../core/utils/l10n_extension.dart';
+import '../../../core/utils/rating_text.dart';
+import '../../../shared/widgets/app_scroll_page.dart';
+import '../model/admin_student_details_model.dart';
+import 'admin_mini_stat.dart';
+import 'admin_stat_grid.dart';
+import 'admin_student_actions_card.dart';
+import 'admin_student_header.dart';
+import 'admin_student_reports_card.dart';
+import 'admin_student_skills_card.dart';
+
+/// محتوى «بيانات الطالب»: الرأس، والأرقام الأربعة، والمهارات، والبلاغات،
+/// وإجراءات المدير.
+class AdminStudentContent extends StatelessWidget {
+  const AdminStudentContent({
+    super.key,
+    required this.details,
+    required this.isBusy,
+    required this.onEditGrade,
+    required this.onToggleSuspension,
+  });
+
+  final AdminStudentDetailsModel details;
+  final bool isBusy;
+  final VoidCallback onEditGrade;
+  final VoidCallback onToggleSuspension;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final s = details.student;
+    return AppScrollPage(
+      children: [
+        AdminStudentHeader(details: details),
+        AdminStatGrid(
+          columns: 4,
+          minWidthFactor: 0.75,
+          tiles: [
+            AdminMiniStat(
+              value: '${details.sessions}',
+              label: l10n.adminStudentSessions,
+            ),
+            AdminMiniStat(
+              value: '${s.exchanges}',
+              label: l10n.adminStudentCompleted,
+            ),
+            AdminMiniStat(
+              value: context.ratingText(details.rating),
+              label: l10n.adminStudentRating,
+            ),
+            AdminMiniStat(
+              value: '${s.openReports}',
+              label: l10n.adminStudentOpenReports,
+              alert: s.openReports > 0,
+            ),
+          ],
+        ),
+        AdminStudentSkillsCard(teach: details.teach, learn: details.learn),
+        AdminStudentReportsCard(reports: details.reports),
+        AdminStudentActionsCard(
+          suspended: s.suspended,
+          isBusy: isBusy,
+          onEditGrade: onEditGrade,
+          onToggleSuspension: onToggleSuspension,
+        ),
+      ],
+    );
+  }
+}

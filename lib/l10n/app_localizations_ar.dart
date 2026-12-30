@@ -1097,30 +1097,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get adminNavSettings => 'الإعدادات';
 
   @override
-  String get adminHomeTitle => 'لوحة تحكم حلقة';
-
-  @override
-  String adminHomeWaiting(int reports, int support) {
-    String _temp0 = intl.Intl.pluralLogic(
-      reports,
-      locale: localeName,
-      other: '$reports بلاغًا',
-      few: '$reports بلاغات',
-      two: 'بلاغان',
-      one: 'بلاغ واحد',
-      zero: 'لا بلاغات',
-    );
-    String _temp1 = intl.Intl.pluralLogic(
-      support,
-      locale: localeName,
-      other: '$support طلب دعم',
-      few: '$support طلبات دعم',
-      two: 'طلبا دعم',
-      one: 'طلب دعم واحد',
-      zero: 'لا طلبات دعم',
-    );
-    return 'ينتظر مراجعتك: $_temp0 و$_temp1.';
-  }
+  String get adminHomeTitle => 'لوحة المدير';
 
   @override
   String get adminHomeNothingWaiting => 'لا شيء ينتظر مراجعتك الآن.';
@@ -1132,13 +1109,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get adminHomeExchangesSection => 'التبادلات';
 
   @override
-  String get adminHomeReviewSection => 'المراجعة والإشراف';
+  String get adminHomeReviewSection => 'الإشراف';
 
   @override
-  String get adminStatStudents => 'طالب وطالبة أكملوا التسجيل';
+  String get adminStatStudents => 'إجمالي الطلاب';
 
   @override
-  String get adminStatNewWeek => 'سجّلوا هذا الأسبوع';
+  String get adminStatNewWeek => 'جدد هذا الأسبوع';
 
   @override
   String get adminStatMale => 'طلاب';
@@ -1153,13 +1130,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get adminStatCompletedSessions => 'جلسات مكتملة';
 
   @override
-  String get adminStatPendingRequests => 'طلبات تبادل تنتظر الرد';
+  String get adminStatPendingRequests => 'طلبات منتظرة';
 
   @override
   String get adminStatOpenReports => 'بلاغات مفتوحة';
 
   @override
-  String get adminStatOpenSupport => 'طلبات دعم قيد المراجعة';
+  String get adminStatOpenSupport => 'طلبات دعم مفتوحة';
 
   @override
   String get adminStatSuspended => 'حسابات موقوفة';
@@ -1171,17 +1148,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get adminSignOutBody => 'ستحتاج إلى بيانات الدخول للعودة.';
 
   @override
-  String get adminReportsTitle => 'بلاغات الطلاب';
+  String get adminReportsTitle => 'البلاغات والدعم';
 
   @override
   String get adminReportsOpen => 'مفتوحة';
 
   @override
   String get adminReportsClosed => 'مغلقة';
-
-  @override
-  String get adminReportsNote =>
-      'هذه الصفحة للمدير فقط. إيقاف الحساب يُخرج الطالب من التطبيق خلال دقيقة ويلغي طلباته المنتظرة وجلساته القادمة.';
 
   @override
   String get adminReportsEmptyOpenTitle => 'لا توجد بلاغات مفتوحة';
@@ -1194,9 +1167,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get adminReportsEmptyClosedBody => 'البلاغات التي تغلقها تظهر هنا.';
-
-  @override
-  String get adminReportReported => 'المُبلَّغ عنه';
 
   @override
   String get adminReportReporter => 'المُبلِّغ';
@@ -4271,4 +4241,290 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get refreshFailed => 'تعذّر التحديث، حاول مرة أخرى.';
+
+  @override
+  String get adminHomeGreeting => 'أهلاً بك، مدير حلقة';
+
+  @override
+  String get adminHomeWaitingTitle => 'بانتظار مراجعتك';
+
+  @override
+  String get adminHomeReviewNow => 'مراجعة الآن';
+
+  @override
+  String adminWaitingSupport(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count طلب دعم',
+      few: '$count طلبات دعم',
+      two: 'طلبا دعم',
+      one: 'طلب دعم واحد',
+      zero: 'لا طلبات دعم',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get adminSectionReports => 'بلاغات الطلاب';
+
+  @override
+  String get adminSectionSupport => 'طلبات الدعم';
+
+  @override
+  String adminReportReportedName(String name) {
+    return 'المُبلَّغ عنه: $name';
+  }
+
+  @override
+  String adminReportOpenOnStudent(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count بلاغًا مفتوحًا على هذا الطالب',
+      few: '$count بلاغات مفتوحة على هذا الطالب',
+      two: 'بلاغان مفتوحان على هذا الطالب',
+      one: 'بلاغ مفتوح على هذا الطالب',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get adminSupportResolve => 'تم الحل';
+
+  @override
+  String get adminSupportViewStudent => 'عرض الطالب';
+
+  @override
+  String get adminSupportShowMore => 'عرض المزيد';
+
+  @override
+  String get adminSupportShowLess => 'عرض أقل';
+
+  @override
+  String adminSupportResolvedAt(String time) {
+    return 'حُلّ $time';
+  }
+
+  @override
+  String get adminSupportResolvedDone => 'تم الحل وأُبلغ صاحب الطلب';
+
+  @override
+  String get adminSupportEmptyOpenTitle => 'لا توجد طلبات قيد المراجعة';
+
+  @override
+  String get adminSupportEmptyOpenBody => 'كل طلبات الدعم تمت معالجتها.';
+
+  @override
+  String get adminSupportEmptyResolvedTitle => 'لا توجد طلبات محلولة';
+
+  @override
+  String get adminSupportEmptyResolvedBody => 'الطلبات التي تحلها تظهر هنا.';
+
+  @override
+  String adminStudentsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count طالبًا',
+      few: '$count طلاب',
+      two: 'طالبان',
+      one: 'طالب واحد',
+      zero: 'لا طلاب',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get adminStudentsSearchHint => 'ابحث باسم المستخدم أو الاسم';
+
+  @override
+  String get adminFilterAll => 'الكل';
+
+  @override
+  String get adminFilterMale => 'طلاب';
+
+  @override
+  String get adminFilterFemale => 'طالبات';
+
+  @override
+  String get adminFilterSuspended => 'موقوفون';
+
+  @override
+  String adminStudentExchanges(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count تبادل',
+      few: '$count تبادلات',
+      two: 'تبادلان',
+      one: 'تبادل واحد',
+      zero: 'لا تبادلات',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String adminStudentReportsBadge(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count بلاغ',
+      few: '$count بلاغات',
+      two: 'بلاغان',
+      one: 'بلاغ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get adminStudentsNoResults => 'لا يوجد طالب بهذا الاسم';
+
+  @override
+  String get adminStudentsEmpty => 'لا يوجد طلاب في هذه القائمة';
+
+  @override
+  String get adminStudentTitle => 'بيانات الطالب';
+
+  @override
+  String adminStudentJoined(String date) {
+    return 'انضم في $date';
+  }
+
+  @override
+  String get adminStudentActive => 'نشط';
+
+  @override
+  String get adminStudentSessions => 'جلسات';
+
+  @override
+  String get adminStudentCompleted => 'تبادلات مكتملة';
+
+  @override
+  String get adminStudentRating => 'التقييم';
+
+  @override
+  String get adminStudentOpenReports => 'بلاغات مفتوحة';
+
+  @override
+  String get adminStudentSkills => 'المهارات';
+
+  @override
+  String get adminStudentTeaches => 'يعلّم';
+
+  @override
+  String get adminStudentLearns => 'يتعلم';
+
+  @override
+  String get adminStudentNoSkills => 'لم يضف مهارات بعد';
+
+  @override
+  String get adminStudentReports => 'البلاغات على هذا الطالب';
+
+  @override
+  String get adminStudentNoReports => 'لا توجد بلاغات على هذا الطالب';
+
+  @override
+  String get adminReportStatusOpen => 'مفتوح';
+
+  @override
+  String get adminReportStatusClosed => 'مغلق';
+
+  @override
+  String get adminStudentActions => 'إجراءات المدير';
+
+  @override
+  String get adminEditGrade => 'تعديل المرحلة والصف';
+
+  @override
+  String get adminSuspendHint =>
+      'سيُلغى كل طلب منتظر وكل جلسة قادمة لهذا الطالب';
+
+  @override
+  String get adminSave => 'حفظ';
+
+  @override
+  String get adminGradeDone => 'تم تعديل المرحلة والصف';
+
+  @override
+  String get adminSubjectsTitle => 'المواد الدراسية';
+
+  @override
+  String get adminSubjectAdd => 'إضافة مادة';
+
+  @override
+  String get adminSubjectEdit => 'تعديل المادة';
+
+  @override
+  String get adminSubjectTitleAr => 'اسم المادة بالعربي';
+
+  @override
+  String get adminSubjectTitleArHint => 'مثال: الفيزياء';
+
+  @override
+  String get adminSubjectTitleEn => 'اسم المادة بالإنجليزي (اختياري)';
+
+  @override
+  String get adminSubjectTitleEnHint => 'e.g. Physics';
+
+  @override
+  String get adminSubjectGroup => 'التصنيف';
+
+  @override
+  String get adminSubjectSubmitAdd => 'إضافة';
+
+  @override
+  String get adminSubjectSubmitSave => 'حفظ التغييرات';
+
+  @override
+  String get adminSubjectSaved => 'تم حفظ المادة';
+
+  @override
+  String get adminSubjectsEmpty => 'لا توجد مواد بعد';
+
+  @override
+  String get adminRetentionTitle => 'مدد الاحتفاظ بالبيانات';
+
+  @override
+  String get adminRetentionChat => 'رسائل الشات';
+
+  @override
+  String get adminRetentionAttachments => 'المرفقات';
+
+  @override
+  String get adminRetentionReports => 'البلاغات المغلقة';
+
+  @override
+  String adminRetentionDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count يومًا',
+      few: '$count أيام',
+      two: 'يومان',
+      one: 'يوم واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get adminRetentionField => 'المدة بالأيام';
+
+  @override
+  String get adminRetentionSuffix => 'يومًا';
+
+  @override
+  String get adminRetentionHint =>
+      'تُحذف البيانات الأقدم من هذه المدة تلقائيًا كل يوم.';
+
+  @override
+  String adminRetentionInvalid(int min, int max) {
+    return 'أدخل عددًا من $min إلى $max';
+  }
+
+  @override
+  String get adminRetentionSaved => 'تم حفظ المدة';
+
+  @override
+  String get adminAccountTitle => 'الحساب';
 }

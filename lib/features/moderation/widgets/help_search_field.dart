@@ -11,10 +11,14 @@ class HelpSearchField extends StatelessWidget {
     super.key,
     required this.initialQuery,
     required this.onChanged,
+    this.hint,
   });
 
   final String initialQuery;
   final ValueChanged<String> onChanged;
+
+  /// نص الحقل الفارغ، و«ابحث في الأسئلة...» بلا قيمة.
+  final String? hint;
 
   @override
   Widget build(BuildContext context) {
@@ -34,7 +38,7 @@ class HelpSearchField extends StatelessWidget {
         style: Theme.of(context).textTheme.bodyLarge
             ?.copyWith(color: colors.onSurface),
         decoration: InputDecoration(
-          hintText: context.l10n.helpSearchHint,
+          hintText: hint ?? context.l10n.helpSearchHint,
           filled: false,
           border: none,
           enabledBorder: none,
