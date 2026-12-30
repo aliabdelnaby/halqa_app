@@ -24,6 +24,9 @@ class AppNavBarItem extends StatelessWidget {
   /// لون ثابت للاسم (اسم الدائرة الوسطى بالأساسي دائماً).
   final Color? labelColor;
 
+  /// فوقه يظهر «99+».
+  static const int maxBadge = 99;
+
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
@@ -31,7 +34,10 @@ class AppNavBarItem extends StatelessWidget {
     return Semantics(
       button: true,
       selected: selected,
-      label: destination.label,
+      // قارئ الشاشة ينطق العدد مع الاسم.
+      label: destination.badge > 0
+          ? '${destination.label} (${destination.badge})'
+          : destination.label,
       excludeSemantics: true,
       child: InkWell(
         onTap: onTap,
@@ -42,10 +48,15 @@ class AppNavBarItem extends StatelessWidget {
             spacing: AppSpacing.xs,
             children: [
               if (showIcon)
-                Icon(
-                  selected ? destination.selectedIcon : destination.icon,
-                  size: AppSizes.iconLg,
-                  color: color,
+                Badge.count(
+                  count: destination.badge,
+                  maxCount: AppNavBarItem.maxBadge,
+                  isLabelVisible: destination.badge > 0,
+                  child: Icon(
+                    selected ? destination.selectedIcon : destination.icon,
+                    size: AppSizes.iconLg,
+                    color: color,
+                  ),
                 )
               else
                 const SizedBox.square(dimension: AppSizes.iconLg),

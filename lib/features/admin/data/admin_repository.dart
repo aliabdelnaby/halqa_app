@@ -10,6 +10,9 @@ import '../model/admin_support_request_model.dart';
 /// واجهة المدير: الأرقام، والبلاغات وطلبات الدعم، والطلاب، والمواد ومدد
 /// الاحتفاظ. للمدير وحده (الخادم يرفض غيره).
 abstract interface class AdminRepository {
+  /// يُطلق بعد إغلاق بلاغ أو حل طلب دعم، فيتحدث عدّاد تبويب البلاغات.
+  Stream<void> get changes;
+
   Future<AdminOverviewModel> fetchOverview();
 
   /// المفتوحة والمغلقة، الأحدث أولاً.

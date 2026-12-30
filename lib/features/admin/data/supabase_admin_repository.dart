@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../auth/model/student_profile_model.dart';
@@ -13,9 +15,13 @@ import 'admin_repository.dart';
 /// واجهة المدير من Supabase بدوال `admin_*` التي تتحقق من `is_staff()` على
 /// الخادم. المواد ومدد الاحتفاظ تُقرأ من جدوليهما (سياستاهما تسمحان للمدير).
 class SupabaseAdminRepository implements AdminRepository {
-  const SupabaseAdminRepository(this._client);
+  SupabaseAdminRepository(this._client);
 
   final SupabaseClient _client;
+  final _changes = StreamController<void>.broadcast();
+
+  @override
+  Stream<void> get changes => _changes.stream;
 
   Future<List<Map<String, dynamic>>> _rows(String function) async {
     final rows = await _client.rpc<List<dynamic>>(function);
@@ -37,8 +43,13 @@ class SupabaseAdminRepository implements AdminRepository {
   ];
 
   @override
-  Future<void> closeReport(String reportId) =>
-      _client.rpc<void>('admin_close_report', params: {'p_report': reportId});
+  Future<void> closeReport(String reportId) async {
+    await _client.rpc<void>(
+      'admin_close_report',
+      params: {'p_report': reportId},
+    );
+    _changes.add(null);
+  }
 
   @override
   Future<void> setSuspended(String studentId, {required bool suspended}) =>
@@ -54,10 +65,13 @@ class SupabaseAdminRepository implements AdminRepository {
   ];
 
   @override
-  Future<void> resolveSupport(String requestId) => _client.rpc<void>(
-    'admin_resolve_support',
-    params: {'p_request': requestId},
-  );
+  Future<void> resolveSupport(String requestId) async {
+    await _client.rpc<void>(
+      'admin_resolve_support',
+      params: {'p_request': requestId},
+    );
+    _changes.add(null);
+  }
 
   @override
   Future<List<AdminStudentModel>> fetchStudents() async => [

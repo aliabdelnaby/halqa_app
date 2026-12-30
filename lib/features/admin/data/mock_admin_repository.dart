@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import '../../auth/model/student_profile_model.dart';
 import '../../moderation/model/support_report_model.dart';
 import '../model/admin_overview_model.dart';
@@ -28,6 +30,10 @@ class MockAdminRepository implements AdminRepository {
   List<AdminSupportRequestModel>? _support;
   List<AdminStudentModel> _students;
   List<AdminSubjectModel> _subjects = List.of(MockAdminData.subjects);
+  final _changes = StreamController<void>.broadcast();
+
+  @override
+  Stream<void> get changes => _changes.stream;
   final Map<AdminRetention, int> _retention = {
     AdminRetention.chat: 90,
     AdminRetention.attachments: 30,
@@ -88,6 +94,7 @@ class MockAdminRepository implements AdminRepository {
               )
             : r,
     ];
+    _changes.add(null);
   }
 
   @override
@@ -124,6 +131,7 @@ class MockAdminRepository implements AdminRepository {
               )
             : r,
     ];
+    _changes.add(null);
   }
 
   @override

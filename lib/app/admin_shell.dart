@@ -3,15 +3,18 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../core/utils/l10n_extension.dart';
+import '../features/admin/data/admin_repository.dart';
+import '../features/admin/viewmodel/admin_pending_cubit.dart';
 import '../features/admin/viewmodel/admin_session_cubit.dart';
 import '../features/auth/data/auth_repository.dart';
 import '../l10n/app_localizations.dart';
 import '../shared/widgets/app_bottom_nav_bar.dart';
 import '../shared/widgets/app_nav_destination.dart';
+import 'admin_pending_refresher.dart';
 import 'app_routes.dart';
 
 /// هيكل واجهة المدير: أربعة تبويبات بشريط التنقل نفسه بلا دائرة وسطى، كل
-/// تبويب يحتفظ بمكانه. فوقها تسجيل الخروج، وبعده تنتقل للبوابة.
+/// تبويب يحتفظ بمكانه. فوقها تسجيل الخروج (وبعده البوابة) وعدّاد البلاغات.
 class AdminShell extends StatelessWidget {
   const AdminShell({super.key, required this.navigationShell});
 
@@ -22,7 +25,11 @@ class AdminShell extends StatelessWidget {
     initialLocation: index == navigationShell.currentIndex,
   );
 
-  static List<AppNavDestination> destinations(AppLocalizations l10n) => [
+  /// [pending] عدّاد أحمر على تبويب البلاغات بما ينتظر المراجعة.
+  static List<AppNavDestination> destinations(
+    AppLocalizations l10n, {
+    int pending = 0,
+  }) => [
     AppNavDestination(
       label: l10n.adminNavHome,
       icon: Icons.home_outlined,
@@ -37,6 +44,7 @@ class AdminShell extends StatelessWidget {
       label: l10n.adminNavReports,
       icon: Icons.flag_outlined,
       selectedIcon: Icons.flag,
+      badge: pending,
     ),
     AppNavDestination(
       label: l10n.adminNavSettings,
@@ -47,18 +55,31 @@ class AdminShell extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (context) => AdminSessionCubit(context.read<AuthRepository>()),
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider(
+          create: (context) =>
+              AdminSessionCubit(context.read<AuthRepository>()),
+        ),
+        BlocProvider(
+          create: (context) =>
+              AdminPendingCubit(context.read<AdminRepository>()),
+        ),
+      ],
       child: BlocListener<AdminSessionCubit, AdminSessionState>(
         listenWhen: (a, b) => !a.signedOut && b.signedOut,
         listener: (context, _) => context.go(AppRoutes.authGateway),
-        child: Scaffold(
-          body: navigationShell,
-          bottomNavigationBar: AppBottomNavBar(
-            raisedCenter: false,
-            selectedIndex: navigationShell.currentIndex,
-            onSelected: _select,
-            destinations: destinations(context.l10n),
+        child: AdminPendingRefresher(
+          child: Scaffold(
+            body: navigationShell,
+            bottomNavigationBar: BlocBuilder<AdminPendingCubit, int>(
+              builder: (context, pending) => AppBottomNavBar(
+                raisedCenter: false,
+                selectedIndex: navigationShell.currentIndex,
+                onSelected: _select,
+                destinations: destinations(context.l10n, pending: pending),
+              ),
+            ),
           ),
         ),
       ),
