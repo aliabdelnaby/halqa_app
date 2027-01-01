@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/utils/l10n_extension.dart';
 import '../../../shared/widgets/app_scroll_page.dart';
 import '../../settings/viewmodel/settings_cubit.dart';
+import '../../settings/widgets/language_sheet.dart';
 import '../../settings/widgets/theme_sheet.dart';
 import '../model/admin_settings_model.dart';
 import 'admin_account_card.dart';
@@ -13,7 +14,7 @@ import 'admin_stat_icon.dart';
 import 'admin_subjects_card.dart';
 
 /// تبويب الإعدادات: ملخص المواد (يفتح صفحتها)، و«إرسال إعلان»، ومدد
-/// الاحتفاظ، والمظهر، والحساب.
+/// الاحتفاظ، واللغة، والمظهر، والحساب.
 /// [enabled] false أثناء حفظ مدة.
 class AdminSettingsContent extends StatelessWidget {
   const AdminSettingsContent({
@@ -52,6 +53,16 @@ class AdminSettingsContent extends StatelessWidget {
           retention: settings.retention,
           enabled: enabled,
           onEdit: onEditRetention,
+        ),
+        AdminEntryCard(
+          icon: Icons.translate,
+          tone: AdminStatTone.teal,
+          title: context.l10n.settingsLanguage,
+          subtitle: languageName(
+            context,
+            Localizations.localeOf(context).languageCode,
+          ),
+          onOpen: () => showLanguageSheet(context),
         ),
         AdminEntryCard(
           icon: themeModeIcon(themeMode),
