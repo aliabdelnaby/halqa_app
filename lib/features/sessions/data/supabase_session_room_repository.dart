@@ -164,6 +164,15 @@ class SupabaseSessionRoomRepository implements SessionRoomRepository {
     onRated?.call();
   }
 
+  @override
+  Future<void> logContactAttempt() async {
+    try {
+      await _client.rpc<void>('log_contact_attempt');
+    } catch (_) {
+      // تنبيه المدير ليس شرطاً لشيء عند الطالب.
+    }
+  }
+
   Future<ChatMessageModel> _message(Map<String, dynamic> row) async {
     final storagePath = row['attachment_path'] as String?;
     return ChatMessageModel(

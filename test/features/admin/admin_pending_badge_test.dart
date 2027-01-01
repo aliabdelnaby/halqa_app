@@ -17,23 +17,23 @@ void main() {
       final admin = MockAdminRepository(delay: Duration.zero);
       final pending = AdminPendingCubit(admin);
       await pending.refresh();
-      expect(pending.state, 7);
+      expect(pending.state.awaitingReview, 7);
 
       final report = (await admin.fetchReports()).firstWhere((r) => r.isOpen);
       await admin.closeReport(report.id);
       await pumpEventQueue();
-      expect(pending.state, 6);
+      expect(pending.state.awaitingReview, 6);
 
       final support = (await admin.fetchSupportRequests()).firstWhere(
         (r) => r.isOpen,
       );
       await admin.resolveSupport(support.id);
       await pumpEventQueue();
-      expect(pending.state, 5);
+      expect(pending.state.awaitingReview, 5);
 
       await admin.approveSkill('skill-6');
       await pumpEventQueue();
-      expect(pending.state, 4);
+      expect(pending.state.awaitingReview, 4);
       await pending.close();
     },
   );
@@ -48,14 +48,14 @@ void main() {
       ),
     );
     await pending.refresh();
-    expect(pending.state, 0);
+    expect(pending.state.awaitingReview, 0);
     await pending.close();
   });
 
   test('الفشل يبقي العدد السابق', () async {
     final pending = AdminPendingCubit(FailingAdminRepository());
     await pending.refresh();
-    expect(pending.state, 0);
+    expect(pending.state.awaitingReview, 0);
     await pending.close();
   });
 

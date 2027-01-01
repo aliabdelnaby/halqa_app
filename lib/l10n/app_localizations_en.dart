@@ -4788,4 +4788,115 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get skillFormUseSubject => 'Pick it from the list';
+
+  @override
+  String get adminAlertsTitle => 'Alerts';
+
+  @override
+  String get adminAlertsNote =>
+      'Cases that need your attention and do not appear in the review lists. Nothing happens automatically: open the student and decide.';
+
+  @override
+  String get adminAlertsEmptyTitle => 'No alerts';
+
+  @override
+  String get adminAlertsEmptyBody =>
+      'Repeated patterns from a student show up here, such as many reports or missed sessions.';
+
+  @override
+  String get adminAlertManyReportsTitle => 'Several reports on a student';
+
+  @override
+  String adminAlertManyReportsBody(String student, int count) {
+    return 'Open reports on $student from different students: $count.';
+  }
+
+  @override
+  String get adminAlertSoonSessionTitle => 'Report before an upcoming session';
+
+  @override
+  String adminAlertSoonSessionBody(String student, int hours) {
+    return 'New report on $student, and the two have a session in about $hours h.';
+  }
+
+  @override
+  String get adminAlertRepeatOffenderTitle =>
+      'Report on a previously suspended account';
+
+  @override
+  String adminAlertRepeatOffenderBody(String student, int count) {
+    return 'New report on $student after the account was restored. Previous suspensions: $count.';
+  }
+
+  @override
+  String get adminAlertNoShowsTitle => 'Repeated no-shows';
+
+  @override
+  String adminAlertNoShowsBody(String student, int count) {
+    return '“My peer didn’t show up” reports on $student: $count.';
+  }
+
+  @override
+  String get adminAlertBlocksTitle => 'Blocked by several students';
+
+  @override
+  String adminAlertBlocksBody(String student, int count) {
+    return 'Students who blocked $student: $count.';
+  }
+
+  @override
+  String get adminAlertRejectionsTitle => 'Many rejected requests';
+
+  @override
+  String adminAlertRejectionsBody(String student, int count) {
+    return 'Requests by $student rejected this week: $count. This may be request spam.';
+  }
+
+  @override
+  String get adminAlertContactTitle => 'Attempts to share contact details';
+
+  @override
+  String adminAlertContactBody(String student, int count) {
+    return 'Attempts by $student to send a number, link or email in chat within a day: $count. The filter blocked them.';
+  }
+
+  @override
+  String get adminAlertLowRatingsTitle => 'Repeated low ratings';
+
+  @override
+  String adminAlertLowRatingsBody(String student, int count) {
+    return 'One- or two-star ratings for $student: $count.';
+  }
+
+  @override
+  String get adminAlertScreenshotsTitle => 'Repeated screenshots';
+
+  @override
+  String adminAlertScreenshotsBody(String student, int count) {
+    return 'Sessions where $student took screenshots: $count.';
+  }
+
+  @override
+  String get adminAlertLateCancelsTitle => 'Repeated late cancellations';
+
+  @override
+  String adminAlertLateCancelsBody(String student, int count) {
+    return 'Last-minute cancellations by $student in 30 days: $count.';
+  }
+
+  @override
+  String get adminAlertStaleReportTitle => 'Report not reviewed';
+
+  @override
+  String adminAlertStaleReportBody(int hours) {
+    return 'A report has been open for $hours h and is not closed yet.';
+  }
+
+  @override
+  String get adminAlertStaleSupportTitle => 'Support request without a reply';
+
+  @override
+  String adminAlertStaleSupportBody(int hours) {
+    return 'A support request has been in review for $hours h.';
+  }
 }

@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../core/utils/l10n_extension.dart';
 import '../features/admin/data/admin_repository.dart';
+import '../features/admin/model/admin_overview_model.dart';
 import '../features/admin/viewmodel/admin_pending_cubit.dart';
 import '../features/admin/viewmodel/admin_session_cubit.dart';
 import '../features/auth/data/auth_repository.dart';
@@ -72,14 +73,18 @@ class AdminShell extends StatelessWidget {
         child: AdminPendingRefresher(
           child: Scaffold(
             body: navigationShell,
-            bottomNavigationBar: BlocBuilder<AdminPendingCubit, int>(
-              builder: (context, pending) => AppBottomNavBar(
-                raisedCenter: false,
-                selectedIndex: navigationShell.currentIndex,
-                onSelected: _select,
-                destinations: destinations(context.l10n, pending: pending),
-              ),
-            ),
+            bottomNavigationBar:
+                BlocBuilder<AdminPendingCubit, AdminOverviewModel>(
+                  builder: (context, overview) => AppBottomNavBar(
+                    raisedCenter: false,
+                    selectedIndex: navigationShell.currentIndex,
+                    onSelected: _select,
+                    destinations: destinations(
+                      context.l10n,
+                      pending: overview.awaitingReview,
+                    ),
+                  ),
+                ),
           ),
         ),
       ),

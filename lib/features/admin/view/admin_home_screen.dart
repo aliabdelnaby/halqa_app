@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/app_routes.dart';
+import '../../../core/theme/app_spacing.dart';
 import '../../../core/utils/l10n_extension.dart';
 import '../../../core/utils/load_status.dart';
 import '../../../shared/widgets/app_error_view.dart';
@@ -12,10 +13,11 @@ import '../../../shared/widgets/app_refresh_view.dart';
 import '../../../shared/widgets/app_top_bar.dart';
 import '../data/admin_repository.dart';
 import '../viewmodel/admin_home_cubit.dart';
+import '../viewmodel/admin_pending_cubit.dart';
 import '../widgets/admin_home_content.dart';
 import '../widgets/admin_sign_out.dart';
 
-/// رئيسية واجهة المدير: أرقام المنصة، وتسجيل الخروج في الرأس.
+/// رئيسية واجهة المدير: أرقام المنصة، وفي الرأس جرس التنبيهات وتسجيل الخروج.
 class AdminHomeScreen extends StatelessWidget {
   const AdminHomeScreen({super.key});
 
@@ -45,10 +47,25 @@ class _AdminHomeView extends StatelessWidget {
             subtitle: l10n.adminHomeGreeting,
             showBrandMark: true,
             centerTitle: false,
-            trailing: AppIconCircleButton(
-              icon: Icons.logout,
-              tooltip: l10n.signOut,
-              onPressed: () => confirmAdminSignOut(context),
+            trailing: Row(
+              mainAxisSize: MainAxisSize.min,
+              spacing: AppSpacing.sm,
+              children: [
+                // النقطة من أرقام `admin_overview` التي تتحدث فوق التبويبات.
+                AppIconCircleButton(
+                  icon: Icons.notifications,
+                  tooltip: l10n.adminAlertsTitle,
+                  showBadge: context.select(
+                    (AdminPendingCubit c) => c.state.unreadAlerts > 0,
+                  ),
+                  onPressed: () => context.push(AppRoutes.adminAlerts),
+                ),
+                AppIconCircleButton(
+                  icon: Icons.logout,
+                  tooltip: l10n.signOut,
+                  onPressed: () => confirmAdminSignOut(context),
+                ),
+              ],
             ),
           ),
           Expanded(

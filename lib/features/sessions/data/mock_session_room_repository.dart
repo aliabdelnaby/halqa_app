@@ -106,4 +106,8 @@ class MockSessionRoomRepository implements SessionRoomRepository {
     if (peerWrote) throw StateError('Peer attended ');
     _store.cancelNoShow(sessionId);
   }
+
+  /// لا مدير في الوهمي.
+  @override
+  Future<void> logContactAttempt() async {}
 }

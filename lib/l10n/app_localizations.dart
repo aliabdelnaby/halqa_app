@@ -6820,6 +6820,174 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'اختيارها من القائمة'**
   String get skillFormUseSubject;
+
+  /// No description provided for @adminAlertsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'التنبيهات'**
+  String get adminAlertsTitle;
+
+  /// No description provided for @adminAlertsNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'حالات تحتاج نظرك ولا تظهر في قوائم المراجعة. لا عقوبة تلقائية: افتح بيانات الطالب وقرر.'**
+  String get adminAlertsNote;
+
+  /// No description provided for @adminAlertsEmptyTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد تنبيهات'**
+  String get adminAlertsEmptyTitle;
+
+  /// No description provided for @adminAlertsEmptyBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'يصلك هنا ما يتكرر من طالب، مثل كثرة البلاغات عليه أو غيابه عن الجلسات.'**
+  String get adminAlertsEmptyBody;
+
+  /// No description provided for @adminAlertManyReportsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'بلاغات متعددة على طالب'**
+  String get adminAlertManyReportsTitle;
+
+  /// No description provided for @adminAlertManyReportsBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'بلاغات مفتوحة على {student} من طلاب مختلفين: {count}.'**
+  String adminAlertManyReportsBody(String student, int count);
+
+  /// No description provided for @adminAlertSoonSessionTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'بلاغ قبل جلسة قريبة'**
+  String get adminAlertSoonSessionTitle;
+
+  /// No description provided for @adminAlertSoonSessionBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'بلاغ جديد على {student}، وبين الطرفين جلسة خلال {hours} ساعة تقريبًا.'**
+  String adminAlertSoonSessionBody(String student, int hours);
+
+  /// No description provided for @adminAlertRepeatOffenderTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'بلاغ على حساب أُوقف سابقًا'**
+  String get adminAlertRepeatOffenderTitle;
+
+  /// No description provided for @adminAlertRepeatOffenderBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'بلاغ جديد على {student} بعد إعادة الحساب. مرات الإيقاف السابقة: {count}.'**
+  String adminAlertRepeatOffenderBody(String student, int count);
+
+  /// No description provided for @adminAlertNoShowsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'غياب متكرر'**
+  String get adminAlertNoShowsTitle;
+
+  /// No description provided for @adminAlertNoShowsBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'مرات «زميلي لم يحضر» على {student}: {count}.'**
+  String adminAlertNoShowsBody(String student, int count);
+
+  /// No description provided for @adminAlertBlocksTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'حظر من عدة طلاب'**
+  String get adminAlertBlocksTitle;
+
+  /// No description provided for @adminAlertBlocksBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'عدد من حظروا {student}: {count}.'**
+  String adminAlertBlocksBody(String student, int count);
+
+  /// No description provided for @adminAlertRejectionsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'طلبات مرفوضة متكررة'**
+  String get adminAlertRejectionsTitle;
+
+  /// No description provided for @adminAlertRejectionsBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'طلبات {student} المرفوضة خلال أسبوع: {count}. قد يكون إزعاجًا بالطلبات.'**
+  String adminAlertRejectionsBody(String student, int count);
+
+  /// No description provided for @adminAlertContactTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'محاولات مشاركة وسيلة تواصل'**
+  String get adminAlertContactTitle;
+
+  /// No description provided for @adminAlertContactBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'محاولات {student} لإرسال رقم أو رابط أو بريد في الشات خلال يوم: {count}. منعها الفلتر.'**
+  String adminAlertContactBody(String student, int count);
+
+  /// No description provided for @adminAlertLowRatingsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تقييمات منخفضة متكررة'**
+  String get adminAlertLowRatingsTitle;
+
+  /// No description provided for @adminAlertLowRatingsBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'تقييمات {student} بنجمة أو نجمتين: {count}.'**
+  String adminAlertLowRatingsBody(String student, int count);
+
+  /// No description provided for @adminAlertScreenshotsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'لقطات شاشة متكررة'**
+  String get adminAlertScreenshotsTitle;
+
+  /// No description provided for @adminAlertScreenshotsBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'جلسات أخذ فيها {student} لقطات شاشة: {count}.'**
+  String adminAlertScreenshotsBody(String student, int count);
+
+  /// No description provided for @adminAlertLateCancelsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاء متأخر متكرر'**
+  String get adminAlertLateCancelsTitle;
+
+  /// No description provided for @adminAlertLateCancelsBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاءات {student} قبل الموعد بوقت قصير خلال 30 يومًا: {count}.'**
+  String adminAlertLateCancelsBody(String student, int count);
+
+  /// No description provided for @adminAlertStaleReportTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'بلاغ بلا مراجعة'**
+  String get adminAlertStaleReportTitle;
+
+  /// No description provided for @adminAlertStaleReportBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'بلاغ مفتوح منذ {hours} ساعة ولم يُغلق بعد.'**
+  String adminAlertStaleReportBody(int hours);
+
+  /// No description provided for @adminAlertStaleSupportTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'طلب دعم بلا رد'**
+  String get adminAlertStaleSupportTitle;
+
+  /// No description provided for @adminAlertStaleSupportBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'طلب دعم قيد المراجعة منذ {hours} ساعة.'**
+  String adminAlertStaleSupportBody(int hours);
 }
 
 class _AppLocalizationsDelegate

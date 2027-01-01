@@ -5,6 +5,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../auth/model/student_profile_model.dart';
 import '../../sessions/data/supabase_session_room_repository.dart';
 import '../../sessions/model/chat_message_model.dart';
+import '../model/admin_alert_model.dart';
 import '../model/admin_announcement_model.dart';
 import '../model/admin_overview_model.dart';
 import '../model/admin_report_chats_model.dart';
@@ -39,6 +40,23 @@ class SupabaseAdminRepository implements AdminRepository {
     // null لغير المدير؛ لا يصل له التطبيق لكن نحمي القراءة.
     if (map == null) throw StateError('not_allowed');
     return AdminOverviewModel.fromMap(map);
+  }
+
+  @override
+  Future<List<AdminAlertModel>> fetchAlerts() async => [
+    for (final row in await _rows('admin_alerts')) AdminAlertModel.fromMap(row),
+  ];
+
+  @override
+  Future<void> markAlertRead(String alertId) async {
+    await _client.rpc<void>('admin_read_alert', params: {'p_alert': alertId});
+    _changes.add(null);
+  }
+
+  @override
+  Future<void> markAllAlertsRead() async {
+    await _client.rpc<void>('admin_read_all_alerts');
+    _changes.add(null);
   }
 
   @override

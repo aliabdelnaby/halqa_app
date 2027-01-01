@@ -3,6 +3,7 @@ import 'dart:async';
 import '../../auth/model/student_profile_model.dart';
 import '../../moderation/model/support_report_model.dart';
 import '../../sessions/model/chat_message_model.dart';
+import '../model/admin_alert_model.dart';
 import '../model/admin_announcement_model.dart';
 import '../model/admin_overview_model.dart';
 import '../model/admin_report_chats_model.dart';
@@ -14,6 +15,7 @@ import '../model/admin_student_model.dart';
 import '../model/admin_subject_model.dart';
 import '../model/admin_support_request_model.dart';
 import 'admin_repository.dart';
+import 'mock_admin_alerts.dart';
 import 'mock_admin_chats.dart';
 import 'mock_admin_data.dart';
 
@@ -28,7 +30,9 @@ class MockAdminRepository implements AdminRepository {
     List<AdminStudentModel>? students,
     List<AdminSkillReviewModel>? skillReviews,
     List<AdminAnnouncementRecord>? announcements,
-  }) : _announcements = announcements == null ? null : List.of(announcements),
+    List<AdminAlertModel>? alerts,
+  }) : _alerts = alerts == null ? null : List.of(alerts),
+       _announcements = announcements == null ? null : List.of(announcements),
        _reports = reports == null ? null : List.of(reports),
        _skillReviews = skillReviews == null ? null : List.of(skillReviews),
        _support = support == null ? null : List.of(support),
@@ -40,6 +44,7 @@ class MockAdminRepository implements AdminRepository {
   List<AdminSkillReviewModel>? _skillReviews;
   List<AdminStudentModel> _students;
   List<AdminAnnouncementRecord>? _announcements;
+  List<AdminAlertModel>? _alerts;
   final Map<String, String> _bios = Map.of(MockAdminData.bios);
   List<AdminSubjectModel> _subjects = List.of(MockAdminData.subjects);
 
@@ -59,6 +64,8 @@ class MockAdminRepository implements AdminRepository {
       _reports ??= MockAdminData.reports(DateTime.now());
   List<AdminSupportRequestModel> get _supportList =>
       _support ??= MockAdminData.support(DateTime.now());
+  List<AdminAlertModel> get _alertList =>
+      _alerts ??= mockAdminAlerts(DateTime.now());
   List<AdminSkillReviewModel> get _skillReviewList =>
       _skillReviews ??= MockAdminData.skillReviews(DateTime.now());
 
@@ -85,7 +92,28 @@ class MockAdminRepository implements AdminRepository {
       openReports: _reportList.where((r) => r.isOpen).length,
       openSupport: _supportList.where((r) => r.isOpen).length,
       pendingSkills: _skillReviewList.length,
+      unreadAlerts: _alertList.where((a) => !a.isRead).length,
     );
+  }
+
+  @override
+  Future<List<AdminAlertModel>> fetchAlerts() async {
+    await _wait();
+    return List.of(_alertList);
+  }
+
+  @override
+  Future<void> markAlertRead(String alertId) async {
+    await _wait();
+    _alerts = [for (final a in _alertList) a.id == alertId ? a.markRead() : a];
+    _changes.add(null);
+  }
+
+  @override
+  Future<void> markAllAlertsRead() async {
+    await _wait();
+    _alerts = [for (final a in _alertList) a.markRead()];
+    _changes.add(null);
   }
 
   @override

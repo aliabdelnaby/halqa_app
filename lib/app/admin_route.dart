@@ -1,6 +1,7 @@
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../features/admin/view/admin_alerts_screen.dart';
 import '../features/admin/view/admin_announcement_screen.dart';
 import '../features/admin/view/admin_home_screen.dart';
 import '../features/admin/view/admin_report_chat_screen.dart';
@@ -16,7 +17,7 @@ import 'app_routes.dart';
 
 /// تبويبات واجهة المدير: الرئيسية، والطلاب، والبلاغات والدعم، والإعدادات.
 /// الصلاحية الفعلية على الخادم (`is_staff`)، فالطالب لو وصل هنا لا يرى شيئاً.
-/// [rootKey] تُفتح به «بيانات الطالب» و«محادثة البلاغ» و«المواد» وتغيير كلمة المرور فوق شريط التنقل.
+/// [rootKey] تُفتح به «التنبيهات» و«بيانات الطالب» و«محادثة البلاغ» و«المواد» وتغيير كلمة المرور فوق شريط التنقل.
 abstract final class AdminRoute {
   static StatefulShellBranch _tab(GoRoute route) =>
       StatefulShellBranch(routes: [route]);
@@ -29,6 +30,13 @@ abstract final class AdminRoute {
             GoRoute(
               path: AppRoutes.adminHome,
               builder: (context, state) => const AdminHomeScreen(),
+              routes: [
+                GoRoute(
+                  path: AppRoutes.adminAlertsPattern,
+                  parentNavigatorKey: rootKey,
+                  builder: (context, state) => const AdminAlertsScreen(),
+                ),
+              ],
             ),
           ),
           _tab(

@@ -1,11 +1,13 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:halqa_app/core/utils/load_status.dart';
 import 'package:halqa_app/features/admin/data/admin_repository.dart';
 import 'package:halqa_app/features/admin/data/mock_admin_repository.dart';
 import 'package:halqa_app/features/admin/view/admin_home_screen.dart';
 import 'package:halqa_app/features/admin/viewmodel/admin_home_cubit.dart';
+import 'package:halqa_app/features/admin/viewmodel/admin_pending_cubit.dart';
 import 'package:halqa_app/features/admin/viewmodel/admin_session_cubit.dart';
 import 'package:halqa_app/features/auth/data/mock_auth_repository.dart';
 
@@ -41,25 +43,34 @@ void main() {
     await session.close();
   });
 
-  testResponsive('admin home', () => const AdminHomeScreen());
+  testResponsive('admin home', () => _home());
 
   testResponsive(
     'admin home nothing waiting',
-    () => RepositoryProvider<AdminRepository>.value(
-      value: MockAdminRepository(
+    () => _home(
+      MockAdminRepository(
         delay: Duration.zero,
         reports: [],
         support: [],
+        alerts: [],
       ),
-      child: const AdminHomeScreen(),
     ),
   );
 
-  testResponsive(
-    'admin home error',
-    () => RepositoryProvider<AdminRepository>.value(
-      value: FailingAdminRepository(),
-      child: const AdminHomeScreen(),
-    ),
+  testResponsive('admin home error', () => _home(FailingAdminRepository()));
+}
+
+/// الرئيسية كما في التبويبات: فوقها `AdminPendingCubit` لنقطة جرس التنبيهات.
+Widget _home([AdminRepository? repository]) {
+  final screen = BlocProvider(
+    create: (context) =>
+        AdminPendingCubit(context.read<AdminRepository>())..refresh(),
+    child: const AdminHomeScreen(),
   );
+  return repository == null
+      ? screen
+      : RepositoryProvider<AdminRepository>.value(
+          value: repository,
+          child: screen,
+        );
 }

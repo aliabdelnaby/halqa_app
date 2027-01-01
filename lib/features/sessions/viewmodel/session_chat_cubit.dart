@@ -63,6 +63,8 @@ class SessionChatCubit extends Cubit<SessionChatState> {
   bool acceptsText(String text) {
     if (!ChatContactFilter.hasContactInfo(text)) return true;
     emit(state.withNotice(ChatNotice.contactBlocked));
+    // المحاولة المتكررة تصل للمدير تنبيهاً على الخادم.
+    unawaited(_repository.logContactAttempt());
     return false;
   }
 

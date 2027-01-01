@@ -102,6 +102,10 @@ abstract final class AppRoutes {
   static const String adminSettings = '/admin/settings';
 
   /// صفحة المواد فوق الشريط، من الإعدادات.
+  /// «التنبيهات» فوق شريط التنقل، من جرس رئيسية المدير.
+  static const String adminAlertsPattern = 'alerts';
+  static const String adminAlerts = '$adminHome/alerts';
+
   static const String adminSubjectsPattern = 'subjects';
   static const String adminSubjects = '$adminSettings/subjects';
 

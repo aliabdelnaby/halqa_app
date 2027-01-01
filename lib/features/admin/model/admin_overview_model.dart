@@ -15,6 +15,7 @@ class AdminOverviewModel extends Equatable {
     this.openReports = 0,
     this.openSupport = 0,
     this.pendingSkills = 0,
+    this.unreadAlerts = 0,
   });
 
   factory AdminOverviewModel.fromMap(Map<String, dynamic> map) {
@@ -31,6 +32,7 @@ class AdminOverviewModel extends Equatable {
       openReports: n('open_reports'),
       openSupport: n('open_support'),
       pendingSkills: n('pending_skills'),
+      unreadAlerts: n('unread_alerts'),
     );
   }
 
@@ -54,6 +56,9 @@ class AdminOverviewModel extends Equatable {
   /// مهارات مكتوبة بـ«أخرى» لم يراجعها المدير.
   final int pendingSkills;
 
+  /// تنبيهات لم يقرأها المدير، لنقطة الجرس في الرئيسية.
+  final int unreadAlerts;
+
   /// ما ينتظر المدير: البلاغات وطلبات الدعم المفتوحة والمهارات.
   int get awaitingReview => openReports + openSupport + pendingSkills;
 
@@ -69,6 +74,7 @@ class AdminOverviewModel extends Equatable {
     'open_reports': openReports,
     'open_support': openSupport,
     'pending_skills': pendingSkills,
+    'unread_alerts': unreadAlerts,
   };
 
   @override
@@ -84,5 +90,6 @@ class AdminOverviewModel extends Equatable {
     openReports,
     openSupport,
     pendingSkills,
+    unreadAlerts,
   ];
 }

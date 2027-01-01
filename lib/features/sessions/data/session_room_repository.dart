@@ -28,6 +28,10 @@ abstract interface class SessionRoomRepository {
 
   /// «زميلي لم يحضر»: تُلغى الجلسة بلا نقاط ويصل للزميل إشعار.
   Future<void> reportNoShow(String sessionId);
+
+  /// نص فيه وسيلة تواصل منعه الفلتر قبل الإرسال: يُسجَّل فيصل للمدير تنبيه
+  /// إن تكرر. لا يرمي، لأن فشله لا يخص الطالب.
+  Future<void> logContactAttempt();
 }
 
 /// النص فيه وسيلة تواصل (رقم أو رابط أو بريد)، فرفضه الخادم.

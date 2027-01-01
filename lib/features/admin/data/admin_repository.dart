@@ -1,5 +1,6 @@
 import '../../auth/model/student_profile_model.dart';
 import '../../sessions/model/chat_message_model.dart';
+import '../model/admin_alert_model.dart';
 import '../model/admin_announcement_model.dart';
 import '../model/admin_overview_model.dart';
 import '../model/admin_report_chats_model.dart';
@@ -19,6 +20,14 @@ abstract interface class AdminRepository {
   Stream<void> get changes;
 
   Future<AdminOverviewModel> fetchOverview();
+
+  /// تنبيهات المدير، الأحدث أولاً حتى 100.
+  Future<List<AdminAlertModel>> fetchAlerts();
+
+  /// قراءة تنبيه أو الكل تُطلق [changes] فتختفي نقطة الجرس.
+  Future<void> markAlertRead(String alertId);
+
+  Future<void> markAllAlertsRead();
 
   /// المفتوحة والمغلقة، الأحدث أولاً.
   Future<List<AdminReportModel>> fetchReports();

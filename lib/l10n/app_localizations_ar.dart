@@ -4914,4 +4914,114 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get skillFormUseSubject => 'اختيارها من القائمة';
+
+  @override
+  String get adminAlertsTitle => 'التنبيهات';
+
+  @override
+  String get adminAlertsNote =>
+      'حالات تحتاج نظرك ولا تظهر في قوائم المراجعة. لا عقوبة تلقائية: افتح بيانات الطالب وقرر.';
+
+  @override
+  String get adminAlertsEmptyTitle => 'لا توجد تنبيهات';
+
+  @override
+  String get adminAlertsEmptyBody =>
+      'يصلك هنا ما يتكرر من طالب، مثل كثرة البلاغات عليه أو غيابه عن الجلسات.';
+
+  @override
+  String get adminAlertManyReportsTitle => 'بلاغات متعددة على طالب';
+
+  @override
+  String adminAlertManyReportsBody(String student, int count) {
+    return 'بلاغات مفتوحة على $student من طلاب مختلفين: $count.';
+  }
+
+  @override
+  String get adminAlertSoonSessionTitle => 'بلاغ قبل جلسة قريبة';
+
+  @override
+  String adminAlertSoonSessionBody(String student, int hours) {
+    return 'بلاغ جديد على $student، وبين الطرفين جلسة خلال $hours ساعة تقريبًا.';
+  }
+
+  @override
+  String get adminAlertRepeatOffenderTitle => 'بلاغ على حساب أُوقف سابقًا';
+
+  @override
+  String adminAlertRepeatOffenderBody(String student, int count) {
+    return 'بلاغ جديد على $student بعد إعادة الحساب. مرات الإيقاف السابقة: $count.';
+  }
+
+  @override
+  String get adminAlertNoShowsTitle => 'غياب متكرر';
+
+  @override
+  String adminAlertNoShowsBody(String student, int count) {
+    return 'مرات «زميلي لم يحضر» على $student: $count.';
+  }
+
+  @override
+  String get adminAlertBlocksTitle => 'حظر من عدة طلاب';
+
+  @override
+  String adminAlertBlocksBody(String student, int count) {
+    return 'عدد من حظروا $student: $count.';
+  }
+
+  @override
+  String get adminAlertRejectionsTitle => 'طلبات مرفوضة متكررة';
+
+  @override
+  String adminAlertRejectionsBody(String student, int count) {
+    return 'طلبات $student المرفوضة خلال أسبوع: $count. قد يكون إزعاجًا بالطلبات.';
+  }
+
+  @override
+  String get adminAlertContactTitle => 'محاولات مشاركة وسيلة تواصل';
+
+  @override
+  String adminAlertContactBody(String student, int count) {
+    return 'محاولات $student لإرسال رقم أو رابط أو بريد في الشات خلال يوم: $count. منعها الفلتر.';
+  }
+
+  @override
+  String get adminAlertLowRatingsTitle => 'تقييمات منخفضة متكررة';
+
+  @override
+  String adminAlertLowRatingsBody(String student, int count) {
+    return 'تقييمات $student بنجمة أو نجمتين: $count.';
+  }
+
+  @override
+  String get adminAlertScreenshotsTitle => 'لقطات شاشة متكررة';
+
+  @override
+  String adminAlertScreenshotsBody(String student, int count) {
+    return 'جلسات أخذ فيها $student لقطات شاشة: $count.';
+  }
+
+  @override
+  String get adminAlertLateCancelsTitle => 'إلغاء متأخر متكرر';
+
+  @override
+  String adminAlertLateCancelsBody(String student, int count) {
+    return 'إلغاءات $student قبل الموعد بوقت قصير خلال 30 يومًا: $count.';
+  }
+
+  @override
+  String get adminAlertStaleReportTitle => 'بلاغ بلا مراجعة';
+
+  @override
+  String adminAlertStaleReportBody(int hours) {
+    return 'بلاغ مفتوح منذ $hours ساعة ولم يُغلق بعد.';
+  }
+
+  @override
+  String get adminAlertStaleSupportTitle => 'طلب دعم بلا رد';
+
+  @override
+  String adminAlertStaleSupportBody(int hours) {
+    return 'طلب دعم قيد المراجعة منذ $hours ساعة.';
+  }
 }
