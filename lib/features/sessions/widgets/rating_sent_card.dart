@@ -57,7 +57,7 @@ class RatingSentCard extends StatelessWidget {
             ),
             child: Text(
               l10n.ratingSentPoints(CompletedExchangeModel.pointsPerExchange),
-              style: text.labelLarge?.copyWith(color: colors.onPrimary),
+              style: text.labelLarge?.copyWith(color: context.extraColors.onBrandGradient),
             ),
           ),
           Text(

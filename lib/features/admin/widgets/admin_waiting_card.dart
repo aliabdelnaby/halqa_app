@@ -31,7 +31,7 @@ class AdminWaitingCard extends StatelessWidget {
     final l10n = context.l10n;
     final colors = Theme.of(context).colorScheme;
     final text = Theme.of(context).textTheme;
-    final onCard = colors.onPrimary;
+    final onCard = context.extraColors.onBrandGradient;
     final total = reports + support + skills;
     return Container(
       padding: const EdgeInsets.all(AppSpacing.xl),

@@ -24,7 +24,7 @@ class AdminStudentHeader extends StatelessWidget {
     final colors = Theme.of(context).colorScheme;
     final text = Theme.of(context).textTheme;
     final extra = context.extraColors;
-    final onCard = colors.onPrimary;
+    final onCard = context.extraColors.onBrandGradient;
     final s = details.student;
     final stage = s.stage;
     final grade = s.grade;
@@ -91,7 +91,7 @@ class _Pill extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final onCard = Theme.of(context).colorScheme.onPrimary;
+    final onCard = context.extraColors.onBrandGradient;
     return Container(
       padding: const EdgeInsets.symmetric(
         horizontal: AppSpacing.md,

@@ -66,3 +66,61 @@ abstract final class AppColors {
   static const Color warningContainer = Color(0xFFFFEEDE);
   static const Color onWarningContainer = Color(0xFF2A1700);
 }
+
+/// ألوان الوضع الداكن المعتمدة (باليت «نظام ألوان ومكونات حلقة» في Figma،
+/// 1-1-2027): كحلي بارد لا أسود صافٍ، ورماديات محايدة، والأساسي لافندر فاتح
+/// لأن البنفسجي العميق لا يظهر على خلفية داكنة. تدرّج الهوية كما هو.
+abstract final class AppDarkColors {
+  static const Color turquoiseBright = Color(0xFF4FD8D5);
+
+  static const Color primary = Color(0xFFCDBDFF);
+  static const Color onPrimary = Color(0xFF2A1060);
+  static const Color primaryContainer = Color(0xFF3B2A6B);
+  static const Color onPrimaryContainer = Color(0xFFE8DDFF);
+
+  static const Color secondary = Color(0xFF4FD8D5);
+  static const Color onSecondary = Color(0xFF003736);
+  static const Color secondaryContainer = Color(0xFF00504E);
+  static const Color onSecondaryContainer = Color(0xFF8BF0ED);
+
+  static const Color tertiary = Color(0xFFB4CCCB);
+  static const Color onTertiary = Color(0xFF1B3534);
+  static const Color tertiaryContainer = Color(0xFF2E3350);
+  static const Color onTertiaryContainer = Color(0xFFDDE1FF);
+
+  static const Color error = Color(0xFFFFB4AB);
+  static const Color onError = Color(0xFF690005);
+  static const Color errorContainer = Color(0xFF93000A);
+  static const Color onErrorContainer = Color(0xFFFFDAD6);
+
+  static const Color surface = Color(0xFF0F1117);
+  static const Color onSurface = Color(0xFFE6E8F0);
+  static const Color onSurfaceVariant = Color(0xFFA6A9B3);
+  static const Color surfaceDim = Color(0xFF0B0D12);
+  static const Color surfaceBright = Color(0xFF2A2E3A);
+  // البطاقات في الشاشات على surfaceContainerLowest (الأبيض في الفاتح)، فهو هنا
+  // لون البطاقة #181B24 لا #0B0D12 الوارد في الباليت، وإلا صارت البطاقات أغمق
+  // من الخلفية خلافاً لمعاينة المكونات.
+  static const Color surfaceContainerLowest = Color(0xFF181B24);
+  static const Color surfaceContainerLow = Color(0xFF181B24);
+  static const Color surfaceContainer = Color(0xFF1C2029);
+  static const Color surfaceContainerHigh = Color(0xFF20242F);
+  static const Color surfaceContainerHighest = Color(0xFF2A2E3A);
+  static const Color outline = Color(0xFF8A8D96);
+  static const Color outlineVariant = Color(0xFF343845);
+  static const Color inverseSurface = Color(0xFFE6E8F0);
+  static const Color onInverseSurface = Color(0xFF181B24);
+  static const Color inversePrimary = Color(0xFF3B1E78);
+
+  static const Color purpleSoft = Color(0xFF241C3D);
+  static const Color turquoiseSoft = Color(0xFF0F2E2E);
+
+  static const Color success = Color(0xFF5EDBA0);
+  static const Color onSuccess = Color(0xFF00391F);
+  static const Color successContainer = Color(0xFF0F3D2A);
+  static const Color onSuccessContainer = Color(0xFFBEFFDB);
+  static const Color warning = Color(0xFFFFB95C);
+  static const Color onWarning = Color(0xFF462A00);
+  static const Color warningContainer = Color(0xFF3D2A10);
+  static const Color onWarningContainer = Color(0xFFFFDDB5);
+}

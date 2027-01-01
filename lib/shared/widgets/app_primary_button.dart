@@ -39,7 +39,7 @@ class AppPrimaryButton extends StatelessWidget {
     final textStyle = Theme.of(context).textTheme.labelLarge;
     // المعطّل (بلا onPressed وليس أثناء التحميل): بنفسجي فاتح بلا ظل كما في التصميم.
     final isDisabled = onPressed == null && !isLoading;
-    final foreground = isDisabled ? colors.onSurfaceVariant : colors.onPrimary;
+    final foreground = isDisabled ? colors.onSurfaceVariant : context.extraColors.onBrandGradient;
     return DecoratedBox(
       decoration: BoxDecoration(
         gradient: isDisabled ? null : context.extraColors.brandGradient,
@@ -83,7 +83,7 @@ class AppPrimaryButton extends StatelessWidget {
                       dimension: AppSizes.iconSm,
                       child: CircularProgressIndicator(
                         strokeWidth: 2,
-                        color: colors.onPrimary,
+                        color: context.extraColors.onBrandGradient,
                       ),
                     )
                   else if (trailingIcon != null)

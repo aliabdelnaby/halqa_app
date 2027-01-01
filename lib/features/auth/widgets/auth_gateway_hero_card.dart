@@ -38,7 +38,7 @@ class AuthGatewayHeroCard extends StatelessWidget {
             height: _iconCircle,
             decoration: BoxDecoration(
               // دائرة بيضاء شفافة فوق التدرّج كما في التصميم.
-              color: colors.onPrimary.withValues(alpha: 0.2),
+              color: context.extraColors.onBrandGradient.withValues(alpha: 0.2),
               shape: BoxShape.circle,
             ),
             child: Icon(
@@ -50,13 +50,13 @@ class AuthGatewayHeroCard extends StatelessWidget {
           Text(
             l10n.authGatewayTitle,
             textAlign: TextAlign.center,
-            style: text.displayMedium?.copyWith(color: colors.onPrimary),
+            style: text.displayMedium?.copyWith(color: context.extraColors.onBrandGradient),
           ),
           Text(
             l10n.authGatewaySubtitle,
             textAlign: TextAlign.center,
             style: text.bodyMedium?.copyWith(
-              color: colors.onPrimary.withValues(alpha: 0.9),
+              color: context.extraColors.onBrandGradient.withValues(alpha: 0.9),
             ),
           ),
         ],

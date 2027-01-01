@@ -14,6 +14,7 @@ import 'account_data_card.dart';
 import 'delete_account_button.dart';
 import 'delete_account_dialog.dart';
 import 'language_sheet.dart';
+import 'theme_sheet.dart';
 import 'legal_documents_sheet.dart';
 import 'notification_settings_card.dart';
 import 'privacy_settings_card.dart';
@@ -69,6 +70,7 @@ class AccountSettingsContent extends StatelessWidget {
               context.push(AppRoutes.legalDocument(LegalDocument.terms)),
           onHelp: context.openHelp,
           onLanguage: () => showLanguageSheet(context),
+          onTheme: () => showThemeSheet(context),
         ),
         SignOutButton(isLoading: state.isSigningOut, onPressed: cubit.signOut),
         DeleteAccountButton(

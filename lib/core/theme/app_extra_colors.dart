@@ -19,6 +19,7 @@ class AppExtraColors extends ThemeExtension<AppExtraColors> {
     required this.turquoiseSoft,
     required this.purpleSoft,
     required this.brandGradient,
+    required this.onBrandGradient,
   });
 
   final Color success;
@@ -37,6 +38,10 @@ class AppExtraColors extends ThemeExtension<AppExtraColors> {
   /// (اليمين في العربية) وينتهي تركوازياً.
   final LinearGradient brandGradient;
 
+  /// النص والأيقونات فوق تدرّج الهوية: أبيض في الوضعين، لأن التدرّج غامق
+  /// فيهما بينما onPrimary في الداكن بنفسجي غامق.
+  final Color onBrandGradient;
+
   static const AppExtraColors light = AppExtraColors(
     success: AppColors.success,
     onSuccess: AppColors.onSuccess,
@@ -54,6 +59,27 @@ class AppExtraColors extends ThemeExtension<AppExtraColors> {
       end: AlignmentDirectional.centerEnd,
       colors: [AppColors.purpleDeep, AppColors.teal],
     ),
+    onBrandGradient: AppColors.onPrimary,
+  );
+
+  static const AppExtraColors dark = AppExtraColors(
+    success: AppDarkColors.success,
+    onSuccess: AppDarkColors.onSuccess,
+    successContainer: AppDarkColors.successContainer,
+    onSuccessContainer: AppDarkColors.onSuccessContainer,
+    warning: AppDarkColors.warning,
+    onWarning: AppDarkColors.onWarning,
+    warningContainer: AppDarkColors.warningContainer,
+    onWarningContainer: AppDarkColors.onWarningContainer,
+    turquoiseBright: AppDarkColors.turquoiseBright,
+    turquoiseSoft: AppDarkColors.turquoiseSoft,
+    purpleSoft: AppDarkColors.purpleSoft,
+    brandGradient: LinearGradient(
+      begin: AlignmentDirectional.centerStart,
+      end: AlignmentDirectional.centerEnd,
+      colors: [AppColors.purpleDeep, AppColors.teal],
+    ),
+    onBrandGradient: AppColors.onPrimary,
   );
 
   @override
@@ -70,6 +96,7 @@ class AppExtraColors extends ThemeExtension<AppExtraColors> {
     Color? turquoiseSoft,
     Color? purpleSoft,
     LinearGradient? brandGradient,
+    Color? onBrandGradient,
   }) {
     return AppExtraColors(
       success: success ?? this.success,
@@ -84,6 +111,7 @@ class AppExtraColors extends ThemeExtension<AppExtraColors> {
       turquoiseSoft: turquoiseSoft ?? this.turquoiseSoft,
       purpleSoft: purpleSoft ?? this.purpleSoft,
       brandGradient: brandGradient ?? this.brandGradient,
+      onBrandGradient: onBrandGradient ?? this.onBrandGradient,
     );
   }
 
@@ -108,6 +136,7 @@ class AppExtraColors extends ThemeExtension<AppExtraColors> {
         other.brandGradient,
         t,
       )!,
+      onBrandGradient: c(onBrandGradient, other.onBrandGradient),
     );
   }
 }

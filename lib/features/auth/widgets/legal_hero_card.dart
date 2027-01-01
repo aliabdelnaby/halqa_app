@@ -21,7 +21,7 @@ class LegalHeroCard extends StatelessWidget {
     final l10n = context.l10n;
     final colors = Theme.of(context).colorScheme;
     final text = Theme.of(context).textTheme;
-    final onCard = colors.onPrimary;
+    final onCard = context.extraColors.onBrandGradient;
     final small = text.labelLarge?.copyWith(color: onCard);
     return Container(
       padding: const EdgeInsets.all(AppSpacing.xl),

@@ -1,7 +1,10 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/utils/l10n_extension.dart';
 import '../../../shared/widgets/app_scroll_page.dart';
+import '../../settings/viewmodel/settings_cubit.dart';
+import '../../settings/widgets/theme_sheet.dart';
 import '../model/admin_settings_model.dart';
 import 'admin_account_card.dart';
 import 'admin_entry_card.dart';
@@ -10,7 +13,7 @@ import 'admin_stat_icon.dart';
 import 'admin_subjects_card.dart';
 
 /// تبويب الإعدادات: ملخص المواد (يفتح صفحتها)، و«إرسال إعلان»، ومدد
-/// الاحتفاظ، والحساب.
+/// الاحتفاظ، والمظهر، والحساب.
 /// [enabled] false أثناء حفظ مدة.
 class AdminSettingsContent extends StatelessWidget {
   const AdminSettingsContent({
@@ -34,6 +37,7 @@ class AdminSettingsContent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final themeMode = context.select((SettingsCubit c) => c.state.themeMode);
     return AppScrollPage(
       children: [
         AdminSubjectsCard(subjects: settings.subjects, onOpen: onOpenSubjects),
@@ -48,6 +52,13 @@ class AdminSettingsContent extends StatelessWidget {
           retention: settings.retention,
           enabled: enabled,
           onEdit: onEditRetention,
+        ),
+        AdminEntryCard(
+          icon: themeModeIcon(themeMode),
+          tone: AdminStatTone.purple,
+          title: context.l10n.settingsTheme,
+          subtitle: themeModeName(context, themeMode),
+          onOpen: () => showThemeSheet(context),
         ),
         AdminAccountCard(
           name: settings.adminName,

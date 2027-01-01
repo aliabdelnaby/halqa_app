@@ -23,7 +23,7 @@ class MatchesHeroCard extends StatelessWidget {
     final l10n = context.l10n;
     final colors = Theme.of(context).colorScheme;
     final text = Theme.of(context).textTheme;
-    final onCard = colors.onPrimary;
+    final onCard = context.extraColors.onBrandGradient;
     // طبقة داكنة شفافة فوق التدرّج للتنبيه كما في التصميم.
     final dim = colors.onSurface.withValues(alpha: 0.35);
     final bright = context.extraColors.turquoiseBright;

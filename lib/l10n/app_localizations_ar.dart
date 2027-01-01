@@ -166,6 +166,21 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settingsLanguageSheetTitle => 'لغة التطبيق';
 
   @override
+  String get settingsTheme => 'المظهر';
+
+  @override
+  String get settingsThemeSheetTitle => 'مظهر التطبيق';
+
+  @override
+  String get themeModeSystem => 'حسب الجهاز';
+
+  @override
+  String get themeModeLight => 'فاتح';
+
+  @override
+  String get themeModeDark => 'داكن';
+
+  @override
   String get languageNameArabic => 'العربية';
 
   @override

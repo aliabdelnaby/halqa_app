@@ -45,7 +45,7 @@ class RegistrationSuccessContent extends StatelessWidget {
               child: Icon(
                 Icons.check_circle,
                 size: AppSizes.iconLg,
-                color: colors.onPrimary,
+                color: context.extraColors.onBrandGradient,
               ),
             ),
           ),

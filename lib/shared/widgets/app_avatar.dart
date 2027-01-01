@@ -74,7 +74,7 @@ class AppAvatar extends StatelessWidget {
               style: AppTextStyles.labelCairo.copyWith(
                 fontSize: size * _lettersRatio,
                 fontWeight: FontWeight.w700,
-                color: branded ? colors.onPrimary : colors.primary,
+                color: branded ? context.extraColors.onBrandGradient : colors.primary,
               ),
             ),
           ),

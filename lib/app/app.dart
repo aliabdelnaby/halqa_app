@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -34,18 +35,23 @@ class _MyAppState extends State<MyApp> {
         debugShowCheckedModeBanner: false,
         theme: AppTheme.light(),
         darkTheme: AppTheme.dark(),
-        // TODO(dark): مثبّت على الفاتح حتى تُعتمد ألوان الداكن،
-        // ثم يعود إلى settings.themeMode (آلية الحفظ جاهزة في SettingsCubit).
-        themeMode: ThemeMode.light,
+        // فاتح أو داكن أو حسب النظام (الافتراضي)، من «المظهر» في الإعدادات.
+        themeMode: settings.themeMode,
         // الاتجاه (RTL/LTR) يتبع اللغة تلقائياً.
         locale: settings.locale,
         supportedLocales: AppLocalizations.supportedLocales,
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         routerConfig: _router,
         // نحترم تكبير خط النظام حتى حد أقصى، حتى لا ينكسر التخطيط.
-        builder: (context, child) => MediaQuery.withClampedTextScaling(
-          maxScaleFactor: AppBreakpoints.maxTextScale,
-          child: child!,
+        builder: (context, child) => AnnotatedRegion<SystemUiOverlayStyle>(
+          // لا AppBar في الشاشات، فأيقونات شريط الحالة تتبع الثيم من هنا.
+          value: Theme.of(context).brightness == Brightness.dark
+              ? SystemUiOverlayStyle.light
+              : SystemUiOverlayStyle.dark,
+          child: MediaQuery.withClampedTextScaling(
+            maxScaleFactor: AppBreakpoints.maxTextScale,
+            child: child!,
+          ),
         ),
       ),
     );

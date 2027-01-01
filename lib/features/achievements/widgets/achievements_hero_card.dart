@@ -34,7 +34,7 @@ class AchievementsHeroCard extends StatelessWidget {
     final l10n = context.l10n;
     final colors = Theme.of(context).colorScheme;
     final text = Theme.of(context).textTheme;
-    final onCard = colors.onPrimary;
+    final onCard = context.extraColors.onBrandGradient;
     final a = achievements;
     return Container(
       padding: const EdgeInsets.all(AppSpacing.xl),
@@ -124,7 +124,7 @@ class _PointsChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final onCard = Theme.of(context).colorScheme.onPrimary;
+    final onCard = context.extraColors.onBrandGradient;
     return Material(
       color: onCard.withValues(alpha: 0.15),
       shape: const StadiumBorder(),

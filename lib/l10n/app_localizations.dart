@@ -389,6 +389,36 @@ abstract class AppLocalizations {
   /// **'لغة التطبيق'**
   String get settingsLanguageSheetTitle;
 
+  /// No description provided for @settingsTheme.
+  ///
+  /// In ar, this message translates to:
+  /// **'المظهر'**
+  String get settingsTheme;
+
+  /// No description provided for @settingsThemeSheetTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'مظهر التطبيق'**
+  String get settingsThemeSheetTitle;
+
+  /// No description provided for @themeModeSystem.
+  ///
+  /// In ar, this message translates to:
+  /// **'حسب الجهاز'**
+  String get themeModeSystem;
+
+  /// No description provided for @themeModeLight.
+  ///
+  /// In ar, this message translates to:
+  /// **'فاتح'**
+  String get themeModeLight;
+
+  /// No description provided for @themeModeDark.
+  ///
+  /// In ar, this message translates to:
+  /// **'داكن'**
+  String get themeModeDark;
+
   /// No description provided for @languageNameArabic.
   ///
   /// In ar, this message translates to:

@@ -25,7 +25,7 @@ class ProfileCompletionHeroCard extends StatelessWidget {
     final l10n = context.l10n;
     final colors = Theme.of(context).colorScheme;
     final text = Theme.of(context).textTheme;
-    final onCard = colors.onPrimary;
+    final onCard = context.extraColors.onBrandGradient;
     final dim = onCard.withValues(alpha: 0.25);
     final done = percent >= 100;
     return Container(
@@ -90,7 +90,7 @@ class _Badge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final onCard = Theme.of(context).colorScheme.onPrimary;
+    final onCard = context.extraColors.onBrandGradient;
     return SizedBox.square(
       dimension: AppSizes.completionRing,
       child: done

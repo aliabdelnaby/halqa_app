@@ -168,6 +168,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsLanguageSheetTitle => 'App language';
 
   @override
+  String get settingsTheme => 'Appearance';
+
+  @override
+  String get settingsThemeSheetTitle => 'App appearance';
+
+  @override
+  String get themeModeSystem => 'Device default';
+
+  @override
+  String get themeModeLight => 'Light';
+
+  @override
+  String get themeModeDark => 'Dark';
+
+  @override
   String get languageNameArabic => 'العربية';
 
   @override

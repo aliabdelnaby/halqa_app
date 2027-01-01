@@ -1,12 +1,15 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/utils/l10n_extension.dart';
 import '../../../shared/widgets/app_menu_tile.dart';
 import '../../auth/model/registration_model.dart';
+import '../viewmodel/settings_cubit.dart';
 import 'language_sheet.dart';
+import 'theme_sheet.dart';
 
-/// روابط أسفل الإعدادات: اللغة، والمحظورون، والوثائق، والشروط والموافقات، ومركز
+/// روابط أسفل الإعدادات: اللغة، والمظهر، والمحظورون، والوثائق، والشروط والموافقات، ومركز
 /// المساعدة.
 class SettingsLinks extends StatelessWidget {
   const SettingsLinks({
@@ -17,6 +20,7 @@ class SettingsLinks extends StatelessWidget {
     required this.onTerms,
     required this.onHelp,
     required this.onLanguage,
+    required this.onTheme,
   });
 
   final StudentGender gender;
@@ -25,11 +29,13 @@ class SettingsLinks extends StatelessWidget {
   final VoidCallback onTerms;
   final VoidCallback onHelp;
   final VoidCallback onLanguage;
+  final VoidCallback onTheme;
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final colors = Theme.of(context).colorScheme;
+    final themeMode = context.select((SettingsCubit c) => c.state.themeMode);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: AppSpacing.md,
@@ -43,6 +49,13 @@ class SettingsLinks extends StatelessWidget {
           ),
           iconColor: colors.secondary,
           onTap: onLanguage,
+        ),
+        AppMenuTile(
+          icon: themeModeIcon(themeMode),
+          title: l10n.settingsTheme,
+          subtitle: themeModeName(context, themeMode),
+          iconColor: colors.secondary,
+          onTap: onTheme,
         ),
         AppMenuTile(
           icon: Icons.block,

@@ -49,21 +49,45 @@ abstract final class AppTheme {
     AppExtraColors.light,
   );
 
-  // TODO(dark): بانتظار اعتماد الألوان. نظام التصميم لا يحوي ألواناً داكنة،
-  // وقيم الأسطح هنا مؤقتة.
   static ThemeData dark() => _build(
     const ColorScheme.dark(
-      primary: AppColors.primary,
-      secondary: AppColors.secondary,
-      tertiary: AppColors.tertiary,
-      error: AppColors.error,
-      surface: Color(0xFF121B1A),
-      onSurface: Color(0xFFE4EFED),
-      onPrimary: Color(0xFFFFFFFF),
-      onSecondary: Color(0xFFFFFFFF),
-      onTertiary: Color(0xFFFFFFFF),
+      primary: AppDarkColors.primary,
+      onPrimary: AppDarkColors.onPrimary,
+      primaryContainer: AppDarkColors.primaryContainer,
+      onPrimaryContainer: AppDarkColors.onPrimaryContainer,
+      secondary: AppDarkColors.secondary,
+      onSecondary: AppDarkColors.onSecondary,
+      secondaryContainer: AppDarkColors.secondaryContainer,
+      onSecondaryContainer: AppDarkColors.onSecondaryContainer,
+      tertiary: AppDarkColors.tertiary,
+      onTertiary: AppDarkColors.onTertiary,
+      tertiaryContainer: AppDarkColors.tertiaryContainer,
+      onTertiaryContainer: AppDarkColors.onTertiaryContainer,
+      error: AppDarkColors.error,
+      onError: AppDarkColors.onError,
+      errorContainer: AppDarkColors.errorContainer,
+      onErrorContainer: AppDarkColors.onErrorContainer,
+      surface: AppDarkColors.surface,
+      onSurface: AppDarkColors.onSurface,
+      onSurfaceVariant: AppDarkColors.onSurfaceVariant,
+      surfaceDim: AppDarkColors.surfaceDim,
+      surfaceBright: AppDarkColors.surfaceBright,
+      surfaceContainerLowest: AppDarkColors.surfaceContainerLowest,
+      surfaceContainerLow: AppDarkColors.surfaceContainerLow,
+      surfaceContainer: AppDarkColors.surfaceContainer,
+      surfaceContainerHigh: AppDarkColors.surfaceContainerHigh,
+      surfaceContainerHighest: AppDarkColors.surfaceContainerHighest,
+      outline: AppDarkColors.outline,
+      outlineVariant: AppDarkColors.outlineVariant,
+      inverseSurface: AppDarkColors.inverseSurface,
+      onInverseSurface: AppDarkColors.onInverseSurface,
+      inversePrimary: AppDarkColors.inversePrimary,
+      shadow: AppColors.shadow,
+      scrim: AppColors.scrim,
+      // نلغي صبغة الأسطح المرفوعة حتى تبقى البطاقات بلونها في الباليت.
+      surfaceTint: Colors.transparent,
     ),
-    AppExtraColors.light,
+    AppExtraColors.dark,
   );
 
   static ThemeData _build(ColorScheme scheme, AppExtraColors extra) {

@@ -31,7 +31,7 @@ class MatchDetailsHeroCard extends StatelessWidget {
     final l10n = context.l10n;
     final colors = Theme.of(context).colorScheme;
     final text = Theme.of(context).textTheme;
-    final onCard = colors.onPrimary;
+    final onCard = context.extraColors.onBrandGradient;
     final bright = context.extraColors.turquoiseBright;
     final match = details.match;
     final mutual = match.isMutual;

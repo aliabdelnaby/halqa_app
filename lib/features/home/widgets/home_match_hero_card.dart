@@ -56,7 +56,7 @@ class HomeMatchHeroCard extends StatelessWidget {
                     vertical: AppSpacing.xs,
                   ),
                   decoration: BoxDecoration(
-                    color: colors.onPrimary.withValues(alpha: _badgeAlpha),
+                    color: context.extraColors.onBrandGradient.withValues(alpha: _badgeAlpha),
                     borderRadius: AppRadius.pillAll,
                   ),
                   child: Row(
@@ -72,7 +72,7 @@ class HomeMatchHeroCard extends StatelessWidget {
                         child: Text(
                           l10n.homeSmartMatchBadge,
                           style: text.labelLarge?.copyWith(
-                            color: colors.onPrimary,
+                            color: context.extraColors.onBrandGradient,
                           ),
                         ),
                       ),
@@ -84,18 +84,18 @@ class HomeMatchHeroCard extends StatelessWidget {
                 child: Text(
                   l10n.homeOpportunities(opportunitiesCount),
                   textAlign: TextAlign.end,
-                  style: text.labelLarge?.copyWith(color: colors.onPrimary),
+                  style: text.labelLarge?.copyWith(color: context.extraColors.onBrandGradient),
                 ),
               ),
             ],
           ),
           Text(
             l10n.homeHeroTitle(gender.name),
-            style: text.headlineMedium?.copyWith(color: colors.onPrimary),
+            style: text.headlineMedium?.copyWith(color: context.extraColors.onBrandGradient),
           ),
           Text(
             l10n.homeHeroBody,
-            style: text.bodyMedium?.copyWith(color: colors.onPrimary),
+            style: text.bodyMedium?.copyWith(color: context.extraColors.onBrandGradient),
           ),
           const SizedBox(height: AppSpacing.xs),
           FilledButton.icon(
