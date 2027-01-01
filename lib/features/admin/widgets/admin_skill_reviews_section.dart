@@ -72,6 +72,7 @@ class AdminSkillReviewsSection extends StatelessWidget {
           onApprove: (s) => _approve(context, s),
           onDelete: (s) => _delete(context, s),
           onOpenStudent: (id) => context.push(AppRoutes.adminStudent(id)),
+          onLoadMore: cubit.loadMore,
         ),
         _ => const AppLoadingView(),
       },

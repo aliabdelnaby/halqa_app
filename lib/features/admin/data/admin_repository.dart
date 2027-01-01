@@ -1,7 +1,10 @@
+import '../../../core/utils/paged_items.dart';
 import '../../auth/model/student_profile_model.dart';
+import '../../moderation/model/support_report_model.dart';
 import '../../sessions/model/chat_message_model.dart';
 import '../model/admin_alert_model.dart';
 import '../model/admin_announcement_model.dart';
+import '../model/admin_list_counts_model.dart';
 import '../model/admin_overview_model.dart';
 import '../model/admin_report_chats_model.dart';
 import '../model/admin_report_model.dart';
@@ -21,16 +24,26 @@ abstract interface class AdminRepository {
 
   Future<AdminOverviewModel> fetchOverview();
 
-  /// تنبيهات المدير، الأحدث أولاً حتى 100.
-  Future<List<AdminAlertModel>> fetchAlerts();
+  /// تنبيهات المدير، الأحدث أولاً، صفحة بعد صفحة.
+  Future<PageResult<AdminAlertModel>> fetchAlerts({
+    int offset = 0,
+    int limit = PageResult.size,
+  });
 
   /// قراءة تنبيه أو الكل تُطلق [changes] فتختفي نقطة الجرس.
   Future<void> markAlertRead(String alertId);
 
   Future<void> markAllAlertsRead();
 
-  /// المفتوحة والمغلقة، الأحدث أولاً.
-  Future<List<AdminReportModel>> fetchReports();
+  /// بلاغات حالة واحدة (مفتوحة أو مغلقة)، الأحدث أولاً.
+  Future<PageResult<AdminReportModel>> fetchReports(
+    AdminReportStatus status, {
+    int offset = 0,
+    int limit = PageResult.size,
+  });
+
+  /// عدّادات التبويبات الفرعية وعدد الطلاب.
+  Future<AdminListCountsModel> fetchListCounts();
 
   Future<void> closeReport(String reportId);
 
@@ -47,20 +60,33 @@ abstract interface class AdminRepository {
   /// الإيقاف يُخرج الطالب من التطبيق ويلغي طلباته المنتظرة وجلساته القادمة.
   Future<void> setSuspended(String studentId, {required bool suspended});
 
-  /// قيد المراجعة وتم الحل، الأحدث أولاً.
-  Future<List<AdminSupportRequestModel>> fetchSupportRequests();
+  /// طلبات حالة واحدة (قيد المراجعة أو تم الحل)، الأحدث أولاً.
+  Future<PageResult<AdminSupportRequestModel>> fetchSupportRequests(
+    SupportReportStatus status, {
+    int offset = 0,
+    int limit = PageResult.size,
+  });
 
   /// «تم الحل» برد اختياري يراه صاحبه في «بلاغاتي»، ويصله إشعار «تحديث على
   /// بلاغ».
   Future<void> resolveSupport(String requestId, {String? reply});
 
-  /// من أكمل التسجيل، الأحدث أولاً.
-  Future<List<AdminStudentModel>> fetchStudents();
+  /// من أكمل التسجيل، الأحدث أولاً، بالبحث ([query] اسم المستخدم أو الاسم)
+  /// والشريحة.
+  Future<PageResult<AdminStudentModel>> fetchStudents({
+    String query = '',
+    AdminStudentFilter filter = AdminStudentFilter.all,
+    int offset = 0,
+    int limit = PageResult.size,
+  });
 
   Future<AdminStudentDetailsModel> fetchStudent(String studentId);
 
   /// المهارات المكتوبة بـ«أخرى» التي لم يراجعها المدير، الأحدث أولاً.
-  Future<List<AdminSkillReviewModel>> fetchSkillReviews();
+  Future<PageResult<AdminSkillReviewModel>> fetchSkillReviews({
+    int offset = 0,
+    int limit = PageResult.size,
+  });
 
   /// تخرج من قائمة المراجعة وتبقى كما هي (تعود إن غيّر الطالب اسمها).
   Future<void> approveSkill(String skillId);

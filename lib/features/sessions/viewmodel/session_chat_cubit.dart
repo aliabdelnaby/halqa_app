@@ -39,7 +39,7 @@ class SessionChatCubit extends Cubit<SessionChatState> {
   Future<void> load() async {
     emit(state.copyWith(status: LoadStatus.loading));
     try {
-      final (session, messages) = await (
+      final (session, page) = await (
         _repository.fetchSession(sessionId),
         _repository.fetchMessages(sessionId),
       ).wait;
@@ -48,13 +48,45 @@ class SessionChatCubit extends Cubit<SessionChatState> {
         state.copyWith(
           status: LoadStatus.success,
           session: session,
-          messages: messages,
+          messages: page.items,
+          hasOlder: page.hasMore,
         ),
       );
       // رسائل الزميل تصل لحظياً بعد التحميل الأول.
       _incoming ??= _repository.watchMessages(sessionId).listen(_receive);
     } catch (_) {
       if (!isClosed) emit(state.copyWith(status: LoadStatus.failure));
+    }
+  }
+
+  /// الصفحة الأقدم عند التمرير لأعلى، قبل أقدم رسالة ظاهرة.
+  Future<void> loadOlder() async {
+    if (!state.hasOlder || state.loadingOlder || state.messages.isEmpty) {
+      return;
+    }
+    emit(state.copyWith(loadingOlder: true, olderFailed: false));
+    try {
+      final page = await _repository.fetchMessages(
+        sessionId,
+        before: state.messages.first.sentAt,
+      );
+      if (isClosed) return;
+      final known = {for (final m in state.messages) m.id};
+      emit(
+        state.copyWith(
+          messages: [
+            for (final m in page.items)
+              if (!known.contains(m.id)) m,
+            ...state.messages,
+          ],
+          hasOlder: page.hasMore,
+          loadingOlder: false,
+        ),
+      );
+    } catch (_) {
+      if (!isClosed) {
+        emit(state.copyWith(loadingOlder: false, olderFailed: true));
+      }
     }
   }
 

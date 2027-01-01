@@ -1,3 +1,4 @@
+import '../../../core/utils/paged_items.dart';
 import '../model/chat_message_model.dart';
 import '../model/session_model.dart';
 import '../model/session_rating_model.dart';
@@ -6,8 +7,13 @@ import '../model/session_rating_model.dart';
 abstract interface class SessionRoomRepository {
   Future<SessionModel> fetchSession(String sessionId);
 
-  /// الأقدم أولاً.
-  Future<List<ChatMessageModel>> fetchMessages(String sessionId);
+  /// آخر [limit] رسالة قبل [before] (أو الأحدث بلا [before])، مرتبة الأقدم
+  /// أولاً، و`hasMore` إن بقي أقدم منها.
+  Future<PageResult<ChatMessageModel>> fetchMessages(
+    String sessionId, {
+    DateTime? before,
+    int limit = ChatMessageModel.pageSize,
+  });
 
   /// الرسائل الجديدة لحظة وصولها (من الزميل، وقد تصل رسائلي أيضاً فتُتجاهل
   /// المكررة بمعرّفها).

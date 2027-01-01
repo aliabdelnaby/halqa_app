@@ -73,7 +73,7 @@ class _AdminStudentsViewState extends State<_AdminStudentsView> {
             centerTitle: false,
             trailing: state.status == LoadStatus.success
                 ? AppStatusChip(
-                    label: l10n.adminStudentsCount(state.students.length),
+                    label: l10n.adminStudentsCount(state.total),
                     tone: AppChipTone.purple,
                   )
                 : null,
@@ -88,6 +88,7 @@ class _AdminStudentsViewState extends State<_AdminStudentsView> {
                   onSearch: cubit.search,
                   onFilter: cubit.selectFilter,
                   onOpen: _open,
+                  onLoadMore: cubit.loadMore,
                 ),
                 _ => const AppLoadingView(),
               },

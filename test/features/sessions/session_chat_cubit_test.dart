@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:halqa_app/core/utils/load_status.dart';
+import 'package:halqa_app/core/utils/paged_items.dart';
 import 'package:halqa_app/features/requests/data/mock_exchange_store.dart';
 import 'package:halqa_app/features/sessions/data/chat_media.dart';
 import 'package:halqa_app/features/sessions/data/mock_session_room_repository.dart';
@@ -24,6 +25,41 @@ class _LiveRoom extends MockSessionRoomRepository {
   Stream<ChatMessageModel> watchMessages(String sessionId) => peer.stream;
 }
 
+/// شات طويل: 70 رسالة بأوقات مختلفة، يُقرأ بصفحات الوهمي نفسها.
+class _LongRoom extends MockSessionRoomRepository {
+  _LongRoom(MockExchangeStore store)
+    : super(delay: Duration.zero, store: store);
+
+  final _start = DateTime(2027);
+
+  late final all = [
+    for (var i = 0; i < 70; i++)
+      ChatMessageModel(
+        id: 'm$i',
+        sender: i.isEven ? ChatSender.me : ChatSender.peer,
+        kind: ChatMessageKind.text,
+        sentAt: _start.add(Duration(minutes: i)),
+        text: '$i',
+      ),
+  ];
+
+  @override
+  Future<PageResult<ChatMessageModel>> fetchMessages(
+    String sessionId, {
+    DateTime? before,
+    int limit = ChatMessageModel.pageSize,
+  }) async {
+    final older = [
+      for (final m in all)
+        if (before == null || m.sentAt.isBefore(before)) m,
+    ];
+    return PageResult(
+      older.skip(older.length > limit ? older.length - limit : 0).toList(),
+      hasMore: older.length > limit,
+    );
+  }
+}
+
 void main() {
   late MockExchangeStore store;
 
@@ -38,6 +74,26 @@ void main() {
   );
 
   setUp(() => store = MockExchangeStore());
+
+  test('الشات يفتح على آخر 50 رسالة، والأقدم تُضاف فوقها', () async {
+    final chat = SessionChatCubit(
+      mockLiveSessionId,
+      _LongRoom(store),
+      const FakeChatMedia(),
+      sessionChanges: store.changes,
+    );
+    await chat.load();
+    expect(chat.state.messages, hasLength(ChatMessageModel.pageSize));
+    expect(chat.state.messages.first.id, 'm20');
+    expect(chat.state.messages.last.id, 'm69');
+    expect(chat.state.hasOlder, isTrue);
+    await chat.loadOlder();
+    expect(chat.state.messages, hasLength(70));
+    expect(chat.state.messages.first.id, 'm0');
+    expect(chat.state.hasOlder, isFalse);
+    expect(chat.state.loadingOlder, isFalse);
+    await chat.close();
+  });
 
   test('رسالة الزميل تصل لحظياً بلا تكرار', () async {
     final room = _LiveRoom(store);

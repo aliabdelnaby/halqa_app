@@ -24,6 +24,9 @@ class SessionChatState extends Equatable {
     this.status = LoadStatus.loading,
     this.session,
     this.messages = const [],
+    this.hasOlder = false,
+    this.loadingOlder = false,
+    this.olderFailed = false,
     this.isSending = false,
     this.recordingSince,
     this.notice,
@@ -35,6 +38,13 @@ class SessionChatState extends Equatable {
 
   /// الأقدم أولاً.
   final List<ChatMessageModel> messages;
+
+  /// في الخادم رسائل أقدم لم تُحمَّل بعد (الشات يفتح على آخرها).
+  final bool hasOlder;
+  final bool loadingOlder;
+
+  /// فشلت الصفحة الأقدم: يظهر «إعادة المحاولة» بدل التحميل التلقائي.
+  final bool olderFailed;
   final bool isSending;
 
   /// بداية التسجيل الجاري، أو null بلا تسجيل.
@@ -77,12 +87,18 @@ class SessionChatState extends Equatable {
     LoadStatus? status,
     SessionModel? session,
     List<ChatMessageModel>? messages,
+    bool? hasOlder,
+    bool? loadingOlder,
+    bool? olderFailed,
     bool? isSending,
     DateTime? Function()? recordingSince,
   }) => SessionChatState(
     status: status ?? this.status,
     session: session ?? this.session,
     messages: messages ?? this.messages,
+    hasOlder: hasOlder ?? this.hasOlder,
+    loadingOlder: loadingOlder ?? this.loadingOlder,
+    olderFailed: olderFailed ?? this.olderFailed,
     isSending: isSending ?? this.isSending,
     recordingSince: recordingSince == null
         ? this.recordingSince
@@ -95,6 +111,9 @@ class SessionChatState extends Equatable {
     status: status,
     session: session,
     messages: messages,
+    hasOlder: hasOlder,
+    loadingOlder: loadingOlder,
+    olderFailed: olderFailed,
     isSending: false,
     notice: value,
     noticeCount: noticeCount + 1,
@@ -105,6 +124,9 @@ class SessionChatState extends Equatable {
     status,
     session,
     messages,
+    hasOlder,
+    loadingOlder,
+    olderFailed,
     isSending,
     recordingSince,
     notice,

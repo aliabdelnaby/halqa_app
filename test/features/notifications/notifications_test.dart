@@ -71,7 +71,7 @@ void main() {
     expect(await cubit.markAllRead(), isTrue);
     expect(cubit.state.hasUnread, isFalse);
     final reloaded = await repository.fetchNotifications();
-    expect(reloaded.every((n) => n.isRead), isTrue);
+    expect(reloaded.items.every((n) => n.isRead), isTrue);
     await cubit.close();
   });
 

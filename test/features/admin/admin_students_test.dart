@@ -3,15 +3,17 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:halqa_app/core/utils/load_status.dart';
+import 'package:halqa_app/core/utils/paged_items.dart';
 import 'package:halqa_app/features/admin/data/admin_repository.dart';
 import 'package:halqa_app/features/admin/data/mock_admin_repository.dart';
 import 'package:halqa_app/features/admin/model/admin_student_details_model.dart';
+import 'package:halqa_app/features/admin/model/admin_student_model.dart';
 import 'package:halqa_app/features/admin/view/admin_student_screen.dart';
 import 'package:halqa_app/features/admin/view/admin_students_screen.dart';
 import 'package:halqa_app/features/admin/viewmodel/admin_student_cubit.dart';
 import 'package:halqa_app/features/admin/viewmodel/admin_students_cubit.dart';
-import 'package:halqa_app/features/admin/viewmodel/admin_students_state.dart';
 import 'package:halqa_app/features/admin/widgets/admin_grade_sheet.dart';
+import 'package:halqa_app/features/auth/model/registration_model.dart';
 import 'package:halqa_app/features/auth/model/student_profile_model.dart';
 
 import '../../helpers/responsive_test_helper.dart';
@@ -29,16 +31,48 @@ void main() {
     );
     await students.load();
     expect(students.state.status, LoadStatus.success);
-    expect(students.state.visible, hasLength(5));
+    expect(students.state.students, hasLength(5));
+    expect(students.state.total, 5);
+    // البحث على الخادم بعد توقف الكتابة.
     students.search('@MAJED');
-    expect(students.state.visible.single.username, 'majed_99');
-    expect(students.state.visible.single.openReports, 2);
+    await Future<void>.delayed(AdminStudentsCubit.searchDelay * 2);
+    expect(students.state.students.single.username, 'majed_99');
+    expect(students.state.students.single.openReports, 2);
     students
       ..search('')
       ..selectFilter(AdminStudentFilter.female);
-    expect(students.state.visible.single.username, 'noura_h');
+    await pumpEventQueue();
+    expect(students.state.students.single.username, 'noura_h');
     students.selectFilter(AdminStudentFilter.suspended);
-    expect(students.state.visible.single.username, 'faisal_d');
+    await pumpEventQueue();
+    expect(students.state.students.single.username, 'faisal_d');
+    // العدد في الرأس لكل الطلاب لا لنتيجة البحث.
+    expect(students.state.total, 5);
+    await students.close();
+  });
+
+  test('الصفحة التالية تُضاف عند الطلب وتقف بعد آخرها', () async {
+    final students = AdminStudentsCubit(
+      MockAdminRepository(
+        delay: Duration.zero,
+        students: [
+          for (var i = 0; i < 25; i++)
+            AdminStudentModel(
+              id: 's$i',
+              username: 'student_$i',
+              name: 'طالب $i',
+              gender: StudentGender.male,
+            ),
+        ],
+      ),
+    );
+    await students.load();
+    expect(students.state.students, hasLength(PageResult.size));
+    expect(students.state.page.hasMore, isTrue);
+    await students.loadMore();
+    expect(students.state.students, hasLength(25));
+    expect(students.state.page.hasMore, isFalse);
+    expect(students.state.students.map((s) => s.id).toSet(), hasLength(25));
     await students.close();
   });
 

@@ -42,7 +42,7 @@ void main() {
     // بلاغان مفتوحان على ماجد، والموقوف يظهر موقوفاً.
     expect(admin.state.visible.first.reportedOpenReports, 2);
     expect(admin.state.visible[1].reportedSuspended, isTrue);
-    admin.selectTab(AdminReportStatus.closed);
+    await admin.selectTab(AdminReportStatus.closed);
     expect(admin.state.visible, hasLength(1));
     await admin.close();
   });
@@ -65,7 +65,7 @@ void main() {
     final admin = cubit();
     await admin.load();
     final report = admin.state.visible.first;
-    bool suspended() => admin.state.reports
+    bool suspended() => admin.state.visible
         .where((r) => r.reportedId == report.reportedId)
         .every((r) => r.reportedSuspended);
     expect(await admin.toggleSuspension(report), AdminReportAction.suspended);
@@ -75,7 +75,7 @@ void main() {
       AdminReportAction.unsuspended,
     );
     expect(
-      admin.state.reports
+      admin.state.visible
           .where((r) => r.reportedId == report.reportedId)
           .any((r) => r.reportedSuspended),
       isFalse,
@@ -109,7 +109,7 @@ void main() {
       expect(await support.resolve(support.state.visible.first), isTrue);
       expect(support.state.countOf(SupportReportStatus.inReview), 1);
       expect(support.state.countOf(SupportReportStatus.resolved), 2);
-      support.selectTab(SupportReportStatus.resolved);
+      await support.selectTab(SupportReportStatus.resolved);
       expect(support.state.visible.first.resolvedAt, isNotNull);
       await support.close();
     });
@@ -121,7 +121,8 @@ void main() {
       await support.load();
       final id = support.state.visible.first.id;
       await support.resolve(support.state.visible.first, reply: 'تم التحديث');
-      final resolved = support.state.requests.firstWhere((r) => r.id == id);
+      await support.selectTab(SupportReportStatus.resolved);
+      final resolved = support.state.visible.firstWhere((r) => r.id == id);
       expect(resolved.reply, 'تم التحديث');
       await support.close();
     });

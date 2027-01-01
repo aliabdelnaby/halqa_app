@@ -1,5 +1,6 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../../core/utils/paged_items.dart';
 import '../model/notification_model.dart';
 import '../model/notifications_signal_model.dart';
 import 'notifications_repository.dart';
@@ -12,17 +13,25 @@ class SupabaseNotificationsRepository implements NotificationsRepository {
 
   final SupabaseClient _client;
 
-  /// الأحدث أولاً، وحتى 100 إشعار تكفي للقائمة.
-  static const int _limit = 100;
+  /// ما تراقبه نقطة الجرس: آخر 100 إشعار تكفي، فغير المقروء أقدم منها نادر.
+  static const int _signalLimit = 100;
 
+  /// الأحدث أولاً صفحةً بعد صفحة، بعنصر زائد يعني أن بعدها صفحة أخرى.
   @override
-  Future<List<NotificationModel>> fetchNotifications() async {
+  Future<PageResult<NotificationModel>> fetchNotifications({
+    int offset = 0,
+    int limit = PageResult.size,
+  }) async {
     final rows = await _client
         .from('notifications')
         .select('id, type, target_id, payload, is_read, created_at')
         .order('created_at', ascending: false)
-        .limit(_limit);
-    return [for (final row in rows) _notification(row)];
+        .order('id')
+        // range يشمل طرفيه، فيرجع limit + 1.
+        .range(offset, offset + limit);
+    return PageResult.fromRows([
+      for (final row in rows) _notification(row),
+    ], limit);
   }
 
   /// الأوقات تصل بتوقيت UTC، والواجهة تعرضها بتوقيت الجهاز.
@@ -59,14 +68,14 @@ class SupabaseNotificationsRepository implements NotificationsRepository {
   }
 
   // Realtime على الجدول يعيد كل صفوف الطالب بعد كل تغيير، فيكفي فحصها.
-  // يكفي ما في القائمة نفسها (آخر [_limit]) لأن الأقدم لا يظهر أصلاً.
+  // يكفي آخر [_signalLimit].
   @override
   Stream<NotificationsSignalModel> watchSignal() => _client
       .from('notifications')
       .stream(primaryKey: ['id'])
       .eq('recipient_id', _client.auth.currentUser!.id)
       .order('created_at', ascending: false)
-      .limit(_limit)
+      .limit(_signalLimit)
       .map(
         (rows) => NotificationsSignalModel(
           hasUnread: rows.any((row) => row['is_read'] == false),

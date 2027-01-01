@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/utils/l10n_extension.dart';
-import '../../../shared/widgets/app_scroll_page.dart';
+import '../../../shared/widgets/app_paged_scroll_page.dart';
 import '../model/admin_report_model.dart';
 import '../viewmodel/admin_reports_state.dart';
 import 'admin_empty_card.dart';
@@ -9,7 +9,7 @@ import 'admin_report_card.dart';
 import 'admin_sub_tabs.dart';
 
 /// قسم بلاغات الطلاب: [header] (تبديل القسم)، وتبويبا «مفتوحة / مغلقة»
-/// بعدّاد، ثم البلاغات أو بطاقة فارغة.
+/// بعدّاد، ثم البلاغات صفحةً بعد صفحة أو بطاقة فارغة.
 class AdminReportsContent extends StatelessWidget {
   const AdminReportsContent({
     super.key,
@@ -20,6 +20,7 @@ class AdminReportsContent extends StatelessWidget {
     required this.onToggleSuspension,
     required this.onOpenStudent,
     required this.onOpenChat,
+    required this.onLoadMore,
   });
 
   final Widget header;
@@ -29,6 +30,7 @@ class AdminReportsContent extends StatelessWidget {
   final ValueChanged<AdminReportModel> onToggleSuspension;
   final ValueChanged<String> onOpenStudent;
   final ValueChanged<AdminReportModel> onOpenChat;
+  final VoidCallback onLoadMore;
 
   @override
   Widget build(BuildContext context) {
@@ -36,8 +38,8 @@ class AdminReportsContent extends StatelessWidget {
     final now = DateTime.now();
     final open = state.tab == AdminReportStatus.open;
     final idle = state.busyId == null;
-    return AppScrollPage(
-      children: [
+    return AppPagedScrollPage<AdminReportModel>(
+      header: [
         header,
         AdminSubTabs(
           labels: [l10n.adminReportsOpen, l10n.adminReportsClosed],
@@ -45,32 +47,29 @@ class AdminReportsContent extends StatelessWidget {
           selectedIndex: state.tab.index,
           onChanged: (i) => onTab(AdminReportStatus.values[i]),
         ),
-        if (state.visible.isEmpty)
-          AdminEmptyCard(
-            icon: open ? Icons.verified_user : Icons.inbox_outlined,
-            teal: open,
-            title: open
-                ? l10n.adminReportsEmptyOpenTitle
-                : l10n.adminReportsEmptyClosedTitle,
-            body: open
-                ? l10n.adminReportsEmptyOpenBody
-                : l10n.adminReportsEmptyClosedBody,
-          )
-        else
-          for (final report in state.visible)
-            AdminReportCard(
-              key: ValueKey(report.id),
-              report: report,
-              now: now,
-              isBusy: state.busyId == report.id,
-              onClose: idle ? () => onClose(report) : null,
-              onToggleSuspension: idle
-                  ? () => onToggleSuspension(report)
-                  : null,
-              onOpenStudent: onOpenStudent,
-              onOpenChat: () => onOpenChat(report),
-            ),
       ],
+      page: state.page,
+      onLoadMore: onLoadMore,
+      empty: AdminEmptyCard(
+        icon: open ? Icons.verified_user : Icons.inbox_outlined,
+        teal: open,
+        title: open
+            ? l10n.adminReportsEmptyOpenTitle
+            : l10n.adminReportsEmptyClosedTitle,
+        body: open
+            ? l10n.adminReportsEmptyOpenBody
+            : l10n.adminReportsEmptyClosedBody,
+      ),
+      itemBuilder: (context, report) => AdminReportCard(
+        key: ValueKey(report.id),
+        report: report,
+        now: now,
+        isBusy: state.busyId == report.id,
+        onClose: idle ? () => onClose(report) : null,
+        onToggleSuspension: idle ? () => onToggleSuspension(report) : null,
+        onOpenStudent: onOpenStudent,
+        onOpenChat: () => onOpenChat(report),
+      ),
     );
   }
 }

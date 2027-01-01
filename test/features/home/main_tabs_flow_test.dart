@@ -30,6 +30,16 @@ import 'package:halqa_app/shared/widgets/app_back_button.dart';
 import 'package:halqa_app/shared/widgets/app_bottom_nav_bar.dart';
 import 'package:halqa_app/shared/widgets/app_primary_button.dart';
 
+/// القوائم الطويلة تبني العنصر عند اقترابه فقط: نمرّر حتى يُبنى ثم نُظهره.
+Future<void> _scrollTo(WidgetTester tester, Finder finder) async {
+  await tester.scrollUntilVisible(
+    finder,
+    200,
+    scrollable: find.byType(Scrollable).first,
+  );
+  await tester.pumpAndSettle();
+}
+
 Future<void> _tap(WidgetTester tester, Finder finder) async {
   await tester.ensureVisible(finder);
   await tester.tap(finder);
@@ -260,6 +270,7 @@ void main() {
     expect(find.byType(AppBottomNavBar), findsNothing);
     await _tap(tester, find.text('قراءة الكل'));
     expect(find.text('تمت القراءة'), findsOneWidget);
+    await _scrollTo(tester, find.text('نقاط جديدة'));
     await _tap(tester, find.text('نقاط جديدة'));
     expect(find.text('+100'), findsNWidgets(4));
     await _tap(tester, find.byType(AppBackButton));
@@ -268,6 +279,7 @@ void main() {
     // القراءة محفوظة، وإشعار الرفض يفتح الطلبات على «المرسلة».
     await _tap(tester, find.byTooltip('الإشعارات'));
     expect(find.text('تمت القراءة'), findsOneWidget);
+    await _scrollTo(tester, find.text('تم رفض طلبك'));
     await _tap(tester, find.text('تم رفض طلبك'));
     expect(find.text('طلبات التبادل'), findsOneWidget);
     expect(find.text('بانتظار الرد'), findsOneWidget);

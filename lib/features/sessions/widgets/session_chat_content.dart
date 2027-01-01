@@ -100,6 +100,10 @@ class SessionChatContent extends StatelessWidget {
             gender: gender,
             onLongPress: (m) => _onLongPress(context, m),
             onOpenFile: cubit.openFile,
+            hasOlder: state.hasOlder,
+            loadingOlder: state.loadingOlder,
+            olderFailed: state.olderFailed,
+            onLoadOlder: cubit.loadOlder,
           ),
         ),
         ChatBottomBar(

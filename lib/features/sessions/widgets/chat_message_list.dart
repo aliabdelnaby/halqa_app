@@ -5,6 +5,8 @@ import '../../../core/theme/app_spacing.dart';
 import '../../../core/utils/date_time_text.dart';
 import '../../../core/utils/l10n_extension.dart';
 import '../../../shared/widgets/app_constrained_content.dart';
+import '../../../shared/widgets/app_load_more_footer.dart';
+import '../../../shared/widgets/app_load_more_listener.dart';
 import '../../auth/model/registration_model.dart';
 import '../model/chat_message_model.dart';
 import '../model/session_model.dart';
@@ -22,6 +24,10 @@ class ChatMessageList extends StatelessWidget {
     required this.gender,
     required this.onLongPress,
     required this.onOpenFile,
+    this.hasOlder = false,
+    this.loadingOlder = false,
+    this.olderFailed = false,
+    this.onLoadOlder,
   });
 
   final SessionModel session;
@@ -29,6 +35,13 @@ class ChatMessageList extends StatelessWidget {
   final StudentGender gender;
   final void Function(ChatMessageModel message) onLongPress;
   final ValueChanged<ChatAttachmentModel> onOpenFile;
+
+  /// في الخادم رسائل أقدم: تظهر بالتمرير لأعلى بدل بطاقة الأهداف ورسالة
+  /// القبول، لأنهما أول الشات.
+  final bool hasOlder;
+  final bool loadingOlder;
+  final bool olderFailed;
+  final VoidCallback? onLoadOlder;
 
   String _day(BuildContext context, DateTime at) {
     final now = DateTime.now();
@@ -68,12 +81,17 @@ class ChatMessageList extends StatelessWidget {
         session.durationMinutes,
       ),
     );
-    final items = <Widget>[ChatGoalsCard(session: session, gender: gender)];
+    final items = <Widget>[
+      if (hasOlder)
+        AppLoadMoreFooter(failed: olderFailed, onRetry: onLoadOlder ?? () {})
+      else
+        ChatGoalsCard(session: session, gender: gender),
+    ];
     String? lastDay;
     for (final message in messages) {
       final day = _day(context, message.sentAt);
       if (day != lastDay) items.add(ChatPillLabel(text: day));
-      if (lastDay == null) items.add(accepted);
+      if (lastDay == null && !hasOlder) items.add(accepted);
       lastDay = day;
       if (message.kind == ChatMessageKind.screenshot) {
         items.add(_screenshotLine(context, message));
@@ -90,7 +108,7 @@ class ChatMessageList extends StatelessWidget {
         ),
       );
     }
-    if (lastDay == null) items.add(accepted);
+    if (lastDay == null && !hasOlder) items.add(accepted);
     return items;
   }
 
@@ -98,17 +116,23 @@ class ChatMessageList extends StatelessWidget {
   Widget build(BuildContext context) {
     final items = _items(context).reversed.toList();
     final margin = context.pageMargin;
-    return ListView.separated(
-      reverse: true,
-      padding: EdgeInsets.symmetric(
-        horizontal: margin,
-        vertical: AppSpacing.lg,
-      ),
-      itemCount: items.length,
-      separatorBuilder: (_, _) => const SizedBox(height: AppSpacing.md),
-      itemBuilder: (context, i) => AppConstrainedContent(
-        maxWidth: AppBreakpoints.wideContent,
-        child: items[i],
+    return AppLoadMoreListener(
+      canLoadMore:
+          hasOlder && !loadingOlder && !olderFailed && onLoadOlder != null,
+      onLoadMore: onLoadOlder ?? () {},
+      builder: (context, controller) => ListView.separated(
+        controller: controller,
+        reverse: true,
+        padding: EdgeInsets.symmetric(
+          horizontal: margin,
+          vertical: AppSpacing.lg,
+        ),
+        itemCount: items.length,
+        separatorBuilder: (_, _) => const SizedBox(height: AppSpacing.md),
+        itemBuilder: (context, i) => AppConstrainedContent(
+          maxWidth: AppBreakpoints.wideContent,
+          child: items[i],
+        ),
       ),
     );
   }

@@ -73,9 +73,10 @@ class _AdminAlertsView extends StatelessWidget {
               child: switch (state.status) {
                 LoadStatus.failure => AppErrorView(onRetry: cubit.load),
                 LoadStatus.success => AdminAlertsContent(
-                  alerts: state.alerts,
+                  page: state.page,
                   now: DateTime.now(),
                   onOpen: (alert) => _open(context, alert),
+                  onLoadMore: cubit.loadMore,
                 ),
                 _ => const AppLoadingView(),
               },

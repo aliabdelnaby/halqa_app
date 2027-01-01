@@ -84,4 +84,8 @@ abstract final class AppSizes {
 
   /// أقل عرض لبطاقة رقم في رئيسية المدير قبل أن تنزل للصف التالي.
   static const double adminStatMinWidth = 100;
+
+  /// المسافة الباقية لآخر القائمة التي تبدأ عندها الصفحة التالية، فتصل
+  /// قبل أن يبلغ الطالب النهاية.
+  static const double loadMoreExtent = 600;
 }

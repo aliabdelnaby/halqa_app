@@ -41,7 +41,8 @@ Future<void> _secondSubTab(WidgetTester tester) async {
     matching: find.byType(InkWell),
   );
   await tester.tap(tabs.at(1));
-  await tester.pump();
+  // التبويب يحمّل صفحته الأولى من المستودع.
+  await tester.pumpAndSettle();
 }
 
 /// بلاغ مفتوح بأطول محتوى: نص مكتوب، وطالب موقوف عليه بلاغات كثيرة،

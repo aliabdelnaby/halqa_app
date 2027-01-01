@@ -1,10 +1,13 @@
 import 'dart:async';
 
+import '../../../core/utils/paged_items.dart';
+import '../../auth/model/registration_model.dart';
 import '../../auth/model/student_profile_model.dart';
 import '../../moderation/model/support_report_model.dart';
 import '../../sessions/model/chat_message_model.dart';
 import '../model/admin_alert_model.dart';
 import '../model/admin_announcement_model.dart';
+import '../model/admin_list_counts_model.dart';
 import '../model/admin_overview_model.dart';
 import '../model/admin_report_chats_model.dart';
 import '../model/admin_report_model.dart';
@@ -97,9 +100,12 @@ class MockAdminRepository implements AdminRepository {
   }
 
   @override
-  Future<List<AdminAlertModel>> fetchAlerts() async {
+  Future<PageResult<AdminAlertModel>> fetchAlerts({
+    int offset = 0,
+    int limit = PageResult.size,
+  }) async {
     await _wait();
-    return List.of(_alertList);
+    return PageResult.slice(_alertList, offset, limit);
   }
 
   @override
@@ -117,15 +123,41 @@ class MockAdminRepository implements AdminRepository {
   }
 
   @override
-  Future<List<AdminReportModel>> fetchReports() async {
+  Future<PageResult<AdminReportModel>> fetchReports(
+    AdminReportStatus status, {
+    int offset = 0,
+    int limit = PageResult.size,
+  }) async {
     await _wait();
-    return [
-      for (final r in _reportList)
-        r.copyWith(
-          reportedSuspended: r.reportedSuspended || _isSuspended(r.reportedId),
-          reportedOpenReports: _openReportsOf(r.reportedId),
-        ),
-    ];
+    return PageResult.slice(
+      [
+        for (final r in _reportList)
+          if (r.status == status)
+            r.copyWith(
+              reportedSuspended:
+                  r.reportedSuspended || _isSuspended(r.reportedId),
+              reportedOpenReports: _openReportsOf(r.reportedId),
+            ),
+      ],
+      offset,
+      limit,
+    );
+  }
+
+  @override
+  Future<AdminListCountsModel> fetchListCounts() async {
+    await _wait();
+    int reports(AdminReportStatus s) =>
+        _reportList.where((r) => r.status == s).length;
+    int support(SupportReportStatus s) =>
+        _supportList.where((r) => r.status == s).length;
+    return AdminListCountsModel(
+      students: _students.length,
+      openReports: reports(AdminReportStatus.open),
+      closedReports: reports(AdminReportStatus.closed),
+      supportInReview: support(SupportReportStatus.inReview),
+      supportResolved: support(SupportReportStatus.resolved),
+    );
   }
 
   @override
@@ -175,9 +207,20 @@ class MockAdminRepository implements AdminRepository {
   }
 
   @override
-  Future<List<AdminSupportRequestModel>> fetchSupportRequests() async {
+  Future<PageResult<AdminSupportRequestModel>> fetchSupportRequests(
+    SupportReportStatus status, {
+    int offset = 0,
+    int limit = PageResult.size,
+  }) async {
     await _wait();
-    return List.of(_supportList);
+    return PageResult.slice(
+      [
+        for (final r in _supportList)
+          if (r.status == status) r,
+      ],
+      offset,
+      limit,
+    );
   }
 
   @override
@@ -197,28 +240,48 @@ class MockAdminRepository implements AdminRepository {
   }
 
   @override
-  Future<List<AdminStudentModel>> fetchStudents() async {
+  Future<PageResult<AdminStudentModel>> fetchStudents({
+    String query = '',
+    AdminStudentFilter filter = AdminStudentFilter.all,
+    int offset = 0,
+    int limit = PageResult.size,
+  }) async {
     await _wait();
-    return [
-      for (final s in _students)
-        AdminStudentModel(
-          id: s.id,
-          username: s.username,
-          name: s.name,
-          gender: s.gender,
-          stage: s.stage,
-          grade: s.grade,
-          suspended: s.suspended,
-          exchanges: s.exchanges,
-          openReports: _openReportsOf(s.id),
-        ),
-    ];
+    bool passes(AdminStudentModel s) => switch (filter) {
+      AdminStudentFilter.all => true,
+      AdminStudentFilter.male => s.gender == StudentGender.male,
+      AdminStudentFilter.female => s.gender == StudentGender.female,
+      AdminStudentFilter.suspended => s.suspended,
+    };
+    return PageResult.slice(
+      [
+        for (final s in _studentList())
+          if (s.matches(query) && passes(s)) s,
+      ],
+      offset,
+      limit,
+    );
   }
+
+  List<AdminStudentModel> _studentList() => [
+    for (final s in _students)
+      AdminStudentModel(
+        id: s.id,
+        username: s.username,
+        name: s.name,
+        gender: s.gender,
+        stage: s.stage,
+        grade: s.grade,
+        suspended: s.suspended,
+        exchanges: s.exchanges,
+        openReports: _openReportsOf(s.id),
+      ),
+  ];
 
   @override
   Future<AdminStudentDetailsModel> fetchStudent(String studentId) async {
-    final students = await fetchStudents();
-    final student = students.firstWhere((s) => s.id == studentId);
+    await _wait();
+    final student = _studentList().firstWhere((s) => s.id == studentId);
     final now = DateTime.now();
     return AdminStudentDetailsModel(
       student: student,
@@ -251,9 +314,12 @@ class MockAdminRepository implements AdminRepository {
   }
 
   @override
-  Future<List<AdminSkillReviewModel>> fetchSkillReviews() async {
+  Future<PageResult<AdminSkillReviewModel>> fetchSkillReviews({
+    int offset = 0,
+    int limit = PageResult.size,
+  }) async {
     await _wait();
-    return List.of(_skillReviewList);
+    return PageResult.slice(_skillReviewList, offset, limit);
   }
 
   void _removeReview(String skillId) => _skillReviews = [

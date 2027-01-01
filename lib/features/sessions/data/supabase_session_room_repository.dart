@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../../core/utils/paged_items.dart';
 import '../model/chat_message_model.dart';
 import '../model/session_model.dart';
 import '../model/session_rating_model.dart';
@@ -41,14 +42,28 @@ class SupabaseSessionRoomRepository implements SessionRoomRepository {
   }
 
   @override
-  Future<List<ChatMessageModel>> fetchMessages(String sessionId) async {
-    final rows = await _client
+  Future<PageResult<ChatMessageModel>> fetchMessages(
+    String sessionId, {
+    DateTime? before,
+    int limit = ChatMessageModel.pageSize,
+  }) async {
+    var query = _client
         .from('session_messages')
         .select()
-        .eq('session_id', sessionId)
-        // ترتيب Supabase الافتراضي تنازلي، والشات يحتاج الأقدم أولاً.
-        .order('created_at', ascending: true);
-    return Future.wait([for (final row in rows) _message(row)]);
+        .eq('session_id', sessionId);
+    // بالوقت لا بالترتيب: رسائل جديدة تصل لحظياً فتُزيح أي ترقيم.
+    if (before != null) {
+      query = query.lt('created_at', before.toUtc().toIso8601String());
+    }
+    // الأحدث أولاً بعنصر زائد، ثم تُقلب لأن الشات يعرض الأقدم أولاً. وكل مرفق
+    // يُنزَّل للجهاز، فالصفحة تمنع تنزيل مرفقات الشات كله عند فتحه.
+    final rows = await query
+        .order('created_at', ascending: false)
+        .limit(limit + 1);
+    final messages = await Future.wait([
+      for (final row in rows.take(limit)) _message(row),
+    ]);
+    return PageResult(messages.reversed.toList(), hasMore: rows.length > limit);
   }
 
   @override

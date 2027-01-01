@@ -2,6 +2,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'package:halqa_app/core/utils/paged_items.dart';
 import 'package:halqa_app/features/auth/model/registration_model.dart';
 import 'package:halqa_app/features/notifications/data/mock_notifications_repository.dart';
 import 'package:halqa_app/features/notifications/data/notifications_repository.dart';
@@ -16,8 +17,10 @@ import '../../helpers/responsive_test_helper.dart';
 /// مستودع يفشل دائماً، لحالة «تعذّر تحميل الإشعارات».
 class _FailingNotifications implements NotificationsRepository {
   @override
-  Future<List<NotificationModel>> fetchNotifications() async =>
-      throw Exception();
+  Future<PageResult<NotificationModel>> fetchNotifications({
+    int offset = 0,
+    int limit = PageResult.size,
+  }) async => throw Exception();
 
   @override
   Future<void> markRead(String id) async => throw Exception();

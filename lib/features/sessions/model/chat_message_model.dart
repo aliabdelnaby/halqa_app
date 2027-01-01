@@ -66,6 +66,9 @@ class ChatMessageModel extends Equatable {
   /// أقصى طول للرسالة النصية، كقيد `session_messages.body` على الخادم.
   static const maxTextLength = 1000;
 
+  /// رسائل الصفحة الواحدة: الشات يفتح على آخرها، والأقدم عند التمرير لأعلى.
+  static const pageSize = 50;
+
   const ChatMessageModel({
     required this.id,
     required this.sender,

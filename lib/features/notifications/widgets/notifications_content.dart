@@ -6,7 +6,9 @@ import '../../../core/theme/app_breakpoints.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/utils/l10n_extension.dart';
 import '../../../core/utils/load_status.dart';
+import '../../../core/utils/paged_items.dart';
 import '../../../shared/widgets/app_constrained_content.dart';
+import '../../../shared/widgets/app_paged_scroll_page.dart';
 import '../../../shared/widgets/app_scroll_page.dart';
 import '../../auth/model/registration_model.dart';
 import '../../matching/widgets/matches_message_card.dart';
@@ -25,37 +27,23 @@ class NotificationsContent extends StatelessWidget {
     required this.gender,
     required this.onOpen,
     required this.onRetry,
+    required this.onLoadMore,
   });
 
   final NotificationsState state;
   final StudentGender gender;
   final ValueChanged<NotificationModel> onOpen;
   final VoidCallback onRetry;
+  final VoidCallback onLoadMore;
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     return switch (state.status) {
-      LoadStatus.success when state.notifications.isEmpty => _centered(
-        context,
-        const NotificationsEmptyCard(),
-      ),
-      LoadStatus.success => AppScrollPage(
-        spacing: AppSpacing.md,
-        children: [
-          for (final (i, (group, items)) in state.groups.indexed) ...[
-            if (i > 0) const SizedBox(height: AppSpacing.sm),
-            _groupTitle(context, group),
-            for (final n in items)
-              NotificationTile(
-                notification: n,
-                gender: gender,
-                now: state.now,
-                onTap: () => onOpen(n),
-              ),
-          ],
-        ],
-      ),
+      LoadStatus.success
+          when state.notifications.isEmpty && !state.page.hasMore =>
+        _centered(context, const NotificationsEmptyCard()),
+      LoadStatus.success => _list(context),
       LoadStatus.failure => AppScrollPage(
         spacing: AppSpacing.xxl,
         children: [
@@ -74,6 +62,41 @@ class NotificationsContent extends StatelessWidget {
         children: [NotificationsSkeleton()],
       ),
     };
+  }
+
+  /// المجموعات صفاً واحداً (عنوان المجموعة ثم إشعاراتها) يُبنى عند ظهوره،
+  /// والصفحة التالية تُطلب قرب النهاية.
+  Widget _list(BuildContext context) {
+    final page = state.page;
+    final first = state.groups.firstOrNull?.$1;
+    return AppPagedScrollPage<Object>(
+      spacing: AppSpacing.md,
+      page: PagedItems(
+        items: [
+          for (final (group, items) in state.groups) ...[group, ...items],
+        ],
+        hasMore: page.hasMore,
+        loadingMore: page.loadingMore,
+        failedMore: page.failedMore,
+      ),
+      onLoadMore: onLoadMore,
+      itemBuilder: (context, entry) => switch (entry) {
+        final NotificationGroup group => Padding(
+          padding: EdgeInsetsDirectional.only(
+            top: group == first ? 0 : AppSpacing.sm,
+          ),
+          child: _groupTitle(context, group),
+        ),
+        final NotificationModel n => NotificationTile(
+          key: ValueKey(n.id),
+          notification: n,
+          gender: gender,
+          now: state.now,
+          onTap: () => onOpen(n),
+        ),
+        _ => const SizedBox.shrink(),
+      },
+    );
   }
 
   Widget _groupTitle(BuildContext context, NotificationGroup group) {

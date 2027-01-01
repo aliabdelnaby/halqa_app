@@ -4,7 +4,9 @@ import 'package:material_ui/material_ui.dart';
 import 'package:halqa_app/app/admin_shell.dart';
 import 'package:halqa_app/core/utils/l10n_extension.dart';
 import 'package:halqa_app/features/admin/data/mock_admin_repository.dart';
+import 'package:halqa_app/features/admin/model/admin_report_model.dart';
 import 'package:halqa_app/features/admin/viewmodel/admin_pending_cubit.dart';
+import 'package:halqa_app/features/moderation/model/support_report_model.dart';
 import 'package:halqa_app/shared/widgets/app_bottom_nav_bar.dart';
 
 import '../../helpers/responsive_test_helper.dart';
@@ -19,14 +21,16 @@ void main() {
       await pending.refresh();
       expect(pending.state.awaitingReview, 7);
 
-      final report = (await admin.fetchReports()).firstWhere((r) => r.isOpen);
+      final report = (await admin.fetchReports(AdminReportStatus.open))
+          .items
+          .first;
       await admin.closeReport(report.id);
       await pumpEventQueue();
       expect(pending.state.awaitingReview, 6);
 
-      final support = (await admin.fetchSupportRequests()).firstWhere(
-        (r) => r.isOpen,
-      );
+      final support = (await admin.fetchSupportRequests(
+        SupportReportStatus.inReview,
+      )).items.first;
       await admin.resolveSupport(support.id);
       await pumpEventQueue();
       expect(pending.state.awaitingReview, 5);

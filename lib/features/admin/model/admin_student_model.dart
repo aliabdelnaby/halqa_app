@@ -3,6 +3,9 @@ import 'package:equatable/equatable.dart';
 import '../../auth/model/registration_model.dart';
 import '../../auth/model/student_profile_model.dart';
 
+/// شرائح تصفية قائمة الطلاب، وتُطبَّق على الخادم لأن القائمة على صفحات.
+enum AdminStudentFilter { all, male, female, suspended }
+
 /// طالب في قائمة المدير: الاسم والمرحلة والجنس، وحالة الإيقاف، وعدد
 /// تبادلاته المكتملة وبلاغاته المفتوحة.
 class AdminStudentModel extends Equatable {

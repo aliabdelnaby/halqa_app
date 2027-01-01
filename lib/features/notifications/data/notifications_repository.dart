@@ -1,9 +1,14 @@
+import '../../../core/utils/paged_items.dart';
 import '../model/notification_model.dart';
 import '../model/notifications_signal_model.dart';
 
 /// إشعارات الطالب الحالي، الأحدث أولاً، وتعليمها مقروءة.
 abstract interface class NotificationsRepository {
-  Future<List<NotificationModel>> fetchNotifications();
+  /// صفحة بعد صفحة.
+  Future<PageResult<NotificationModel>> fetchNotifications({
+    int offset = 0,
+    int limit = PageResult.size,
+  });
 
   Future<void> markRead(String id);
 

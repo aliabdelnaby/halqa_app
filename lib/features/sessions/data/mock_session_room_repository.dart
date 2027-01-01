@@ -1,3 +1,4 @@
+import '../../../core/utils/paged_items.dart';
 import '../../requests/data/mock_exchange_store.dart';
 import '../model/chat_contact_filter.dart';
 import '../model/chat_message_model.dart';
@@ -34,9 +35,20 @@ class MockSessionRoomRepository implements SessionRoomRepository {
   }
 
   @override
-  Future<List<ChatMessageModel>> fetchMessages(String sessionId) async {
+  Future<PageResult<ChatMessageModel>> fetchMessages(
+    String sessionId, {
+    DateTime? before,
+    int limit = ChatMessageModel.pageSize,
+  }) async {
     await Future<void>.delayed(delay);
-    return List.unmodifiable(_of(_store.session(sessionId)));
+    final older = [
+      for (final m in _of(_store.session(sessionId)))
+        if (before == null || m.sentAt.isBefore(before)) m,
+    ];
+    return PageResult(
+      older.skip(older.length > limit ? older.length - limit : 0).toList(),
+      hasMore: older.length > limit,
+    );
   }
 
   // الزميل لا يرد في الوهمي.

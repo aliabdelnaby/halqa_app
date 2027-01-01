@@ -1,19 +1,24 @@
 import 'package:equatable/equatable.dart';
 
 import '../../../core/utils/load_status.dart';
+import '../../../core/utils/paged_items.dart';
 import '../model/notification_model.dart';
 
 /// حالة صفحة الإشعارات. [now] لحظة التحميل، ومنها تُحسب المجموعات والأوقات.
 class NotificationsState extends Equatable {
   NotificationsState({
     this.status = LoadStatus.loading,
-    this.notifications = const [],
+    this.page = const PagedItems(),
     DateTime? now,
   }) : now = now ?? DateTime.now();
 
   final LoadStatus status;
-  final List<NotificationModel> notifications;
+
+  /// الأحدث أولاً، صفحةً بعد صفحة.
+  final PagedItems<NotificationModel> page;
   final DateTime now;
+
+  List<NotificationModel> get notifications => page.items;
 
   bool get hasUnread => notifications.any((n) => !n.isRead);
 
@@ -29,14 +34,14 @@ class NotificationsState extends Equatable {
 
   NotificationsState copyWith({
     LoadStatus? status,
-    List<NotificationModel>? notifications,
+    PagedItems<NotificationModel>? page,
     DateTime? now,
   }) => NotificationsState(
     status: status ?? this.status,
-    notifications: notifications ?? this.notifications,
+    page: page ?? this.page,
     now: now ?? this.now,
   );
 
   @override
-  List<Object?> get props => [status, notifications, now];
+  List<Object?> get props => [status, page, now];
 }

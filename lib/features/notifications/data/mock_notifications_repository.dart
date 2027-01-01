@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import '../../../core/utils/paged_items.dart';
 import '../model/notification_model.dart';
 import '../model/notifications_signal_model.dart';
 import 'mock_notifications.dart';
@@ -29,9 +30,12 @@ class MockNotificationsRepository implements NotificationsRepository {
   );
 
   @override
-  Future<List<NotificationModel>> fetchNotifications() async {
+  Future<PageResult<NotificationModel>> fetchNotifications({
+    int offset = 0,
+    int limit = PageResult.size,
+  }) async {
     await Future<void>.delayed(delay);
-    return List.unmodifiable(_list);
+    return PageResult.slice(_list, offset, limit);
   }
 
   @override

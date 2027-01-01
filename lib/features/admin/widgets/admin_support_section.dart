@@ -54,6 +54,7 @@ class AdminSupportSection extends StatelessWidget {
           onTab: cubit.selectTab,
           onResolve: (r) => _resolve(context, r),
           onOpenStudent: (id) => context.push(AppRoutes.adminStudent(id)),
+          onLoadMore: cubit.loadMore,
         ),
         _ => const AppLoadingView(),
       },

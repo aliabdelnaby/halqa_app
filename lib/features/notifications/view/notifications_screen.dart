@@ -112,6 +112,7 @@ class _NotificationsView extends StatelessWidget {
                   gender: gender,
                   onOpen: (n) => _open(context, n),
                   onRetry: cubit.load,
+                  onLoadMore: cubit.loadMore,
                 ),
               ),
             ),

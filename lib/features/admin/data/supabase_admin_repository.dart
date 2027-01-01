@@ -2,11 +2,14 @@ import 'dart:async';
 
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../../core/utils/paged_items.dart';
 import '../../auth/model/student_profile_model.dart';
+import '../../moderation/model/support_report_model.dart';
 import '../../sessions/data/supabase_session_room_repository.dart';
 import '../../sessions/model/chat_message_model.dart';
 import '../model/admin_alert_model.dart';
 import '../model/admin_announcement_model.dart';
+import '../model/admin_list_counts_model.dart';
 import '../model/admin_overview_model.dart';
 import '../model/admin_report_chats_model.dart';
 import '../model/admin_report_model.dart';
@@ -29,9 +32,28 @@ class SupabaseAdminRepository implements AdminRepository {
   @override
   Stream<void> get changes => _changes.stream;
 
-  Future<List<Map<String, dynamic>>> _rows(String function) async {
-    final rows = await _client.rpc<List<dynamic>>(function);
+  Future<List<Map<String, dynamic>>> _rows(
+    String function, [
+    Map<String, dynamic>? params,
+  ]) async {
+    final rows = await _client.rpc<List<dynamic>>(function, params: params);
     return rows.cast<Map<String, dynamic>>();
+  }
+
+  /// صفحة من دالة قائمة: عنصر زائد عن [limit] يعني أن بعدها صفحة أخرى.
+  Future<PageResult<T>> _page<T>(
+    String function,
+    T Function(Map<String, dynamic>) fromMap, {
+    required int offset,
+    required int limit,
+    Map<String, dynamic> params = const {},
+  }) async {
+    final rows = await _rows(function, {
+      ...params,
+      'p_limit': limit + 1,
+      'p_offset': offset,
+    });
+    return PageResult.fromRows([for (final row in rows) fromMap(row)], limit);
   }
 
   @override
@@ -43,9 +65,15 @@ class SupabaseAdminRepository implements AdminRepository {
   }
 
   @override
-  Future<List<AdminAlertModel>> fetchAlerts() async => [
-    for (final row in await _rows('admin_alerts')) AdminAlertModel.fromMap(row),
-  ];
+  Future<PageResult<AdminAlertModel>> fetchAlerts({
+    int offset = 0,
+    int limit = PageResult.size,
+  }) => _page(
+    'admin_alerts',
+    AdminAlertModel.fromMap,
+    offset: offset,
+    limit: limit,
+  );
 
   @override
   Future<void> markAlertRead(String alertId) async {
@@ -60,10 +88,24 @@ class SupabaseAdminRepository implements AdminRepository {
   }
 
   @override
-  Future<List<AdminReportModel>> fetchReports() async => [
-    for (final row in await _rows('admin_reports'))
-      AdminReportModel.fromMap(row),
-  ];
+  Future<PageResult<AdminReportModel>> fetchReports(
+    AdminReportStatus status, {
+    int offset = 0,
+    int limit = PageResult.size,
+  }) => _page(
+    'admin_reports',
+    AdminReportModel.fromMap,
+    offset: offset,
+    limit: limit,
+    params: {'p_status': status.name},
+  );
+
+  @override
+  Future<AdminListCountsModel> fetchListCounts() async {
+    final map = await _client.rpc<Map<String, dynamic>?>('admin_list_counts');
+    if (map == null) throw StateError('not_allowed');
+    return AdminListCountsModel.fromMap(map);
+  }
 
   @override
   Future<void> closeReport(String reportId) async {
@@ -134,10 +176,17 @@ class SupabaseAdminRepository implements AdminRepository {
       );
 
   @override
-  Future<List<AdminSupportRequestModel>> fetchSupportRequests() async => [
-    for (final row in await _rows('admin_support_requests'))
-      AdminSupportRequestModel.fromMap(row),
-  ];
+  Future<PageResult<AdminSupportRequestModel>> fetchSupportRequests(
+    SupportReportStatus status, {
+    int offset = 0,
+    int limit = PageResult.size,
+  }) => _page(
+    'admin_support_requests',
+    AdminSupportRequestModel.fromMap,
+    offset: offset,
+    limit: limit,
+    params: {'p_status': status.name},
+  );
 
   @override
   Future<void> resolveSupport(String requestId, {String? reply}) async {
@@ -149,10 +198,18 @@ class SupabaseAdminRepository implements AdminRepository {
   }
 
   @override
-  Future<List<AdminStudentModel>> fetchStudents() async => [
-    for (final row in await _rows('admin_students'))
-      AdminStudentModel.fromMap(row),
-  ];
+  Future<PageResult<AdminStudentModel>> fetchStudents({
+    String query = '',
+    AdminStudentFilter filter = AdminStudentFilter.all,
+    int offset = 0,
+    int limit = PageResult.size,
+  }) => _page(
+    'admin_students',
+    AdminStudentModel.fromMap,
+    offset: offset,
+    limit: limit,
+    params: {'p_query': query, 'p_filter': filter.name},
+  );
 
   @override
   Future<AdminStudentDetailsModel> fetchStudent(String studentId) async {
@@ -165,10 +222,15 @@ class SupabaseAdminRepository implements AdminRepository {
   }
 
   @override
-  Future<List<AdminSkillReviewModel>> fetchSkillReviews() async => [
-    for (final row in await _rows('admin_pending_skills'))
-      AdminSkillReviewModel.fromMap(row),
-  ];
+  Future<PageResult<AdminSkillReviewModel>> fetchSkillReviews({
+    int offset = 0,
+    int limit = PageResult.size,
+  }) => _page(
+    'admin_pending_skills',
+    AdminSkillReviewModel.fromMap,
+    offset: offset,
+    limit: limit,
+  );
 
   @override
   Future<void> approveSkill(String skillId) async {

@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'package:halqa_app/core/utils/paged_items.dart';
 import 'package:halqa_app/features/notifications/data/notifications_repository.dart';
 import 'package:halqa_app/features/notifications/model/notification_model.dart';
 import 'package:halqa_app/features/notifications/model/notifications_signal_model.dart';
@@ -14,7 +15,10 @@ class _SignalNotifications implements NotificationsRepository {
   final signals = StreamController<NotificationsSignalModel>();
 
   @override
-  Future<List<NotificationModel>> fetchNotifications() async => const [];
+  Future<PageResult<NotificationModel>> fetchNotifications({
+    int offset = 0,
+    int limit = PageResult.size,
+  }) async => const PageResult([], hasMore: false);
 
   @override
   Future<void> markRead(String id) async {}
