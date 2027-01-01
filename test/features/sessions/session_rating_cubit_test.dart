@@ -39,6 +39,17 @@ void main() {
     expect(rating.state.tags, {RatingTag.other});
   });
 
+  test('ملاحظة «أخرى» برقم جوال أو رابط تعطّل الإرسال', () {
+    rating.setStars(2);
+    rating.toggleTag(RatingTag.other);
+    rating.updateNote('كلمني 0551234567');
+    expect(rating.state.noteHasContact, isTrue);
+    expect(rating.state.canSubmit, isFalse);
+    // بلا «أخرى» لا تُرسل الملاحظة فلا تمنع.
+    rating.toggleTag(RatingTag.other);
+    expect(rating.state.canSubmit, isTrue);
+  });
+
   test('التقييم يكمل الجلسة ويضيف تبادلاً و100 نقطة للحساب', () async {
     final profile = MockProfileRepository(delay: Duration.zero, store: store);
     final before = await profile.fetchCurrentAccount();

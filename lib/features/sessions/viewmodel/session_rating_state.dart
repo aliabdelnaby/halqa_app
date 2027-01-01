@@ -1,6 +1,7 @@
 import 'package:equatable/equatable.dart';
 
 import '../../../core/utils/load_status.dart';
+import '../model/chat_contact_filter.dart';
 import '../model/session_model.dart';
 import '../model/session_rating_model.dart';
 
@@ -24,8 +25,13 @@ class SessionRatingState extends Equatable {
   final String note;
   final RatingSubmit submit;
 
-  /// الإرسال يحتاج نجمة واحدة على الأقل.
-  bool get canSubmit => stars > 0 && submit != RatingSubmit.sending;
+  /// ملاحظة «أخرى» يقرؤها الزميل، فلا رقم جوال ولا رابط ولا بريد فيها.
+  bool get noteHasContact =>
+      tags.contains(RatingTag.other) && ChatContactFilter.hasContactInfo(note);
+
+  /// الإرسال يحتاج نجمة واحدة على الأقل، وملاحظة بلا وسيلة تواصل.
+  bool get canSubmit =>
+      stars > 0 && !noteHasContact && submit != RatingSubmit.sending;
 
   SessionRatingState copyWith({
     LoadStatus? status,

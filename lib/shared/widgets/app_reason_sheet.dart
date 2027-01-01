@@ -2,6 +2,8 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/theme/app_breakpoints.dart';
 import '../../core/theme/app_spacing.dart';
+import '../../core/utils/l10n_extension.dart';
+import '../../features/sessions/model/chat_contact_filter.dart';
 
 /// لوحة سفلية لاختيار سبب إجباري (رفض طلب، إلغاء جلسة): أسباب جاهزة، و[other]
 /// يُظهر حقلاً إلزامياً. ترجع السبب والنص، أو null إن أُغلقت.
@@ -63,9 +65,13 @@ class _ReasonSheetState<T extends Enum> extends State<_ReasonSheet<T>> {
   T? _reason;
   final _note = TextEditingController();
 
+  // النص يقرؤه الزميل، فلا رقم جوال ولا رابط ولا بريد فيه.
+  bool get _noteHasContact => ChatContactFilter.hasContactInfo(_note.text);
+
   bool get _isValid =>
       _reason != null &&
-      (_reason != widget.other || _note.text.trim().isNotEmpty);
+      (_reason != widget.other ||
+          (_note.text.trim().isNotEmpty && !_noteHasContact));
 
   @override
   void dispose() {
@@ -121,7 +127,12 @@ class _ReasonSheetState<T extends Enum> extends State<_ReasonSheet<T>> {
                 maxLines: 4,
                 maxLength: widget.maxNoteLength,
                 onChanged: (_) => setState(() {}),
-                decoration: InputDecoration(hintText: widget.noteHint),
+                decoration: InputDecoration(
+                  hintText: widget.noteHint,
+                  errorText: _noteHasContact
+                      ? context.l10n.contactInfoFieldError
+                      : null,
+                ),
               ),
             FilledButton(
               onPressed: _isValid

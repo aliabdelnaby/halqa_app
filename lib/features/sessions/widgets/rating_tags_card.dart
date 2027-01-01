@@ -17,6 +17,7 @@ class RatingTagsCard extends StatelessWidget {
     required this.gender,
     required this.onToggle,
     required this.onNote,
+    this.noteHasContact = false,
   });
 
   final int stars;
@@ -24,6 +25,7 @@ class RatingTagsCard extends StatelessWidget {
   final StudentGender gender;
   final ValueChanged<RatingTag> onToggle;
   final ValueChanged<String> onNote;
+  final bool noteHasContact;
 
   String _label(BuildContext context, RatingTag tag) {
     final l10n = context.l10n;
@@ -85,6 +87,7 @@ class RatingTagsCard extends StatelessWidget {
               hint: l10n.ratingNoteHint(gender.name),
               maxLength: SessionRatingModel.maxNoteLength,
               onChanged: onNote,
+              errorText: noteHasContact ? l10n.contactInfoFieldError : null,
             ),
         ],
       ),

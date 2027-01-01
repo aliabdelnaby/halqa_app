@@ -52,6 +52,7 @@ class SessionRatingContent extends StatelessWidget {
                   gender: gender,
                   onToggle: cubit.toggleTag,
                   onNote: cubit.updateNote,
+                  noteHasContact: state.noteHasContact,
                 ),
               AppNoteCard(
                 icon: Icons.lock_outline,
