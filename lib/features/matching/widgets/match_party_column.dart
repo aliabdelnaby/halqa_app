@@ -24,7 +24,7 @@ class MatchPartyColumn extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final onCard = Theme.of(context).colorScheme.onPrimary;
+    final onCard = context.extraColors.onBrandGradient;
     return Column(
       spacing: AppSpacing.xs,
       children: [

@@ -35,7 +35,7 @@ class ChatImageContent extends StatelessWidget {
             child: IconButton(
               onPressed: () => Navigator.pop(context),
               tooltip: context.l10n.sessionChatClose,
-              color: Theme.of(context).colorScheme.onPrimary,
+              color: context.extraColors.onBrandGradient,
               icon: const Icon(Icons.close),
             ),
           ),

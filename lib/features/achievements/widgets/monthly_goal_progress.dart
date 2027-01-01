@@ -26,9 +26,8 @@ class MonthlyGoalProgress extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final colors = Theme.of(context).colorScheme;
     final text = Theme.of(context).textTheme;
-    final onCard = colors.onPrimary;
+    final onCard = context.extraColors.onBrandGradient;
     final dim = onCard.withValues(alpha: 0.15);
     final ratio = goal == null ? 0.0 : (done / goal!).clamp(0.0, 1.0);
     return Column(
