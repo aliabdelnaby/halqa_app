@@ -17,9 +17,13 @@ void main() {
     final start = DateTime(2026, 12, 29, 16);
     final session = _sessionAt(start);
 
-    test('قبل البداية: البداية نفسها', () {
+    test('قبل فتح الكتابة: فتحها، ثم البداية نفسها', () {
       expect(
         session.nextChangeAfter(start.subtract(const Duration(hours: 1))),
+        session.writingOpensAt,
+      );
+      expect(
+        session.nextChangeAfter(start.subtract(const Duration(minutes: 5))),
         start,
       );
     });

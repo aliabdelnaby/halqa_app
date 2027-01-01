@@ -14,7 +14,8 @@ abstract interface class SessionRoomRepository {
   Stream<ChatMessageModel> watchMessages(String sessionId);
 
   /// يرسل نصاً أو مرفقاً ويرجع الرسالة كما حُفظت. يرمي
-  /// [ContactNotAllowedException] لنص فيه رقم أو رابط أو بريد.
+  /// [ContactNotAllowedException] لنص فيه رقم أو رابط أو بريد، و
+  /// [EarlyChatLimitException] لما يتجاوز حد ما قبل فتح الكتابة.
   Future<ChatMessageModel> sendMessage(
     String sessionId, {
     required ChatMessageKind kind,
@@ -32,4 +33,11 @@ abstract interface class SessionRoomRepository {
 /// النص فيه وسيلة تواصل (رقم أو رابط أو بريد)، فرفضه الخادم.
 class ContactNotAllowedException implements Exception {
   const ContactNotAllowedException();
+}
+
+/// قبل فتح الكتابة: مرفق أو صوت ([textOnly])، أو تجاوز حد الرسائل النصية.
+class EarlyChatLimitException implements Exception {
+  const EarlyChatLimitException({this.textOnly = false});
+
+  final bool textOnly;
 }

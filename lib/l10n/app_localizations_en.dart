@@ -3850,8 +3850,34 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sessionChatReport => 'Report';
 
   @override
-  String sessionChatUpcomingBanner(String day, String time) {
-    return 'The session is on $day at $time. You can both prepare the goals and share files before it.';
+  String sessionChatEarlyLimit(int minutes) {
+    return 'You\'ve used your pre-session messages. Writing opens $minutes minutes before the session.';
+  }
+
+  @override
+  String sessionChatEarlyTextOnly(int minutes) {
+    return 'Only text messages before the session. Attachments and voice open $minutes minutes before it.';
+  }
+
+  @override
+  String sessionChatEarlyLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count messages left before the session',
+      one: '1 message left before the session',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sessionChatEarlyLocked(int minutes) {
+    return 'Writing opens $minutes minutes before the session.';
+  }
+
+  @override
+  String sessionChatUpcomingBanner(String day, String time, int minutes) {
+    return 'The session is on $day at $time. Before it, each of you can send 2 text messages to coordinate. Full chat opens $minutes minutes before the session.';
   }
 
   @override

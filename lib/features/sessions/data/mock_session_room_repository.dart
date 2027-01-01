@@ -21,7 +21,11 @@ class MockSessionRoomRepository implements SessionRoomRepository {
   var _nextId = 1;
 
   List<ChatMessageModel> _of(SessionModel session) =>
-      _messages.putIfAbsent(session.id, () => mockSessionMessages(session));
+      // نسخة قابلة للإضافة: الجلسة بلا رسائل ترجع قائمة ثابتة.
+      _messages.putIfAbsent(
+        session.id,
+        () => [...mockSessionMessages(session)],
+      );
 
   @override
   Future<SessionModel> fetchSession(String sessionId) async {
@@ -54,6 +58,24 @@ class MockSessionRoomRepository implements SessionRoomRepository {
     if (kind == ChatMessageKind.text &&
         ChatContactFilter.hasContactInfo(text)) {
       throw const ContactNotAllowedException();
+    }
+    // القاعدة نفسها في مشغّل limit_early_messages على الخادم.
+    if (kind != ChatMessageKind.screenshot &&
+        session.isEarlyAt(DateTime.now())) {
+      if (kind != ChatMessageKind.text) {
+        throw const EarlyChatLimitException(textOnly: true);
+      }
+      final sent = _of(session)
+          .where(
+            (m) =>
+                m.isMine &&
+                m.kind != ChatMessageKind.screenshot &&
+                m.sentAt.isBefore(session.writingOpensAt),
+          )
+          .length;
+      if (sent >= SessionModel.earlyMessagesLimit) {
+        throw const EarlyChatLimitException();
+      }
     }
     final message = ChatMessageModel(
       id: '$sessionId-new-${_nextId++}',

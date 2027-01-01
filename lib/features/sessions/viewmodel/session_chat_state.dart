@@ -14,6 +14,8 @@ enum ChatNotice {
   noShowReported,
   noShowFailed,
   contactBlocked,
+  earlyLimit,
+  earlyTextOnly,
 }
 
 /// حالة شات الجلسة: الجلسة ورسائلها، والتسجيل الجاري، وآخر تنبيه.
@@ -50,6 +52,24 @@ class SessionChatState extends Equatable {
     if (s == null || !s.noShowAllowedAt(now)) return false;
     return !messages.any(
       (m) => m.sender == ChatSender.peer && !m.sentAt.isBefore(s.startsAt),
+    );
+  }
+
+  /// قبل فتح الكتابة: عدد ما بقي للطالب من رسائله النصية، وإلا null.
+  int? earlyMessagesLeftAt(DateTime now) {
+    final s = session;
+    if (s == null || !s.isEarlyAt(now)) return null;
+    final sent = messages
+        .where(
+          (m) =>
+              m.isMine &&
+              m.kind != ChatMessageKind.screenshot &&
+              m.sentAt.isBefore(s.writingOpensAt),
+        )
+        .length;
+    return (SessionModel.earlyMessagesLimit - sent).clamp(
+      0,
+      SessionModel.earlyMessagesLimit,
     );
   }
 

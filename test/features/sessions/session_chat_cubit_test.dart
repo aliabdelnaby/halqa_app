@@ -188,6 +188,43 @@ void main() {
     });
   });
 
+  group('قبل فتح الكتابة', () {
+    // session-1 بعد أيام، فالكتابة لم تُفتح بعد.
+    const early = 'session-1';
+
+    test('رسالتان نصيتان فقط، ثم تنبيه بلا إرسال', () async {
+      final chat = cubit(id: early);
+      await chat.load();
+      expect(chat.state.earlyMessagesLeftAt(DateTime.now()), 2);
+      await chat.sendText('أهلاً');
+      await chat.sendText('موعدنا مناسب');
+      expect(chat.state.earlyMessagesLeftAt(DateTime.now()), 0);
+      final sent = chat.state.messages.length;
+      await chat.sendText('رسالة ثالثة');
+      expect(chat.state.messages, hasLength(sent));
+      expect(chat.state.notice, ChatNotice.earlyLimit);
+      await chat.close();
+    });
+
+    test('المرفق والصوت ممنوعان بتنبيه', () async {
+      final chat = cubit(id: early);
+      await chat.load();
+      await chat.sendAttachment(AttachmentSource.gallery);
+      expect(chat.state.notice, ChatNotice.earlyTextOnly);
+      await chat.startRecording();
+      expect(chat.state.isRecording, isFalse);
+      expect(chat.state.messages, isEmpty);
+      await chat.close();
+    });
+
+    test('الجلسة الجارية بلا حد', () async {
+      final chat = cubit();
+      await chat.load();
+      expect(chat.state.earlyMessagesLeftAt(DateTime.now()), isNull);
+      await chat.close();
+    });
+  });
+
   test('الشات المغلق يرفض الإرسال', () async {
     final chat = cubit(id: 'session-3');
     await chat.load();

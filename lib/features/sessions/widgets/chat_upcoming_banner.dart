@@ -40,6 +40,7 @@ class ChatUpcomingBanner extends StatelessWidget {
                 context.l10n.sessionChatUpcomingBanner(
                   context.weekday(session.startsAt),
                   context.timeOfDay(session.startsAt),
+                  SessionModel.writingOpensBefore.inMinutes,
                 ),
                 style: Theme.of(context).textTheme.bodyMedium
                     ?.copyWith(color: colors.onSurface),

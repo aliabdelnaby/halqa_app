@@ -69,10 +69,22 @@ class SessionChatCubit extends Cubit<SessionChatState> {
   Future<void> sendText(String text) {
     final trimmed = text.trim();
     if (trimmed.isEmpty || !acceptsText(trimmed)) return Future.value();
+    if (state.earlyMessagesLeftAt(DateTime.now()) == 0) {
+      emit(state.withNotice(ChatNotice.earlyLimit));
+      return Future.value();
+    }
     return _send(ChatMessageKind.text, text: trimmed);
   }
 
+  /// قبل فتح الكتابة: نص فقط، فلا مرفقات ولا صوت.
+  bool _blockedEarly() {
+    if (state.earlyMessagesLeftAt(DateTime.now()) == null) return false;
+    emit(state.withNotice(ChatNotice.earlyTextOnly));
+    return true;
+  }
+
   Future<void> sendAttachment(AttachmentSource source) async {
+    if (_blockedEarly()) return;
     final attachment = await _media.pick(source);
     if (attachment == null || isClosed) return;
     if (attachment.isTooLarge) {
@@ -121,7 +133,7 @@ class SessionChatCubit extends Cubit<SessionChatState> {
   }
 
   Future<void> startRecording() async {
-    if (state.isRecording) return;
+    if (state.isRecording || _blockedEarly()) return;
     final recorder = _recorder ??= _media.createRecorder();
     try {
       if (!await recorder.start()) {
@@ -185,6 +197,14 @@ class SessionChatCubit extends Cubit<SessionChatState> {
       );
     } on ContactNotAllowedException {
       if (!isClosed) emit(state.withNotice(ChatNotice.contactBlocked));
+    } on EarlyChatLimitException catch (e) {
+      if (!isClosed) {
+        emit(
+          state.withNotice(
+            e.textOnly ? ChatNotice.earlyTextOnly : ChatNotice.earlyLimit,
+          ),
+        );
+      }
     } catch (_) {
       if (!isClosed) emit(state.withNotice(ChatNotice.sendFailed));
     }

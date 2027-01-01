@@ -7,22 +7,22 @@ import '../../../core/utils/l10n_extension.dart';
 import 'chat_round_button.dart';
 
 /// حقل الرسالة: زر المرفق، والنص، وزر الميكروفون الذي يصبح «إرسال» حين
-/// يُكتب نص.
+/// يُكتب نص. بلا [onAttach] و[onRecord] (قبل فتح الكتابة) يبقى النص وحده.
 class ChatComposer extends StatefulWidget {
   const ChatComposer({
     super.key,
     required this.enabled,
     required this.onSendText,
-    required this.onAttach,
-    required this.onRecord,
+    this.onAttach,
+    this.onRecord,
     this.canSend,
   });
 
   /// معطّل أثناء إرسال رسالة سابقة.
   final bool enabled;
   final ValueChanged<String> onSendText;
-  final VoidCallback onAttach;
-  final VoidCallback onRecord;
+  final VoidCallback? onAttach;
+  final VoidCallback? onRecord;
 
   /// يرجع false لنص مرفوض (رقم أو رابط) فيبقى في الحقل ليعدّله الطالب.
   final bool Function(String text)? canSend;
@@ -58,18 +58,21 @@ class _ChatComposerState extends State<ChatComposer> {
     final l10n = context.l10n;
     final colors = Theme.of(context).colorScheme;
     final hasText = _controller.text.trim().isNotEmpty;
+    final record = widget.onRecord;
+    final showSend = hasText || record == null;
     final on = widget.enabled;
     return Row(
       spacing: AppSpacing.sm,
       crossAxisAlignment: CrossAxisAlignment.end,
       children: [
-        ChatRoundButton(
-          icon: Icons.attach_file,
-          tooltip: l10n.sessionChatAttach,
-          background: context.extraColors.purpleSoft,
-          foreground: colors.primary,
-          onPressed: on ? widget.onAttach : null,
-        ),
+        if (widget.onAttach != null)
+          ChatRoundButton(
+            icon: Icons.attach_file,
+            tooltip: l10n.sessionChatAttach,
+            background: context.extraColors.purpleSoft,
+            foreground: colors.primary,
+            onPressed: on ? widget.onAttach : null,
+          ),
         Expanded(
           child: TextField(
             controller: _controller,
@@ -96,11 +99,13 @@ class _ChatComposerState extends State<ChatComposer> {
           ),
         ),
         ChatRoundButton(
-          icon: hasText ? Icons.send : Icons.mic,
-          tooltip: hasText ? l10n.sessionChatSend : l10n.sessionChatRecord,
+          icon: showSend ? Icons.send : Icons.mic,
+          tooltip: showSend ? l10n.sessionChatSend : l10n.sessionChatRecord,
           background: colors.secondary,
           foreground: colors.onSecondary,
-          onPressed: !on ? null : (hasText ? _send : widget.onRecord),
+          onPressed: !on
+              ? null
+              : (hasText ? _send : (showSend ? null : record)),
         ),
       ],
     );

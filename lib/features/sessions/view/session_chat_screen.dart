@@ -16,6 +16,7 @@ import '../../moderation/widgets/student_safety_listener.dart';
 import '../data/chat_media.dart';
 import '../data/session_room_repository.dart';
 import '../data/sessions_repository.dart';
+import '../model/session_model.dart';
 import '../viewmodel/session_chat_cubit.dart';
 import '../viewmodel/session_chat_state.dart';
 import '../viewmodel/voice_playback_cubit.dart';
@@ -66,6 +67,8 @@ class _SessionChatView extends StatelessWidget {
   void _close(BuildContext context) =>
       context.canPop() ? context.pop() : context.go(AppRoutes.accountSessions);
 
+  static final _opensMinutes = SessionModel.writingOpensBefore.inMinutes;
+
   void _onNotice(BuildContext context, SessionChatState state) {
     final l10n = context.l10n;
     showAppSnackBar(context, switch (state.notice) {
@@ -76,6 +79,8 @@ class _SessionChatView extends StatelessWidget {
       ChatNotice.noShowReported => l10n.sessionChatNoShowDone,
       ChatNotice.noShowFailed => l10n.sessionChatNoShowFailed(gender.name),
       ChatNotice.contactBlocked => l10n.sessionChatContactBlocked,
+      ChatNotice.earlyLimit => l10n.sessionChatEarlyLimit(_opensMinutes),
+      ChatNotice.earlyTextOnly => l10n.sessionChatEarlyTextOnly(_opensMinutes),
       ChatNotice.sendFailed || null => l10n.sessionChatSendFailed,
     });
   }

@@ -5525,11 +5525,35 @@ abstract class AppLocalizations {
   /// **'إبلاغ'**
   String get sessionChatReport;
 
+  /// No description provided for @sessionChatEarlyLimit.
+  ///
+  /// In ar, this message translates to:
+  /// **'انتهت رسائل ما قبل الموعد، وتُفتح الكتابة قبله بـ {minutes} دقيقة.'**
+  String sessionChatEarlyLimit(int minutes);
+
+  /// No description provided for @sessionChatEarlyTextOnly.
+  ///
+  /// In ar, this message translates to:
+  /// **'قبل الموعد تُرسل الرسائل النصية فقط، والمرفقات والصوت تُفتح قبله بـ {minutes} دقيقة.'**
+  String sessionChatEarlyTextOnly(int minutes);
+
+  /// No description provided for @sessionChatEarlyLeft.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =1{بقيت لك رسالة واحدة قبل الموعد} other{بقيت لك رسالتان قبل الموعد}}'**
+  String sessionChatEarlyLeft(int count);
+
+  /// No description provided for @sessionChatEarlyLocked.
+  ///
+  /// In ar, this message translates to:
+  /// **'تُفتح الكتابة قبل الموعد بـ {minutes} دقيقة.'**
+  String sessionChatEarlyLocked(int minutes);
+
   /// No description provided for @sessionChatUpcomingBanner.
   ///
   /// In ar, this message translates to:
-  /// **'الجلسة يوم {day} {time}. يمكنكما تجهيز الأهداف ومشاركة الملفات قبلها.'**
-  String sessionChatUpcomingBanner(String day, String time);
+  /// **'الجلسة يوم {day} {time}. قبلها رسالتان نصيتان لكل منكما للتنسيق، وتُفتح الكتابة كاملة قبل الموعد بـ {minutes} دقيقة.'**
+  String sessionChatUpcomingBanner(String day, String time, int minutes);
 
   /// بطاقة الأهداف المثبتة
   ///

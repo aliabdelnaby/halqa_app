@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/app_routes.dart';
+import '../../../core/theme/app_spacing.dart';
 import '../../../core/utils/l10n_extension.dart';
 import '../../../shared/widgets/app_snack_bar.dart';
 import '../../auth/model/registration_model.dart';
@@ -18,6 +19,7 @@ import 'chat_actions_menu.dart';
 import 'chat_attachment_sheet.dart';
 import 'chat_bottom_bar.dart';
 import 'chat_composer.dart';
+import 'chat_early_note.dart';
 import 'chat_message_actions_sheet.dart';
 import 'chat_message_list.dart';
 import 'chat_recording_bar.dart';
@@ -71,7 +73,10 @@ class SessionChatContent extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cubit = context.read<SessionChatCubit>();
-    final phase = session.phaseAt(DateTime.now());
+    final now = DateTime.now();
+    final phase = session.phaseAt(now);
+    // قبل فتح الكتابة: نص فقط بحد الرسائل، ثم سطر الموعد بدل الحقل.
+    final earlyLeft = state.earlyMessagesLeftAt(now);
     return Column(
       children: [
         ChatTopBar(
@@ -105,6 +110,18 @@ class SessionChatContent extends StatelessWidget {
               since: since,
               onCancel: cubit.cancelRecording,
               onSend: cubit.finishRecording,
+            ),
+            _ when earlyLeft == 0 => const ChatEarlyNote(left: 0),
+            _ when earlyLeft != null => Column(
+              spacing: AppSpacing.sm,
+              children: [
+                ChatEarlyNote(left: earlyLeft),
+                ChatComposer(
+                  enabled: !state.isSending,
+                  onSendText: cubit.sendText,
+                  canSend: cubit.acceptsText,
+                ),
+              ],
             ),
             _ => ChatComposer(
               enabled: !state.isSending,

@@ -7,7 +7,7 @@ enum SessionStatus { upcoming, completed, cancelled }
 
 /// مرحلة شات الجلسة في وقت معيّن.
 enum SessionRoomPhase {
-  /// قبل الموعد: الكتابة مسموحة لتجهيز الأهداف والملفات.
+  /// قبل الموعد: رسالتان نصيتان للتنسيق، وتُفتح الكتابة قبله بـ 15 دقيقة.
   upcoming,
 
   /// من بداية الموعد حتى يقيّم الطالب: يظهر «إنهاء الجلسة».
@@ -93,6 +93,18 @@ class SessionModel extends Equatable {
   bool canCancelAt(DateTime now) =>
       status == SessionStatus.upcoming && now.isBefore(startsAt);
 
+  /// تُفتح الكتابة كاملة قبل البداية بهذه المدة (مع إشعار التذكير)، وقبلها
+  /// رسالتان نصيتان فقط لكل طرف، حتى لا يصير الشات قناة مفتوحة لأيام.
+  /// القيم نفسها في مشغّل limit_early_messages على الخادم.
+  static const writingOpensBefore = Duration(minutes: 15);
+  static const earlyMessagesLimit = 2;
+
+  DateTime get writingOpensAt => startsAt.subtract(writingOpensBefore);
+
+  /// قبل فتح الكتابة الكاملة: نص فقط وبحد الرسائل.
+  bool isEarlyAt(DateTime now) =>
+      status == SessionStatus.upcoming && now.isBefore(writingOpensAt);
+
   /// مهلة الانتظار قبل أن يُسمح بـ«زميلي لم يحضر».
   static const noShowAfter = Duration(minutes: 15);
 
@@ -122,11 +134,12 @@ class SessionModel extends Equatable {
         : SessionRoomPhase.live;
   }
 
-  /// أقرب لحظة بعد [now] تتغير فيها الغرفة: البداية (يظهر «إنهاء الجلسة»
+  /// أقرب لحظة بعد [now] تتغير فيها الغرفة: فتح الكتابة، والبداية (يظهر «إنهاء الجلسة»
   /// و«زميلي لم يحضر»)، وانتهاء مهلة الغياب، وقفل الشات بعد التقييم.
   /// null إن لم يبق تغيير.
   DateTime? nextChangeAfter(DateTime now) {
     final moments = [
+      writingOpensAt,
       startsAt,
       startsAt.add(noShowAfter),
       endsAt.add(openAfterEnd),

@@ -3961,8 +3961,34 @@ class AppLocalizationsAr extends AppLocalizations {
   String get sessionChatReport => 'إبلاغ';
 
   @override
-  String sessionChatUpcomingBanner(String day, String time) {
-    return 'الجلسة يوم $day $time. يمكنكما تجهيز الأهداف ومشاركة الملفات قبلها.';
+  String sessionChatEarlyLimit(int minutes) {
+    return 'انتهت رسائل ما قبل الموعد، وتُفتح الكتابة قبله بـ $minutes دقيقة.';
+  }
+
+  @override
+  String sessionChatEarlyTextOnly(int minutes) {
+    return 'قبل الموعد تُرسل الرسائل النصية فقط، والمرفقات والصوت تُفتح قبله بـ $minutes دقيقة.';
+  }
+
+  @override
+  String sessionChatEarlyLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'بقيت لك رسالتان قبل الموعد',
+      one: 'بقيت لك رسالة واحدة قبل الموعد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sessionChatEarlyLocked(int minutes) {
+    return 'تُفتح الكتابة قبل الموعد بـ $minutes دقيقة.';
+  }
+
+  @override
+  String sessionChatUpcomingBanner(String day, String time, int minutes) {
+    return 'الجلسة يوم $day $time. قبلها رسالتان نصيتان لكل منكما للتنسيق، وتُفتح الكتابة كاملة قبل الموعد بـ $minutes دقيقة.';
   }
 
   @override

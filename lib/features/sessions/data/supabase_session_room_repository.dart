@@ -123,6 +123,13 @@ class SupabaseSessionRoomRepository implements SessionRoomRepository {
       if (e.message.contains('contact_not_allowed')) {
         throw const ContactNotAllowedException();
       }
+      // مشغّل limit_early_messages قبل فتح الكتابة.
+      if (e.message.contains('early_text_only')) {
+        throw const EarlyChatLimitException(textOnly: true);
+      }
+      if (e.message.contains('early_limit_reached')) {
+        throw const EarlyChatLimitException();
+      }
       rethrow;
     }
     return ChatMessageModel(
