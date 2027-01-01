@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- أندرويد 12+ يعرض شاشة تحميل خاصة به: نضبط خلفيتها وأيقونتها على هوية حلقة.
-     الوضع الداكن مؤجل، لذلك الليلي والنهاري متطابقان الآن. -->
+     والداكن في values-night-v31. -->
 <resources>
     <style name="LaunchTheme" parent="@android:style/Theme.Light.NoTitleBar">
         <item name="android:windowBackground">@drawable/launch_background</item>
