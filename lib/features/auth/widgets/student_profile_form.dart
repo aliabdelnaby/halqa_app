@@ -8,6 +8,7 @@ import '../../../shared/widgets/app_field_tag.dart';
 import '../../../shared/widgets/app_labeled_text_field.dart';
 import '../../../shared/widgets/app_primary_button.dart';
 import '../../../shared/widgets/app_section_title.dart';
+import '../../sessions/model/chat_contact_filter.dart';
 import '../viewmodel/student_profile_cubit.dart';
 import 'birth_date_field.dart';
 import 'stage_grade_fields.dart';
@@ -71,9 +72,12 @@ class _StudentProfileFormState extends State<StudentProfileForm> {
                   enabled: enabled,
                   textInputAction: TextInputAction.next,
                   autofillHints: const [AutofillHints.name],
-                  validator: (v) => (v == null || v.trim().isEmpty)
-                      ? l10n.displayNameRequired
-                      : null,
+                  validator: (v) => switch (v?.trim() ?? '') {
+                    '' => l10n.displayNameRequired,
+                    final name when ChatContactFilter.hasContactInfo(name) =>
+                      l10n.contactInfoFieldError,
+                    _ => null,
+                  },
                 ),
                 BirthDateField(
                   value: state.birthDate,

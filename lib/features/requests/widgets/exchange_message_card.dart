@@ -12,10 +12,14 @@ class ExchangeMessageCard extends StatelessWidget {
   const ExchangeMessageCard({
     super.key,
     required this.gender,
+    required this.hasContactInfo,
     required this.onChanged,
   });
 
   final StudentGender gender;
+
+  /// فيها رقم جوال أو رابط أو بريد.
+  final bool hasContactInfo;
   final ValueChanged<String> onChanged;
 
   @override
@@ -40,6 +44,8 @@ class ExchangeMessageCard extends StatelessWidget {
         decoration: InputDecoration(
           hintText: l10n.exchangeMessageHint(gender.name),
           hintMaxLines: 3,
+          errorText: hasContactInfo ? l10n.contactInfoFieldError : null,
+          errorMaxLines: 2,
           fillColor: context.extraColors.purpleSoft,
           border: border,
           enabledBorder: border,

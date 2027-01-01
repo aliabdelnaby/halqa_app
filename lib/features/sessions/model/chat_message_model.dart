@@ -63,6 +63,9 @@ class ChatAttachmentModel extends Equatable {
 
 /// رسالة في شات الجلسة.
 class ChatMessageModel extends Equatable {
+  /// أقصى طول للرسالة النصية، كقيد `session_messages.body` على الخادم.
+  static const maxTextLength = 1000;
+
   const ChatMessageModel({
     required this.id,
     required this.sender,

@@ -1825,5 +1825,7 @@
   "adminRetentionInvalid": "أدخل عددًا من {min} إلى {max}",
   "@adminRetentionInvalid": { "placeholders": {"min":{"type":"int"},"max":{"type":"int"}} },
   "adminRetentionSaved": "تم حفظ المدة",
-  "adminAccountTitle": "الحساب"
+  "adminAccountTitle": "الحساب",
+  "contactInfoFieldError": "لا يُسمح بكتابة أرقام الجوال أو الروابط أو البريد هنا، حفاظًا على أمانك.",
+  "@contactInfoFieldError": { "description": "خطأ حقل فيه وسيلة تواصل (النبذة، الاسم، المهارة، الطلب)" }
 }

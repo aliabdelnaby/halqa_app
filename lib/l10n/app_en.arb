@@ -1370,5 +1370,6 @@
   "adminRetentionInvalid": "Enter a number from {min} to {max}",
   "@adminRetentionInvalid": { "placeholders": {"min":{"type":"int"},"max":{"type":"int"}} },
   "adminRetentionSaved": "Duration saved",
-  "adminAccountTitle": "Account"
+  "adminAccountTitle": "Account",
+  "contactInfoFieldError": "Phone numbers, links and emails are not allowed here, for your safety."
 }

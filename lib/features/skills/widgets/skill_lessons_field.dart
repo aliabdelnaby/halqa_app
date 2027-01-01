@@ -12,12 +12,16 @@ class SkillLessonsField extends StatefulWidget {
   const SkillLessonsField({
     super.key,
     required this.initialText,
+    required this.hasContactInfo,
     required this.gender,
     required this.onChanged,
   });
 
   /// النص الحالي عند فتح التعديل.
   final String initialText;
+
+  /// فيه رقم جوال أو رابط أو بريد.
+  final bool hasContactInfo;
   final StudentGender gender;
   final ValueChanged<String> onChanged;
 
@@ -83,6 +87,10 @@ class _SkillLessonsFieldState extends State<SkillLessonsField> {
             hintText: l10n.skillFormLessonsHint(widget.gender.name),
             hintMaxLines: 2,
             counterText: '',
+            errorText: widget.hasContactInfo
+                ? l10n.contactInfoFieldError
+                : null,
+            errorMaxLines: 2,
           ),
         ),
         AppTrustNote(

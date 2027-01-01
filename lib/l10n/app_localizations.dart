@@ -6802,6 +6802,12 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'الحساب'**
   String get adminAccountTitle;
+
+  /// خطأ حقل فيه وسيلة تواصل (النبذة، الاسم، المهارة، الطلب)
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يُسمح بكتابة أرقام الجوال أو الروابط أو البريد هنا، حفاظًا على أمانك.'**
+  String get contactInfoFieldError;
 }
 
 class _AppLocalizationsDelegate

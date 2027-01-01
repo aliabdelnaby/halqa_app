@@ -83,8 +83,16 @@ class ExchangeRequestContent extends StatelessWidget {
           onDate: cubit.selectDate,
           onStartMinutes: cubit.selectStartMinutes,
         ),
-        ExchangeGoalsCard(gender: gender, onChanged: cubit.updateGoals),
-        ExchangeMessageCard(gender: gender, onChanged: cubit.updateMessage),
+        ExchangeGoalsCard(
+          gender: gender,
+          contactIndexes: state.contactGoalIndexes,
+          onChanged: cubit.updateGoals,
+        ),
+        ExchangeMessageCard(
+          gender: gender,
+          hasContactInfo: state.messageHasContact,
+          onChanged: cubit.updateMessage,
+        ),
         Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           spacing: AppSpacing.md,

@@ -82,6 +82,7 @@ class SkillFormContent extends StatelessWidget {
                     ? SkillCustomTitleField(
                         initialText: state.customTitle,
                         isTaken: state.isCustomTitleTaken,
+                        hasContactInfo: state.customTitleHasContact,
                         gender: gender,
                         onChanged: cubit.updateCustomTitle,
                       )
@@ -99,6 +100,7 @@ class SkillFormContent extends StatelessWidget {
               ),
               SkillLessonsField(
                 initialText: state.lessons,
+                hasContactInfo: state.lessonsHasContact,
                 gender: gender,
                 onChanged: cubit.updateLessons,
               ),

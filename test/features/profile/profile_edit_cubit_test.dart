@@ -44,6 +44,24 @@ void main() {
     expect(cubit.state.canSave, isFalse);
   });
 
+  test('contact info in the name, username or bio blocks saving', () {
+    cubit.updateBio('كلمني على ٠٥٥ ١٢٣ ٤٥٦٧');
+    expect(cubit.state.bioError, ProfileFieldError.contactInfo);
+    expect(cubit.state.canSave, isFalse);
+
+    cubit.updateBio('أحب الفيزياء');
+    cubit.updateFirstName('wa.me');
+    expect(cubit.state.firstNameError, ProfileFieldError.contactInfo);
+
+    cubit.updateFirstName('فيصل');
+    cubit.updateUsername('0551234567');
+    expect(cubit.state.usernameError, ProfileFieldError.contactInfo);
+    expect(cubit.state.canSave, isFalse);
+
+    cubit.updateUsername('faisal_2010');
+    expect(cubit.state.canSave, isTrue);
+  });
+
   test('a taken username shows an error until it changes', () async {
     cubit.updateUsername('Omar_Math');
     await cubit.save();

@@ -7,5 +7,6 @@ extension ProfileFieldErrorText on ProfileFieldError {
     ProfileFieldError.required => l10n.profileEditFieldRequired,
     ProfileFieldError.usernameInvalid => l10n.usernameInvalid,
     ProfileFieldError.usernameTaken => l10n.profileEditUsernameTaken,
+    ProfileFieldError.contactInfo => l10n.contactInfoFieldError,
   };
 }

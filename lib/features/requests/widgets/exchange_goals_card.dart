@@ -14,10 +14,14 @@ class ExchangeGoalsCard extends StatefulWidget {
   const ExchangeGoalsCard({
     super.key,
     required this.gender,
+    required this.contactIndexes,
     required this.onChanged,
   });
 
   final StudentGender gender;
+
+  /// ترتيب الحقول التي فيها رقم جوال أو رابط أو بريد.
+  final Set<int> contactIndexes;
 
   /// نصوص الحقول كلها بترتيبها بعد كل تعديل أو إضافة أو حذف.
   final ValueChanged<List<String>> onChanged;
@@ -67,6 +71,9 @@ class _ExchangeGoalsCardState extends State<ExchangeGoalsCard> {
               key: ObjectKey(c),
               controller: c,
               hint: l10n.exchangeGoalHint(i + 1),
+              errorText: widget.contactIndexes.contains(i)
+                  ? l10n.contactInfoFieldError
+                  : null,
               onChanged: (_) => _report(),
               onRemove: _controllers.length > 1 ? () => _remove(c) : null,
             ),
@@ -90,12 +97,14 @@ class _GoalField extends StatelessWidget {
     super.key,
     required this.controller,
     required this.hint,
+    required this.errorText,
     required this.onChanged,
     required this.onRemove,
   });
 
   final TextEditingController controller;
   final String hint;
+  final String? errorText;
   final ValueChanged<String> onChanged;
 
   /// يختفي زر الحذف حين يبقى حقل واحد.
@@ -118,6 +127,8 @@ class _GoalField extends StatelessWidget {
       decoration: InputDecoration(
         hintText: hint,
         counterText: '',
+        errorText: errorText,
+        errorMaxLines: 2,
         fillColor: context.extraColors.purpleSoft,
         border: border,
         enabledBorder: border,

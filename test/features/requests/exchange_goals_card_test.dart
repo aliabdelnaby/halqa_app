@@ -21,6 +21,7 @@ void main() {
           body: SingleChildScrollView(
             child: ExchangeGoalsCard(
               gender: StudentGender.male,
+              contactIndexes: const {},
               onChanged: (goals) => reported = goals,
             ),
           ),

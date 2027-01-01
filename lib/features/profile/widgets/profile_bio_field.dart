@@ -12,11 +12,13 @@ class ProfileBioField extends StatefulWidget {
     required this.initialText,
     required this.gender,
     required this.onChanged,
+    this.errorText,
   });
 
   final String initialText;
   final StudentGender gender;
   final ValueChanged<String> onChanged;
+  final String? errorText;
 
   @override
   State<ProfileBioField> createState() => _ProfileBioFieldState();
@@ -77,6 +79,8 @@ class _ProfileBioFieldState extends State<ProfileBioField> {
             hintText: l10n.profileEditBioHint(widget.gender.name),
             hintMaxLines: 2,
             counterText: '',
+            errorText: widget.errorText,
+            errorMaxLines: 2,
           ),
         ),
       ],

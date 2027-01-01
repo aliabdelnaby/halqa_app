@@ -3,6 +3,7 @@ import 'package:equatable/equatable.dart';
 import '../../../core/utils/load_status.dart';
 import '../model/my_skill_model.dart';
 import '../model/skill_subject_model.dart';
+import '../../sessions/model/chat_contact_filter.dart';
 import '../model/skill_title.dart';
 
 /// نتيجة النموذج بعد الحفظ أو الحذف، تعرضها «مهاراتي» في رسالة.
@@ -67,13 +68,21 @@ class SkillFormState extends Equatable {
   bool get isCustomTitleTaken =>
       takenTitles.contains(normalizeSkillTitle(customTitle));
 
-  bool get hasSubject =>
-      isOther ? !isCustomTitleEmpty && !isCustomTitleTaken : subject != null;
+  // اسم المهارة ودروسها يظهران في الملف العام، فلا وسيلة تواصل فيهما.
+  bool get customTitleHasContact =>
+      isOther && ChatContactFilter.hasContactInfo(customTitle);
+
+  bool get lessonsHasContact => ChatContactFilter.hasContactInfo(lessons);
+
+  bool get hasSubject => isOther
+      ? !isCustomTitleEmpty && !isCustomTitleTaken && !customTitleHasContact
+      : subject != null;
 
   SkillLevel? get effectiveLevel =>
       kind == SkillKind.learn ? SkillLevel.beginner : level;
 
-  bool get canSave => hasSubject && effectiveLevel != null && !isBusy;
+  bool get canSave =>
+      hasSubject && effectiveLevel != null && !lessonsHasContact && !isBusy;
 
   SkillFormState copyWith({
     LoadStatus? status,

@@ -4896,4 +4896,8 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get adminAccountTitle => 'الحساب';
+
+  @override
+  String get contactInfoFieldError =>
+      'لا يُسمح بكتابة أرقام الجوال أو الروابط أو البريد هنا، حفاظًا على أمانك.';
 }

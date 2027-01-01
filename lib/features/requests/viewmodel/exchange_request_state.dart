@@ -1,6 +1,7 @@
 import 'package:equatable/equatable.dart';
 
 import '../../../core/utils/load_status.dart';
+import '../../sessions/model/chat_contact_filter.dart';
 import '../model/exchange_request_options_model.dart';
 
 /// مراحل إرسال الطلب بعد ضغط الزر. [duplicate] و[conflict] رفض الخادم
@@ -62,8 +63,19 @@ class ExchangeRequestState extends Equatable {
       if (g.trim() case final t when t.isNotEmpty) t,
   ];
 
+  // الأهداف والرسالة يقرؤها الزميل قبل أي جلسة، فلا وسيلة تواصل فيها.
+  /// ترتيب حقول الأهداف التي فيها رقم جوال أو رابط أو بريد.
+  Set<int> get contactGoalIndexes => {
+    for (final (i, g) in goals.indexed)
+      if (ChatContactFilter.hasContactInfo(g)) i,
+  };
+
+  bool get messageHasContact => ChatContactFilter.hasContactInfo(message);
+
   bool get canSubmit =>
       filledGoals.isNotEmpty &&
+      contactGoalIndexes.isEmpty &&
+      !messageHasContact &&
       teachSkill != null &&
       learnSkill != null &&
       startsAt != null &&

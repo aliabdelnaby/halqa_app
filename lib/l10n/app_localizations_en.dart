@@ -4770,4 +4770,8 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get adminAccountTitle => 'Account';
+
+  @override
+  String get contactInfoFieldError =>
+      'Phone numbers, links and emails are not allowed here, for your safety.';
 }

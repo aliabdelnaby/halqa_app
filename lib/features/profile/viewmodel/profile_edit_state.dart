@@ -2,6 +2,7 @@ import 'package:equatable/equatable.dart';
 
 import '../../../core/utils/load_status.dart';
 import '../../auth/model/username_policy.dart';
+import '../../sessions/model/chat_contact_filter.dart';
 import '../model/profile_edit_model.dart';
 import '../model/student_account_model.dart';
 
@@ -10,7 +11,8 @@ import '../model/student_account_model.dart';
 enum ProfileEditSubmit { idle, saving, saved, failure }
 
 /// أخطاء الحقول كما تظهر تحتها.
-enum ProfileFieldError { required, usernameInvalid, usernameTaken }
+/// [contactInfo]: رقم جوال أو رابط أو بريد فيما يراه الزملاء.
+enum ProfileFieldError { required, usernameInvalid, usernameTaken, contactInfo }
 
 /// حالة «تعديل الملف الشخصي».
 class ProfileEditState extends Equatable {
@@ -51,18 +53,30 @@ class ProfileEditState extends Equatable {
     if (!UsernamePolicy.isValid(username)) {
       return ProfileFieldError.usernameInvalid;
     }
+    if (ChatContactFilter.hasContactInfo(username)) {
+      return ProfileFieldError.contactInfo;
+    }
     return usernameTaken ? ProfileFieldError.usernameTaken : null;
   }
+
+  ProfileFieldError? get bioError => _contact(draft?.bio ?? '');
 
   bool get canSave =>
       hasChanges &&
       !isSaving &&
       firstNameError == null &&
       lastNameError == null &&
-      usernameError == null;
+      usernameError == null &&
+      bioError == null;
 
   static ProfileFieldError? _required(String value) =>
-      value.trim().isEmpty ? ProfileFieldError.required : null;
+      value.trim().isEmpty ? ProfileFieldError.required : _contact(value);
+
+  // الاسم والنبذة يظهران في الملف العام، فلا وسيلة تواصل فيهما.
+  static ProfileFieldError? _contact(String value) =>
+      ChatContactFilter.hasContactInfo(value)
+      ? ProfileFieldError.contactInfo
+      : null;
 
   ProfileEditState copyWith({
     LoadStatus? status,

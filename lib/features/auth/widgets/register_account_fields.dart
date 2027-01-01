@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/utils/l10n_extension.dart';
 import '../../../shared/widgets/app_labeled_text_field.dart';
+import '../../sessions/model/chat_contact_filter.dart';
 import '../model/password_policy.dart';
 import '../model/username_policy.dart';
 import '../viewmodel/register_cubit.dart';
@@ -48,8 +49,13 @@ class RegisterAccountFields extends StatelessWidget {
             FilteringTextInputFormatter.deny(RegExp(r'\s')),
             LengthLimitingTextInputFormatter(UsernamePolicy.maxLength),
           ],
-          validator: (v) =>
-              UsernamePolicy.isValid(v ?? '') ? null : l10n.usernameInvalid,
+          validator: (v) => switch (v ?? '') {
+            final u when !UsernamePolicy.isValid(u) => l10n.usernameInvalid,
+            // اسم المستخدم يراه الزملاء، فلا يكون رقم جوال.
+            final u when ChatContactFilter.hasContactInfo(u) =>
+              l10n.contactInfoFieldError,
+            _ => null,
+          },
         ),
         AppLabeledTextField(
           label: l10n.passwordLabel,

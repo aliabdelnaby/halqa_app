@@ -4,6 +4,7 @@ import '../../../core/theme/app_extra_colors.dart';
 import '../../../core/theme/app_radius.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/utils/l10n_extension.dart';
+import '../model/chat_message_model.dart';
 import 'chat_round_button.dart';
 
 /// حقل الرسالة: زر المرفق، والنص، وزر الميكروفون الذي يصبح «إرسال» حين
@@ -78,9 +79,12 @@ class _ChatComposerState extends State<ChatComposer> {
             controller: _controller,
             minLines: 1,
             maxLines: 4,
+            // الخادم يرفض الأطول، فيتوقف الحقل عنده بدل «تعذّر الإرسال».
+            maxLength: ChatMessageModel.maxTextLength,
             textInputAction: TextInputAction.newline,
             decoration: InputDecoration(
               hintText: l10n.sessionChatInputHint,
+              counterText: '',
               filled: true,
               fillColor: colors.surfaceContainerLowest,
               contentPadding: const EdgeInsets.symmetric(

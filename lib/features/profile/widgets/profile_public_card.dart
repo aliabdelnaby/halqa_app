@@ -68,6 +68,7 @@ class ProfilePublicCard extends StatelessWidget {
           initialText: initial.bio,
           gender: gender,
           onChanged: cubit.updateBio,
+          errorText: state.bioError?.text(l10n),
         ),
         AppLabeledTextField(
           label: l10n.profileEditSchool,

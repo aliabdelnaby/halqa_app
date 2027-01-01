@@ -13,6 +13,7 @@ class SkillCustomTitleField extends StatefulWidget {
     super.key,
     required this.initialText,
     required this.isTaken,
+    required this.hasContactInfo,
     required this.gender,
     required this.onChanged,
   });
@@ -21,6 +22,9 @@ class SkillCustomTitleField extends StatefulWidget {
 
   /// الاسم مضاف مسبقاً في مهاراته.
   final bool isTaken;
+
+  /// فيه رقم جوال أو رابط أو بريد.
+  final bool hasContactInfo;
   final StudentGender gender;
   final ValueChanged<String> onChanged;
 
@@ -52,6 +56,7 @@ class _SkillCustomTitleFieldState extends State<SkillCustomTitleField> {
   String? _error(BuildContext context) {
     final l10n = context.l10n;
     if (widget.isTaken) return l10n.skillFormCustomTitleTaken;
+    if (widget.hasContactInfo) return l10n.contactInfoFieldError;
     if (_touched && _controller.text.trim().isEmpty) {
       return l10n.skillFormCustomTitleRequired(widget.gender.name);
     }

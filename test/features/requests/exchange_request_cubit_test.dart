@@ -108,6 +108,25 @@ void main() {
     expect(cubit.state.canSubmit, isTrue);
   });
 
+  test('رقم أو رابط في الأهداف أو الرسالة يمنع الإرسال', () async {
+    cubit
+      ..selectDate(DateTime(2026, 12, 21))
+      ..selectStartMinutes(8 * 60)
+      ..updateGoals(['هدف', 'me@mail.com']);
+    expect(cubit.state.contactGoalIndexes, {1});
+    expect(cubit.state.canSubmit, isFalse);
+
+    cubit
+      ..updateGoals(['هدف'])
+      ..updateMessage('واتساب 055 123 4567');
+    expect(cubit.state.messageHasContact, isTrue);
+    await cubit.submit();
+    expect(repository.sent, isNull);
+
+    cubit.updateMessage('أهلًا');
+    expect(cubit.state.canSubmit, isTrue);
+  });
+
   test('رسالة فارغة لا تُرسل، والإرسال بلا موعد لا يحدث', () async {
     await cubit.submit();
     expect(repository.sent, isNull);

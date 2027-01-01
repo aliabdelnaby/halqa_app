@@ -126,6 +126,25 @@ void main() {
     expect(added.subject.categoryTitle, isNull);
   });
 
+  test('رقم أو رابط في اسم المهارة أو دروسها يمنع الحفظ', () async {
+    final cubit = await form();
+    cubit
+      ..selectLevel(SkillLevel.advanced)
+      ..selectOther()
+      ..updateCustomTitle('www.example.com');
+    expect(cubit.state.customTitleHasContact, isTrue);
+    expect(cubit.state.canSave, isFalse);
+
+    cubit
+      ..updateCustomTitle('الخط العربي')
+      ..updateLessons('تواصل معي 0551234567');
+    expect(cubit.state.lessonsHasContact, isTrue);
+    expect(cubit.state.canSave, isFalse);
+
+    cubit.updateLessons('خط الرقعة والنسخ');
+    expect(cubit.state.canSave, isTrue);
+  });
+
   test('تعديل مهارة مكتوبة يعبّئ اسمها ويحتفظ بمعرّفها', () async {
     final cubit = await form(edit: 'custom-python');
     expect(cubit.state.isOther, isTrue);
