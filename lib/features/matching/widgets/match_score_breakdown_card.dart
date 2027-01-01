@@ -3,7 +3,6 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/utils/l10n_extension.dart';
 import '../../../shared/widgets/app_card.dart';
-import '../../../shared/widgets/app_status_chip.dart';
 import '../../auth/model/registration_model.dart';
 import '../model/match_details_model.dart';
 import '../model/match_factor.dart';
@@ -35,22 +34,10 @@ class MatchScoreBreakdownCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: AppSpacing.lg,
         children: [
-          Wrap(
-            alignment: WrapAlignment.spaceBetween,
-            crossAxisAlignment: WrapCrossAlignment.center,
-            spacing: AppSpacing.sm,
-            runSpacing: AppSpacing.sm,
-            children: [
-              Text(
-                l10n.matchDetailsBreakdownTitle(details.match.score),
-                style: Theme.of(context).textTheme.titleLarge
-                    ?.copyWith(color: colors.onSurface),
-              ),
-              AppStatusChip(
-                label: l10n.matchesHeroBadge,
-                tone: AppChipTone.teal,
-              ),
-            ],
+          Text(
+            l10n.matchDetailsBreakdownTitle(details.match.score),
+            style: Theme.of(context).textTheme.titleLarge
+                ?.copyWith(color: colors.onSurface),
           ),
           for (final factor in MatchFactor.values)
             MatchScoreBar(

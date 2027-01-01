@@ -38,7 +38,6 @@ class ResetPasswordScreen extends StatelessWidget {
         listener: _onStatus,
         child: AppFlowScaffold(
           title: l10n.resetPasswordScreenTitle,
-          footerNote: l10n.resetPasswordFooter,
           onBack: () => context.canPop()
               ? context.pop()
               : context.go(AppRoutes.recoverAccount),

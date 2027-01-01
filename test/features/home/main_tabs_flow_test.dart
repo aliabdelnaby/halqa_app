@@ -349,7 +349,7 @@ void main() {
     expect(find.text('إبلاغ عن طالب — سؤال'), findsOneWidget);
     await _tap(tester, find.text('الميثاق والسياسة'));
     await _tap(tester, find.text('شروط وأحكام الاستخدام'));
-    expect(find.text('آخر تحديث: يناير 2026'), findsOneWidget);
+    expect(find.text('آخر تحديث: يناير 2027'), findsOneWidget);
     await _tap(tester, find.byIcon(Icons.arrow_back));
     await _tap(tester, find.byType(AppBackButton));
     expect(find.text('وسيلة التواصل الموثقة'), findsOneWidget);

@@ -370,10 +370,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get resetPasswordSave => 'حفظ كلمة المرور الجديدة';
 
   @override
-  String get resetPasswordFooter =>
-      'سيتم إشعار وسيلتك الموثقة وإنهاء الجلسات النشطة الأخرى عند التحديث.';
-
-  @override
   String get recoverySuccessScreenTitle => 'تمت الاستعادة بنجاح';
 
   @override
@@ -658,7 +654,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get legalVersionWord => 'الإصدار';
 
   @override
-  String get legalLastUpdated => 'آخر تحديث: يناير 2026';
+  String get legalLastUpdated => 'آخر تحديث: يناير 2027';
 
   @override
   String get legalTermsTitle => 'شروط وأحكام الاستخدام';
@@ -852,7 +848,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get legalSafetyS5Body =>
-      '- يستطيع الطالب الإبلاغ عن أي سلوك مقلق من داخل الجلسة أو الملف أو الطلب.\n- يراجع مشرف المنصة البلاغات بسرية وجدية.\n- قد يُقيَّد الحساب المخالف مؤقتًا أثناء المراجعة.\n- تُتخذ الإجراءات المناسبة وفق خطورة المخالفة، وقد تصل إلى إيقاف الحساب.';
+      '- يستطيع الطالب الإبلاغ عن أي سلوك مقلق من داخل الجلسة أو الملف أو الطلب.\n- يراجع فريق حلقة البلاغات بسرية وجدية.\n- قد يُقيَّد الحساب المخالف مؤقتًا أثناء المراجعة.\n- تُتخذ الإجراءات المناسبة وفق خطورة المخالفة، وقد تصل إلى إيقاف الحساب.';
 
   @override
   String get legalSessionsTitle => 'سياسة الجلسات والتبادل المعرفي';
@@ -2270,13 +2266,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get skillFormCustomReviewNote =>
-      'تُراجَع المهارات الجديدة قبل ظهورها للآخرين.';
+      'قد يراجع فريق حلقة المهارات الجديدة ويحذف ما لا يناسب المنصة.';
 
   @override
   String get matchesHeroTitle => 'التطابقات الذكية';
-
-  @override
-  String get matchesHeroBadge => 'نموذج مرجعي';
 
   @override
   String matchesHeroSubtitle(String gender) {
@@ -3418,8 +3411,8 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String helpFaqHowToReportA(String gender) {
     String _temp0 = intl.Intl.selectLogic(gender, {
-      'female': 'من قائمة ⋮ في ملف الطالبة أو في تفاصيل التطابق، أو بإرسال طلب من تبويب «الإبلاغ والدعم». يراجع فريق الإشراف البلاغ ويُعلمكِ بالنتيجة في الإشعارات.',
-      'other': 'من قائمة ⋮ في ملف الطالب أو في تفاصيل التطابق، أو بإرسال طلب من تبويب «الإبلاغ والدعم». يراجع فريق الإشراف البلاغ ويُعلمك بالنتيجة في الإشعارات.',
+      'female': 'من قائمة ⋮ في ملف الطالبة أو في تفاصيل التطابق، أو بإرسال طلب من تبويب «الإبلاغ والدعم». يراجع فريق حلقة البلاغ بسرية، ويصلكِ رد طلبات الدعم في «بلاغاتي».',
+      'other': 'من قائمة ⋮ في ملف الطالب أو في تفاصيل التطابق، أو بإرسال طلب من تبويب «الإبلاغ والدعم». يراجع فريق حلقة البلاغ بسرية، ويصلك رد طلبات الدعم في «بلاغاتي».',
     });
     return '$_temp0';
   }

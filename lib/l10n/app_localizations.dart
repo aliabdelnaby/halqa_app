@@ -773,12 +773,6 @@ abstract class AppLocalizations {
   /// **'حفظ كلمة المرور الجديدة'**
   String get resetPasswordSave;
 
-  /// ملاحظة أسفل صفحة كلمة المرور الجديدة
-  ///
-  /// In ar, this message translates to:
-  /// **'سيتم إشعار وسيلتك الموثقة وإنهاء الجلسات النشطة الأخرى عند التحديث.'**
-  String get resetPasswordFooter;
-
   /// عنوان الشريط في صفحة النجاح
   ///
   /// In ar, this message translates to:
@@ -1292,7 +1286,7 @@ abstract class AppLocalizations {
   /// تاريخ آخر تحديث في رأس الوثيقة
   ///
   /// In ar, this message translates to:
-  /// **'آخر تحديث: يناير 2026'**
+  /// **'آخر تحديث: يناير 2027'**
   String get legalLastUpdated;
 
   /// اسم وثيقة الشروط (الشريط والقائمة)
@@ -1622,7 +1616,7 @@ abstract class AppLocalizations {
   /// الحماية: نص القسم
   ///
   /// In ar, this message translates to:
-  /// **'- يستطيع الطالب الإبلاغ عن أي سلوك مقلق من داخل الجلسة أو الملف أو الطلب.\n- يراجع مشرف المنصة البلاغات بسرية وجدية.\n- قد يُقيَّد الحساب المخالف مؤقتًا أثناء المراجعة.\n- تُتخذ الإجراءات المناسبة وفق خطورة المخالفة، وقد تصل إلى إيقاف الحساب.'**
+  /// **'- يستطيع الطالب الإبلاغ عن أي سلوك مقلق من داخل الجلسة أو الملف أو الطلب.\n- يراجع فريق حلقة البلاغات بسرية وجدية.\n- قد يُقيَّد الحساب المخالف مؤقتًا أثناء المراجعة.\n- تُتخذ الإجراءات المناسبة وفق خطورة المخالفة، وقد تصل إلى إيقاف الحساب.'**
   String get legalSafetyS5Body;
 
   /// اسم وثيقة الجلسات
@@ -3620,7 +3614,7 @@ abstract class AppLocalizations {
   /// No description provided for @skillFormCustomReviewNote.
   ///
   /// In ar, this message translates to:
-  /// **'تُراجَع المهارات الجديدة قبل ظهورها للآخرين.'**
+  /// **'قد يراجع فريق حلقة المهارات الجديدة ويحذف ما لا يناسب المنصة.'**
   String get skillFormCustomReviewNote;
 
   /// No description provided for @matchesHeroTitle.
@@ -3628,12 +3622,6 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'التطابقات الذكية'**
   String get matchesHeroTitle;
-
-  /// No description provided for @matchesHeroBadge.
-  ///
-  /// In ar, this message translates to:
-  /// **'نموذج مرجعي'**
-  String get matchesHeroBadge;
 
   /// No description provided for @matchesHeroSubtitle.
   ///
@@ -4886,7 +4874,7 @@ abstract class AppLocalizations {
   /// إجابة (مسودة)
   ///
   /// In ar, this message translates to:
-  /// **'{gender, select, female{من قائمة ⋮ في ملف الطالبة أو في تفاصيل التطابق، أو بإرسال طلب من تبويب «الإبلاغ والدعم». يراجع فريق الإشراف البلاغ ويُعلمكِ بالنتيجة في الإشعارات.} other{من قائمة ⋮ في ملف الطالب أو في تفاصيل التطابق، أو بإرسال طلب من تبويب «الإبلاغ والدعم». يراجع فريق الإشراف البلاغ ويُعلمك بالنتيجة في الإشعارات.}}'**
+  /// **'{gender, select, female{من قائمة ⋮ في ملف الطالبة أو في تفاصيل التطابق، أو بإرسال طلب من تبويب «الإبلاغ والدعم». يراجع فريق حلقة البلاغ بسرية، ويصلكِ رد طلبات الدعم في «بلاغاتي».} other{من قائمة ⋮ في ملف الطالب أو في تفاصيل التطابق، أو بإرسال طلب من تبويب «الإبلاغ والدعم». يراجع فريق حلقة البلاغ بسرية، ويصلك رد طلبات الدعم في «بلاغاتي».}}'**
   String helpFaqHowToReportA(String gender);
 
   /// بطاقة المساعدة العاجلة

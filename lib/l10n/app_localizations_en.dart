@@ -373,10 +373,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get resetPasswordSave => 'Save new password';
 
   @override
-  String get resetPasswordFooter =>
-      'Your verified contact will be notified and other active sessions will be signed out.';
-
-  @override
   String get recoverySuccessScreenTitle => 'Recovery complete';
 
   @override
@@ -653,7 +649,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get legalVersionWord => 'Version';
 
   @override
-  String get legalLastUpdated => 'Last updated: January 2026';
+  String get legalLastUpdated => 'Last updated: January 2027';
 
   @override
   String get legalTermsTitle => 'Terms and conditions of use';
@@ -851,7 +847,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get legalSafetyS5Body =>
-      '- Students can report any worrying behavior from a session, a profile or a request.\n- Platform moderators review reports confidentially and seriously.\n- An account under review may be temporarily restricted.\n- Action is taken according to the severity of the violation and may include suspending the account.';
+      '- Students can report any worrying behavior from a session, a profile or a request.\n- The Halqa team reviews reports confidentially and seriously.\n- An account under review may be temporarily restricted.\n- Action is taken according to the severity of the violation and may include suspending the account.';
 
   @override
   String get legalSessionsTitle => 'Sessions and skill exchange policy';
@@ -2273,13 +2269,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get skillFormCustomReviewNote =>
-      'New skills are reviewed before others can see them.';
+      'The Halqa team may review new skills and remove anything unsuitable for the platform.';
 
   @override
   String get matchesHeroTitle => 'Smart matches';
-
-  @override
-  String get matchesHeroBadge => 'Reference model';
 
   @override
   String matchesHeroSubtitle(String gender) {
@@ -3309,8 +3302,8 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String helpFaqHowToReportA(String gender) {
     String _temp0 = intl.Intl.selectLogic(gender, {
-      'female': 'Use the ⋮ menu on the student\'s profile or match details, or send a request from the Report & support tab. The moderation team reviews it and lets you know the result in notifications.',
-      'other': 'Use the ⋮ menu on the student\'s profile or match details, or send a request from the Report & support tab. The moderation team reviews it and lets you know the result in notifications.',
+      'female': 'Use the ⋮ menu on the student\'s profile or match details, or send a request from the Report & support tab. The Halqa team reviews it confidentially, and replies to support requests appear in “My reports”.',
+      'other': 'Use the ⋮ menu on the student\'s profile or match details, or send a request from the Report & support tab. The Halqa team reviews it confidentially, and replies to support requests appear in “My reports”.',
     });
     return '$_temp0';
   }
