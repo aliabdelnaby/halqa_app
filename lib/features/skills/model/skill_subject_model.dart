@@ -11,6 +11,7 @@ class SkillSubjectModel extends Equatable {
     required this.group,
     required this.iconKey,
     this.categoryTitle,
+    this.otherTitle,
   });
 
   /// مهارة يكتبها الطالب بـ«أخرى». المعرّف مؤقت حتى تُنشئه القاعدة.
@@ -47,6 +48,10 @@ class SkillSubjectModel extends Equatable {
   /// تصنيف المادة الظاهر في بطاقتها. null للمهارة المكتوبة فتظهر «أخرى».
   final String? categoryTitle;
 
+  /// اسم المادة باللغة الأخرى إن وُجد، حتى يُعرف أنها في القائمة إذا كتبها
+  /// الطالب بـ«أخرى» بأي من اللغتين.
+  final String? otherTitle;
+
   bool get isCustom => group == SkillSubjectGroup.custom;
 
   Map<String, dynamic> toMap() => {
@@ -58,5 +63,12 @@ class SkillSubjectModel extends Equatable {
   };
 
   @override
-  List<Object?> get props => [id, title, group, iconKey, categoryTitle];
+  List<Object?> get props => [
+    id,
+    title,
+    group,
+    iconKey,
+    categoryTitle,
+    otherTitle,
+  ];
 }

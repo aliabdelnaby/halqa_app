@@ -47,7 +47,10 @@ class SkillFormCubit extends Cubit<SkillFormState> {
           for (final s in subjects)
             if (!takenIds.contains(s.id)) s,
         ],
-        takenTitles: {for (final s in others) normalizeSkillTitle(s.title)},
+        takenTitles: {
+          for (final s in others)
+            for (final t in [s.title, ?s.otherTitle]) normalizeSkillTitle(t),
+        },
       );
       emit(switch (editing) {
         final e? => loaded.copyWith(

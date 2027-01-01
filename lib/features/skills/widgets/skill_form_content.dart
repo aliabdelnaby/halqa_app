@@ -83,6 +83,8 @@ class SkillFormContent extends StatelessWidget {
                         initialText: state.customTitle,
                         isTaken: state.isCustomTitleTaken,
                         hasContactInfo: state.customTitleHasContact,
+                        existingSubject: state.existingSubject,
+                        onUseExisting: cubit.selectSubject,
                         gender: gender,
                         onChanged: cubit.updateCustomTitle,
                       )

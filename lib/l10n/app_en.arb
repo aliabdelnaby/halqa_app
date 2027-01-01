@@ -1371,5 +1371,8 @@
   "@adminRetentionInvalid": { "placeholders": {"min":{"type":"int"},"max":{"type":"int"}} },
   "adminRetentionSaved": "Duration saved",
   "adminAccountTitle": "Account",
-  "contactInfoFieldError": "Phone numbers, links and emails are not allowed here, for your safety."
+  "contactInfoFieldError": "Phone numbers, links and emails are not allowed here, for your safety.",
+  "skillFormSubjectExists": "{gender, select, female{“{title}” is already in the subject list. Pick it from there so students looking for it can find you.} other{“{title}” is already in the subject list. Pick it from there so students looking for it can find you.}}",
+  "@skillFormSubjectExists": { "placeholders": {"gender":{"type":"String"},"title":{"type":"String"}} },
+  "skillFormUseSubject": "Pick it from the list"
 }

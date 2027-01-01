@@ -126,6 +126,22 @@ void main() {
     expect(added.subject.categoryTitle, isNull);
   });
 
+  test('«أخرى» باسم مادة في القائمة تقترح اختيارها ولا تُحفظ مكتوبة', () async {
+    final cubit = await form();
+    cubit
+      ..selectLevel(SkillLevel.advanced)
+      ..selectOther()
+      // بتشكيل ومسافات زائدة، فالمقارنة بعد توحيد الكتابة.
+      ..updateCustomTitle('  الكِيمياء ');
+    expect(cubit.state.existingSubject?.id, 'chemistry');
+    expect(cubit.state.canSave, isFalse);
+
+    cubit.selectSubject(cubit.state.existingSubject!.id);
+    expect(cubit.state.isOther, isFalse);
+    expect(cubit.state.subject?.id, 'chemistry');
+    expect(cubit.state.canSave, isTrue);
+  });
+
   test('رقم أو رابط في اسم المهارة أو دروسها يمنع الحفظ', () async {
     final cubit = await form();
     cubit

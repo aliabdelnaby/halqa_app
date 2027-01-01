@@ -4774,4 +4774,18 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get contactInfoFieldError =>
       'Phone numbers, links and emails are not allowed here, for your safety.';
+
+  @override
+  String skillFormSubjectExists(String gender, String title) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female':
+          '“$title” is already in the subject list. Pick it from there so students looking for it can find you.',
+      'other':
+          '“$title” is already in the subject list. Pick it from there so students looking for it can find you.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get skillFormUseSubject => 'Pick it from the list';
 }

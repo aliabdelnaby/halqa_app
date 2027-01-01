@@ -14,6 +14,8 @@ class SkillCustomTitleField extends StatefulWidget {
     required this.initialText,
     required this.isTaken,
     required this.hasContactInfo,
+    required this.existingSubject,
+    required this.onUseExisting,
     required this.gender,
     required this.onChanged,
   });
@@ -25,6 +27,10 @@ class SkillCustomTitleField extends StatefulWidget {
 
   /// فيه رقم جوال أو رابط أو بريد.
   final bool hasContactInfo;
+
+  /// مادة في القائمة بالاسم نفسه، وزر يختارها بمعرّفها.
+  final SkillSubjectModel? existingSubject;
+  final ValueChanged<String> onUseExisting;
   final StudentGender gender;
   final ValueChanged<String> onChanged;
 
@@ -56,6 +62,9 @@ class _SkillCustomTitleFieldState extends State<SkillCustomTitleField> {
   String? _error(BuildContext context) {
     final l10n = context.l10n;
     if (widget.isTaken) return l10n.skillFormCustomTitleTaken;
+    if (widget.existingSubject case final s?) {
+      return l10n.skillFormSubjectExists(widget.gender.name, s.title);
+    }
     if (widget.hasContactInfo) return l10n.contactInfoFieldError;
     if (_touched && _controller.text.trim().isEmpty) {
       return l10n.skillFormCustomTitleRequired(widget.gender.name);
@@ -119,6 +128,14 @@ class _SkillCustomTitleFieldState extends State<SkillCustomTitleField> {
             constraints: const BoxConstraints(minHeight: AppSizes.inputHeight),
           ),
         ),
+        if (widget.existingSubject case final s?)
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: TextButton(
+              onPressed: () => widget.onUseExisting(s.id),
+              child: Text(l10n.skillFormUseSubject),
+            ),
+          ),
         Text(l10n.skillFormCustomReviewNote, style: muted),
       ],
     );

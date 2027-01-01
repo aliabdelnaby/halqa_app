@@ -68,6 +68,22 @@ class SkillFormState extends Equatable {
   bool get isCustomTitleTaken =>
       takenTitles.contains(normalizeSkillTitle(customTitle));
 
+  /// مادة في القائمة بالاسم الذي كتبه بـ«أخرى»، فيختارها بدل كتابتها، لأن
+  /// المكتوبة لا تتطابق مع من اختار المادة من القائمة.
+  SkillSubjectModel? get existingSubject {
+    if (!isOther) return null;
+    final title = normalizeSkillTitle(customTitle);
+    if (title.isEmpty) return null;
+    return subjects
+        .where(
+          (s) => [
+            s.title,
+            ?s.otherTitle,
+          ].any((t) => normalizeSkillTitle(t) == title),
+        )
+        .firstOrNull;
+  }
+
   // اسم المهارة ودروسها يظهران في الملف العام، فلا وسيلة تواصل فيهما.
   bool get customTitleHasContact =>
       isOther && ChatContactFilter.hasContactInfo(customTitle);
@@ -75,7 +91,10 @@ class SkillFormState extends Equatable {
   bool get lessonsHasContact => ChatContactFilter.hasContactInfo(lessons);
 
   bool get hasSubject => isOther
-      ? !isCustomTitleEmpty && !isCustomTitleTaken && !customTitleHasContact
+      ? !isCustomTitleEmpty &&
+            !isCustomTitleTaken &&
+            existingSubject == null &&
+            !customTitleHasContact
       : subject != null;
 
   SkillLevel? get effectiveLevel =>

@@ -6808,6 +6808,18 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'لا يُسمح بكتابة أرقام الجوال أو الروابط أو البريد هنا، حفاظًا على أمانك.'**
   String get contactInfoFieldError;
+
+  /// No description provided for @skillFormSubjectExists.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{«{title}» موجودة في قائمة المواد، اختاريها منها حتى تظهري لمن يبحث عنها.} other{«{title}» موجودة في قائمة المواد، اخترها منها حتى تظهر لمن يبحث عنها.}}'**
+  String skillFormSubjectExists(String gender, String title);
+
+  /// زر يختار المادة الموجودة بدل كتابتها بـ«أخرى»
+  ///
+  /// In ar, this message translates to:
+  /// **'اختيارها من القائمة'**
+  String get skillFormUseSubject;
 }
 
 class _AppLocalizationsDelegate

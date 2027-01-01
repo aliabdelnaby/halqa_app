@@ -1827,5 +1827,9 @@
   "adminRetentionSaved": "تم حفظ المدة",
   "adminAccountTitle": "الحساب",
   "contactInfoFieldError": "لا يُسمح بكتابة أرقام الجوال أو الروابط أو البريد هنا، حفاظًا على أمانك.",
-  "@contactInfoFieldError": { "description": "خطأ حقل فيه وسيلة تواصل (النبذة، الاسم، المهارة، الطلب)" }
+  "@contactInfoFieldError": { "description": "خطأ حقل فيه وسيلة تواصل (النبذة، الاسم، المهارة، الطلب)" },
+  "skillFormSubjectExists": "{gender, select, female{«{title}» موجودة في قائمة المواد، اختاريها منها حتى تظهري لمن يبحث عنها.} other{«{title}» موجودة في قائمة المواد، اخترها منها حتى تظهر لمن يبحث عنها.}}",
+  "@skillFormSubjectExists": { "placeholders": {"gender":{"type":"String"},"title":{"type":"String"}} },
+  "skillFormUseSubject": "اختيارها من القائمة",
+  "@skillFormUseSubject": { "description": "زر يختار المادة الموجودة بدل كتابتها بـ«أخرى»" }
 }

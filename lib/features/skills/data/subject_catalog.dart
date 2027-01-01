@@ -65,6 +65,7 @@ class SubjectCatalog {
       group: SkillSubjectGroup.values.byName(row['subject_group'] as String),
       iconKey: row['icon_key'] as String,
       categoryTitle: text('category_title'),
+      otherTitle: english ? row['title'] as String : row['title_en'] as String?,
     );
   }
 

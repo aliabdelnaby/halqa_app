@@ -4900,4 +4900,18 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get contactInfoFieldError =>
       'لا يُسمح بكتابة أرقام الجوال أو الروابط أو البريد هنا، حفاظًا على أمانك.';
+
+  @override
+  String skillFormSubjectExists(String gender, String title) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female':
+          '«$title» موجودة في قائمة المواد، اختاريها منها حتى تظهري لمن يبحث عنها.',
+      'other':
+          '«$title» موجودة في قائمة المواد، اخترها منها حتى تظهر لمن يبحث عنها.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get skillFormUseSubject => 'اختيارها من القائمة';
 }
