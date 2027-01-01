@@ -3411,8 +3411,8 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String helpFaqHowToReportA(String gender) {
     String _temp0 = intl.Intl.selectLogic(gender, {
-      'female': 'من قائمة ⋮ في ملف الطالبة أو في تفاصيل التطابق، أو بإرسال طلب من تبويب «الإبلاغ والدعم». يراجع فريق حلقة البلاغ بسرية، ويصلكِ رد طلبات الدعم في «بلاغاتي».',
-      'other': 'من قائمة ⋮ في ملف الطالب أو في تفاصيل التطابق، أو بإرسال طلب من تبويب «الإبلاغ والدعم». يراجع فريق حلقة البلاغ بسرية، ويصلك رد طلبات الدعم في «بلاغاتي».',
+      'female': 'من قائمة ⋮ في ملف الطالبة أو في تفاصيل التطابق، أو بإرسال طلب من تبويب «الإبلاغ والدعم». يراجع فريق حلقة البلاغ بسرية ويصلكِ إشعار بعد مراجعته، ورد طلبات الدعم يظهر في «بلاغاتي».',
+      'other': 'من قائمة ⋮ في ملف الطالب أو في تفاصيل التطابق، أو بإرسال طلب من تبويب «الإبلاغ والدعم». يراجع فريق حلقة البلاغ بسرية ويصلك إشعار بعد مراجعته، ورد طلبات الدعم يظهر في «بلاغاتي».',
     });
     return '$_temp0';
   }
@@ -4501,6 +4501,18 @@ class AppLocalizationsAr extends AppLocalizations {
     String _temp0 = intl.Intl.selectLogic(gender, {
       'female': 'حذف فريق الدعم نبذتكِ لأنها لا تناسب المنصة. يمكنكِ كتابة نبذة جديدة من تعديل الملف الشخصي.',
       'other': 'حذف فريق الدعم نبذتك لأنها لا تناسب المنصة. يمكنك كتابة نبذة جديدة من تعديل الملف الشخصي.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get notificationReportReviewedTitle => 'تمت مراجعة بلاغك';
+
+  @override
+  String notificationReportReviewedBody(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'راجع فريق حلقة بلاغكِ. شكرًا لمساعدتكِ في إبقاء حلقة آمنة.',
+      'other': 'راجع فريق حلقة بلاغك. شكرًا لمساعدتك في إبقاء حلقة آمنة.',
     });
     return '$_temp0';
   }

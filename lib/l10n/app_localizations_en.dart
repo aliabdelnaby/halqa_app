@@ -3302,8 +3302,8 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String helpFaqHowToReportA(String gender) {
     String _temp0 = intl.Intl.selectLogic(gender, {
-      'female': 'Use the ⋮ menu on the student\'s profile or match details, or send a request from the Report & support tab. The Halqa team reviews it confidentially, and replies to support requests appear in “My reports”.',
-      'other': 'Use the ⋮ menu on the student\'s profile or match details, or send a request from the Report & support tab. The Halqa team reviews it confidentially, and replies to support requests appear in “My reports”.',
+      'female': 'Use the ⋮ menu on the student\'s profile or match details, or send a request from the Report & support tab. The Halqa team reviews it confidentially and notifies you once it is reviewed; replies to support requests appear in “My reports”.',
+      'other': 'Use the ⋮ menu on the student\'s profile or match details, or send a request from the Report & support tab. The Halqa team reviews it confidentially and notifies you once it is reviewed; replies to support requests appear in “My reports”.',
     });
     return '$_temp0';
   }
@@ -4384,6 +4384,18 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.selectLogic(gender, {
       'female': 'The support team removed your bio because it isn\'t suitable for the platform. You can write a new one from Edit profile.',
       'other': 'The support team removed your bio because it isn\'t suitable for the platform. You can write a new one from Edit profile.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get notificationReportReviewedTitle => 'Your report was reviewed';
+
+  @override
+  String notificationReportReviewedBody(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'The Halqa team reviewed your report. Thank you for helping keep Halqa safe.',
+      'other': 'The Halqa team reviewed your report. Thank you for helping keep Halqa safe.',
     });
     return '$_temp0';
   }

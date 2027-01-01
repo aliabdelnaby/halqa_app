@@ -58,7 +58,8 @@ class _NotificationsView extends StatelessWidget {
     NotificationType.reportUpdate => AppRoutes.helpTab(HelpTab.support),
     NotificationType.bioRemoved => AppRoutes.profileEdit,
     // نص الإعلان كاملاً في القائمة، فلا صفحة له.
-    NotificationType.announcement => null,
+    // وبلاغات ⋮ لا تظهر في «بلاغاتي»، فيُقرأ إشعار مراجعتها في مكانه.
+    NotificationType.announcement || NotificationType.reportReviewed => null,
   };
 
   void _open(BuildContext context, NotificationModel n) {

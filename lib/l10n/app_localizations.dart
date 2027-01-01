@@ -4874,7 +4874,7 @@ abstract class AppLocalizations {
   /// إجابة (مسودة)
   ///
   /// In ar, this message translates to:
-  /// **'{gender, select, female{من قائمة ⋮ في ملف الطالبة أو في تفاصيل التطابق، أو بإرسال طلب من تبويب «الإبلاغ والدعم». يراجع فريق حلقة البلاغ بسرية، ويصلكِ رد طلبات الدعم في «بلاغاتي».} other{من قائمة ⋮ في ملف الطالب أو في تفاصيل التطابق، أو بإرسال طلب من تبويب «الإبلاغ والدعم». يراجع فريق حلقة البلاغ بسرية، ويصلك رد طلبات الدعم في «بلاغاتي».}}'**
+  /// **'{gender, select, female{من قائمة ⋮ في ملف الطالبة أو في تفاصيل التطابق، أو بإرسال طلب من تبويب «الإبلاغ والدعم». يراجع فريق حلقة البلاغ بسرية ويصلكِ إشعار بعد مراجعته، ورد طلبات الدعم يظهر في «بلاغاتي».} other{من قائمة ⋮ في ملف الطالب أو في تفاصيل التطابق، أو بإرسال طلب من تبويب «الإبلاغ والدعم». يراجع فريق حلقة البلاغ بسرية ويصلك إشعار بعد مراجعته، ورد طلبات الدعم يظهر في «بلاغاتي».}}'**
   String helpFaqHowToReportA(String gender);
 
   /// بطاقة المساعدة العاجلة
@@ -6214,6 +6214,18 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'{gender, select, female{حذف فريق الدعم نبذتكِ لأنها لا تناسب المنصة. يمكنكِ كتابة نبذة جديدة من تعديل الملف الشخصي.} other{حذف فريق الدعم نبذتك لأنها لا تناسب المنصة. يمكنك كتابة نبذة جديدة من تعديل الملف الشخصي.}}'**
   String notificationBioRemovedBody(String gender);
+
+  /// No description provided for @notificationReportReviewedTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تمت مراجعة بلاغك'**
+  String get notificationReportReviewedTitle;
+
+  /// No description provided for @notificationReportReviewedBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{راجع فريق حلقة بلاغكِ. شكرًا لمساعدتكِ في إبقاء حلقة آمنة.} other{راجع فريق حلقة بلاغك. شكرًا لمساعدتك في إبقاء حلقة آمنة.}}'**
+  String notificationReportReviewedBody(String gender);
 
   /// No description provided for @adminWaitingSkills.
   ///

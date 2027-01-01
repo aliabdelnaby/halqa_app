@@ -89,9 +89,8 @@ void main() {
   });
 
   test('has_reply يصل من الخادم مع «تحديث على بلاغ»', () {
-    final report = mockNotifications(
-      now,
-    ).firstWhere((n) => n.type == NotificationType.reportUpdate);
+    final report = mockNotifications(now)
+        .firstWhere((n) => n.type == NotificationType.reportUpdate);
     expect(report.hasReply, isTrue);
     expect(NotificationModel.fromMap(report.toMap()), report);
     final map = report.toMap()..remove('has_reply');
@@ -117,5 +116,14 @@ void main() {
       'created_at': now.toIso8601String(),
     });
     expect(n.type, NotificationType.bioRemoved);
+  });
+
+  test('إشعار مراجعة البلاغ من الخادم يُقرأ في مكانه', () {
+    final n = NotificationModel.fromMap({
+      'id': 'n-reviewed',
+      'type': 'reportReviewed',
+      'created_at': now.toIso8601String(),
+    });
+    expect(n.type, NotificationType.reportReviewed);
   });
 }
