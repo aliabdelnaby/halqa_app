@@ -41,15 +41,25 @@ void main() {
         await _write('android/app/src/main/res/mipmap-${e.key}/ic_launcher.png',
             e.value, mark, rounded: true);
       }
+
+      // شاشة التحميل الأصلية في iOS: المربع بزاويته كاملاً على خلفية شفافة
+      // بمقاس 128 نقطة كشاشة البداية، والخلفية لون LaunchBackground.
+      const launch = 'ios/Runner/Assets.xcassets/LaunchImage.imageset';
+      const launchImages = {'': 128, '@2x': 256, '@3x': 384};
+      for (final e in launchImages.entries) {
+        await _write('$launch/LaunchImage${e.key}.png', e.value, mark,
+            rounded: true, inset: false);
+      }
     });
   });
 }
 
-Future<void> _write(String path, int px, PictureInfo mark, {required bool rounded}) async {
+Future<void> _write(String path, int px, PictureInfo mark, {required bool rounded, bool inset = true}) async {
   final recorder = ui.PictureRecorder();
   final canvas = Canvas(recorder);
-  // الأيقونة المستديرة تأخذ 44 من 48 كما في أيقونات أندرويد القديمة.
-  final content = rounded ? px * 44 / 48 : px.toDouble();
+  // الأيقونة المستديرة تأخذ 44 من 48 كما في أيقونات أندرويد القديمة، وشعار
+  // شاشة التحميل ([inset] = false) يملأ الصورة.
+  final content = rounded && inset ? px * 44 / 48 : px.toDouble();
   canvas.translate((px - content) / 2, (px - content) / 2);
   canvas.scale(content / _box);
 
