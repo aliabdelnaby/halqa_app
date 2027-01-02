@@ -25,4 +25,16 @@ void main() {
       }
     },
   );
+
+  testResponsive(
+    'onboarding theme sheet',
+    () => const OnboardingScreen(),
+    // زر المظهر بجانب اللغة يفتح لوحة اختيار المظهر نفسها في الإعدادات.
+    interact: (tester) async {
+      await tester.tap(find.byIcon(Icons.brightness_auto_outlined));
+      await tester.pumpAndSettle();
+      // الوضع الحالي (حسب الجهاز) محدد في اللوحة.
+      expect(find.byIcon(Icons.check_circle), findsOneWidget);
+    },
+  );
 }

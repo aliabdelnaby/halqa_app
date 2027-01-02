@@ -5,8 +5,10 @@ import '../../../core/utils/l10n_extension.dart';
 import '../../../shared/widgets/app_brand_header.dart';
 import '../../../shared/widgets/app_pill_button.dart';
 import '../../settings/widgets/language_switch_button.dart';
+import '../../settings/widgets/theme_switch_button.dart';
 
-/// رأس صفحات الترحيب: الشعار والاسم في البداية، ثم زرا اللغة و«تخطي» في النهاية.
+/// رأس صفحات الترحيب: الشعار والاسم في البداية، ثم أزرار المظهر واللغة
+/// و«تخطي» في النهاية.
 class OnboardingHeader extends StatelessWidget {
   const OnboardingHeader({super.key, required this.onSkip});
 
@@ -24,6 +26,7 @@ class OnboardingHeader extends StatelessWidget {
             child: AppBrandHeader(),
           ),
         ),
+        const ThemeSwitchButton(),
         const LanguageSwitchButton(),
         AppPillButton(label: context.l10n.onboardingSkip, onPressed: onSkip),
       ],

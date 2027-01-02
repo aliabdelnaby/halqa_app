@@ -8,13 +8,14 @@ import '../../core/theme/app_spacing.dart';
 class AppPillButton extends StatelessWidget {
   const AppPillButton({
     super.key,
-    required this.label,
+    this.label,
     required this.onPressed,
     this.leadingIcon,
     this.tooltip,
-  });
+  }) : assert(label != null || leadingIcon != null);
 
-  final String label;
+  /// بلا نص يكون زر أيقونة فقط، فيلزم [leadingIcon] و[tooltip].
+  final String? label;
   final VoidCallback onPressed;
   final IconData? leadingIcon;
 
@@ -33,13 +34,14 @@ class AppPillButton extends StatelessWidget {
         onTap: onPressed,
         borderRadius: AppRadius.pillAll,
         child: Padding(
-          padding: const EdgeInsets.symmetric(
-            horizontal: AppSpacing.md,
+          padding: EdgeInsets.symmetric(
+            // زر الأيقونة وحدها أضيق حتى يتسع الرأس في الهاتف الصغير.
+            horizontal: label == null ? AppSpacing.sm : AppSpacing.md,
             vertical: AppSpacing.xs,
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
-            spacing: AppSpacing.xs,
+            spacing: label == null ? 0 : AppSpacing.xs,
             children: [
               if (leadingIcon != null)
                 Icon(
@@ -47,8 +49,10 @@ class AppPillButton extends StatelessWidget {
                   size: AppSizes.iconSm,
                   color: colors.secondary,
                 ),
+              // بلا نص يبقى سطر فارغ بارتفاع النص، فيتساوى الزر مع جيرانه
+              // ويكبر مع الخط.
               Text(
-                label,
+                label ?? '',
                 maxLines: 1,
                 style: Theme.of(context).textTheme.labelLarge
                     ?.copyWith(color: colors.onSurface),
