@@ -127,17 +127,27 @@ class SupabaseAdminRepository implements AdminRepository {
   }
 
   @override
-  Future<List<ChatMessageModel>> fetchReportMessages(
+  Future<PageResult<ChatMessageModel>> fetchReportMessages(
     String reportId,
-    String sessionId,
-  ) async {
+    String sessionId, {
+    int offset = 0,
+    int limit = ChatMessageModel.pageSize,
+  }) async {
     final rows = await _client.rpc<List<dynamic>>(
       'admin_report_messages',
-      params: {'p_report': reportId, 'p_session': sessionId},
+      params: {
+        'p_report': reportId,
+        'p_session': sessionId,
+        'p_limit': limit + 1,
+        'p_offset': offset,
+      },
     );
-    return Future.wait([
-      for (final row in rows.cast<Map<String, dynamic>>()) _message(row),
+    // الرسالة الزائدة لا تُنزَّل مرفقاتها: تكفي لمعرفة أن بعدها صفحة.
+    final page = PageResult.fromRows(rows.cast<Map<String, dynamic>>(), limit);
+    final messages = await Future.wait([
+      for (final row in page.items) _message(row),
     ]);
+    return PageResult(messages, hasMore: page.hasMore);
   }
 
   Future<ChatMessageModel> _message(Map<String, dynamic> row) async {

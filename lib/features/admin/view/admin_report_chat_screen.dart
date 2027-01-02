@@ -67,6 +67,8 @@ class _AdminReportChatView extends StatelessWidget {
                   state: state,
                   onSelect: cubit.select,
                   onOpenFile: cubit.openFile,
+                  onLoadMore: cubit.loadMore,
+                  onRetryMore: cubit.retryMore,
                 ),
                 LoadStatus.loading => const AppLoadingView(),
               },

@@ -6,24 +6,31 @@ import '../../../core/utils/date_time_text.dart';
 import '../../../core/utils/l10n_extension.dart';
 import '../../../core/utils/load_status.dart';
 import '../../../shared/widgets/app_constrained_content.dart';
+import '../../../shared/widgets/app_load_more_footer.dart';
+import '../../../shared/widgets/app_load_more_listener.dart';
 import '../../sessions/model/chat_message_model.dart';
 import '../../sessions/widgets/chat_message_bubble.dart';
 import '../../sessions/widgets/chat_pill_label.dart';
 import '../viewmodel/admin_report_chat_state.dart';
 
 /// رسائل الجلسة المختارة تحت [header]، مع فاصل لكل يوم واسم المرسل عند
-/// تغيّره. القائمة تبدأ من الأعلى لأن المدير يقرأ المحادثة من أولها.
+/// تغيّره. القائمة تبدأ من الأعلى لأن المدير يقرأ المحادثة من أولها، والرسائل
+/// التالية تُحمَّل قرب آخرها ([onLoadMore]).
 class AdminChatMessages extends StatelessWidget {
   const AdminChatMessages({
     super.key,
     required this.header,
     required this.state,
     required this.onOpenFile,
+    required this.onLoadMore,
+    required this.onRetryMore,
   });
 
   final Widget header;
   final AdminReportChatState state;
   final ValueChanged<ChatAttachmentModel> onOpenFile;
+  final VoidCallback onLoadMore;
+  final VoidCallback onRetryMore;
 
   String _name(BuildContext context, ChatMessageModel message) {
     final chats = state.chats;
@@ -89,6 +96,14 @@ class AdminChatMessages extends StatelessWidget {
             ),
           );
         }
+        if (state.page.hasMore) {
+          items.add(
+            AppLoadMoreFooter(
+              failed: state.page.failedMore,
+              onRetry: onRetryMore,
+            ),
+          );
+        }
     }
     return items;
   }
@@ -96,16 +111,23 @@ class AdminChatMessages extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final items = _items(context);
-    return ListView.separated(
-      padding: EdgeInsets.symmetric(
-        horizontal: context.pageMargin,
-        vertical: AppSpacing.lg,
-      ),
-      itemCount: items.length,
-      separatorBuilder: (_, _) => const SizedBox(height: AppSpacing.md),
-      itemBuilder: (context, i) => AppConstrainedContent(
-        maxWidth: AppBreakpoints.wideContent,
-        child: items[i],
+    return AppLoadMoreListener(
+      canLoadMore:
+          state.messagesStatus == LoadStatus.success &&
+          state.page.canLoadMore,
+      onLoadMore: onLoadMore,
+      builder: (context, controller) => ListView.separated(
+        controller: controller,
+        padding: EdgeInsets.symmetric(
+          horizontal: context.pageMargin,
+          vertical: AppSpacing.lg,
+        ),
+        itemCount: items.length,
+        separatorBuilder: (_, _) => const SizedBox(height: AppSpacing.md),
+        itemBuilder: (context, i) => AppConstrainedContent(
+          maxWidth: AppBreakpoints.wideContent,
+          child: items[i],
+        ),
       ),
     );
   }

@@ -50,12 +50,14 @@ abstract interface class AdminRepository {
   /// طرفا البلاغ وجلساتهما التي فيها رسائل، أياً كان مكان البلاغ.
   Future<AdminReportChatsModel> fetchReportChats(String reportId);
 
-  /// رسائل جلسة من جلسات البلاغ، الأقدم أولاً: صاحب البلاغ «me» والمُبلَّغ
-  /// عنه «peer».
-  Future<List<ChatMessageModel>> fetchReportMessages(
+  /// صفحة من رسائل جلسة من جلسات البلاغ، الأقدم أولاً: صاحب البلاغ «me»
+  /// والمُبلَّغ عنه «peer».
+  Future<PageResult<ChatMessageModel>> fetchReportMessages(
     String reportId,
-    String sessionId,
-  );
+    String sessionId, {
+    int offset = 0,
+    int limit = ChatMessageModel.pageSize,
+  });
 
   /// الإيقاف يُخرج الطالب من التطبيق ويلغي طلباته المنتظرة وجلساته القادمة.
   Future<void> setSuspended(String studentId, {required bool suspended});

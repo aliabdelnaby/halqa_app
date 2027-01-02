@@ -20,11 +20,15 @@ class AdminReportChatContent extends StatelessWidget {
     required this.state,
     required this.onSelect,
     required this.onOpenFile,
+    required this.onLoadMore,
+    required this.onRetryMore,
   });
 
   final AdminReportChatState state;
   final ValueChanged<String> onSelect;
   final ValueChanged<ChatAttachmentModel> onOpenFile;
+  final VoidCallback onLoadMore;
+  final VoidCallback onRetryMore;
 
   @override
   Widget build(BuildContext context) {
@@ -71,6 +75,8 @@ class AdminReportChatContent extends StatelessWidget {
       header: header,
       state: state,
       onOpenFile: onOpenFile,
+      onLoadMore: onLoadMore,
+      onRetryMore: onRetryMore,
     );
   }
 }

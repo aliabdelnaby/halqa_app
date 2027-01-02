@@ -182,12 +182,18 @@ class MockAdminRepository implements AdminRepository {
   }
 
   @override
-  Future<List<ChatMessageModel>> fetchReportMessages(
+  Future<PageResult<ChatMessageModel>> fetchReportMessages(
     String reportId,
-    String sessionId,
-  ) async {
+    String sessionId, {
+    int offset = 0,
+    int limit = ChatMessageModel.pageSize,
+  }) async {
     await _wait();
-    return MockAdminChats.messages(sessionId, DateTime.now());
+    return PageResult.slice(
+      MockAdminChats.messages(sessionId, DateTime.now()),
+      offset,
+      limit,
+    );
   }
 
   @override

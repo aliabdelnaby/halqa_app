@@ -1,6 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../core/utils/load_status.dart';
+import '../../../core/utils/paged_items.dart';
 import '../../sessions/data/chat_media.dart';
 import '../../sessions/model/chat_message_model.dart';
 import '../data/admin_repository.dart';
@@ -34,18 +35,18 @@ class AdminReportChatCubit extends Cubit<AdminReportChatState> {
       state.copyWith(
         selectedId: sessionId,
         messagesStatus: LoadStatus.loading,
-        messages: const [],
+        page: const PagedItems(),
       ),
     );
     try {
-      final messages = await _repository.fetchReportMessages(
-        reportId,
-        sessionId,
-      );
+      final page = await _repository.fetchReportMessages(reportId, sessionId);
       // اختيار جلسة أخرى أثناء التحميل يتجاهل هذه النتيجة.
       if (isClosed || state.selectedId != sessionId) return;
       emit(
-        state.copyWith(messagesStatus: LoadStatus.success, messages: messages),
+        state.copyWith(
+          messagesStatus: LoadStatus.success,
+          page: PagedItems.of(page),
+        ),
       );
     } catch (_) {
       if (!isClosed && state.selectedId == sessionId) {
@@ -53,6 +54,34 @@ class AdminReportChatCubit extends Cubit<AdminReportChatState> {
       }
     }
   }
+
+  /// الرسائل التالية حين يقترب المدير من آخر ما حُمِّل. بعد الفشل لا يُعاد
+  /// الطلب إلا بـ«إعادة المحاولة».
+  Future<void> loadMore({bool retry = false}) async {
+    final sessionId = state.selectedId;
+    final current = state.page;
+    if (sessionId == null || state.messagesStatus != LoadStatus.success) {
+      return;
+    }
+    if (!current.hasMore || current.loadingMore) return;
+    if (current.failedMore && !retry) return;
+    emit(state.copyWith(page: current.startedMore));
+    try {
+      final page = await _repository.fetchReportMessages(
+        reportId,
+        sessionId,
+        offset: current.items.length,
+      );
+      if (isClosed || state.selectedId != sessionId) return;
+      emit(state.copyWith(page: state.page.appended(page, (m) => m.id)));
+    } catch (_) {
+      if (!isClosed && state.selectedId == sessionId) {
+        emit(state.copyWith(page: state.page.failed));
+      }
+    }
+  }
+
+  Future<void> retryMore() => loadMore(retry: true);
 
   Future<void> openFile(ChatAttachmentModel attachment) async {
     if (attachment.path.isEmpty) {
